@@ -1,0 +1,19 @@
+# AppTrellis – Entscheidungen zum Plugin
+
+Stand: 11.12.2026
+
+Entscheidungen zur Entwicklung des Plugins selbst, mit Datum, Begründung und verworfenen Alternativen.
+
+| ID | Datum | Entscheidung | Begründung | Verworfen |
+|---|---|---|---|---|
+| DEC-001 | 2026-12-11 | Plugin, Spezifikation und Dokumentation liegen in einem öffentlichen Repo; das Plugin in `plugin/`, die Dokumentation in `docs/`, der Marketplace-Katalog im Wurzelordner. | Eine Version und ein Änderungsprotokoll; Dokumentation läuft der Plugin-Version nicht hinterher; bei der Installation wird nur `plugin/` kopiert. | Zwei Repos (Plugin, Dokumentation); Plugin im Wurzelordner mit `docs/` darin |
+| DEC-002 | 2026-12-11 | Das Plugin wird nach „Documentation first“ entwickelt: erst `spec/`, dann `plugin/` und `docs/`. Aus `spec/` lässt sich das Plugin jederzeit neu schreiben; Evals sind die Abnahme. | Gleicher Grundsatz wie für Projekte; Neubau oder Portierung bleibt möglich. | Plugin als einzige Quelle |
+| DEC-003 | 2026-12-11 | Plattformunabhängiger Kern mit Adaptern je Plattform; Claude Code zuerst, Codex als zweite Plattform, wenn der Kern stabil ist. | Skills, Subagents, Hooks und Plugins gibt es auf beiden Plattformen; Unterschiede liegen in Formaten und Ereignissen. | Nur Claude Code; beide Plattformen gleichzeitig |
+| DEC-004 | 2026-12-11 | `spec/` deutsch, `docs/` deutsch und englisch; Datei- und Ordnernamen englisch. | Konzept ist deutsch entstanden; Nutzerdokumentation soll international lesbar sein. | Spezifikation englisch oder zweisprachig |
+| DEC-005 | 2026-12-11 | Das Repo beginnt mit neuer Historie. Testdurchläufe und die Entstehungsgeschichte bleiben im privaten Arbeits-Repo. | Testdurchläufe enthalten Projektinhalte, die nicht öffentlich werden sollen. | Übernahme der bisherigen Git-Historie |
+
+## Änderungsprotokoll
+
+| Datum | Änderung |
+|---|---|
+| 2026-12-11 | Angelegt mit DEC-001 bis DEC-005 |
