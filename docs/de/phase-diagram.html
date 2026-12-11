@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AppTrellis – Phasen-Schaubild</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #1c2430; --muted: #5d6877; --line: #c9d0da;
+    --p0: #6b7685; --p1: #2f6fb3; --p2: #2e8a6e; --gate: #b08a1e; --p3: #4f8f3a; --p4: #8a5a2e;
+    --p5: #7a3f8f; --p6: #a24a4a; --p7: #6b7685; --band: #e9edf2; --sel: #1c2430;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181e; --panel: #1d232c; --ink: #e8ecf1; --muted: #9aa5b3; --line: #3a4350;
+      --p0: #9aa5b3; --p1: #5a9ee0; --p2: #55b898; --gate: #d9b64a; --p3: #8fc978; --p4: #cf9a63;
+      --p5: #b57fcb; --p6: #d98080; --p7: #9aa5b3; --band: #262d38; --sel: #ffffff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
+  h1 { font-size: 22px; margin: 0 0 2px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .diagram { padding: 8px; overflow-x: auto; }
+  svg { display: block; width: 100%; min-width: 960px; height: auto; }
+  svg text { fill: var(--ink); font-family: inherit; }
+  .node { cursor: pointer; outline: none; }
+  .node .box { fill: var(--panel); stroke-width: 2; }
+  .node:hover .box, .node:focus-visible .box { stroke-width: 3.5; }
+  .node.active .box { stroke-width: 4.5; }
+  .node.active rect.mark { opacity: 1; }
+  rect.mark { opacity: 0; fill: var(--sel); }
+  .title { font-weight: 600; font-size: 15px; }
+  .small { font-size: 11.5px; fill: var(--muted) !important; }
+  .lbl { font-size: 11.5px; font-weight: 600; }
+  .band .box { fill: var(--band); stroke: var(--line); stroke-width: 1.5; }
+  .arrow { stroke: var(--muted); stroke-width: 1.8; fill: none; }
+  .arrow.dash { stroke-dasharray: 5 4; }
+  .head { fill: var(--muted); }
+  #detail { margin-top: 16px; padding: 18px 22px; }
+  #detail h2 { margin: 0 0 4px; font-size: 18px; }
+  #detail .lead { color: var(--muted); margin: 0 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px 28px; }
+  .grid h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 4px; }
+  .grid ul { margin: 0; padding-left: 18px; }
+  .grid li { margin: 2px 0; }
+  .hint { color: var(--muted); font-size: 13px; margin: 10px 2px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AppTrellis – Phasenmodell</h1>
+  <p class="sub">Der Prozessumfang richtet sich nach der Projektkonfiguration; ihren Standard liefert die Projektklasse (H, T, E). Element anklicken für Details.</p>
+
+  <div class="card diagram">
+    <svg viewBox="0 0 1240 520" role="img" aria-label="Schaubild der Phasen 0 bis 7 mit Reifeentscheidung, Schleife, Rücksprüngen und Querschnittsthemen">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path class="head" d="M0 0 L10 5 L0 10 z"/>
+        </marker>
+      </defs>
+
+      <!-- Mensch -->
+      <g class="node band" data-id="mensch" tabindex="0" role="button">
+        <rect class="box" x="30" y="12" width="1180" height="44" rx="8"/>
+        <rect class="mark" x="30" y="12" width="6" height="44"/>
+        <text class="title" x="620" y="32" text-anchor="middle">Mensch: Kunde / Projektleiter</text>
+        <text class="small" x="620" y="48" text-anchor="middle">Anforderungen · Einwände · Entscheidungen · Freigaben · Bestätigung von Merge und Release</text>
+      </g>
+
+      <!-- Phase 0 -->
+      <g class="node" data-id="p0" tabindex="0" role="button">
+        <rect class="box" x="30" y="130" width="105" height="110" rx="8" style="stroke:var(--p0)"/>
+        <rect class="mark" x="30" y="130" width="105" height="6"/>
+        <text class="small" x="42" y="158">PHASE 0</text>
+        <text class="title" x="42" y="180">Einordnung</text>
+        <text class="small" x="42" y="202">Klasse, Kosten,</text>
+        <text class="small" x="42" y="217">Regelwerk</text>
+      </g>
+
+      <!-- Phase 1 -->
+      <g class="node" data-id="p1" tabindex="0" role="button">
+        <rect class="box" x="160" y="130" width="150" height="110" rx="8" style="stroke:var(--p1)"/>
+        <rect class="mark" x="160" y="130" width="150" height="6"/>
+        <text class="small" x="172" y="158">PHASE 1 · WAS</text>
+        <text class="title" x="172" y="180">Fachliche Idee</text>
+        <text class="small" x="172" y="202">Features, Rollen, Lebens-</text>
+        <text class="small" x="172" y="217">zyklen → Spezifikation</text>
+      </g>
+
+      <!-- Phase 2 -->
+      <g class="node" data-id="p2" tabindex="0" role="button">
+        <rect class="box" x="335" y="130" width="180" height="110" rx="8" style="stroke:var(--p2)"/>
+        <rect class="mark" x="335" y="130" width="180" height="6"/>
+        <text class="small" x="347" y="158">PHASE 2 · WIE</text>
+        <text class="title" x="347" y="180">Technischer Entwurf</text>
+        <text class="small" x="347" y="202">Technologie, Spezifikation,</text>
+        <text class="small" x="347" y="217">Mockups aller Oberflächen</text>
+      </g>
+
+      <!-- Phase 3 -->
+      <g class="node" data-id="p3" tabindex="0" role="button">
+        <rect class="box" x="540" y="130" width="120" height="110" rx="8" style="stroke:var(--p3)" stroke-dasharray="6 4"/>
+        <rect class="mark" x="540" y="130" width="120" height="6"/>
+        <text class="small" x="552" y="158">PHASE 3</text>
+        <text class="title" x="552" y="180">Prototyp</text>
+        <text class="small" x="552" y="202">Kernabläufe,</text>
+        <text class="small" x="552" y="217">Musterdaten</text>
+      </g>
+
+      <!-- Phase 4 -->
+      <g class="node" data-id="p4" tabindex="0" role="button">
+        <rect class="box" x="685" y="130" width="165" height="110" rx="8" style="stroke:var(--p4)"/>
+        <rect class="mark" x="685" y="130" width="165" height="6"/>
+        <text class="small" x="697" y="158">PHASE 4</text>
+        <text class="title" x="697" y="180">Umsetzung</text>
+        <text class="small" x="697" y="202">Code und Tests nach</text>
+        <text class="small" x="697" y="217">freigegebenem Entwurf</text>
+      </g>
+
+      <!-- Reifeentscheidung -->
+      <g class="node" data-id="gate" tabindex="0" role="button">
+        <path class="box" d="M875 185 L930 133 L985 185 L930 237 Z" style="stroke:var(--gate)"/>
+        <text class="lbl" x="930" y="182" text-anchor="middle">Reife-</text>
+        <text class="lbl" x="930" y="196" text-anchor="middle">entscheidung</text>
+      </g>
+
+      <!-- Phase 5 -->
+      <g class="node" data-id="p5" tabindex="0" role="button">
+        <rect class="box" x="1020" y="130" width="190" height="110" rx="8" style="stroke:var(--p5)"/>
+        <rect class="mark" x="1020" y="130" width="190" height="6"/>
+        <text class="small" x="1032" y="158">PHASE 5</text>
+        <text class="title" x="1032" y="180">Abnahme und Release</text>
+        <text class="small" x="1032" y="202">Prüfungen, Datenübernahme,</text>
+        <text class="small" x="1032" y="217">Release nach Bestätigung</text>
+      </g>
+
+      <!-- Phase 6 -->
+      <g class="node" data-id="p6" tabindex="0" role="button">
+        <rect class="box" x="685" y="300" width="395" height="70" rx="8" style="stroke:var(--p6)"/>
+        <rect class="mark" x="685" y="300" width="395" height="6"/>
+        <text class="small" x="699" y="323">PHASE 6</text>
+        <text class="title" x="699" y="342">Betrieb und Wartung</text>
+        <text class="small" x="699" y="359">Erfassung · Einstufung · Regelweg / Schnellspur</text>
+      </g>
+
+      <!-- Phase 7 -->
+      <g class="node" data-id="p7" tabindex="0" role="button">
+        <rect class="box" x="1120" y="300" width="90" height="70" rx="8" style="stroke:var(--p7)" stroke-dasharray="6 4"/>
+        <rect class="mark" x="1120" y="300" width="90" height="6"/>
+        <text class="small" x="1132" y="323">PHASE 7</text>
+        <text class="title" x="1132" y="342" style="font-size:13px">Stilllegung</text>
+        <text class="small" x="1132" y="359">optional</text>
+      </g>
+
+      <!-- Querschnittsthemen -->
+      <g class="node band" data-id="quer" tabindex="0" role="button">
+        <rect class="box" x="30" y="406" width="1180" height="44" rx="8"/>
+        <rect class="mark" x="30" y="406" width="6" height="44"/>
+        <text class="title" x="620" y="426" text-anchor="middle">Querschnittsthemen</text>
+        <text class="small" x="620" y="442" text-anchor="middle">Mindestregeln · Regelwerk · Entscheidungsprotokoll · Nachverfolgbarkeit · Dokumentenstatus · Unabhängige Prüfung · Gesprächsführung</text>
+      </g>
+
+      <!-- Git / Artefakte -->
+      <g class="node band" data-id="repo" tabindex="0" role="button">
+        <rect class="box" x="30" y="460" width="1180" height="44" rx="8"/>
+        <rect class="mark" x="30" y="460" width="6" height="44"/>
+        <text class="title" x="620" y="480" text-anchor="middle">Git-Repository · dokumentierte Artefakte als gemeinsame Arbeitsbasis</text>
+        <text class="small" x="620" y="496" text-anchor="middle">Einordnung · fachliche Spezifikation · technische Spezifikation mit Baustein-Katalog und Rechtemodell · Mockups · Konfiguration · Code · Tests</text>
+      </g>
+
+      <!-- Hauptfluss -->
+      <path class="arrow" d="M135 185 H158" marker-end="url(#ah)"/>
+      <path class="arrow" d="M310 185 H333" marker-end="url(#ah)"/>
+      <path class="arrow" d="M515 185 H538" marker-end="url(#ah)"/>
+      <path class="arrow" d="M660 185 H683" marker-end="url(#ah)"/>
+      <path class="arrow" d="M850 185 H873" marker-end="url(#ah)"/>
+      <path class="arrow" d="M985 185 H1018" marker-end="url(#ah)"/>
+      <text class="lbl" x="1001" y="176" text-anchor="middle">reif</text>
+
+      <!-- Rücksprünge innerhalb der Phasen 1 bis 4 -->
+      <path class="arrow dash" d="M333 212 H312" marker-end="url(#ah)"/>
+      <path class="arrow dash" d="M538 212 H517" marker-end="url(#ah)"/>
+      <path class="arrow dash" d="M683 212 H662" marker-end="url(#ah)"/>
+      <text class="small" x="470" y="258" text-anchor="middle">Phasen 1–4: Rücksprung in eine frühere Phase jederzeit möglich</text>
+
+      <!-- Prototyp überspringen -->
+      <path class="arrow dash" d="M425 130 V106 H767 V128" marker-end="url(#ah)"/>
+      <text class="small" x="596" y="121" text-anchor="middle">ohne Prototyp: H Standard, T wahlweise</text>
+
+      <!-- Schleife -->
+      <path class="arrow dash" d="M930 133 V80 H235 V128" marker-end="url(#ah)"/>
+      <text class="lbl" x="582" y="73" text-anchor="middle">weitere Schleife: zurück zu Phase 1, 2 oder 4</text>
+
+      <!-- Abbruch -->
+      <path class="arrow dash" d="M930 237 V262" marker-end="url(#ah)"/>
+      <text class="small" x="930" y="278" text-anchor="middle">Abbruch: Ende</text>
+
+      <!-- Betriebsschleifen -->
+      <path class="arrow" d="M1050 240 V298" marker-end="url(#ah)"/>
+      <text class="small" x="1058" y="274">Nutzung</text>
+      <path class="arrow" d="M720 300 V242" marker-end="url(#ah)"/>
+      <text class="lbl" x="712" y="276" text-anchor="end">Bug · Änderung · neue Anforderung</text>
+      <path class="arrow dash" d="M685 335 H235 V242" marker-end="url(#ah)"/>
+      <text class="lbl" x="460" y="327" text-anchor="middle">Upgrade: zurück zu Phase 1</text>
+      <path class="arrow dash" d="M1080 335 H1118" marker-end="url(#ah)"/>
+    </svg>
+  </div>
+  <p class="hint">Durchgezogen: Hauptfluss · Gestrichelt: Rücksprung bzw. optionaler Weg · Die drei Bänder gelten für alle Phasen</p>
+
+  <section id="detail" class="card" aria-live="polite"></section>
+</main>
+
+<script>
+const DATA = {
+  mensch: {
+    title: "Mensch: Kunde / Projektleiter",
+    lead: "Tritt der KI gegenüber wechselnd als Kunde oder Projektleiter auf; die Umsetzung übernimmt ein virtuelles Team aus Beratern und Fachexperten.",
+    cols: {
+      "Aufgaben": ["Ideen und Anforderungen einbringen", "Einwände äußern, Vorschläge freigeben", "Widersprüche entscheiden, auch zwischen AppTrellis und Regelwerk", "Sitzungsziel nennen, Phasenwechsel und Reifeentscheidung bestimmen", "Merge und Release ausdrücklich bestätigen", "Datenübernahme mit echten Daten selbst ausführen"],
+      "Weitere Beteiligte": ["Fachbereiche: Gespräche führt der Projektleiter, die KI läuft mit", "Fachbereich: Abnahme in Phase 5 (Standard bei Klasse E)", "Weitere menschliche Mitarbeiter: Einstieg auf Basis des dokumentierten Stands"],
+      "Technische Abbildung": ["Dokument „KI-Umsetzung“: Plugin apptrellis, Koordinator und Fachexperten"]
+    }
+  },
+  p0: {
+    title: "Phase 0: Einordnung und Setup",
+    lead: "Kurze Einordnung im Gespräch mit dem Projektleiter statt eines Projektsteckbriefs; sie bestimmt Regelwerk und Prozessumfang.",
+    cols: {
+      "Einordnung": ["Zweck in zwei Sätzen", "Zielgruppe: privat oder Unternehmen; wer, wie viele, wie häufig", "Kostenrahmen für den Betrieb, bei Bedarf im Dialog hergeleitet", "Vorgänger: Altsystem oder bisherige Lösung? Bestandsdaten?", "Bei T und E: Regelwerk (keines oder welches) und „Gibt es das schon?“"],
+      "Projektklasse": ["H – Hobby", "T – Tool", "E – Enterprise", "Legt den Standard je Prozesselement fest", "Schutzbedarf (niedrig, normal, hoch) setzt Untergrenzen", "Stufe unterhalb des Merkmals der Daten: nur als dokumentierte Ausnahme mit Überprüfungsanlass"],
+      "Projektkonfiguration": ["Varianten der Prozesselemente werden im Repo festgeschrieben und angezeigt", "Je Prozesselement abweichende Variante wählbar", "Später änderbar; dann Entscheidung, ob bisherige Ergebnisse nachgezogen werden"],
+      "Setup": ["Dokumentationsstruktur im Git-Repo", "Regelwerk zuschalten, Fassung vermerken, einmal abgleichen", "Zugänge und Werkzeuge prüfen: wem gehören sie, dürfen sie für dieses Projekt genutzt werden?"]
+    }
+  },
+  p1: {
+    title: "Phase 1: Fachliche Idee",
+    lead: "Fachliche Spezifikation: WAS soll die Anwendung leisten, unter welchen fachlichen Rahmenbedingungen? Ergebnis ist die freigegebene fachliche Spezifikation.",
+    cols: {
+      "Ablauf": ["1. Zuhören: Verständnisfragen, wiederholt nach Vollständigkeit fragen, nichts vorschlagen", "2. Herauskristallisieren auf hoher Ebene: Kern- und unterstützende Features, fachliche Rollen, fachliche Lebenszyklen; jeweils bestätigen oder ändern", "3. Vollständigkeit und Konsistenz prüfen, auf derselben Ebene", "4. Weiter oder zurück zu Schritt 1; Schritt 3 wird nicht von selbst wiederholt", "5. Ausarbeiten, wo sinnvoll als User Story", "6. Freigabe der fachlichen Spezifikation"],
+      "Vollständigkeit und Konsistenz": ["Komprimierte Übersicht der Features, Rollen und fachlichen Lebenszyklen mit Fundstellen", "Lücke: Anforderung nicht formulierbar oder Lebenszyklus läuft nicht von Anlage bis Löschung durch; Widerspruch: zwei Aussagen gelten nicht zugleich", "Naheliegendes wird als gekennzeichnete Annahme geschlossen; „keine Fundstellen“ ist ein vollwertiges Ergebnis", "Blockdiagramme der fachlichen Lebenszyklen mit Hinweisen auf Lücken", "Wahl: fertiger Gesamtvorschlag oder einzeln durchgehen (Vorschlag, Annahme, Änderung, Vertagung)", "Bei großem Umfang: Event Storming", "Vertagtes wird vor der Freigabe wieder aufgegriffen"],
+      "Abgrenzung zum WIE": ["Mockups zeigen nur die allgemeine Richtung", "Anforderungen an das WIE (Position, Anordnung, Farben) werden als Vormerkung für Phase 2 festgehalten; Hinweis beim ersten Vorkommen", "Technische Detailfragen: Vermerk „Entscheidung im Entwurf“", "Technologie-Empfehlung gehört zu Phase 2"],
+      "Eingabewege": ["Gespräch, auch mit Fachbereichen", "Screenshots und Daten, anonymisiert; Originale bleiben außerhalb von Git", "Vorführung eines Altsystems im Browser; festgehalten werden nur Struktur und nachgebaute Mockups"],
+      "Ergebnis": ["Fachliche Spezifikation, vom Allgemeinen zum Besonderen: Ausgangslage und Ziel, Kern- und unterstützende Features, Begriffe, fachliche Rollen, fachliche Lebenszyklen, Anforderungen nach Features mit Abnahmekriterien, Berechtigungen, nicht-funktionale Anforderungen, Daten", "Mockups der allgemeinen Richtung", "Vormerkungen für Phase 2", "Optional: Ist-Analyse eines Vorgängers"]
+    }
+  },
+  p2: {
+    title: "Phase 2: Technischer Entwurf",
+    lead: "Technische Spezifikation: WIE wird die Anwendung umgesetzt? Documentation First, Configuration Second, Code Third.",
+    cols: {
+      "Ablauf": ["1. Technologie-Empfehlung und Entscheidung", "2. Vormerkungen aus Phase 1 aufgreifen und entscheiden", "3. Grundlagen: Datenmodell, Baustein-Katalog mit Design-Grundlage, Rechtemodell; Mockups grundlegender Bausteine zur Freigabe", "4. Je Modul: Dokumentation und Konfiguration", "5. Mockups aller Oberflächen je fachlichem Lebenszyklus zur Freigabe", "6. Freigabe des Entwurfs"],
+      "Baustein-Katalog": ["Jedes wiederkehrende Element wird einmal gebaut", "Regeln gelten für alle Bausteine, einen Bausteintyp, eine Variante oder ein Modul; die engere Ebene geht vor", "Module konfigurieren nur", "Fehlt etwas: Baustein erweitern oder Ausnahme vorlegen", "Konfiguration wird maschinell gegen den Katalog geprüft"],
+      "Rechtemodell": ["Berechtigungsmatrix: Rolle, Operation, Objekt", "Benannte Sichtbarkeitsbereiche, einmal definiert", "Eine Zugriffsschicht setzt alles durch; was nicht erlaubt ist, ist verboten", "Module verweisen nur auf Regeln", "Liste, Detail, Suche, Export und Schaltflächen nutzen dieselbe Quelle", "Tests entstehen aus der Matrix"],
+      "Ergebnis": ["Technologie-Empfehlung", "Technische Spezifikation: Datenmodell, Baustein-Katalog, Rechtemodell, Module, Sicherheit", "Konfiguration je Baustein und je Modul", "Freigegebene Mockups aller Oberflächen (reduzierbar über die Projektkonfiguration)"]
+    }
+  },
+  p3: {
+    title: "Phase 3: Prototyp",
+    lead: "Vorführbarer Stand der Kernabläufe mit Musterdaten. In Variante H übersprungen, in T auf Wunsch übersprungen, in E vorgesehen.",
+    cols: {
+      "Tätigkeiten": ["Zielumgebung: lokaler Docker (bei späterem Prod-Server), sonst Abfrage", "Prototyp nach freigegebenem Entwurf bauen", "Prüfung der Grundfunktionen (Unit-Tests, Oberflächentests)"],
+      "Regeln": ["Mindestregeln gelten", "Sicherheits-Grundanforderungen und Rechtemodell dürfen vereinfacht sein; Tests nur Grundfunktionen", "Der Prototyp-Stand kommt nie in Produktion"],
+      "Ergänzungen": ["Zuerst in der fachlichen Spezifikation bzw. im Entwurf vorschlagen, bis zur Freigabe", "Kleine Ergänzungen innerhalb der Phase", "Darüber hinaus: Rückkehr zu Phase 1 oder 2 vorschlagen"],
+      "Ergebnis": ["Geprüfter Prototyp", "Ggf. ergänzte fachliche Spezifikation und ergänzter Entwurf"]
+    }
+  },
+  p4: {
+    title: "Phase 4: Umsetzung",
+    lead: "Die Anwendung wird nach dem freigegebenen Entwurf in Code umgesetzt. Alle Regeln gelten in vollem Umfang; gearbeitet wird mit Musterdaten.",
+    cols: {
+      "Zu Beginn": ["Test-System erfragen und ggf. einrichten", "Umgang mit dem Prototyp: neu aufbauen oder Code übernehmen", "Übernommener Code wird gegen Entwurf und alle Regeln geprüft und korrigiert"],
+      "Umsetzung": ["Anforderungen Stück für Stück abarbeiten", "Reicht der Entwurf nicht: erst Dokumentation und Konfiguration anpassen und freigeben lassen, dann Code", "Oberflächentests gegen Dokumentation und Konfiguration", "Tests aus dem Rechtemodell", "Schemaänderungen rückwärtsverträglich", "Agenten arbeiten lokal oder auf dem Test-System"],
+      "Vorbereitung der Datenübernahme": ["Quell- und Zielstruktur anhand anonymisierter Daten vergleichen", "Eigenständiges Migrationsskript bauen und testen", "Probelauf gibt nur einen Bericht ohne Personendaten aus"],
+      "Rücksprung": ["Die Phasen 1 bis 4 bilden eine Schleife", "Kleine Ergänzungen innerhalb der Phase", "Darüber hinaus: Rückkehr zu Phase 1, 2 oder 3 vorschlagen", "Danach werden die folgenden Phasen erneut durchlaufen, soweit betroffen"]
+    }
+  },
+  gate: {
+    title: "Reifeentscheidung",
+    lead: "Nach der Umsetzung: Kann der Entwicklungsstand Richtung Produktion weitergegeben werden? Die Phasen 1 bis 4 können mehrfach durchlaufen werden.",
+    cols: {
+      "Fragen": ["Nutzen: Bringt der Stand den erwünschten Nutzen, gemessen an fachlicher Spezifikation und Kostenrahmen?", "Sicherheit: Ist er nach Tests, Rechte-Tests sowie Lücken und Ausnahmen sicher genug für die Abnahme?", "Tauglichkeit: Fehlt Wesentliches?"],
+      "Ergebnis": ["Reif: weiter mit Phase 5", "Weitere Schleife: zurück zu Phase 1, 2 oder 4", "Abbruch: Projekt endet, Stand wird gekennzeichnet"],
+      "Form": ["Variante H: formlos", "Variante T: knappe Vorlage", "Variante E: förmliche Vorlage mit Nutzen, Kosten, Sicherheit, offenen Punkten"]
+    }
+  },
+  p5: {
+    title: "Phase 5: Abnahme und Release",
+    lead: "Merge und Release-Tag erfolgen nur nach ausdrücklicher Bestätigung eines Menschen; auf den Produktionsserver greift kein Agent zu. Umfang nach Projektkonfiguration.",
+    cols: {
+      "Prüfungen in dieser Reihenfolge": ["1. Automatische Tests", "2. Nutzertest per Browser (Standard bei Klasse E)", "3. Härtungsprüfung gegen Sicherheits-Grundanforderungen, Rechtemodell und Regelwerk"],
+      "Abnahme": ["Anhand der Abnahmekriterien der fachlichen Spezifikation", "Bei Klasse E durch den Fachbereich"],
+      "Datenübernahme (zwischen Abnahme und Release)": ["Probelauf mit echten Daten, Bericht ohne Personendaten", "Der Mensch führt das Skript mit den echten Daten aus, außerhalb der Agenten", "Ergebnis wird anhand des Berichts geprüft"],
+      "Go-live-Punkte und Release": ["Backup läuft, Wiederherstellung getestet", "Keine Testkonten, eigene Produktiv-Secrets", "Release-Log und Hilfe für Anwender", "Datenschutz geprüft, Rollback-Plan", "Abgleich Dokumentation ↔ Code", "Der Release-Tag löst die Auslieferung aus; harte Absicherung auf der Seite von GitHub"]
+    }
+  },
+  p6: {
+    title: "Phase 6: Betrieb und Wartung",
+    lead: "Feedback, Fehler und neue Anforderungen werden an einer Stelle erfasst und eingestuft; die Einstufung bestimmt den Einstiegspunkt.",
+    cols: {
+      "Einstufung": ["Bug (Abweichung von der Dokumentation): Schnellspur", "Kleine Änderung (ein Modul; kein Eingriff in Datenmodell, Rechtemodell, Sicherheit, Baustein-Katalog): Schnellspur", "Neue Anforderung / Umbau: Regelweg", "Upgrade: zurück zu Phase 1", "Klasse H: Schnellspur als Regelfall"],
+      "Regelweg": ["Zu Beginn: Abgleich der Grundlagen (neue Fassung von AppTrellis oder Regelwerk?)", "1. Fachliche Spezifikation ergänzen / ändern", "2. Technischen Entwurf, Konfiguration und betroffene Mockups anpassen", "3. Umsetzung in Code und Test"],
+      "Schnellspur": ["Weiterhin: Dokumentation und Konfiguration vor Code", "Fachliche Spezifikation nur bei fachlicher Relevanz", "Eine knappe Freigabevorlage", "Keine unabhängige Prüfung", "Bug bei korrekter Dokumentation: nur Code und Test"],
+      "Betrieb": ["Monitoring", "Updates der Abhängigkeiten", "Aktuelle Benutzerdokumentation"]
+    }
+  },
+  p7: {
+    title: "Phase 7: Stilllegung (optional)",
+    lead: "Geordnete Ablösung einer Anwendung.",
+    cols: {
+      "Tätigkeiten": ["Ablösung planen", "Daten archivieren oder migrieren", "Letzten Stand des Repos kennzeichnen"]
+    }
+  },
+  quer: {
+    title: "Querschnittsthemen",
+    lead: "Regeln, die in allen Phasen gelten, im Umfang der Projektkonfiguration.",
+    cols: {
+      "Mindestregeln": ["Zehn Regeln, unabhängig von Klasse und Regelwerk", "u. a. Dokumentation vor Code, Bestätigung vor Merge und Release, keine Secrets und keine echten Personendaten im Repo, neue Abhängigkeiten prüft ein Mensch", "Bei Regelverletzung hält der Agent an"],
+      "Regelwerk einer Organisation": ["Optional, bei T und E erfragt", "Strenger: gilt; lockerer: AppTrellis gilt; jeweils mit Vermerk", "Echter Widerspruch: der Projektleiter entscheidet, zwingend dokumentiert", "Abgleich der Grundlagen bei jedem Change oberhalb der Schnellspur"],
+      "Entscheidungsprotokoll und offene Fragen": ["Entscheidungen mit Datum, Begründung, verworfenen Alternativen", "Anforderungen und ihre Änderungen gehen direkt in die fachliche bzw. technische Spezifikation, nicht ins Protokoll", "Entscheidungen über Funktionen oder Datenmodell: einzeln vorlegen", "Liste offener Fragen mit Adressat und Status (offen, zurückgestellt, geklärt)"],
+      "Nachverfolgbarkeit": ["Eindeutige ID je Anforderung", "Entwurf, Konfiguration, Mockups, Code und Tests verweisen darauf"],
+      "Dokumentenstatus": ["Entwurf · zur Freigabe vorgelegt · freigegeben", "Fachexperten setzen nur auf freigegebenen Ständen auf", "Änderung an einem freigegebenen Dokument: neue Version zur Freigabe"],
+      "Unabhängige Prüfung": ["Prüf-Experte ohne Kenntnis des Entstehungsverlaufs; wann, bestimmt die Projektkonfiguration", "Empfohlen auch in Variante H bei Rechte- und Sichtbarkeitsregeln", "Maßstab: Auftrag ist die Feststellung der Freigabereife, nicht die Fehlersuche; „keine wesentlichen Befunde“ ist ein vollwertiges Ergebnis", "Befund nur mit Fundstelle, verletzter Regel und Folge; wesentlich oder Hinweis; feste Prüfliste; höchstens eine Nachprüfung", "Befunde mit Wirkung für den Nutzer entscheidet der Projektleiter; Entscheidungsvorlagen stehen im Prüfbericht", "Revision der fachlichen Spezifikation: Vollständigkeit gegen Gesprächsnotizen prüfen", "Abgleich Dokumentation ↔ Code vor jedem Release: Module am Baustein-Katalog oder an der Zugriffsschicht vorbei?"],
+      "Gesprächsführung": ["Eröffnung zu Beginn jeder Phase: wo stehen wir, was ist das Ziel?", "Sitzungsziel erfragen, Antworten vorschlagen; bei Erreichen kurz gratulieren", "Am Ende: passende Folge-Befehle vorschlagen", "Nummerierte Reaktionen (## ~1), Rückfragen mit Optionen, formell und knapp"],
+      "Lernen aus der Zusammenarbeit": ["Änderungswünsche des Projektleiters werden zu Erkenntnissen zur Arbeitsweise", "Bestätigt, gelten sie für die folgende Bearbeitung", "Allgemeine Erkenntnisse gehen ins Plugin (learn-promote)", "Im Plugin konsolidiert; ein Mensch entscheidet (learn-consolidate)"]
+    }
+  },
+  repo: {
+    title: "Git-Repository und Artefakte",
+    lead: "Dokumentationsbasierter Ansatz: Ergebnisse sind nicht an einen Chatverlauf gebunden.",
+    cols: {
+      "Prinzip": ["Entwicklung aller Phasen wird in einem Git-Repo gepflegt", "Ergebnisse der Gespräche werden als Artefakte dokumentiert", "Jeder neue Fachexperte oder Mitarbeiter setzt auf dem dokumentierten Stand auf"],
+      "Artefakte": ["Einordnung mit Projektklasse", "Phase 1: Gesprächsnotizen, fachliche Spezifikation, Features, Rollen und Lebenszyklen mit Blockdiagrammen, Mockups der Richtung, Vormerkungen, anonymisierte Anhänge, optional Ist-Analyse", "Phase 2: Technologie-Empfehlung, Datenmodell, Baustein-Katalog, Rechtemodell, Modul-Dokumentation, Konfiguration, Mockups aller Oberflächen", "Prototyp", "Code, Tests, Migrationsskript", "Entscheidungsprotokoll, offene Fragen, Regelentscheidungen, Lücken und Ausnahmen"],
+      "Nicht im Repo": ["Originale mit echten Daten (Rohdaten-Ordner, von Git ausgeschlossen)", "Secrets"]
+    }
+  }
+};
+
+const detail = document.getElementById("detail");
+const nodes = document.querySelectorAll(".node");
+
+function show(id) {
+  const d = DATA[id];
+  nodes.forEach(n => n.classList.toggle("active", n.dataset.id === id));
+  const cols = Object.entries(d.cols).map(([h, items]) =>
+    `<div><h3>${h}</h3><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("");
+  detail.innerHTML = `<h2>${d.title}</h2><p class="lead">${d.lead}</p><div class="grid">${cols}</div>`;
+}
+
+nodes.forEach(n => {
+  n.addEventListener("click", () => show(n.dataset.id));
+  n.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(n.dataset.id); }
+  });
+});
+show("p0");
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@ AppTrellis ist ein Plugin für KI-Coding-Agenten (zunächst Claude Code), das di
 | [`spec/`](spec/) | Spezifikation des Plugins: [Konzept](spec/concept.md), [KI-Umsetzung](spec/implementation.md), [Weiterentwicklung](spec/evolution.md), [Entscheidungen](spec/decisions.md) |
 | `plugin/` | Das Plugin (folgt) |
 | `evals/` | Prüffälle (folgen) |
-| `docs/` | Dokumentation deutsch und englisch (folgt) |
+| [`docs/`](docs/) | Dokumentation deutsch und englisch; vorhanden: [Phasen-Schaubild](docs/de/phase-diagram.html) (deutsch) |
 
 Änderungen entstehen zuerst in `spec/`, dann in `plugin/` und `docs/`.
 
