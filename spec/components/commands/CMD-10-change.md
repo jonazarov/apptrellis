@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -30,7 +30,6 @@ Phase 6 (Betrieb und Wartung): Feedback, Fehler und neue Anforderungen sowie Bet
 
 * Konzept: Phase 6 (Erfassung und Einstufung, Regelweg, Schnellspur); Phase 7 (Stilllegung); Entscheidungen A-02, A-03, A-09; Grundsätze „Abgleich der Grundlagen“ und „Projektklassen“ (Zeile Betrieb); Querschnittsthemen „Entscheidungsprotokoll und offene Fragen“, „Status und Versionierung“, „Unabhängige Prüfung“, „Gesprächsführung“; Versions-Nomenklatur.
 * KI-Umsetzung: 3.2 (Koordination, Regeln für den Koordinator), 3.3 (Tabellenzeile `change`, letzter Absatz), 3.4 (`change-classifier` und übrige Fachexperten), 3.6, 3.7 (Abgleich der Grundlagen), 4, 5, 6.
-* Erkenntnisse aus Testdurchläufen: E-18/E-19 (Anforderung vs. Entscheidung), E-22 (Befunde mit Wirkung für den Nutzer), E-11 (Mockups im Browser prüfen), E-10 (Pflichtlektüre in Aufträgen). Alle sind in Konzept und KI-Umsetzung abgebildet.
 
 ## Auslöser und Voraussetzungen
 
@@ -133,3 +132,4 @@ Beauftragte Fachexperten (Modellklassen laut KI-Umsetzung 3.4): `change-classifi
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-02 (Tabelle auch in H, A3 erledigt), A-03 (Koordinator prüft in der Schnellspur), A-09 (Arten Betrieb und Stilllegung, O1 erledigt), B-03 (`changes.md`, O2 erledigt), B-12 (`spec-author`, `developer`, `tester` im Regelweg) |
+| 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

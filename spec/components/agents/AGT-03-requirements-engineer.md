@@ -1,7 +1,7 @@
 ---
 status: draft
-version: 0.1.0
-date: 2026-12-11
+version: 0.1.1
+date: 2026-12-14
 ---
 
 # AGT-03 requirements-engineer
@@ -29,7 +29,6 @@ Der Fachexperte leitet aus den Gesprächsnotizen Kern- und unterstützende Featu
 
 * Konzept: Phase 1, Ablauf Schritt 2 und 3 (Umfangsgrenzen, Maßstab), Fähigkeit „Requirements Engineering“, Ist-Analyse eines Vorgängers, Begriffe (Kern-Feature, Unterstützendes Feature, Fachlicher Lebenszyklus); Unabhängige Prüfung (Maßstab der Prüfung).
 * KI-Umsetzung: 3.2, 3.3 (`idea`), 3.4 (Zeile `requirements-engineer`, Absatz zu `rules/review.md`), 4, 5, 9 (Nr. 13).
-* Erkenntnisse: E-23 bis E-29 (bereits eingearbeitet), E-08 (Ist-Analyse), E-10.
 
 ## Auslöser und Voraussetzungen
 
@@ -122,3 +121,4 @@ Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Pfade der Er
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
+| 0.1.1 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

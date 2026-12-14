@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -30,7 +30,6 @@ Phase 2: Auf Basis der freigegebenen fachlichen Spezifikation entsteht der techn
 
 * Konzept: Phase 2 (Ablauf, Architektur und Technologie, Inhalt der technischen Spezifikation, Baustein-Katalog, Rechtemodell, Sicherheits-Grundanforderungen, Freigabe); Projektklassen (Tabelle: Technologie-Empfehlung, Technischer Entwurf, Mockups im Entwurf, Unabhängige Prüfung); Phase 0 (Zugangsprüfung).
 * KI-Umsetzung: 3.3 (`design`, letzter Absatz), 3.4, 3.5 (Technologie-Skills, Nutzung), 3.6, 4, 5 (Rechtemodell, Mockups im Entwurf, Baustein-Katalog), 6 (`check_config.py`), 9 Nr. 10 und 11.
-* Erkenntnisse aus Testdurchläufen: E-06, E-10, E-11, E-12, E-18, E-19, E-20, E-21 (Prüfwerkzeug mit Schema aus dem Katalog, rekursiv, ab dem Entwurf), E-13 (Phase 2: Konfiguration beschreibt jede Ansicht vollständig, Mockup je Ansicht nach Projektkonfiguration); in Konzept und KI-Umsetzung abgebildet.
 
 ## Auslöser und Voraussetzungen
 
@@ -142,3 +141,4 @@ Rückbericht an den Projektleiter im Gespräch: Stand, Ergebnis von `check_confi
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-06 (`approve` hält bei zurückgestellten Fragen an), B-02 (Teilfreigaben über `approve`), B-13 (technische Rolle), B-14 (`access-model.md` nur bei mehr als einer Rolle) |
+| 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

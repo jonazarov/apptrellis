@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -31,7 +31,6 @@ Freigabe eines Dokuments, auch einzelner Dateien oder Gruppen von Dateien wie Ba
 
 * Konzept: Querschnittsthemen „Unabhängige Prüfung“ (Prüf-Experte, Maßstab der Prüfung, Umgang mit Prüfbefunden, Entscheidungsvorlagen, Vollständigkeit bei Revisionen), „Entscheidungsprotokoll und offene Fragen“, „Status und Versionierung“; Phase 1 Schritte 3 bis 6; Phase 2 „Freigabe“; Phase 3 (Prüfung entfällt im Prototyp); Phase 6 Schnellspur; Mindestregeln 2, 8, 9; Projektklassen (Zeile Unabhängige Prüfung), Schutzbedarf; Entscheidungen A-03, A-06, B-02, B-06, B-09, B-16.
 * KI-Umsetzung: 3.2 (Aufträge an Fachexperten, Regeln für den Koordinator), 3.3 (`approve`), 3.4, 5 (Status, Versionen, Offene Fragen, Prüfbericht, Git), 6 (Absicherung), 7.1.
-* Erkenntnisse: E-06 (zurückgestellt), E-10 (Vollständigkeitsprüfung), E-14 (Prüfung bei Rechteregeln empfehlen), E-18 (neue Version), E-20 (Entscheidungsvorlage in Datei), E-22 (Befunde mit Wirkung vorlegen), E-15 (Dokumentaufbau). Alle sind in Konzept und KI-Umsetzung abgebildet.
 
 ## Auslöser und Voraussetzungen
 
@@ -124,3 +123,4 @@ Die Formulierung „Finde Fehler in …“ ist nicht zulässig.
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-03 (Schnellspur, A1 erledigt), A-06 (hält an, greift Fragen auf), B-02 (Teilfreigaben), B-06 (Phase 3 ohne Prüfbericht), B-09 (`requirements-reviewer` als Prüf-Experte), B-16 (`submitted`, A2 erledigt) |
+| 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

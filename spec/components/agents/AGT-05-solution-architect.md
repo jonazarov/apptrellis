@@ -1,7 +1,7 @@
 ---
 status: draft
-version: 0.1.0
-date: 2026-12-11
+version: 0.1.1
+date: 2026-12-14
 ---
 
 # AGT-05 solution-architect
@@ -29,7 +29,6 @@ Der Fachexperte berät zur technischen Architektur (Phase 2): Bereitstellungsweg
 
 * Konzept: Phase 0 (Kostenrahmen, Zugänge), Projektklassen (Zeile „Technologie-Empfehlung“), Phase 2 Ablauf Schritt 1, „Architektur und Technologie“.
 * KI-Umsetzung: 3.2, 3.3 (`design`), 3.4, 3.5 (Technologie-Skills, Nutzung), 3.6, 4 (`technology-recommendation.md`), 5.
-* Erkenntnisse: E-02, E-04 (Eigentümer und Zulässigkeit von Zugängen), E-10.
 
 ## Auslöser und Voraussetzungen
 
@@ -107,3 +106,4 @@ Rückbericht an den Koordinator: Zusammenfassung mit Empfehlung, gelesene Dateie
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
+| 0.1.1 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

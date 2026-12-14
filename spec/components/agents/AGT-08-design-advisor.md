@@ -1,7 +1,7 @@
 ---
 status: draft
-version: 0.1.0
-date: 2026-12-11
+version: 0.1.1
+date: 2026-12-14
 ---
 
 # AGT-08 design-advisor
@@ -29,7 +29,6 @@ Der Fachexperte legt Gestaltungsrichtungen als Mockups vor, wenn kein Regelwerk 
 
 * Konzept: Grundsätze „Regelwerk einer Organisation“ (Design), Projektklassen (Zeile „Gestaltungsvorschläge des Design-Beraters“), Phase 1 (Fähigkeit „Gestaltung“), Phase 2 (Baustein-Katalog, Design-Grundlage).
 * KI-Umsetzung: 3.2 (Fortsetzen statt Neustart), 3.4 (Zeile `design-advisor`, letzter Absatz zu Browser und Screenshot), 4 (`design-basis.md`, `mockups/`), 5.
-* Erkenntnisse: E-11, E-12 (bereits eingearbeitet).
 
 ## Auslöser und Voraussetzungen
 
@@ -57,7 +56,7 @@ Nachschlagen: `docs/01-functional/mockups/` (bestehende Mockups der allgemeinen 
 1. Pflichtlektüre lesen; prüfen, dass das Regelwerk kein Design vorgibt (sonst Auftrag zurückgeben).
 2. Gestaltungsrichtungen entwerfen, Anzahl nach Projektkonfiguration: H eine Richtung; T und E zwei bis drei Richtungen. Jede Richtung wirkt zum Zweck und zur Zielgruppe der Anwendung passend und unterscheidet sich erkennbar von den anderen.
 3. Jede Richtung als Mockup mit repräsentativen Ansichten darstellen (z.B. Übersicht, Liste, Formular, Dialog), mit erfundenen Daten.
-4. Das Mockup im Browser rendern und anhand eines Screenshots gegen den Auftrag prüfen: Inhalte, Zuordnungen (z.B. Beschriftungen und Zuordnungen von Daten zu Rollen und Objekten), Lesbarkeit, Beschriftungen. Fehler beheben, bevor er berichtet (E-11).
+4. Das Mockup im Browser rendern und anhand eines Screenshots gegen den Auftrag prüfen: Inhalte, Zuordnungen (z.B. Beschriftungen und Zuordnungen von Daten zu Rollen und Objekten), Lesbarkeit, Beschriftungen. Fehler beheben, bevor er berichtet.
 5. Vorlage der Richtungen mit Kurzbeschreibung zur Wahl durch den Projektleiter (über den Koordinator).
 6. Iteration auf Rückauftrag (verfeinern, Varianten vergleichen) mit demselben Kontext.
 7. Nach der Wahl: Design-Grundlage schreiben (Farben, Schrift, Abstände und weitere, für alle Bausteine geltende Festlegungen der obersten Ebene), so, dass der Baustein-Katalog darauf verweisen kann.
@@ -107,3 +106,4 @@ Rückbericht an den Koordinator: Zusammenfassung (Richtungen mit je einem Satz),
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
+| 0.1.1 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

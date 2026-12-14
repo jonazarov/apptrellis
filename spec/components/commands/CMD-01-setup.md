@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -30,7 +30,6 @@ Phase 0: Der Befehl ordnet das Projekt im Dialog ein (Zweck, Zielgruppe, Kostenr
 
 * Konzept: Phase 0; Grundsätze (Mindestregeln, Regelwerk einer Organisation, Projektklassen, Schutzbedarf, Projektkonfiguration); Querschnittsthemen (Entscheidungsprotokoll, Gesprächsführung).
 * KI-Umsetzung: 3.3 (Befehl `setup`, letzter Absatz), 3.4 (`rules-expert`), 3.6, 3.7, 4, 7.2 (letzter Absatz), 8.
-* Erkenntnisse aus Testdurchläufen: E-01 (Schutzbedarf unterhalb des Merkmals = Ausnahme), E-03 (Vorgänger in jeder Klasse erfragen), E-04 (Zugänge nach Eigentümer und Zulässigkeit), E-05 (Marketplace-Name). Alle sind in Konzept und KI-Umsetzung abgebildet; E-05 ist erledigt (A-10: Marketplace-Name `apptrellis`, KI-Umsetzung 9, Nr. 9).
 
 ## Auslöser und Voraussetzungen
 
@@ -141,3 +140,4 @@ Rückbericht an den Projektleiter im Gespräch: Zusammenfassung wie in Schritt 8
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-01 (Autonomiestufe erledigt), A-07 (Umgebungen, `changes.md`, `docs/04-release/`), A-10 (Marketplace-Name), B-01 (`project_config.py init`), B-15 (Python ab 3.10, PyYAML) |
+| 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

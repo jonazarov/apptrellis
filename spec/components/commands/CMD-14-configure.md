@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -29,7 +29,6 @@ Projektkonfiguration (`apptrellis.yaml`) anzeigen und ändern: einzelne Prozesse
 
 * Konzept: Grundsätze „Projektklassen“ (Tabelle der Prozesselemente), „Schutzbedarf“ (Untergrenzen, zwei Abweichungen nur als Ausnahme), „Projektkonfiguration“ (Änderung jederzeit, Entscheidung jetzt/später/bewusst nicht, Protokoll); Mindestregel 9.
 * KI-Umsetzung: 3.3 (`configure`, letzter Absatz), 3.6 (Projektkonfiguration, `process-elements.yaml`, `DEC`/`EXC`, Wert `reduced`, Hook auf Schreibzugriff), 4, 5, 6; Entscheidung B-01.
-* Erkenntnisse: E-01 (Schutzbedarf unterhalb des Merkmals = Ausnahme mit Überprüfungsanlass), E-13 (Umfang der Mockups, Wert `reduced`). Beide sind abgebildet.
 
 ## Auslöser und Voraussetzungen
 
@@ -103,3 +102,4 @@ Verzweigung nach Projektkonfiguration: Maßgeblich ist stets die Projektkonfigur
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-01 (Schreibweg `project_config.py set`, O1 erledigt) |
+| 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

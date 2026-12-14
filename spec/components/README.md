@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -54,6 +54,7 @@ Am Ende: Änderungsprotokoll.
 * Beschreiben statt vorformulieren: Prompts werden beim Bau geschrieben. Wörtlich nur, was zwingend ist.
 * Plattformbegriffe statt Werkzeugnamen: „Rückfrage mit Optionen“, „Fachexperte beauftragen“, „Datei lesen“, „Modellklasse hoch“.
 * Keine Projektinhalte, keine Personendaten, keine Organisationsnamen.
+* Quellen sind Konzept, KI-Umsetzung, Entscheidungen (`DEC`) und andere Bestandteile. Erkenntnisse aus Testdurchläufen werden in Konzept oder KI-Umsetzung eingearbeitet und nicht als Quelle genannt; die Testdurchläufe liegen nicht in diesem Repo.
 * Sprache deutsch; Namen von Befehlen, Fachexperten, Dateien und Ordnern englisch.
 
 ## Verzeichnis
@@ -143,3 +144,4 @@ Ziel in `plugin/` je Bestandteil: `../traceability.md`.
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt: Ordner, IDs, Aufbau, Regeln; Verzeichnis mit 73 Bestandteilen |
 | 0.1.1 | 2026-12-14 | B-05: Ordner `skills/` mit ID `SKL-nn` (einzelne SKL-Spezifikationen noch nicht geschrieben, KI-Umsetzung 9 Nr. 16); A-07: TPL-10 im Verzeichnis (74 Bestandteile) |
+| 0.1.2 | 2026-12-14 | Regel: Erkenntnisse aus Testdurchläufen sind keine Quelle |

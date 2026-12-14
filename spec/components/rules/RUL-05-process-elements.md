@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -30,7 +30,6 @@ Die Datei beschreibt maschinenlesbar an einer Stelle, welche Prozesselemente es 
 
 * Konzept: „Projektklassen“ (Tabelle der zwölf Prozesselemente), „Schutzbedarf“, „Projektkonfiguration“; Phase 3 „Wann“.
 * KI-Umsetzung: 3.6 „Projektklassen und Projektkonfiguration“ (Schlüssel in `apptrellis.yaml`, Wert `reduced`, `DEC`/`EXC`-Vermerke), 3.3 (`setup`, `configure`, `status`).
-* Erkenntnisse: E-01 (Stufe unterhalb des Merkmals = Ausnahme), E-02 (H = „ohne Budget“), E-14 (Prüfung bei Rechte-/Sichtbarkeitsregeln in H empfehlen); alle in Konzept und KI-Umsetzung enthalten; E-14 wirkt über `independent-review` (siehe Abschnitt 8, Hinweis).
 
 ## 3. Auslöser und Voraussetzungen
 
@@ -262,7 +261,7 @@ Schutzbedarf-Stufen: `low` = keine Untergrenze; `normal` = Abnahme mindestens T,
 * Widerspruch/Unschärfe (Konzept): Das Element „Mockups im Entwurf“ ist in allen drei Varianten „alle Oberflächen“; eine Abstufung existiert nur über `reduced`. Erzeugt damit in H und T keinen Unterschied; Absicht unklar (ggf. verbleibender Rest einer früheren Fassung).
 * Unschärfe: „Prototyp T: ja; kann auf Wunsch übersprungen werden“ vs. KI-Umsetzung 3.3 („T: fragt nach“) und Konzept Phase 3 („In Variante T fragt der Koordinator, ob sie übersprungen werden soll“). Die Datei übernimmt den Konzept-Wortlaut; die Rückfrage ist Sache von `/apptrellis:prototype`.
 * Offen: Eine Datenschutzprüfung „vor dem Go-live“ (Stufe `normal`) ist ein Go-live-Punkt in Phase 5; im Schema ist sie nur als Text unter `extra`. Ob sie maschinell ausgewertet werden soll, ist nicht festgelegt.
-* Offen: Wie das E-14 (Prüfung bei Rechte- und Sichtbarkeitsregeln in H) ausgelöst wird, ist nur als Variantentext („empfohlen für …“) und in RUL-04/RUL-06 („empfiehlt der Koordinator sie dennoch“) abgebildet.
+* Offen: Wie die empfohlene Prüfung bei Rechte- und Sichtbarkeitsregeln in H ausgelöst wird, ist nur als Variantentext („empfohlen für …“) und in RUL-04/RUL-06 („empfiehlt der Koordinator sie dennoch“) abgebildet.
 * Offen: Ein Prüfwerkzeug für die Konsistenz von `apptrellis.yaml` gegen diese Datei (Schlüssel, Untergrenzen, `DEC`/`EXC`-Vermerke) ist in den Quellen nicht vorgesehen; nur der Schreib-Hook für `apptrellis.yaml` (KI-Umsetzung 3.6). Anregung für die Spezifikation der Python-Werkzeuge.
 * Erledigt (A-02): Die Einstufungstabelle gilt auch in H (Bug und kleine Änderung: Schnellspur; neue Anforderung und Umbau: Regelweg; Upgrade: Phase 1); die Variante H von `operations` lautet daher wie T und E. Die Arten „Betrieb“ und „Stilllegung“ (A-09) sind Arten des Change und ändern die Varianten nicht.
 
@@ -272,3 +271,4 @@ Schutzbedarf-Stufen: `low` = keine Untergrenze; `normal` = Abnahme mindestens T,
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-02 (`operations` H), A-04 (Härtungsprüfung zur Abnahme), B-14 (Rechtemodell bei H nur bei mehr als einer fachlichen Rolle) |
+| 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

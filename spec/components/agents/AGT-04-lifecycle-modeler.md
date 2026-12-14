@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -29,7 +29,6 @@ Der Fachexperte stellt die fachlichen Lebenszyklen dar: je Fachobjekt ein einfac
 
 * Konzept: Begriffe (Fachlicher Lebenszyklus, Hilfs-Lebenszyklus), Phase 1 Schritt 2 (Fachliche Lebenszyklen) und Schritt 3 (Blockdiagramme mit Hinweisen auf Lücken; Lücken-Definition), Fähigkeit „Requirements Engineering“.
 * KI-Umsetzung: 3.4 (Zeile `lifecycle-modeler`), 4 (`features-roles-lifecycles.md`), 5.
-* Erkenntnisse: E-24, E-25, E-28, E-29 (bereits eingearbeitet).
 
 ## Auslöser und Voraussetzungen
 
@@ -75,7 +74,7 @@ Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Liste der ge
 * Geltende Regeldateien: `rules/core-rules.md`; Konventionen KI-Umsetzung 5. `rules/review.md` gilt für ihn (KI-Umsetzung 3.4, B-11), da er Lücken kennzeichnet; die Lücken-Definition aus dem Konzept gilt für die Kennzeichnung.
 * Schreibrechte: nur der Abschnitt Lebenszyklen in `features-roles-lifecycles.md`. Features und Rollen dieser Datei ändert er nicht; er setzt nie `approved`.
 * Er arbeitet nicht gleichzeitig mit dem `requirements-engineer` an derselben Datei.
-* Hohe fachliche Ebene: nur Lebenszyklen der Fachobjekte und Hilfsobjekte, keine Prozesse mit Swimlanes (E-24), keine Festlegungen zum WIE, keine Technik.
+* Hohe fachliche Ebene: nur Lebenszyklen der Fachobjekte und Hilfsobjekte, keine Prozesse mit Swimlanes, keine Festlegungen zum WIE, keine Technik.
 * Keine echten Personendaten.
 
 ## Modellklasse und Werkzeuge
@@ -95,7 +94,7 @@ Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Liste der ge
 ## Annahmen und offene Punkte
 
 * Annahme: Das Diagramm als Text ist ein Textformat, das im Repo und in gängigen Betrachtern als Diagramm dargestellt wird (z.B. Mermaid); das Format legt die Vorlage fest.
-* Annahme: Reihenfolge der Aufträge: Ableitung (AGT-03), Darstellung und Kennzeichnung (AGT-04), danach Übersicht mit der Fundstellenliste (AGT-03). So entsteht nur eine Fundstellenliste (E-23).
+* Annahme: Reihenfolge der Aufträge: Ableitung (AGT-03), Darstellung und Kennzeichnung (AGT-04), danach Übersicht mit der Fundstellenliste (AGT-03). So entsteht nur eine Fundstellenliste.
 * Erledigt (B-11): `rules/review.md` gilt auch für ihn; KI-Umsetzung 3.4 nennt ihn dort.
 * Offen: Format der Diagramme (siehe Annahme) und Vorlage mit Beispiel.
 
@@ -105,3 +104,4 @@ Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Liste der ge
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-11 (`rules/review.md` gilt für den `lifecycle-modeler`) |
+| 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

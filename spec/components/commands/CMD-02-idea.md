@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -30,7 +30,6 @@ Phase 1: Gesprächspartner für die Produktidee. Der Befehl führt vom Zuhören 
 
 * Konzept: Phase 1 (Ablauf Schritte 1 bis 6, Abgrenzung zum WIE, Fähigkeiten, Screenshots/Daten/Vorführungen, Ist-Analyse, Inhalt der fachlichen Spezifikation); Projektklassen (Tabelle); Querschnittsthemen (Entscheidungsprotokoll und offene Fragen, Unabhängige Prüfung einschließlich Maßstab, Gesprächsführung, Lernen aus der Zusammenarbeit).
 * KI-Umsetzung: 3.2 (Gesprächsführung, Aufträge, Regeln für den Koordinator), 3.3 (`idea`, letzter Absatz), 3.4, 4, 5 (Konventionen, Fachliche Spezifikation), 7.2, Abschnitt 9 Nr. 13.
-* Erkenntnisse aus Testdurchläufen: E-06, E-07, E-08, E-09, E-10, E-11, E-12, E-16, E-17, E-18, E-19, E-23 bis E-29; sie sind in Konzept und KI-Umsetzung abgebildet. E-13 (Umfang der Mockups in Phase 1) ist nur teilweise abgebildet (offener Punkt).
 
 ## Auslöser und Voraussetzungen
 
@@ -165,7 +164,7 @@ Rückbericht im Gespräch: Stand, erreichte Schritte, offene und zurückgestellt
 * Annahme: Ein Event Storming schlägt der Koordinator vor; der Projektleiter entscheidet („kann“ im Konzept).
 * Annahme: Die Wahl der Gestaltungsrichtung wird als `DEC` protokolliert (Entscheidung mit Alternativen).
 * Annahme: Dass `idea` bei Schritt 6 (Freigabe) an `approve` übergibt, folgt daraus, dass nur `approve` den Status `approved` setzt (KI-Umsetzung 5). Erledigt (B-16): `approve` setzt `submitted` beim Zeigen der Freigabevorlage.
-* Offen: Umfang der Mockups in Phase 1 (E-13: Kernansichten zur Bestätigung der Anforderungen); Konzept und KI-Umsetzung sagen nur „allgemeine Richtung“.
+* Offen: Umfang der Mockups in Phase 1 (Annahme: Kernansichten zur Bestätigung der Anforderungen); Konzept und KI-Umsetzung sagen nur „allgemeine Richtung“.
 * Offen: Umfang der impliziten Anforderungen in den Varianten H und T (das Konzept nennt sie nur für E).
 * Erledigt: Umfangsgrenzen und Beispiel der Vorlage für Schritt 2 (KI-Umsetzung 9, Nr. 13) und Prüfliste „fachliche Spezifikation“ (Nr. 12) liegen in TPL-05 und TPL-08 vor.
 * Offen: Wie sich dialogische Abläufe prüfen lassen (KI-Umsetzung 9, Nr. 15); die Abnahmekriterien oben sind für die Evals entsprechend zu übersetzen.
@@ -176,3 +175,4 @@ Rückbericht im Gespräch: Stand, erreichte Schritte, offene und zurückgestellt
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-06 (`approve` hält bei zurückgestellten Fragen an), B-09 (`requirements-reviewer` als Prüf-Experte), B-16 (`submitted` durch `approve`); KI-Umsetzung 9 Nr. 12, 13 erledigt |
+| 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

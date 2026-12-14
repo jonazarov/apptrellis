@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -29,7 +29,6 @@ Der Fachexperte baut in Phase 2 zuerst Mockups der grundlegenden Bausteine und K
 
 * Konzept: Phase 2 (Ablauf Schritte 3 und 5, Inhalt der technischen Spezifikation, Baustein-Katalog, Rechtemodell), Projektklassen (Zeile „Mockups im Entwurf“).
 * KI-Umsetzung: 3.2, 3.3 (`design`), 3.4 (Zeile `ui-designer`, letzter Absatz), 4 (`mockups/`), 5 (Mockups im Entwurf, Baustein-Katalog).
-* Erkenntnisse: E-11, E-12, E-13 (Umfang der Mockups im Entwurf).
 
 ## Auslöser und Voraussetzungen
 
@@ -58,7 +57,7 @@ Nachschlagen: `docs/01-functional/mockups/` (Phase 1), `docs/01-functional/desig
 2. **Stufe (a), Bausteine und Komponenten:** je Baustein bzw. Komponente ein Mockup (z.B. Bearbeitungsformular, Tabelle, Modal, Filter, Meldung), mit seinen Varianten, gemäß Design-Grundlage und den Regeln des Katalogs (Geltungsbereich beachten, engere Ebene geht vor). Bei E mit den Zuständen.
 3. **Stufe (b), Oberflächen:** für sämtliche Oberflächen, die in den fachlichen Lebenszyklen auftreten, ein Mockup, geordnet nach Lebenszyklus. Jede Oberfläche setzt sich ausschließlich aus freigegebenen Bausteinen zusammen und entspricht der Konfiguration des Moduls (Spalten, Felder, Filter, Aktionen). Jede Oberfläche nennt den fachlichen Lebenszyklus und die `REQ`-IDs, denen sie dient; sichtbare Schaltflächen und Felder folgen dem Rechtemodell.
 4. Fehlt ein Baustein oder eine Einstellung im Katalog, baut er kein Einzelstück, sondern meldet das im Rückbericht; der Koordinator erweitert den Baustein oder legt eine Ausnahme zur Entscheidung vor.
-5. Jedes Mockup im Browser rendern und anhand eines Screenshots gegen den Auftrag prüfen: Inhalte, Zuordnungen (Daten, Rollen, Objekte), Beschriftungen, Übereinstimmung mit Konfiguration und Baustein-Regeln (E-11).
+5. Jedes Mockup im Browser rendern und anhand eines Screenshots gegen den Auftrag prüfen: Inhalte, Zuordnungen (Daten, Rollen, Objekte), Beschriftungen, Übereinstimmung mit Konfiguration und Baustein-Regeln.
 6. Iteration auf Rückauftrag mit demselben Kontext.
 7. Rückbericht mit Angabe, was geprüft wurde.
 
@@ -107,3 +106,4 @@ Je Mockup eine Datei mit Status (Konvention KI-Umsetzung 5). Rückbericht an den
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-02 (Teilfreigaben über `approve`) |
+| 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -29,7 +29,6 @@ Der Fachexperte bewertet eine einzelne Technologie für das Projekt und liefert 
 
 * Konzept: Phase 2 „Architektur und Technologie“ (Fachwissen je Technologie, Zugangsprüfung zu zusätzlicher Dokumentation).
 * KI-Umsetzung: 3.4 (Zeile `technology-expert`), 3.5 (Inhalt der Technologie-Skills, Nutzung, Lebenszyklus), 3.2.
-* Erkenntnisse: E-04.
 
 ## Auslöser und Voraussetzungen
 
@@ -104,3 +103,4 @@ Rückbericht an den Koordinator: Zusammenfassung der Bewertung (Eignung ja/bedin
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-10 (Schreibrecht: Entwurf eines Technologie-Skills) |
+| 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

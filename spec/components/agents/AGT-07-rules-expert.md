@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -29,7 +29,6 @@ Der Fachexperte ermittelt implizite Anforderungen (aus Mindestregeln, Sicherheit
 
 * Konzept: Grundsätze „Regelwerk einer Organisation“ und „Abgleich der Grundlagen“, Phase 0, Phase 1 (Fähigkeit „Implizite Anforderungen“), Unabhängige Prüfung (Maßstab).
 * KI-Umsetzung: 3.3 (`setup`, `sync`, `change`), 3.4 (Zeile `rules-expert`, Absatz zu `rules/review.md`), 3.7, 4, 5, 7.2 (Verbot des Sehens echter Daten).
-* Erkenntnisse: E-01, E-04 (Eigentümer und Zulässigkeit).
 
 ## Auslöser und Voraussetzungen
 
@@ -113,3 +112,4 @@ Rückbericht an den Koordinator: Zusammenfassung (Zahl strengerer, lockerer, wid
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-04 (`plugin/CHANGELOG.md`), B-10 (Schreibrecht `rule-decisions.md`) |
+| 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

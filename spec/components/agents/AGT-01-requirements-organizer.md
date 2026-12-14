@@ -1,7 +1,7 @@
 ---
 status: draft
-version: 0.1.0
-date: 2026-12-11
+version: 0.1.1
+date: 2026-12-14
 ---
 
 # AGT-01 requirements-organizer
@@ -30,7 +30,6 @@ Der Fachexperte ordnet Anforderungen (Listen, lose Texte, Gesprächsnotizen), ka
 
 * Konzept: Phase 1 (Ablauf Schritt 5, Fähigkeiten „Anforderungen ordnen“ und „Implizite Anforderungen“, Abgrenzung zum WIE, Inhalt der fachlichen Spezifikation, Regeln für die Formulierung); Projektklassen (Zeile „Fachliche Spezifikation“); Querschnittsthemen (Entscheidungsprotokoll, Nachverfolgbarkeit, Status und Versionierung).
 * KI-Umsetzung: 3.2 (Aufträge, Regeln für den Koordinator), 3.4, 4, 5 (Fachliche Spezifikation, IDs, Aufbau, Versionen).
-* Erkenntnisse aus Testdurchläufen: E-10, E-15 bis E-19, E-27 (bereits in Konzept und KI-Umsetzung abgebildet; hier in Ablauf und Grenzen berücksichtigt).
 
 ## Auslöser und Voraussetzungen
 
@@ -102,7 +101,7 @@ User Story (Konzept, Phase 1 Schritt 5; wörtlich zu übernehmen):
 
 ## Abnahme
 
-* Der Rückbericht nennt alle Pflichtdateien als gelesen (E-10); fehlt eine, ist der Auftrag zurückgegeben, nicht mit Annahmen bearbeitet.
+* Der Rückbericht nennt alle Pflichtdateien als gelesen; fehlt eine, ist der Auftrag zurückgegeben, nicht mit Annahmen bearbeitet.
 * Jede Anforderung hat eine eindeutige `REQ`-ID, Priorität und Feature-Bezug; funktionale Anforderungen mit User Story verwenden die Satzform wörtlich.
 * Abschnittsfolge und Kopf entsprechen KI-Umsetzung 5; Überblick und Inhaltsverzeichnis vorn, Änderungsprotokoll am Ende, Status `draft`.
 * Inhalte aus den Gesprächsnotizen gehen nicht verloren (Vollständigkeitsprüfung gegen `intake-notes.md` und Vorversion durch AGT-02 besteht).
@@ -123,3 +122,4 @@ User Story (Konzept, Phase 1 Schritt 5; wörtlich zu übernehmen):
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
+| 0.1.1 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

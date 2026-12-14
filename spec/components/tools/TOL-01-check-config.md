@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -14,7 +14,7 @@ Prüft maschinell, dass die Modul-Konfiguration (`config/modules/`) nur Baustein
 
 * Konzept: Phase 2, „Baustein-Katalog: Einheitlichkeit durch Bauweise“ (erste Prüfung: Konfiguration der Module maschinell gegen den Katalog, über alle Ebenen) und „Rechtemodell“ (erste Prüfung: Verweis jeder Ansicht und Aktion auf eine Regel; jede genannte Rolle, Operation und jeder Sichtbarkeitsbereich ist definiert).
 * KI-Umsetzung: 6 (Zeilen „Konfiguration entspricht dem Baustein-Katalog“ und „Rechte nur über das Rechtemodell“); 3.3 (`design`, `build`); 5 (Rechtemodell); 3.9 (plattformunabhängig); 9 Nr. 10 und 11.
-* Erkenntnis aus dem Testdurchlauf: Ad-hoc-Prüfungen übersahen verschachtelte Schlüssel (E-21); das Werkzeug muss jede Ebene prüfen und belegen, dass es sie geprüft hat.
+* Ad-hoc-Prüfungen übersehen leicht verschachtelte Schlüssel; das Werkzeug muss jede Ebene prüfen und belegen, dass es sie geprüft hat.
 
 ## Auslöser und Voraussetzungen
 
@@ -109,7 +109,7 @@ Fixtures: ein kleiner Katalog (`table`, `form`, `modal`, `filter`) mit mehrstufi
 |---|---|---|
 | 1 | Gültige Konfiguration, alle Regeln vorhanden | Exitcode 0; Abdeckung `visited == checked` |
 | 2 | Unbekannter Schlüssel auf oberster Ebene einer Ansicht | `UNKNOWN_KEY`, Pfad und Zeile |
-| 3 | Unbekannter Schlüssel in Tiefe 5 (Ansicht → Einstellungen → Spalten → Element → Formatierung → Option) | `UNKNOWN_KEY` mit vollständigem Pfad (Regression zu E-21) |
+| 3 | Unbekannter Schlüssel in Tiefe 5 (Ansicht → Einstellungen → Spalten → Element → Formatierung → Option) | `UNKNOWN_KEY` mit vollständigem Pfad |
 | 4 | 30 verschiedene unbekannte Schlüssel auf unterschiedlichen Ebenen (Zuordnungen in Listen in Zuordnungen) | genau 30 Befunde `UNKNOWN_KEY` |
 | 5 | Eingebetteter Baustein (`use: modal`) im Element eines Bausteins, der `modal` nicht zulässt | `UNKNOWN_COMPONENT` (nicht zugelassen an dieser Stelle) |
 | 6 | `use: carousel`, kein Eintrag in `config/components/` | `UNKNOWN_COMPONENT` |
@@ -135,7 +135,7 @@ Fixtures: ein kleiner Katalog (`table`, `form`, `modal`, `filter`) mit mehrstufi
 
 ## Annahmen und offene Punkte
 
-* **Erledigt (B-15):** PyYAML für Werkzeuge außerhalb der Hooks; `setup` prüft das Paket (TOL-04 liest nur den einfachen `apptrellis.yaml`-Teil ohne Zusatzpaket). Grund: Die Standardbibliothek liest kein YAML, und ein eigener Leser riskiert Fehler wie die übersehenen Schlüssel in E-21.
+* **Erledigt (B-15):** PyYAML für Werkzeuge außerhalb der Hooks; `setup` prüft das Paket (TOL-04 liest nur den einfachen `apptrellis.yaml`-Teil ohne Zusatzpaket). Grund: Die Standardbibliothek liest kein YAML, und ein eigener Leser riskiert Fehler wie übersehene verschachtelte Schlüssel.
 * **Annahme:** Format der Baustein-Definition, der Modul-Datei und von `permissions.yaml` wie oben. Das ist ein Vorschlag zu KI-Umsetzung 9 Nr. 10 und 11; die endgültige Festlegung (auch für Technologien, in denen Konfiguration anders gelesen wird) steht aus, ebenso die Umsetzung der Zugriffsschicht je Technologie.
 * **Annahme:** Ansichten und Dialoge einer Modul-Datei zählen beide als „Ansicht“ (Konzept nennt „jede Ansicht und jeden Dialog“, die KI-Umsetzung „jede Ansicht und jede Aktion“).
 * **Offen:** Ob `config/app.yaml` ebenfalls gegen ein Schema geprüft wird.
@@ -148,3 +148,4 @@ Fixtures: ein kleiner Katalog (`table`, `form`, `modal`, `filter`) mit mehrstufi
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-13 (technische Rolle), B-14 (Rechtemodell bedingt), B-15 (Python ab 3.10, PyYAML) |
+| 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

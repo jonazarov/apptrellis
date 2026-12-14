@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -29,7 +29,6 @@ Der Fachexperte entwirft in Phase 2 das Rechtemodell aus den Berechtigungen der 
 
 * Konzept: Begriffe (Rechtemodell, Sichtbarkeitsbereich), Phase 1 (Inhalt der fachlichen Spezifikation, Punkt 7), Phase 2 („Rechtemodell: Sicherheit durch Bauweise“, Sicherheits-Grundanforderungen), Projektklassen und Schutzbedarf, Phase 4 (Tests aus dem Rechtemodell).
 * KI-Umsetzung: 3.3 (`design`), 3.4 (Zeile `access-designer`), 4 (`access-model.md`, `config/permissions.yaml`), 5 (Rechtemodell), 6 (Absicherung), 9 (Nr. 11).
-* Erkenntnisse: E-14 (Sichtbarkeit in Listen, undefinierte Bereiche; bereits eingearbeitet), E-21 (maschinelle Prüfung der Konfiguration).
 
 ## Auslöser und Voraussetzungen
 
@@ -57,7 +56,7 @@ Nachschlagen: `docs/02-technical/component-catalog.md`, `docs/02-technical/modul
 1. Pflichtlektüre lesen.
 2. **Technische Rollen** aus den fachlichen Rollen ableiten; ergibt sich keine Eins-zu-eins-Zuordnung, die Zuordnung dokumentieren (fachliche Rollen müssen nicht mit technischen Benutzerrollen zusammenfallen).
 3. **Berechtigungsmatrix** vollständig erstellen: welche technische Rolle welche Operation (ansehen, anlegen, ändern, löschen, exportieren …) auf welchem Objekt ausführen darf (B-13); Grundlage ist Abschnitt „Berechtigungen“ der fachlichen Spezifikation, vervollständigt gegen das Datenmodell. Was nicht ausdrücklich erlaubt ist, ist verboten.
-4. **Sichtbarkeitsbereiche** benennen und je einmal definieren (z.B. „eigene“, „eigene Gruppe“, „alle“); in der Matrix nur noch nennen. Kein Bereich bleibt undefiniert (E-14).
+4. **Sichtbarkeitsbereiche** benennen und je einmal definieren (z.B. „eigene“, „eigene Gruppe“, „alle“); in der Matrix nur noch nennen. Kein Bereich bleibt undefiniert.
 5. **Zentrale Zugriffsschicht** beschreiben: Matrix und Bereiche werden auf dem Server und je Objekt durchgesetzt; Liste, Detailansicht, Suche, Export, Statistik und Schnittstelle beziehen ihre Regel aus derselben Stelle; Bausteine der Oberfläche lesen daraus, ob sie Schaltfläche oder Feld zeigen (Ausblenden ersetzt nie die Prüfung auf dem Server).
 6. **Konfiguration** `config/permissions.yaml` als maschinenlesbare Form schreiben: die einzige Quelle für Zugriffsschicht, Bausteine und Tests; jede Regel hat eine Kennung, auf die Module verweisen. Sonderregeln eines Moduls verweisen auf eine `EXC`- oder `DEC`-ID und werden als Ausnahme zur Entscheidung gemeldet.
 7. **Testfälle** je Rolle, Objekt und Operation (erlaubt oder verboten) sowie je Sichtbarkeitsbereich ein Fall diesseits und jenseits der Grenze ableiten; die Fälle stehen so, dass der `tester` (Phase 4) sie ohne Rückfrage in Tests umsetzen kann.
@@ -111,3 +110,4 @@ Rückbericht an den Koordinator: Zusammenfassung (Rollen, Objekte, Bereiche, Zah
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-10 (Testfälle in `access-model.md`), B-13 (Matrix je technischer Rolle), B-14 (nur bei mehr als einer fachlichen Rolle) |
+| 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

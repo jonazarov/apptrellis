@@ -1,7 +1,7 @@
 ---
 status: draft
-version: 0.1.0
-date: 2026-12-11
+version: 0.1.1
+date: 2026-12-14
 ---
 
 # AGT-09 mockup-builder
@@ -29,7 +29,6 @@ Der Fachexperte baut in Phase 1 Mockups der allgemeinen Richtung, die dem Projek
 
 * Konzept: Phase 1 (Einleitung „Mockups“, Abgrenzung zum WIE, „Screenshots, Daten und Vorführungen im Gespräch“), Mindestregel 7, Projektklassen (Mockups).
 * KI-Umsetzung: 3.2, 3.3 (`idea`, `anonymize`), 3.4 (Zeile `mockup-builder`, letzter Absatz), 4, 5, 7.2.
-* Erkenntnisse: E-07, E-11, E-12, E-13 (Umfang der Mockups in Phase 1: Kernansichten zur Bestätigung der Anforderungen).
 
 ## Auslöser und Voraussetzungen
 
@@ -56,7 +55,7 @@ Nachschlagen: `docs/01-functional/intake-notes.md`, `docs/01-functional/requirem
 2. **Mockups der allgemeinen Richtung:** Kernansichten der Kern-Features, die die Anforderungen für den Projektleiter greifbar machen; schematisch, mit erfundenen Daten. Keine Einzelheiten festlegen (Anordnung, Farben, Position von Schaltflächen). Äußert der Projektleiter solche Wünsche, nennt der Fachexperte sie im Rückbericht für die Vormerkung in `design-notes.md`.
 3. **Nachbau eines Screenshots:** Das Bild als schematisches Mockup mit erfundenen Daten nachbauen und beschreiben (Inhalt, Aufbau, Besonderheiten). Beziehungen bleiben erhalten (dieselbe Person erhält dieselben erfundenen Werte). Das Original bleibt in `raw/`; er speichert es nicht um.
 4. **Nachbau aus der Vorführung eines Altsystems:** Ansichten aus den vom Koordinator festgehaltenen Notizen mit erfundenen Daten nachbauen. Passwörter, Passwort-Hashes oder Zugangsdaten übernimmt er nirgends; Screenshots der Vorführung werden nicht gespeichert.
-5. Das fertige Mockup im Browser rendern und anhand eines Screenshots gegen den Auftrag prüfen: Inhalte, Zuordnungen (z.B. Daten zum richtigen Objekt oder zur richtigen Rolle), Beschriftungen. Fehler beheben, bevor er berichtet (E-11).
+5. Das fertige Mockup im Browser rendern und anhand eines Screenshots gegen den Auftrag prüfen: Inhalte, Zuordnungen (z.B. Daten zum richtigen Objekt oder zur richtigen Rolle), Beschriftungen. Fehler beheben, bevor er berichtet.
 6. Iteration auf Rückauftrag mit demselben Kontext.
 7. Rückbericht mit Angabe, was geprüft wurde.
 
@@ -93,7 +92,7 @@ Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Pfade der Mo
 
 ## Annahmen und offene Punkte
 
-* Annahme: Phase-1-Mockups beschränken sich auf Kernansichten zur Bestätigung der Anforderungen (E-13); der Umfang ist weder im Konzept noch in der KI-Umsetzung ausdrücklich festgelegt.
+* Annahme: Phase-1-Mockups beschränken sich auf Kernansichten zur Bestätigung der Anforderungen ; das Konzept nennt für Phase 1 nur die allgemeine Richtung, keinen Umfang.
 * Annahme: Format der Mockups ist im Browser renderbar (z.B. HTML); die Vorlage legt es fest.
 * Annahme: Die Beschreibung eines Nachbaus steht in der Mockup-Datei selbst.
 * Annahme: Er verwendet die Gestaltung der gewählten Richtung, sobald sie vorliegt, sonst eine neutrale schematische Darstellung.
@@ -104,3 +103,4 @@ Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Pfade der Mo
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
+| 0.1.1 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

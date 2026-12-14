@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -30,7 +30,6 @@ Einheitlicher Maßstab für jede Prüfung in AppTrellis: Befundschwelle, Schwere
 
 * Konzept: „Unabhängige Prüfung“ (alle Aufzählungspunkte, Wortlaut); Phase 1, Schritt 3 („Es gilt der Maßstab der Prüfung … in dieser Form“); Phase 5 (Prüfungen, Härtungsprüfung); Phase 6 Schnellspur (Prüfung entfällt); Projektklassen (Zeile „Unabhängige Prüfung“).
 * KI-Umsetzung: 3.2 „Prüfaufträge“, „Prüfbefunde“, „Ende der Prüfung“; 3.4 (Absatz zu `rules/review.md`); 5 „Prüfbericht“; 9, Nr. 12.
-* Erkenntnisse (Testdurchlauf): E-14, E-20, E-22, E-29 – in Konzept und KI-Umsetzung abgebildet; in diese Datei gehören E-22 (Befunde mit Wirkung für den Nutzer) und E-20 (Entscheidungsvorlage in einer Datei).
 
 ## 3. Auslöser und Voraussetzungen
 
@@ -134,3 +133,4 @@ Verhalten des Koordinators gegenüber dem Bericht (RUL-06 enthält die vollstän
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-03 (Schnellspur: Koordinator prüft Anforderung), B-06 (Phase 3 ohne Prüfbericht), B-09 (`requirements-reviewer` = Prüf-Experte), B-11 (`lifecycle-modeler`) |
+| 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

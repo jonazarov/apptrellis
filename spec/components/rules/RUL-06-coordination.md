@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.2
+version: 0.1.3
 date: 2026-12-14
 ---
 
@@ -32,7 +32,6 @@ Regeln, nach denen der Koordinator Fachexperten beauftragt und mit deren Ergebni
 
 * KI-Umsetzung: 3.2 „Koordination“, „Aufträge an Fachexperten“, „Regeln für den Koordinator“ (Anforderung oder Entscheidung, Zurückgestellte Fragen, Prüfbefunde, Ende der Prüfung, Arbeitsweise lernen, Entscheidungsvorlagen); 3.3 (gemeinsame Anfangsschritte der Befehle); 3.4 (Schreibrechte, Rückbericht bei Mockups); 5 (IDs, Entscheidungsprotokoll, offene Fragen).
 * Konzept: „Entscheidungsprotokoll und offene Fragen“; „Lernen aus der Zusammenarbeit“; „Unabhängige Prüfung“ (Umgang mit Prüfbefunden, Entscheidungsvorlagen, Kein Nachfassen); Phase 1 „Abgrenzung zum WIE“ und „Abnahmekriterien werden beim Erfassen erfragt“; „Regelwerk einer Organisation“.
-* Erkenntnisse (Testdurchlauf): E-06, E-10, E-11, E-12, E-18, E-19, E-20, E-22; alle sind in Konzept und KI-Umsetzung abgebildet und gehören zu dieser Datei (E-11 betrifft zugleich die Fachexperten-Spezifikationen: Rendern und Prüfen im Browser steht in 3.4 und gehört in deren Dateien, nicht hierher).
 
 ## 3. Auslöser und Voraussetzungen
 
@@ -160,3 +159,4 @@ Zwingend wörtlich sind die folgenden Formulierungen (sonst wird beschrieben); Q
 | 0.1.0 | 2026-12-11 | Angelegt (Annahme: eigene Regeldatei) |
 | 0.1.1 | 2026-12-14 | A-01 (Merge und Release immer nur mit Rückfrage), A-06 (`approve` hält bei zurückgestellten Fragen an) |
 | 0.1.2 | 2026-12-14 | Annahme 1 erledigt: `coordination.md` in KI-Umsetzung 3.1 aufgenommen |
+| 0.1.3 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |

@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.1
+version: 0.1.2
 date: 2026-12-14
 ---
 
@@ -29,7 +29,6 @@ Der Fachexperte stellt fest, ob die fachliche Spezifikation freigabereif ist: L�
 
 * Konzept: Phase 1 (Fähigkeit „Anforderungen prüfen“); Unabhängige Prüfung (Prüf-Experte, Maßstab der Prüfung, Umgang mit Prüfbefunden, Entscheidungsvorlagen, Vollständigkeit bei Revisionen); Projektklassen (Zeile „Unabhängige Prüfung“).
 * KI-Umsetzung: 3.2 (Prüfaufträge, Ende der Prüfung, Entscheidungsvorlagen), 3.3 (`approve`), 3.4 (Absatz zu `rules/review.md`), 5 (Prüfbericht).
-* Erkenntnisse: E-10, E-14, E-20, E-22 (in Konzept und KI-Umsetzung abgebildet).
 
 ## Auslöser und Voraussetzungen
 
@@ -97,7 +96,7 @@ Rückbericht an den Koordinator: Gesamtergebnis, Zahl wesentlicher Befunde und H
 
 * Annahme: Der Dateiname des Prüfberichts in `docs/03-review/` ist im Auftrag festgelegt (Vorlage unter `templates/`, ID offen).
 * Annahme: Die Spalten „Empfehlung des Koordinators“ und „Entscheidung“ stehen im Bericht und werden nicht vom Prüfer gefüllt.
-* Offen: Prüfliste für die fachliche Spezifikation (KI-Umsetzung 9, Nr. 12) einschließlich einer Prüfung der Berechtigungen und Sichtbarkeitsregeln (E-14).
+* Offen: Prüfliste für die fachliche Spezifikation (KI-Umsetzung 9, Nr. 12) einschließlich einer Prüfung der Berechtigungen und Sichtbarkeitsregeln.
 * Offen: Umgang, wenn die Vorversion nur im Git-Verlauf liegt (Werkzeug „früheren Stand lesen“).
 
 ## Änderungsprotokoll
@@ -106,3 +105,4 @@ Rückbericht an den Koordinator: Gesamtergebnis, Zahl wesentlicher Befunde und H
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-03 (Schnellspur ausgenommen), B-09 (Prüf-Experte) |
+| 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
