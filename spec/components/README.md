@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.2
+version: 0.1.3
 date: 2026-12-14
 ---
 
@@ -109,6 +109,7 @@ Ziel in `plugin/` je Bestandteil: `../traceability.md`.
 | HOK-05 | raw-guard | [hooks/HOK-05-raw-guard.md](hooks/HOK-05-raw-guard.md) | draft |
 | HOK-06 | dependency-notice | [hooks/HOK-06-dependency-notice.md](hooks/HOK-06-dependency-notice.md) | draft |
 | HOK-07 | block-rules | [hooks/HOK-07-block-rules.md](hooks/HOK-07-block-rules.md) | draft |
+| HOK-08 | python-guard | [hooks/HOK-08-python-guard.md](hooks/HOK-08-python-guard.md) | draft |
 | PKG-01 | plugin-manifest | [packaging/PKG-01-plugin-manifest.md](packaging/PKG-01-plugin-manifest.md) | draft |
 | PKG-02 | marketplace | [packaging/PKG-02-marketplace.md](packaging/PKG-02-marketplace.md) | draft |
 | PKG-03 | spec-sync-check | [packaging/PKG-03-spec-sync-check.md](packaging/PKG-03-spec-sync-check.md) | draft |
@@ -145,3 +146,4 @@ Ziel in `plugin/` je Bestandteil: `../traceability.md`.
 | 0.1.0 | 2026-12-11 | Angelegt: Ordner, IDs, Aufbau, Regeln; Verzeichnis mit 73 Bestandteilen |
 | 0.1.1 | 2026-12-14 | B-05: Ordner `skills/` mit ID `SKL-nn` (einzelne SKL-Spezifikationen noch nicht geschrieben, KI-Umsetzung 9 Nr. 16); A-07: TPL-10 im Verzeichnis (74 Bestandteile) |
 | 0.1.2 | 2026-12-14 | Regel: Erkenntnisse aus Testdurchläufen sind keine Quelle |
+| 0.1.3 | 2026-12-14 | HOK-08 (Startaufruf der Hooks, Prüfung bei Sitzungsbeginn) im Verzeichnis (75 Bestandteile) |

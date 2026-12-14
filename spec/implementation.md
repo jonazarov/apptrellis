@@ -59,6 +59,15 @@ Für Codex kommen im selben Ordner `plugin/` das Manifest `.codex-plugin/plugin.
 
 Skripte sind in Python geschrieben, nicht als Shell-Skript (Git Bash ließ sich unter Windows nicht zuverlässig starten). Vorausgesetzt wird Python ab 3.10. Hooks nutzen nur die Standardbibliothek. Werkzeuge außerhalb der Hooks dürfen Zusatzpakete nutzen: PyYAML (z.B. `check_config.py`) sowie, für die Anonymisierung von Bildern und Excel-Dateien, weitere Pakete; `setup` prüft sie.
 
+**Absicherung der Python-Voraussetzung:** Fehlt Python, dürfen die Hooks nicht unbemerkt wirkungslos werden. Deshalb gilt:
+
+1. **Startaufruf der Hooks:** Jeder Eintrag in `hooks/hooks.json` ruft sein Skript über einen gemeinsamen Startaufruf. Er sucht den Interpreter in der Reihenfolge `python3`, `python`, `py -3` und nimmt nur einen, der tatsächlich startet und mindestens Version 3.10 meldet; Platzhalter wie der Microsoft-Store-Eintrag unter Windows zählen nicht. Den Exitcode des Skripts reicht er unverändert durch.
+2. **Fail closed:** Findet der Startaufruf keinen geeigneten Interpreter, blockiert der Hook die Aktion, die er schützt (Exitcode für „blockieren“), mit dem Hinweis, Python ab 3.10 zu installieren und `/apptrellis:setup` erneut auszuführen. Ohne Python bleibt damit das Lesen möglich, geschützte Schreib- und Shell-Aktionen nicht.
+3. **Bei Sitzungsbeginn:** Ein Hook „bei Sitzungsbeginn“ prüft dasselbe und meldet einen fehlenden oder zu alten Interpreter sofort, statt erst bei der ersten blockierten Aktion.
+4. **Zu Beginn jedes Befehls:** Die gemeinsamen Startschritte (3.3) prüfen, ob Python ab 3.10 startet, und für Befehle, die Werkzeuge mit Zusatzpaketen nutzen, ob diese Pakete vorhanden sind. Fehlt etwas, bricht der Befehl mit Hinweis auf `/apptrellis:setup` ab, statt ohne Werkzeuge weiterzuarbeiten.
+5. **`setup`** nennt bei fehlendem Python den Installationsweg für das Betriebssystem (z.B. Windows: `winget install Python.Python.3.12`, macOS: Homebrew, Linux: Paketverwaltung) und bei fehlendem PyYAML `python -m pip install pyyaml`. Installiert wird nur nach Rückfrage.
+6. Die genaue Form des Startaufrufs hängt von der Shell ab, in der die Plattform Hooks ausführt (unter Windows ggf. anders als unter macOS und Linux); sie wird vor dem Bau gegen die Dokumentation der Plattform geprüft (`platforms.md`).
+
 ## 3.2 Koordination
 
 * Die Hauptsitzung ist der Koordinator. Sie führt das Gespräch mit dem Projektleiter, liest den dokumentierten Stand und beauftragt Fachexperten.
@@ -110,7 +119,7 @@ Der Koordinator ist der einzige Agent, der mit dem Projektleiter spricht; für i
 | `/apptrellis:learn-promote` | alle | Erkenntnisse zur Arbeitsweise mit Geltung „allgemein“ verallgemeinern (ohne Projektinhalte und Personendaten), dem Projektleiter zeigen und per Pull Request nach `learnings/inbox/` im Plugin-Repo übernehmen; im Projekt als übernommen kennzeichnen |
 | `/apptrellis:learn-consolidate` | nur im Plugin-Repo | Gesammelte Erkenntnisse zusammenführen, Gleiches vereinen, Widersprüche benennen; je Erkenntnis Vorschlag: Regel oder Vorlage ändern, als Möglichkeit erhalten, verwerfen. Ein Mensch entscheidet; übernommene Änderungen mit erhöhter Version und Eintrag in `plugin/CHANGELOG.md` |
 
-Jeder Befehl beginnt mit denselben Schritten: Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen sowie Erkenntnisse zur Arbeitsweise (`ways-of-working.md`) lesen; fehlende Voraussetzungen melden, statt Annahmen zu treffen. Phasen-Befehle folgen danach der Gesprächsführung aus 3.2 (Eröffnung, Sitzungsziel); jeder Befehl endet mit Folge-Befehlen.
+Jeder Befehl beginnt mit denselben Schritten: Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen sowie Erkenntnisse zur Arbeitsweise (`ways-of-working.md`) lesen; prüfen, ob Python ab 3.10 und die benötigten Zusatzpakete starten (3.1, Absicherung); fehlende Voraussetzungen melden, statt Annahmen zu treffen. Phasen-Befehle folgen danach der Gesprächsführung aus 3.2 (Eröffnung, Sitzungsziel); jeder Befehl endet mit Folge-Befehlen.
 
 ## 3.4 Fachexperten (Subagents)
 

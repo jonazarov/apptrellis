@@ -1,7 +1,7 @@
 ---
 status: draft
-version: 0.1.0
-date: 2026-12-11
+version: 0.1.1
+date: 2026-12-14
 ---
 
 # Plattformen
@@ -36,8 +36,8 @@ Die Spezifikation verwendet Plattformbegriffe. Dieses Dokument übersetzt sie je
 | Browser bedienen, Screenshot | Browser-Werkzeuge der Umgebung | offen |
 | Hook „vor Schreibzugriff“ | Ereignis `PreToolUse`, Werkzeuge zum Schreiben und Ändern | Hook-Ereignis von Codex |
 | Hook „vor Shell-Befehl“ | Ereignis `PreToolUse`, Shell-Werkzeug | Hook-Ereignis von Codex |
-| Hook „bei Sitzungsbeginn“ | Ereignis `SessionStart` | offen |
-| Hook-Verdrahtung | `plugin/hooks/hooks.json`, Aufruf von Python-Skripten unter `tools/` | `hooks.json` von Codex |
+| Hook „bei Sitzungsbeginn“ | Ereignis `SessionStart` (HOK-08: Prüfung der Python-Voraussetzung) | offen |
+| Hook-Verdrahtung | `plugin/hooks/hooks.json`, Aufruf von Python-Skripten unter `tools/` über den gemeinsamen Startaufruf (Interpreter `python3`, `python`, `py -3`, ab 3.10; fehlt er: blockieren); Form je Shell vor dem Bau prüfen | `hooks.json` von Codex; Startaufruf entsprechend |
 | Pull Request anlegen | GitHub CLI | GitHub CLI |
 
 ## Ersatzlösungen
@@ -58,3 +58,4 @@ Die Spezifikation verwendet Plattformbegriffe. Dieses Dokument übersetzt sie je
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
+| 0.1.1 | 2026-12-14 | Startaufruf der Hooks und Prüfung bei Sitzungsbeginn (HOK-08) |
