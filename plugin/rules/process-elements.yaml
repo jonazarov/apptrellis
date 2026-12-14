@@ -1,0 +1,133 @@
+# spec: RUL-05
+# Prozesselemente: Varianten H, T, E, Standard je Klasse, Untergrenzen je Schutzbedarf.
+# Maßgeblich für den Umfang ist die Projektkonfiguration (apptrellis.yaml), nicht die Klasse.
+# Der Standard je Klasse ist die gleichnamige Variante (H, T, E) und wird nicht je Element wiederholt.
+# Ordnung für "mindestens": H < T < E; der Zusatzwert "reduced" liegt außerhalb der Ordnung.
+# Änderung nur nach dem Änderungsweg (erst spec/, dann plugin/); kein Projekt ändert diese Datei.
+
+schema: 1
+order: [H, T, E]
+
+classes:
+  H:
+    name: Hobby
+    meaning: Privates Projekt ohne Budget; Betriebskosten nahe null
+    protection-default: low
+  T:
+    name: Tool
+    meaning: Berufliches Werkzeug für Einzelne oder ein Team
+    protection-default: normal
+  E:
+    name: Enterprise
+    meaning: Anwendung eines Unternehmens für viele Nutzer oder Prozesse
+    protection-default: normal
+
+protection:
+  low:
+    characteristic: Keine personenbezogenen oder vertraulichen Daten
+    floors: {}
+    extra: []
+  normal:
+    characteristic: Personenbezogene oder interne Daten
+    floors:
+      acceptance: T          # Härtungsprüfung
+    extra:
+      - Datenschutz wird vor dem Go-live geprüft
+  high:
+    characteristic: Besonders schützenswerte Daten (z.B. Gesundheit, Finanzen, Personal) oder Geschäftsgeheimnisse
+    floors:
+      technical-design: E
+      independent-review: E
+      tests: E
+      acceptance: E
+    extra: []
+
+elements:
+  rulebook:
+    name: Regelwerk
+    phase: 0
+    variants:
+      H: nur Regeln von AppTrellis
+      T: wird erfragt
+      E: wird erfragt
+  requirements:
+    name: Fachliche Spezifikation
+    phase: 1
+    variants:
+      H: Features, fachliche Rollen und fachliche Lebenszyklen, knapp
+      T: zusätzlich Abnahmekriterien für Muss-Anforderungen
+      E: vollständig, mit nicht-funktionalen und impliziten Anforderungen
+  design-directions:
+    name: Gestaltungsvorschläge des Design-Beraters
+    phase: 1
+    variants:
+      H: eine Richtung
+      T: zwei bis drei Richtungen
+      E: zwei bis drei Richtungen
+  technology-recommendation:
+    name: Technologie-Empfehlung
+    phase: 2
+    variants:
+      H: eine Empfehlung, Betriebskosten nahe null
+      T: ein bis zwei Optionen
+      E: Vergleich mehrerer Plattformen mit Lizenzkosten
+  technical-design:
+    name: Technischer Entwurf
+    phase: 2
+    variants:
+      H: Datenmodell, Baustein-Katalog, Rechtemodell (bei mehr als einer fachlichen Rolle), Kurzbeschreibung je Modul
+      T: zusätzlich Konfiguration je Modul, die jede Ansicht vollständig beschreibt
+      E: vollständig
+  design-mockups:
+    name: Mockups im Entwurf
+    phase: 2
+    variants:
+      H: alle Oberflächen
+      T: alle Oberflächen
+      E: alle Oberflächen, einschließlich der Zustände (leer, Fehler, fehlendes Recht)
+    extra-values:
+      reduced:
+        meaning: nur Kernansichten und Baustein-Mockups
+        requires: DEC
+  prototype:
+    name: Prototyp
+    phase: 3
+    variants:
+      H: wird übersprungen
+      T: ja; kann auf Wunsch übersprungen werden
+      E: ja, präsentierbar
+  maturity-decision:
+    name: Reifeentscheidung
+    phase: nach 4
+    variants:
+      H: formlos
+      T: "knappe Vorlage: Nutzen, Sicherheit, offene Punkte"
+      E: "förmliche Vorlage: Nutzen, Kosten, Sicherheit, offene Punkte"
+  independent-review:
+    name: Unabhängige Prüfung
+    phase: alle
+    variants:
+      H: auf Wunsch; empfohlen für Rechte- und Sichtbarkeitsregeln
+      T: Fachliche Spezifikation und riskante Änderungen (Anmeldung, Rechte, Migration)
+      E: vor jeder Freigabe
+  tests:
+    name: Tests
+    phase: 4
+    variants:
+      H: Grundfunktionen
+      T: zusätzlich Oberflächentests der Kernabläufe
+      E: zusätzlich Nutzertest
+  acceptance:
+    name: Abnahme
+    phase: 5
+    variants:
+      H: durch den Projektleiter; Härtungsprüfung auf Wunsch
+      T: durch den Projektleiter, Härtungsprüfung
+      E: Fachbereich, Sicherheit, Datenschutz, Rollback, Härtungsprüfung
+  operations:
+    name: Betrieb
+    phase: 6
+    variants:
+      H: Regelweg und Schnellspur
+      T: Regelweg und Schnellspur
+      E: Regelweg und Schnellspur
