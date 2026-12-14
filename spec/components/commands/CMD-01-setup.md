@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.0.2
 date: 2026-12-14
 ---
 
@@ -133,6 +133,7 @@ Rückbericht an den Projektleiter im Gespräch: Zusammenfassung wie in Schritt 8
 * Erledigt (A-01): Autonomiestufen entfallen.
 * Erledigt (A-10): Marketplace-Name `apptrellis` für `.claude/settings.json` (KI-Umsetzung 9, Nr. 9).
 * Offen: Ob „Gibt es das schon?“ mit „ja“ eine Dokumentationspflicht (z.B. `DEC`) auslöst, ist nicht festgelegt; hier angenommen: `DEC`, wenn das Projekt trotzdem fortgesetzt wird.
+* Beim Bau festgelegt (3f): Python wird schon in den Startschritten gesucht, weil `project_config.py init` es braucht; fehlt es, endet `setup` mit dem Installationsweg.
 
 ## Änderungsprotokoll
 
@@ -144,3 +145,4 @@ Rückbericht an den Projektleiter im Gespräch: Zusammenfassung wie in Schritt 8
 | 0.1.3 | 2026-12-14 | Python-Voraussetzung abgesichert: Interpreter-Suche, Installationsweg, Abbruch ohne Python |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | Git Bash unter Windows prüfen (DEC-007) |
+| 1.0.2 | 2026-12-14 | Festlegungen beim Bau (3f) |

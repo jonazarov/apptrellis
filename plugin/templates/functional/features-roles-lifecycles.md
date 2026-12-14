@@ -94,3 +94,84 @@ flowchart LR
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | {{DATE}} | Angelegt |
+
+## Beispiel (beim Anlegen entfernen)
+
+Erfunden und neutral: Eine Leihbibliothek eines Vereins. Beispielauszug (Dokumentinhalt):
+
+````markdown
+**0. Grundlage.** Abgeleitet aus den Gesprächsnotizen vom 2026-01-10. Nur das WAS, auf hoher fachlicher Ebene.
+
+**1. Feature-Liste**
+
+Überblick: Die Anwendung bietet zwei Kern-Features mit eigenem Mehrwert: Bestand überblicken und Ausleihen abwickeln. Alle übrigen Features sind unterstützend.
+
+| ID | Kern-Feature | Nutzen | Priorität | Bezug |
+|---|---|---|---|---|
+| K-1 | Bestand überblicken | Mitglieder finden, welche Medien vorhanden und verfügbar sind. | Muss | |
+| K-2 | Ausleihen abwickeln | Verleihen, Zurücknehmen und überfällige Ausleihen erkennen. | Muss; Erinnerung per E-Mail: Kann | |
+
+| ID | Unterstützendes Feature | Beschreibung | dient | Bezug |
+|---|---|---|---|---|
+| U-1 | Medien verwalten | Medien erfassen, ändern, ausmustern. | K-1, K-2 | |
+| U-2 | Mitglieder verwalten | Mitglieder aufnehmen, ändern, austreten lassen. | K-2 | |
+| U-3 | Konten und Rollen | Anmeldung; jeder sieht und tut, was seiner Rolle entspricht. | alle | |
+
+**2. Fachliche Rollen**
+
+| Rolle | Beschreibung |
+|---|---|
+| Verwalter | Betreut Bestand, Mitglieder und alle Ausleihen. |
+| Helfer | Wickelt Ausleihen ab und sieht Bestand und Mitglieder. |
+| Mitglied | Sieht den Bestand und die eigenen Ausleihen. |
+
+Die Rollen sind abgestuft: Eine höhere Rolle darf alles, was die niedrigere darf.
+
+**3. Fachliche Lebenszyklen**
+
+Zwei fachliche Objekte (Medium, Ausleihe) und der Hilfs-Lebenszyklus Konto (hier nicht ausgeführt).
+
+*3.1 Medium*
+
+```mermaid
+flowchart LR
+    A["Medium wird angelegt"] --> L["Medium wird gelesen"] --> V["Medium wird verändert"] --> D["Medium wird gelöscht<br/>(ausgemustert)"]
+    V -.- Z["Medium wird zugewiesen"]
+    Z -.- Z1["einer Ausleihe"]
+```
+
+| Stufe | Beteiligte Rollen |
+|---|---|
+| Anlegen | Verwalter |
+| Lesen | Alle |
+| Verändern | Verwalter |
+| Zuweisen: Ausleihe | Verwalter; Helfer |
+| Löschen | Verwalter (nur ohne offene Ausleihe) |
+
+*3.2 Ausleihe*
+
+```mermaid
+flowchart LR
+    A["Ausleihe wird angelegt"] --> L["Ausleihe wird gelesen"] --> V["Ausleihe wird verändert<br/>(verlängert, zurückgenommen)"] --> D["Ausleihe wird gelöscht"]
+    V -.- Z["Ausleihe wird zugewiesen"]
+    Z -.- Z1["einem Mitglied"]
+    Z -.- Z2["einem Medium"]
+```
+
+| Stufe | Beteiligte Rollen |
+|---|---|
+| Anlegen | Verwalter; Helfer |
+| Lesen | Verwalter; Helfer; Mitglied (nur eigene) |
+| Verändern | Verwalter; Helfer |
+| Zuweisen: Mitglied, Medium | Verwalter; Helfer |
+| Löschen | Verwalter |
+
+**4. Übersicht der Lücken und Widersprüche**
+
+| Bereich | Ergebnis |
+|---|---|
+| Features | vollständig, keine Fundstellen |
+| Fachliche Rollen | vollständig, keine Fundstellen |
+| Fachliche Lebenszyklen | Lücke: Der Lebenszyklus Mitglied fehlt, obwohl „Mitglieder verwalten“ (U-2) und die Zuweisung in 3.2 ihn voraussetzen. |
+| Annahmen für das Ausarbeiten | Gelöschte Medien bleiben in der Ausleihhistorie als „ausgemustert“ erhalten. |
+````

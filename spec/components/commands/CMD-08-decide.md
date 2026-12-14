@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -119,6 +119,7 @@ Rückbericht im Gespräch: Entscheidung, Folge-Befehl.
 * Annahme: „Tauglichkeit“ erscheint in der knappen und förmlichen Vorlage unter „offene Punkte“.
 * Erledigt (A-05): `decide` bietet Phase 3 an, wenn die Projektkonfiguration einen Prototyp vorsieht.
 * Offen: Ob die Kosten bei T im Nutzen mitbetrachtet werden (Vorlage T ohne Kosten).
+* Beim Bau festgelegt (3f): Die Reifeentscheidung steht in `docs/03-review/maturity-decision.md`; ihre Form beschreibt der Befehl (keine eigene Vorlage).
 
 ## Änderungsprotokoll
 
@@ -127,3 +128,4 @@ Rückbericht im Gespräch: Entscheidung, Folge-Befehl.
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-05 (Rücksprung zu Phase 3) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |

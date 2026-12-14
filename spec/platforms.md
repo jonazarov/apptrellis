@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.2
+version: 1.0.3
 date: 2026-12-14
 ---
 
@@ -33,7 +33,7 @@ Die Spezifikation verwendet Plattformbegriffe. Dieses Dokument übersetzt sie je
 | Datei lesen / schreiben / ändern | Werkzeuge zum Lesen, Schreiben, Ersetzen | entsprechend |
 | Shell-Befehl ausführen | Shell-Werkzeug | entsprechend |
 | Websuche, Webseite lesen | Websuche, Abruf einer Seite | entsprechend |
-| Browser bedienen, Screenshot | Browser-Werkzeuge der Umgebung | offen |
+| Browser bedienen, Screenshot | Browser-Werkzeuge der Umgebung; Fachexperten mit Browser führen die Werkzeuge des eingebauten Browsers der Desktop-App (`mcp__Claude_Browser__*`) und von Claude in Chrome (`mcp__claude-in-chrome__*`); welcher verfügbar ist, hängt von der Umgebung ab | offen |
 | Hook „vor Schreibzugriff“ | Ereignis `PreToolUse`, Matcher `Write\|Edit\|MultiEdit\|NotebookEdit` (Matcher mit `\|` ist ein regulärer Ausdruck; nicht vorhandene Namen schaden nicht) | Hook-Ereignis von Codex |
 | Hook „vor dem Lesen“ | Ereignis `PreToolUse`, Matcher `Read` (HOK-07: Dateien mit Geheimnissen) | offen |
 | Hook „vor Shell-Befehl“ | Ereignis `PreToolUse`, Matcher `Bash\|PowerShell` (Shell-Werkzeug; unter Windows ohne Git Bash heißt es PowerShell) | Hook-Ereignis von Codex |
@@ -63,3 +63,4 @@ Die Spezifikation verwendet Plattformbegriffe. Dieses Dokument übersetzt sie je
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | Plattformprüfung 3f: Angaben für Claude Code bestätigt und ergänzt; Startaufruf (DEC-007) |
 | 1.0.2 | 2026-12-14 | Hook „vor dem Lesen“ (HOK-07) |
+| 1.0.3 | 2026-12-14 | Browser-Werkzeuge der Fachexperten |
