@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -99,6 +99,9 @@ Jedes Hook-Skript stellt eine Funktion `evaluate(event) -> Reaktion` bereit; `ru
 * **Annahme:** Normiertes Ereignis und Reaktionsarten wie oben; die Quellen legen die Schnittstelle zwischen Hook-Skript und Plattform nicht fest.
 * **Annahme:** `ask` wird von der Plattform als Rückfrage an den Menschen angeboten; ob und wie, ist vor dem Bau zu prüfen (KI-Umsetzung 9 Nr. 14 für Codex; für Claude Code gegen die offizielle Dokumentation).
 * **Erledigt (B-15):** Mindestversion von Python ist 3.10. **Offen:** Verhalten, wenn die Plattform Hook-Ausgabe mit Zeichen außerhalb der Konsolenkodierung (Windows) nicht darstellt: Ausgabe in UTF-8.
+* Beim Bau festgelegt (3f): Reaktion `block`: Exitcode 2, Begründung auf stderr. `ask`: Exitcode 0 mit `hookSpecificOutput.permissionDecision: "ask"` und `permissionDecisionReason`. `notice`: Exitcode 0 mit `systemMessage` und `hookSpecificOutput.additionalContext`, bei Sitzungsbeginn Klartext auf stdout. An der Plattform noch nicht beobachtet (3g).
+* Beim Bau festgelegt (3f): Eigener Zerleger für Bash- und PowerShell-Befehle statt `shlex`; Segmente auch für `$()`, Klammern, Pipelines und Umleitungen.
+* Beim Bau festgelegt (3f): Hooks mit blockierender Wirkung blockieren auch bei einem Fehler im Skript selbst; HOK-06 und HOK-08 blockieren nie.
 
 ## Änderungsprotokoll
 
@@ -107,3 +110,4 @@ Jedes Hook-Skript stellt eine Funktion `evaluate(event) -> Reaktion` bereit; `ru
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-15 (Python ab 3.10) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |

@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -115,6 +115,8 @@ Testbasis: normierte Ereignisse (TOL-05), Git-Repo mit Branch `main` und Feature
 * **Annahme:** Standardbranch `main` (Repo-Vorlage); `master` wird ebenfalls geschützt.
 * **Offen:** Die Sperrregeln in `.claude/settings.json` der Repo-Vorlage (Spezifikation TPL) und diese Liste müssen übereinstimmen; Single Source ist diese Spezifikation. Ob beide gleichzeitig laufen oder nur eine, ist bei der Vorlage festzulegen.
 * **Offen:** Punkt 3 (PowerShell) und Windows-Pfade (Punkt 3, W-09) sind erst nach Test bestätigt.
+* Beim Bau festgelegt (3f): Für „vor dem Lesen einer Datei“ ist zusätzlich der Matcher `Read` verdrahtet.
+* Beim Bau festgelegt (3f): Ein Test-System erkennt der Hook an einer Zeile im Abschnitt „Umgebungen“ von `project-profile.md`, die „Test“ und den Host nennt und nicht „Produktion“/„prod“; das Format des Abschnitts legt TPL-03 noch nicht fest.
 
 ## Änderungsprotokoll
 
@@ -123,3 +125,4 @@ Testbasis: normierte Ereignisse (TOL-05), Git-Repo mit Branch `main` und Feature
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-01 (Autonomiestufe entfernt), A-07/A-08 (Test-System von der Server-Sperre ausgenommen) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |

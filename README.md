@@ -13,7 +13,7 @@ AppTrellis ist ein Plugin für KI-Coding-Agenten (zunächst Claude Code), das di
 | `evals/` | Prüffälle (folgen) |
 | [`docs/`](docs/) | Dokumentation deutsch und englisch; vorhanden: [Phasen-Schaubild](docs/de/phase-diagram.html) (deutsch) |
 
-Änderungen entstehen zuerst in `spec/`, dann in `plugin/` und `docs/`.
+Änderungen entstehen zuerst in `spec/`, dann in `plugin/` und `docs/`. Das Änderungsprotokoll steht in [`plugin/CHANGELOG.md`](plugin/CHANGELOG.md).
 
 Lizenz: [MIT](LICENSE)
 
@@ -26,6 +26,6 @@ AppTrellis is a plugin for AI coding agents (Claude Code first) that guides the 
 
 > **Status:** specification available, plugin under construction. Not yet installable.
 
-The specification in `spec/` is written in German; user documentation in `docs/` will be available in German and English.
+The change log is in [`plugin/CHANGELOG.md`](plugin/CHANGELOG.md). The specification in `spec/` is written in German; user documentation in `docs/` will be available in German and English.
 
 License: [MIT](LICENSE)

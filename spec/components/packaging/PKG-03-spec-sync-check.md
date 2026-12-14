@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.0.2
 date: 2026-12-14
 ---
 
@@ -112,6 +112,13 @@ Testbasis: ein kleines Beispielrepo mit zwei Spezifikationen und passendem `plug
 * **Offen:** Prüfung, ob zu jeder Spezifikation auch ein Eval existiert, ist nur Warnung, solange `evals/` fehlt (offener Punkt 15: Evals für dialogische Befehle).
 * **Erledigt (2026-12-14):** Die SKL-Spezifikationen sind geschrieben; `traceability.md` ordnet jedem Skill-Ordner seine SKL-ID zu. Ursprünglich: Solange keine `SKL-nn` geschrieben sind, deckte TPL-09 in `traceability.md` das Muster `skills/tech-*/**` ab; mit den SKL-Spezifikationen ist es auf diese zu verteilen, damit kein `PLUGIN_AMBIGUOUS` entsteht.
 * **Offen:** Zuordnung zu Dateien, die für die zweite Plattform entstehen (Codex): Muster in `traceability.md` je Plattform.
+* Beim Bau festgelegt (3f): JSON-Dateien, die mehreren IDs derselben Art zugeordnet sind (`plugin.json`: PKG-01/PKG-04; `hooks.json`: alle HOK), ergeben kein `PLUGIN_AMBIGUOUS`.
+* Beim Bau festgelegt (3f): Muster in `traceability.md`, die mit `evals/` oder `../` beginnen, gelten relativ zur Repo-Wurzel; Anmerkungen in Klammern werden entfernt; `{a,b}` wird ausgeschrieben.
+* Beim Bau festgelegt (3f): `TARGET_MISSING` gilt, wenn kein Muster einer ID eine Datei trifft (nicht je Muster).
+* Beim Bau festgelegt (3f): Rückverweise auch in Shell-Skripten (`.sh`): `# spec: <ID>` in den ersten zehn Zeilen.
+* Beim Bau festgelegt (3f): `HOOK_NOT_WIRED` prüft, ob ein `command` in `hooks.json` den Skriptnamen nennt.
+* Beim Bau festgelegt (3f): Das Datum im Changelog wird nicht geprüft (PKG-04, Abnahme 8, bleibt Prüfung bei der Freigabe).
+* Beim Bau festgelegt (3f): Tests des Plugins liegen außerhalb von `plugin/` unter `tests/` (Repo-Wurzel), mit `unittest` ausführbar; `.gitattributes` hält `*.sh` auf LF.
 
 ## Änderungsprotokoll
 
@@ -121,3 +128,4 @@ Testbasis: ein kleines Beispielrepo mit zwei Spezifikationen und passendem `plug
 | 0.1.1 | 2026-12-14 | B-04 (`plugin/CHANGELOG.md`), B-05 (ID `SKL`, Ordner `skills/`), A-10 (keine Änderung nötig) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | Offener Punkt zu `skills/tech-*/**` erledigt (SKL-01 bis SKL-13) |
+| 1.0.2 | 2026-12-14 | Festlegungen beim Bau (3f) |

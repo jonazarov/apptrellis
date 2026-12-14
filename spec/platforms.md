@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.0.2
 date: 2026-12-14
 ---
 
@@ -35,6 +35,7 @@ Die Spezifikation verwendet Plattformbegriffe. Dieses Dokument übersetzt sie je
 | Websuche, Webseite lesen | Websuche, Abruf einer Seite | entsprechend |
 | Browser bedienen, Screenshot | Browser-Werkzeuge der Umgebung | offen |
 | Hook „vor Schreibzugriff“ | Ereignis `PreToolUse`, Matcher `Write\|Edit\|MultiEdit\|NotebookEdit` (Matcher mit `\|` ist ein regulärer Ausdruck; nicht vorhandene Namen schaden nicht) | Hook-Ereignis von Codex |
+| Hook „vor dem Lesen“ | Ereignis `PreToolUse`, Matcher `Read` (HOK-07: Dateien mit Geheimnissen) | offen |
 | Hook „vor Shell-Befehl“ | Ereignis `PreToolUse`, Matcher `Bash\|PowerShell` (Shell-Werkzeug; unter Windows ohne Git Bash heißt es PowerShell) | Hook-Ereignis von Codex |
 | Hook „bei Sitzungsbeginn“ | Ereignis `SessionStart`; Ausgabe gelangt in den Kontext (HOK-08: Prüfung der Python-Voraussetzung) | offen |
 | Hook-Verdrahtung | `plugin/hooks/hooks.json` (oberster Schlüssel `hooks`, je Ereignis Liste mit `matcher` und `hooks`), Befehl `bash "${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.sh" <skript>`; Bash unter Windows ist Git Bash (DEC-007). Exitcode 2 blockiert mit Fehlerausgabe als Begründung | `hooks.json` von Codex; Startaufruf entsprechend |
@@ -61,3 +62,4 @@ Die Spezifikation verwendet Plattformbegriffe. Dieses Dokument übersetzt sie je
 | 0.1.1 | 2026-12-14 | Startaufruf der Hooks und Prüfung bei Sitzungsbeginn (HOK-08) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | Plattformprüfung 3f: Angaben für Claude Code bestätigt und ergänzt; Startaufruf (DEC-007) |
+| 1.0.2 | 2026-12-14 | Hook „vor dem Lesen“ (HOK-07) |

@@ -1,0 +1,12 @@
+{
+  "name": "apptrellis",
+  "version": "0.1.0",
+  "description": "KI-gestützte Anwendungsentwicklung von der Idee bis zum Betrieb, Documentation first.",
+  "author": {
+    "name": "jonazarov",
+    "url": "https://github.com/jonazarov"
+  },
+  "repository": "https://github.com/jonazarov/apptrellis",
+  "license": "MIT",
+  "keywords": ["documentation-first", "requirements", "workflow"]
+}

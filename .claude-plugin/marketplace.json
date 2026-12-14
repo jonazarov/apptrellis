@@ -1,0 +1,13 @@
+{
+  "name": "apptrellis",
+  "owner": {
+    "name": "jonazarov"
+  },
+  "plugins": [
+    {
+      "name": "apptrellis",
+      "source": "./plugin",
+      "description": "KI-gestützte Anwendungsentwicklung von der Idee bis zum Betrieb, Documentation first."
+    }
+  ]
+}
