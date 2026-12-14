@@ -1,6 +1,6 @@
 # AppTrellis – KI-Umsetzung
 
-Stand: 11.12.2026
+Stand: 14.12.2026
 
 Dieses Dokument legt fest, wie das Konzept (`spec/concept.md`) technisch umgesetzt wird. Begriffe wie im Konzept, Abschnitt „Begriffe und Sprache“. Namen von Befehlen, Fachexperten, Dateien und Ordnern sind englisch, Inhalte deutsch.
 
@@ -37,11 +37,11 @@ apptrellis/                      Repo, zugleich Marketplace
 ├─ spec/                         Spezifikation des Plugins (siehe 3.8)
 ├─ evals/                        Prüffälle je Befehl und Fachexperte, je Plattform ausführbar
 ├─ docs/                         Öffentliche Dokumentation deutsch und englisch (GitHub Pages)
-├─ CHANGELOG.md                  Je Version: was sich ändert, was bestehende Projekte nachholen müssen
 └─ plugin/                       Wird bei der Installation kopiert
+   ├─ CHANGELOG.md               Je Version: was sich ändert, was bestehende Projekte nachholen müssen (die Wurzel-README verweist darauf)
    ├─ .claude-plugin/plugin.json Name, Version (Adapter Claude Code)
    ├─ agents/                    Fachexperten, je eine Datei (Format der Plattform)
-   ├─ skills/                    Befehle und Technologie-Skills, je ein Ordner mit SKILL.md
+   ├─ skills/                    Befehle (`<befehl>/`) und Technologie-Skills (`tech-<name>/`), je ein Ordner mit SKILL.md
    ├─ hooks/hooks.json           Verdrahtung der Hooks (Ereignisse der Plattform)
    ├─ tools/                     Skripte der Hooks und Hilfen (Python), darunter check_config.py
    ├─ rules/
@@ -49,6 +49,7 @@ apptrellis/                      Repo, zugleich Marketplace
    │  ├─ security-baseline.md    Sicherheits-Grundanforderungen
    │  ├─ conversation.md         Gesprächsführung: Eröffnung, Sitzungsziel, Folge-Befehle, allgemeine Anweisungen
    │  ├─ review.md               Maßstab der Prüfung: Befundschwelle, Schwere, Prüfumfang, Ende der Prüfung
+   │  ├─ coordination.md         Regeln für den Koordinator: Aufträge an Fachexperten, Anforderung oder Entscheidung, Prüfbefunde, Arbeitsweise lernen (siehe 3.2)
    │  └─ process-elements.yaml   Prozesselemente, ihre Varianten, Standard je Klasse, Untergrenzen je Schutzbedarf
    ├─ templates/                 Dokumentvorlagen, Prüflisten je Art des Ergebnisses und Repo-Vorlage
    └─ learnings/                 Aus Projekten übernommene Erkenntnisse zur Arbeitsweise (inbox/), Ergebnis der Konsolidierung
@@ -56,7 +57,7 @@ apptrellis/                      Repo, zugleich Marketplace
 
 Für Codex kommen im selben Ordner `plugin/` das Manifest `.codex-plugin/plugin.json` sowie Fachexperten und Hook-Verdrahtung im Format von Codex hinzu (siehe 3.9).
 
-Skripte sind in Python geschrieben, nicht als Shell-Skript (Git Bash ließ sich unter Windows nicht zuverlässig starten). Hooks nutzen nur die Standardbibliothek; die Anonymisierung von Bildern und Excel-Dateien benötigt Zusatzpakete, die `setup` prüft.
+Skripte sind in Python geschrieben, nicht als Shell-Skript (Git Bash ließ sich unter Windows nicht zuverlässig starten). Vorausgesetzt wird Python ab 3.10. Hooks nutzen nur die Standardbibliothek. Werkzeuge außerhalb der Hooks dürfen Zusatzpakete nutzen: PyYAML (z.B. `check_config.py`) sowie, für die Anonymisierung von Bildern und Excel-Dateien, weitere Pakete; `setup` prüft sie.
 
 ## 3.2 Koordination
 
@@ -90,24 +91,24 @@ Der Koordinator ist der einzige Agent, der mit dem Projektleiter spricht; für i
 
 | Befehl | Phase | Wirkung |
 |---|---|---|
-| `/apptrellis:setup` | 0 | Einordnung im Dialog (Zweck, Zielgruppe, Kostenrahmen, Projektklasse, Schutzbedarf, Vorgänger und Bestandsdaten; bei T und E Regelwerk und „Gibt es das schon?“); Projektkonfiguration festschreiben, anzeigen und auf Wunsch je Prozesselement abweichend festlegen; Dokumentationsstruktur anlegen; Regelwerk-Profil erzeugen und Erstabgleich; Zugänge (mit Eigentümer und Zulässigkeit für dieses Projekt) und lokale Programme prüfen |
+| `/apptrellis:setup` | 0 | Einordnung im Dialog (Zweck, Zielgruppe, Kostenrahmen, Projektklasse, Schutzbedarf, Vorgänger und Bestandsdaten; bei T und E Regelwerk und „Gibt es das schon?“); Projektkonfiguration festschreiben, anzeigen und auf Wunsch je Prozesselement abweichend festlegen; Dokumentationsstruktur anlegen; Regelwerk-Profil erzeugen und Erstabgleich; Zugänge (mit Eigentümer und Zulässigkeit für dieses Projekt) und lokale Programme prüfen; legt `apptrellis.yaml` über `tools/project_config.py init` an und den Abschnitt „Umgebungen“ in `project-profile.md` an |
 | `/apptrellis:idea` | 1 | Fachliche Idee: zuhören; Kern- und unterstützende Features, fachliche Rollen und fachliche Lebenszyklen herauskristallisieren und bestätigen lassen (Vorlage mit Umfangsgrenzen); Vollständigkeit und Konsistenz auf derselben Ebene prüfen, Übersicht mit Lücken und Widersprüchen sowie Blockdiagramme der Lebenszyklen vorlegen; Fundstellen per Gesamtvorschlag oder einzeln bearbeiten; fachliche Spezifikation ausarbeiten (User Stories). Nimmt auf Wunsch die Vorführung eines Altsystems auf (siehe 7.2). Pflegt Gesprächsnotizen, fachliche Spezifikation, Mockups der allgemeinen Richtung, Vormerkungen für Phase 2 und, bei einem Vorgänger, die Ist-Analyse |
 | `/apptrellis:anonymize` | 1, alle | Screenshots und Daten aus `raw/` anonymisieren und unter `docs/01-functional/attachments/` ablegen |
 | `/apptrellis:design` | 2 | Technischer Entwurf: Technologie-Empfehlung; Vormerkungen und Vermerke „Entscheidung im Entwurf“ aufgreifen; Datenmodell, Baustein-Katalog, Rechtemodell; Mockups der grundlegenden Bausteine zur Freigabe; Modul-Dokumentation und Konfiguration; Mockups aller Oberflächen je fachlichem Lebenszyklus zur Freigabe; prüft die Konfiguration mit `check_config.py` |
-| `/apptrellis:prototype` | 3 | Nur wenn die Projektkonfiguration es vorsieht (H: übersprungen; T: fragt nach). Zielumgebung klären, Prototyp der Kernabläufe mit Musterdaten in `prototype/` bauen, Grundfunktionen prüfen; Ergänzungen zuerst in der fachlichen Spezifikation bzw. im Entwurf vorschlagen |
-| `/apptrellis:build` | 4 | Test-System erfragen; Umgang mit dem Prototyp klären (neu aufbauen oder Code nach Prüfung übernehmen); Code und Tests nach freigegebenem Entwurf, einschließlich der Tests aus dem Rechtemodell; bei Bedarf Migrationsskript (siehe `migrate`) |
+| `/apptrellis:prototype` | 3 | Nur wenn die Projektkonfiguration es vorsieht (H: übersprungen; T: fragt nach). Zielumgebung klären (Eintrag im Abschnitt „Umgebungen“ von `project-profile.md`), Prototyp der Kernabläufe mit Musterdaten in `prototype/` bauen, Grundfunktionen prüfen; Ergänzungen zuerst in der fachlichen Spezifikation bzw. im Entwurf vorschlagen |
+| `/apptrellis:build` | 4 | Test-System erfragen und im Abschnitt „Umgebungen“ von `project-profile.md` eintragen; Umgang mit dem Prototyp klären (neu aufbauen oder Code nach Prüfung übernehmen); Code und Tests nach freigegebenem Entwurf, einschließlich der Tests aus dem Rechtemodell; bei Bedarf Migrationsskript (siehe `migrate`) |
 | `/apptrellis:migrate` | 4, 5 | Phase 4: Migrationsskript für Daten aus Altsystem oder anderen Systemen bauen und mit anonymisierten Daten testen. Phase 5: zur Ausführung zwischen Abnahme und Release bereitstellen, Probelauf-Bericht auswerten |
-| `/apptrellis:decide` | Reifeentscheidung | Vorlage zu Nutzen, Sicherheit und Tauglichkeit in der Form der Projektkonfiguration; Ergebnis: reif, weitere Schleife (Phase 1, 2 oder 4) oder Abbruch |
-| `/apptrellis:accept` | 5 | Prüfungen in fester Reihenfolge, Abnahme, Datenübernahme, Go-live-Punkte, Abgleich Dokumentation ↔ Code; Merge und Release-Tag nach ausdrücklicher Bestätigung |
-| `/apptrellis:change` | 6 | Change erfassen und einstufen; Abgleich der Grundlagen oberhalb der Schnellspur; Einstieg in Schnellspur, Regelweg oder Phase 1 |
-| `/apptrellis:approve` | alle | Zurückgestellte Fragen zum Dokument melden; Prüfbericht einholen (soweit die Projektkonfiguration es vorsieht; sonst empfehlen, wenn Rechte- oder Sichtbarkeitsregeln betroffen sind); bei einer Revision der fachlichen Spezifikation Vollständigkeit prüfen lassen; nach Behebung wesentlicher Befunde höchstens eine Nachprüfung der geänderten Stellen; Freigabevorlage zeigen, Status setzen |
+| `/apptrellis:decide` | Reifeentscheidung | Vorlage zu Nutzen, Sicherheit und Tauglichkeit in der Form der Projektkonfiguration; Ergebnis: reif, weitere Schleife (Phase 1, 2 oder 4; Phase 3, wenn die Projektkonfiguration einen Prototyp vorsieht) oder Abbruch |
+| `/apptrellis:accept` | 5 | Prüfungen in fester Reihenfolge (Tests, Nutzertest, Härtungsprüfung; Härtung Pflicht bei T und E sowie ab Schutzbedarf `normal`, bei H auf Wunsch), Abnahme, Datenübernahme, Go-live-Punkte (bei E mit Rollback-Plan), Abgleich Dokumentation ↔ Code; Ergebnisse in `docs/04-release/` (Abnahme-Ergebnis, Go-live-Liste, Release-Log, Anwenderhilfe); Merge und Release-Tag immer nur nach Rückfrage und ausdrücklicher Bestätigung |
+| `/apptrellis:change` | 6, 7 | Change (`CHG`, geführt in `docs/00-project/changes.md`) erfassen und einstufen: Bug, kleine Änderung, neue Anforderung, Upgrade sowie die Arten „Betrieb“ (Abhängigkeits-Updates, Benutzerdokumentation, Monitoring-Befunde) und „Stilllegung“ (Phase 7); die Einstufungstabelle gilt in allen Varianten einschließlich H. Beauftragt den `change-classifier`; Abgleich der Grundlagen oberhalb der Schnellspur; Einstieg in Schnellspur (Bug, kleine Änderung), Regelweg (neue Anforderung, Umbau) oder Phase 1 (Upgrade). In der Schnellspur prüft allein der Koordinator, ob die geänderte Anforderung gegen bestehende verstößt; keine unabhängige Prüfung. Im Regelweg beauftragt er `spec-author` (Entwurf), `developer` (Code) und `tester` (Tests) und lässt über `approve` freigeben |
+| `/apptrellis:approve` | alle | Zurückgestellte Fragen zum Dokument aufgreifen: der Befehl hält an, bis sie geklärt sind; Freigabe trotz offener Frage nur, wenn der Projektleiter sie ausdrücklich in eine spätere Phase verschiebt (`DEC`); Prüfbericht einholen (soweit die Projektkonfiguration es vorsieht; sonst empfehlen, wenn Rechte- oder Sichtbarkeitsregeln betroffen sind; in Phase 3 ohne Prüfbericht); bei einer Revision der fachlichen Spezifikation Vollständigkeit durch den `requirements-reviewer` prüfen lassen; nach Behebung wesentlicher Befunde höchstens eine Nachprüfung der geänderten Stellen; setzt `submitted` beim Zeigen der Freigabevorlage und `approved` nach ausdrücklicher Zustimmung; nimmt auch einzelne Dateien oder Gruppen von Dateien an (z.B. Baustein-Mockups, Oberflächen-Mockups) |
 | `/apptrellis:status` | alle | Phase, Projektkonfiguration mit Abweichungen, offene Fragen, Dokumente je Status, Fassungen von AppTrellis und Regelwerk |
-| `/apptrellis:sync` | alle | Abgleich der Grundlagen: neue Fassung von AppTrellis oder Regelwerk? Was hat sich geändert, was ist nachzuholen, gibt es neue Widersprüche? |
-| `/apptrellis:configure` | alle | Projektkonfiguration anzeigen und ändern (Prozesselement, Schutzbedarf, Klasse); nennt betroffene Projektergebnisse und legt das Nachziehen zur Entscheidung vor |
+| `/apptrellis:sync` | alle | Abgleich der Grundlagen: neue Fassung von AppTrellis oder Regelwerk? Was hat sich geändert, was ist nachzuholen, gibt es neue Widersprüche? Vermerkt den Abgleich über `tools/project_config.py mark-synced` |
+| `/apptrellis:configure` | alle | Projektkonfiguration anzeigen und über `tools/project_config.py set` ändern (Prozesselement, Schutzbedarf, Klasse); nennt betroffene Projektergebnisse und legt das Nachziehen zur Entscheidung vor |
 | `/apptrellis:tech-add` | alle | Neuen Technologie-Skill im Projekt anlegen (siehe 3.5) |
 | `/apptrellis:tech-promote` | alle | Erprobten Technologie-Skill per Pull Request ins Plugin-Repo übernehmen |
 | `/apptrellis:learn-promote` | alle | Erkenntnisse zur Arbeitsweise mit Geltung „allgemein“ verallgemeinern (ohne Projektinhalte und Personendaten), dem Projektleiter zeigen und per Pull Request nach `learnings/inbox/` im Plugin-Repo übernehmen; im Projekt als übernommen kennzeichnen |
-| `/apptrellis:learn-consolidate` | nur im Plugin-Repo | Gesammelte Erkenntnisse zusammenführen, Gleiches vereinen, Widersprüche benennen; je Erkenntnis Vorschlag: Regel oder Vorlage ändern, als Möglichkeit erhalten, verwerfen. Ein Mensch entscheidet; übernommene Änderungen mit erhöhter Version und Eintrag in `CHANGELOG.md` |
+| `/apptrellis:learn-consolidate` | nur im Plugin-Repo | Gesammelte Erkenntnisse zusammenführen, Gleiches vereinen, Widersprüche benennen; je Erkenntnis Vorschlag: Regel oder Vorlage ändern, als Möglichkeit erhalten, verwerfen. Ein Mensch entscheidet; übernommene Änderungen mit erhöhter Version und Eintrag in `plugin/CHANGELOG.md` |
 
 Jeder Befehl beginnt mit denselben Schritten: Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen sowie Erkenntnisse zur Arbeitsweise (`ways-of-working.md`) lesen; fehlende Voraussetzungen melden, statt Annahmen zu treffen. Phasen-Befehle folgen danach der Gesprächsführung aus 3.2 (Eröffnung, Sitzungsziel); jeder Befehl endet mit Folge-Befehlen.
 
@@ -120,13 +121,13 @@ Jeder Befehl beginnt mit denselben Schritten: Einordnung, Status der Dokumente, 
 | `requirements-engineer` | Kern- und unterstützende Features, fachliche Rollen und fachliche Lebenszyklen vorrangig aus den Gesprächsnotizen ableiten, auf hoher fachlicher Ebene und im Umfang der Vorlage (eine vorhandene fachliche Spezifikation nur zum Abgleich); Übersicht mit Lücken und Widersprüchen; Gesamtvorschlag zu deren Auflösung; Ablauf mit Kontext, Systeme, Zielbild; Ist-Analyse eines Vorgängers; Methodenkasten einschließlich Event Storming | hoch | Entwürfe |
 | `lifecycle-modeler` | Blockdiagramme der fachlichen Lebenszyklen (Diagramm als Text im Repo, alle in einer Übersicht, je mit Tabelle Stufe × Rolle), Kennzeichnung lückenhafter Stellen; bei Bedarf Ablaufdiagramm für einen Ablauf über mehrere Objekte | mittel | Abschnitt Lebenszyklen in `features-roles-lifecycles.md` |
 | `solution-architect` | Phase 2: Bereitstellungsweg, Vergleich der Plattformen, Kosten gegen den Kostenrahmen | hoch | Technologie-Empfehlung |
-| `technology-expert` | Bewertung je Plattform; Fachwissen je Technologie als Skill (siehe 3.5) | mittel | nur Bericht |
-| `rules-expert` | Implizite Anforderungen; Erstabgleich und Abgleich mit dem Regelwerk; Abweichungen und Widersprüche benennen | mittel | Regelwerk-Profil, Bericht |
+| `technology-expert` | Bewertung je Plattform; Fachwissen je Technologie als Skill (siehe 3.5) | mittel | Bericht, Entwurf eines Technologie-Skills |
+| `rules-expert` | Implizite Anforderungen; Erstabgleich und Abgleich mit dem Regelwerk; Abweichungen und Widersprüche benennen | mittel | Regelwerk-Profil, `rule-decisions.md`, Bericht |
 | `design-advisor` | Gestaltungsrichtungen als Mockups, wenn kein Regelwerk ein Design vorgibt; daraus die Design-Grundlage | mittel | Mockups, Design-Grundlage (Entwurf) |
 | `mockup-builder` | Phase 1: Mockups der allgemeinen Richtung; Nachbau von Screenshots mit erfundenen Daten | mittel | Mockups (fachlich) |
 | `ui-designer` | Phase 2: Mockups der grundlegenden Bausteine und Komponenten, danach Mockups aller Oberflächen je fachlichem Lebenszyklus, ausschließlich aus freigegebenen Bausteinen und gemäß Konfiguration | mittel | Mockups (Entwurf) |
-| `access-designer` | Phase 2: Rechtemodell aus den Berechtigungen der fachlichen Spezifikation: Berechtigungsmatrix, Sichtbarkeitsbereiche, zentrale Rechte-Konfiguration, Testfälle je Rolle, Objekt und Operation | hoch | Rechtemodell, `config/permissions.yaml` |
-| `anonymizer` | Baut und startet die Anonymisierungsskripte; sieht bei Daten nur die Struktur | mittel | `attachments/` |
+| `access-designer` | Phase 2: Rechtemodell aus den Berechtigungen der fachlichen Spezifikation: Berechtigungsmatrix je technischer Rolle, Sichtbarkeitsbereiche, zentrale Rechte-Konfiguration, Testfälle je Rolle, Objekt und Operation | hoch | Rechtemodell, `config/permissions.yaml`, Testfälle in `access-model.md` |
+| `anonymizer` | Baut und startet die Anonymisierungsskripte; sieht bei Daten nur die Struktur | mittel | `attachments/`; Pseudonymtabelle in `raw/` nur über das Skript |
 | `prototype-developer` | Phase 3: Prototyp der Kernabläufe mit Musterdaten | mittel | `prototype/` |
 | `tester` | Unit- und Oberflächentests; Tests aus dem Rechtemodell | mittel | Tests |
 | `user-tester` | Spielt per Browser einen ungeschickten Anwender (Standard bei Klasse E) | mittel | nur Bericht |
@@ -135,9 +136,9 @@ Jeder Befehl beginnt mit denselben Schritten: Einordnung, Status der Dokumente, 
 | `migration-expert` | Vergleich Quell- und Zielstruktur, Migrationsskript mit Probelauf | mittel | `migration/` |
 | `independent-reviewer` | Unabhängige Prüfung vor einer Freigabe; Härtungsprüfung | hoch | nur Bericht |
 | `drift-checker` | Abgleich Dokumentation ↔ Code; Module am Baustein-Katalog vorbei; Datenzugriffe an der Zugriffsschicht vorbei | mittel | nur Bericht |
-| `change-classifier` | Bug / kleine Änderung / neue Anforderung / Upgrade | niedrig | nur Bericht |
+| `change-classifier` | Bug / kleine Änderung / neue Anforderung / Upgrade / Betrieb / Stilllegung | niedrig | nur Bericht |
 
-Für jeden Fachexperten, der prüft, gilt `rules/review.md` (Konzept, „Maßstab der Prüfung“): `requirements-reviewer`, `independent-reviewer`, `drift-checker`, `user-tester`, `rules-expert` beim Abgleich sowie `requirements-engineer` bei der Übersicht der Lücken und Widersprüche in Phase 1. Dort unterscheidet er Fundstellen, die der Projektleiter klären muss, von solchen, die sich beim Ausarbeiten mit einer gekennzeichneten Annahme schließen lassen.
+Für jeden Fachexperten, der prüft, gilt `rules/review.md` (Konzept, „Maßstab der Prüfung“): `requirements-reviewer`, `independent-reviewer`, `drift-checker`, `user-tester`, `rules-expert` beim Abgleich sowie `requirements-engineer` und `lifecycle-modeler` bei der Übersicht der Lücken und Widersprüche in Phase 1. Dort unterscheidet er Fundstellen, die der Projektleiter klären muss, von solchen, die sich beim Ausarbeiten mit einer gekennzeichneten Annahme schließen lassen. Der `requirements-reviewer` mit leerem Kontext ist der Prüf-Experte des Konzepts bei der Vollständigkeit von Revisionen der fachlichen Spezifikation.
 
 Modellklassen: hoch = Opus, mittel = Sonnet, niedrig = Haiku. Die Zuordnung steht je Fachexperte in dessen Datei (`model`) und ist dort mit einer Zeile änderbar. Sie ist ein Vorschlag und wird im Durchlauf erprobt.
 
@@ -172,11 +173,11 @@ Angaben einer Organisation (Umgebungen, Konventionen, vorhandene Lizenzen) stehe
 
 Hintergrund: Das im Projekt installierte Plugin ist eine Kopie; Änderungen daran gingen bei der nächsten Aktualisierung verloren. Dasselbe Verfahren gilt für andere Verbesserungen am Plugin, die in einem Projekt entstehen.
 
-### 3.5.1 Initiale Auststattung an Skills
+### 3.5.1 Initiale Ausstattung an Skills
 In der ersten Version des Plugins sollen Technologie-Skills für folgende Technologien vorgehalten werden:
 * Python
-* Powershell
-* Microsoft Power App
+* PowerShell
+* Microsoft Power Apps
 * Microsoft Power Automate
 * Microsoft Power BI
 * Microsoft Teams Apps
@@ -186,7 +187,7 @@ In der ersten Version des Plugins sollen Technologie-Skills für folgende Techno
 * TypeScript
 * React
 * HubSpot
-* 
+* Docker
 
 ## 3.6 Projektklassen und Projektkonfiguration
 
@@ -214,11 +215,11 @@ synced:
 ```
 
 * `rules/process-elements.yaml` im Plugin beschreibt je Prozesselement die Varianten H, T und E, den Standard je Klasse und die Untergrenzen je Schutzbedarf. Der Umfang steht damit an einer Stelle, nicht in den einzelnen Befehlen.
-* `/apptrellis:setup` erzeugt `apptrellis.yaml` aus Klasse und Schutzbedarf, zeigt sie als Tabelle (Prozesselement, Variante, Inhalt) und fragt nach Abweichungen.
+* `/apptrellis:setup` legt `apptrellis.yaml` aus Klasse und Schutzbedarf über `tools/project_config.py init` an, zeigt sie als Tabelle (Prozesselement, Variante, Inhalt) und fragt nach Abweichungen.
 * Jede Abweichung vom Standard der Klasse trägt einen Vermerk mit `DEC`-ID. Eine Variante unterhalb der Untergrenze des Schutzbedarfs verlangt eine `EXC`-ID. Dasselbe gilt für eine Schutzbedarfsstufe unterhalb des Merkmals der Daten (z.B. `low` trotz personenbezogener Daten); der Eintrag in `gaps-and-exceptions.md` nennt einen Überprüfungsanlass.
 * `design-mockups` kennt neben H, T und E den Wert `reduced` (nur Kernansichten und Baustein-Mockups); er ist immer eine Abweichung mit `DEC`-ID.
 * Jeder Befehl liest die Projektkonfiguration und lässt aus, was sie nicht vorsieht. Jeder Fachexperte erhält sie im Auftrag.
-* Nur `/apptrellis:configure` ändert die Datei (Hook auf Schreibzugriff). Der Befehl vergleicht den Bestand mit der neuen Festschreibung, listet die betroffenen Projektergebnisse und legt vor: jetzt nachziehen, später oder bewusst nicht. Die Entscheidung wird in `decisions.md` protokolliert; bei „später“ entsteht ein Eintrag in `gaps-and-exceptions.md`.
+* Die Datei wird nur über `tools/project_config.py` geschrieben (Hook auf Schreibzugriff): `init` (durch `setup`), `set` (durch `configure`), `mark-synced` (durch `sync`, vermerkt `synced`). Inhaltlich ändert nur `/apptrellis:configure` die Konfiguration. Der Befehl vergleicht den Bestand mit der neuen Festschreibung, listet die betroffenen Projektergebnisse und legt vor: jetzt nachziehen, später oder bewusst nicht. Die Entscheidung wird in `decisions.md` protokolliert; bei „später“ entsteht ein Eintrag in `gaps-and-exceptions.md`.
 
 ## 3.7 Regelwerk
 
@@ -240,7 +241,7 @@ Das Profil gibt der Projektleiter frei. Ohne Regelwerk gibt es kein Profil; es g
 | Regelwerk lockerer | Vermerk, Regel von AppTrellis gilt | nein |
 | Echter Widerspruch | beide Regeln im Wortlaut, Entscheidung, Begründung, Geltungsbereich, Datum | ja, der Projektleiter entscheidet; die betroffene Arbeit ruht |
 
-**Abgleich der Grundlagen.** `apptrellis.yaml` hält fest, mit welcher Fassung von AppTrellis und des Regelwerks zuletzt abgeglichen wurde. `/apptrellis:sync` vergleicht mit der aktuellen Fassung (AppTrellis: `CHANGELOG.md`; Regelwerk: Änderungen seit dem vermerkten Stand) und legt vor: Änderungen, Nachholbedarf, neue Widersprüche. Der Projektleiter entscheidet: jetzt, später oder bewusst nicht; die Entscheidung wird protokolliert. `/apptrellis:change` ruft `sync` oberhalb der Schnellspur selbst auf.
+**Abgleich der Grundlagen.** `apptrellis.yaml` hält fest, mit welcher Fassung von AppTrellis und des Regelwerks zuletzt abgeglichen wurde. `/apptrellis:sync` vergleicht mit der aktuellen Fassung (AppTrellis: `plugin/CHANGELOG.md`; Regelwerk: Änderungen seit dem vermerkten Stand) und legt vor: Änderungen, Nachholbedarf, neue Widersprüche. Der Projektleiter entscheidet: jetzt, später oder bewusst nicht; die Entscheidung wird protokolliert. `/apptrellis:change` ruft `sync` oberhalb der Schnellspur selbst auf.
 
 Bringt das Regelwerk ein eigenes Plugin mit, wird es neben `apptrellis` installiert.
 
@@ -252,7 +253,7 @@ Für das Plugin gilt dasselbe wie für Projekte: erst Dokumentation, dann Umsetz
 |---|---|
 | Fachliche Spezifikation (WAS) | `spec/concept.md` (Konzept) |
 | Technische Spezifikation (WIE) | `spec/implementation.md` (dieses Dokument) |
-| Modul-Dokumentation und Konfiguration | `spec/components/`: je Befehl, Fachexperte, Regeldatei, Vorlage und Hook eine Datei |
+| Modul-Dokumentation und Konfiguration | `spec/components/`: je Befehl, Fachexperte, Regeldatei, Vorlage, Hook und Technologie-Skill (`skills/`, `SKL-nn`) eine Datei |
 | Code | `plugin/` |
 | Tests | `evals/` |
 
@@ -272,7 +273,7 @@ Regeln:
 * **Wortlaut nur, wo er zählt:** Zwingende Formulierungen (z.B. Mindestregeln, Maßstab der Prüfung) stehen wörtlich in der Spezifikation; sonst wird beschrieben, nicht wörtlich vorgegeben. Ein Neubau ist damit gleichwertig, nicht textgleich.
 * **Evals als Abnahme:** Ein neu geschriebenes Plugin oder ein neuer Adapter gilt als gleichwertig, wenn er dieselben Evals besteht.
 * **Abgleich:** Ein Skript prüft, dass jede Datei in `plugin/` auf ihre Spezifikation verweist und umgekehrt, und meldet fehlende oder verwaiste Teile.
-* **Änderungsweg:** Erst `spec/`, dann `plugin/` und `docs/`, dazu `CHANGELOG.md`. Das gilt auch für Ergebnisse von `learn-consolidate` und `tech-promote`.
+* **Änderungsweg:** Erst `spec/`, dann `plugin/` und `docs/`, dazu `plugin/CHANGELOG.md`. Das gilt auch für Ergebnisse von `learn-consolidate` und `tech-promote`.
 * **Sprache:** `spec/` deutsch, `docs/` deutsch und englisch; Datei- und Ordnernamen englisch.
 
 ## 3.9 Plattformen
@@ -302,9 +303,10 @@ Die Spezifikation verwendet nur Plattformbegriffe (z.B. „Fachexperte mit Model
 ├─ .gitignore                      schließt raw/ aus
 ├─ docs/
 │  ├─ 00-project/
-│  │  ├─ project-profile.md        Einordnung: Zweck, Zielgruppe, Kostenrahmen, Vorgänger, Zugänge
+│  │  ├─ project-profile.md        Einordnung: Zweck, Zielgruppe, Kostenrahmen, Vorgänger, Zugänge; Abschnitt „Umgebungen“ (Test-System, Zielumgebung des Prototyps, Hosts)
 │  │  ├─ decisions.md              Entscheidungsprotokoll
 │  │  ├─ open-questions.md
+│  │  ├─ changes.md                Changes (`CHG`): Erfassung, Einstufung, Art, Stand
 │  │  ├─ ways-of-working.md        Erkenntnisse zur Arbeitsweise des Projektleiters (LRN), gelten für die folgende Bearbeitung
 │  │  ├─ rulebook-profile.md       nur mit Regelwerk
 │  │  ├─ rule-decisions.md         Abweichungen und Widersprüche zum Regelwerk
@@ -322,11 +324,16 @@ Die Spezifikation verwendet nur Plattformbegriffe (z.B. „Fachexperte mit Model
 │  │  ├─ data-model.md
 │  │  ├─ design-basis.md
 │  │  ├─ component-catalog.md      Bausteine und Regeln mit Geltungsbereich
-│  │  ├─ access-model.md           Rechtemodell: Berechtigungsmatrix, Sichtbarkeitsbereiche
+│  │  ├─ access-model.md           Rechtemodell: Berechtigungsmatrix, Sichtbarkeitsbereiche; nur bei mehr als einer fachlichen Rolle
 │  │  ├─ security.md               Sicherheitsanforderungen
 │  │  ├─ modules/                  Dokumentation je Modul
 │  │  └─ mockups/                  Mockups je Baustein und je Oberfläche, geordnet nach fachlichem Lebenszyklus
-│  └─ 03-review/                   Prüfberichte mit Entscheidungsvorlagen, Abnahme, Abgleich
+│  ├─ 03-review/                   Prüfberichte mit Entscheidungsvorlagen, Abgleich
+│  └─ 04-release/                  Phase 5
+│     ├─ acceptance.md             Abnahme-Ergebnis
+│     ├─ go-live.md                Go-live-Liste; bei E mit Rollback-Plan
+│     ├─ release-log.md            Release-Log
+│     └─ user-help/                Hilfe für Anwender
 ├─ config/                         Konfiguration: allgemein (app.yaml), Rechte (permissions.yaml), je Baustein (components/), je Modul (modules/)
 ├─ raw/                            Originale mit echten Daten; nie im Repo
 ├─ migration/                      Migrationsskript und Probelauf-Berichte
@@ -339,15 +346,15 @@ Bringt ein Regelwerk eigene Fassungen von `CLAUDE.md` und `.claude/settings.json
 
 # 5. Konventionen für Dokumente
 
-* **Status:** Jedes Dokument trägt im Kopf `status: draft | submitted | approved` sowie Version und Datum. Nur `/apptrellis:approve` setzt `approved`, und nur nach ausdrücklicher Zustimmung des Projektleiters.
-* **IDs:** Anforderungen `REQ-001`, Entscheidungen `DEC-001`, offene Fragen `OQ-001`, Regelentscheidungen `RD-001`, Ausnahmen `EXC-001`, Changes `CHG-001`, Erkenntnisse zur Arbeitsweise `LRN-001`. Spezifikation, Konfiguration, Code und Tests nennen die zugehörige `REQ`-ID.
+* **Status:** Jedes Dokument trägt im Kopf `status: draft | submitted | approved` sowie Version und Datum; die Statuswerte stehen im Kopf englisch, im Text deutsch (Entwurf, zur Freigabe vorgelegt, freigegeben). Nur `/apptrellis:approve` setzt `submitted` (beim Zeigen der Freigabevorlage) und `approved` (nur nach ausdrücklicher Zustimmung des Projektleiters); `approve` kann auch einzelne Dateien oder Gruppen von Dateien annehmen.
+* **IDs:** Anforderungen `REQ-001`, Entscheidungen `DEC-001`, offene Fragen `OQ-001`, Regelentscheidungen `RD-001`, Ausnahmen `EXC-001`, Changes `CHG-001` (geführt in `docs/00-project/changes.md`), Erkenntnisse zur Arbeitsweise `LRN-001`. Spezifikation, Konfiguration, Code und Tests nennen die zugehörige `REQ`-ID.
 * **Aufbau:** Jedes Dokument beginnt nach dem Kopf mit einem Überblick in wenigen Sätzen und einem Inhaltsverzeichnis mit Sprungmarken; der Inhalt folgt vom Allgemeinen zum Besonderen. Das Änderungsprotokoll steht am Ende.
 * **Versionen:** Jede Änderung an einem freigegebenen Dokument erzeugt eine neue Version mit Eintrag im Änderungsprotokoll und Status `draft`; sie wird erneut zur Freigabe vorgelegt.
 * **Fachliche Spezifikation:** Abschnitt 1 „Ausgangslage und Ziel“ (kurz, aus `project-profile.md`), dann Überblick der Kern- und unterstützenden Features, Begriffe, fachliche Rollen, fachliche Lebenszyklen, dann Anforderungen gegliedert nach Features (Konzept, Inhalt der fachlichen Spezifikation). Anforderungen beschreiben das Zielsystem; Bezüge auf ein Altsystem nur, wo inhaltlich nötig, sonst in `legacy-analysis.md`. Funktionale Anforderungen stehen, wo sinnvoll, als User Story: „Als [fachliche Rolle] muss / möchte / brauche ich [Funktion oder Operation], um [Zweck].“ Technische Detailfragen an einer fachlichen Anforderung tragen den Vermerk „Entscheidung im Entwurf“; reine Anforderungen an das WIE stehen in `design-notes.md`.
 * **Rechtemodell:** `access-model.md` beschreibt Matrix und Sichtbarkeitsbereiche; `config/permissions.yaml` ist deren maschinenlesbare Form und die einzige Quelle für Zugriffsschicht, Bausteine und Tests. Jede Ansicht und jede Aktion in `config/modules/` verweist auf eine Regel. Sonderregeln eines Moduls verweisen auf eine `EXC`- oder `DEC`-ID.
 * **Mockups im Entwurf:** je Baustein bzw. Komponente und je Oberfläche eine Datei, mit Status; Oberflächen nennen den fachlichen Lebenszyklus und die `REQ`-IDs, denen sie dienen.
 * **Entscheidungsprotokoll:** Datum, Entscheidung, Begründung, verworfene Alternativen. Eine `DEC` entsteht nur für Entscheidungen mit Alternativen, die nicht selbst Anforderung sind: Klasse, Projektkonfiguration, Technologie, Regel- und Widerspruchsentscheidungen, Ausnahmen, Risikoannahmen, Verschieben einer Frage in eine spätere Phase. Anforderungen und ihre Änderungen stehen in der fachlichen bzw. technischen Spezifikation.
-* **Offene Fragen:** Status `open | deferred | resolved`. `deferred` (zurückgestellt) wird innerhalb der Phase wieder aufgegriffen; `/apptrellis:approve` meldet zurückgestellte Fragen zum Dokument vor der Freigabe.
+* **Offene Fragen:** Status `open | deferred | resolved`. `deferred` (zurückgestellt) wird innerhalb der Phase wieder aufgegriffen; `/apptrellis:approve` hält an und greift zurückgestellte Fragen zum Dokument vor der Freigabe auf. Eine Freigabe trotz offener Frage ist nur möglich, wenn der Projektleiter die Frage ausdrücklich in eine spätere Phase verschiebt (`DEC`).
 * **Prüfbericht:** Zuerst das Gesamtergebnis (freigabereif / nicht freigabereif), dann je Punkt der Prüfliste „geprüft, ohne Befund“ oder der Verweis auf den Befund. Je Befund: Schwere (wesentlich / Hinweis), Fundstelle, verletzte Anforderung oder Regel, Befund mit konkreter Folge, Wirkung für den Nutzer (ja/nein), Optionen, Empfehlung des Koordinators, Entscheidung. Höchstens fünf Hinweise, außer bei der Härtungsprüfung. Befunde mit Wirkung für den Nutzer entscheidet der Projektleiter.
 * **Baustein-Katalog:** Jede Regel nennt ihre Ebene (alle Bausteine, Bausteintyp, Variante, Modul). Regeln der Ebene „Modul“ verweisen auf eine `EXC`- oder `DEC`-ID.
 * **Git:** Jede Freigabe ist ein eigener Commit. Der veröffentlichte Stand ist der Release-Tag `vX.Y.Z`.
@@ -359,9 +366,9 @@ Bringt ein Regelwerk eigene Fassungen von `CLAUDE.md` und `.claude/settings.json
 | Kein Code ohne freigegebenen Entwurf | Hook vor jedem Schreibzugriff auf `src/` und `prototype/`: prüft den Status der zugehörigen Dokumente | Hoch innerhalb von Claude Code |
 | Prototyp-Stand nie in Produktion | Prototyp liegt in `prototype/`; ausgeliefert wird nur aus `src/`. `/apptrellis:build` übernimmt Prototyp-Code nur nach Entscheidung des Projektleiters und nach Prüfung gegen Entwurf und Regeln | Prozess |
 | Kein Setzen von `approved` durch Fachexperten | Schreibrechte der Fachexperten, Hook auf Statusänderung | Hoch innerhalb von Claude Code |
-| Merge und Release nur nach Bestätigung | `/apptrellis:accept` fragt ausdrücklich und je Vorgang; Sperrregeln für Tags und Merge auf `main` außerhalb dieses Befehls; in Autonomiestufe 3 nie | Mittel: Sperrregeln sind ein Geländer, keine Sicherheitsgrenze |
+| Merge und Release nur nach Bestätigung | `/apptrellis:accept` fragt ausdrücklich und je Vorgang; Sperrregeln für Tags und Merge auf `main` außerhalb dieses Befehls; immer nur mit Rückfrage der Plattform | Mittel: Sperrregeln sind ein Geländer, keine Sicherheitsgrenze |
 | Merge und Release nur nach Bestätigung | Organisatorische Maßnahmen auf der Seite von GitHub (z.B. Branch- und Tag-Schutz) | Hoch: maßgebliche Absicherung |
-| Kein Zugriff auf den Produktionsserver | Agenten erhalten keinen Zugang; Sperrregeln für Server-Befehle | Hoch, sofern kein Zugang vergeben wird |
+| Kein Zugriff auf den Produktionsserver | Agenten erhalten keinen Zugang; Sperrregeln für Server-Befehle (`ssh`, `scp` usw.); sie gelten nicht für Hosts, die in `project-profile.md` (Abschnitt „Umgebungen“) als Test-System eingetragen sind | Hoch, sofern kein Zugang vergeben wird |
 | Keine Secrets im Repo | Sperrregeln für Secret-Dateien; Hook prüft Commits auf typische Muster | Mittel |
 | Keine echten Personendaten im Repo | `raw/` in `.gitignore`; Hook verhindert das Hinzufügen von Dateien aus `raw/`; Prototyp und Tests nur mit synthetischen Daten | Mittel |
 | Neue Abhängigkeiten prüft ein Mensch | Hook meldet Änderungen an Abhängigkeitsdateien; `approve` führt neue Abhängigkeiten in der Freigabevorlage gesondert auf | Prozess |
@@ -410,16 +417,16 @@ Schritte 1 bis 4 gehören zu Phase 4, Schritte 5 und 6 liegen in Phase 5 zwische
 
 ## 7.4 Release
 
-1. `/apptrellis:accept` führt die Prüfungen in der Reihenfolge Tests → Nutzertest (Standard bei Klasse E) → Härtungsprüfung aus, begleitet Abnahme und Datenübernahme und legt Go-live-Punkte und Abgleich vor.
-2. Der Projektleiter bestätigt Merge und Release-Tag ausdrücklich, oder führt beides selbst aus.
+1. `/apptrellis:accept` führt die Prüfungen in der Reihenfolge Tests → Nutzertest (Standard bei Klasse E) → Härtungsprüfung aus, begleitet Abnahme und Datenübernahme und legt Go-live-Punkte und Abgleich vor; Ergebnisse stehen in `docs/04-release/`. Die Härtungsprüfung gehört zur Abnahme: Pflicht bei T und E sowie ab Schutzbedarf `normal`, bei H auf Wunsch.
+2. Merge und Release-Tag erfolgen immer nur nach Rückfrage: Der Projektleiter bestätigt beides ausdrücklich oder führt es selbst aus.
 3. Der Release-Tag löst die Auslieferung aus; sie läuft außerhalb der Agenten.
 
 # 8. Einrichtung und Pflege
 
-* **Marketplace:** Das öffentliche Repo `jonazarov/apptrellis` enthält im Wurzelordner `.claude-plugin/marketplace.json`; der Eintrag verweist auf `./plugin`. Der dort festgelegte Marketplace-Name wird in der Repo-Vorlage (`.claude/settings.json`) verwendet; er ist noch festzulegen (siehe 9).
-* **Eintrag im Projekt:** `.claude/settings.json` enthält `extraKnownMarketplaces` und `enabledPlugins`. Das Plugin wird dadurch nicht installiert; je Klon ist einmal `claude plugin install apptrellis@<marketplace> --scope project` auszuführen.
-* **Aktualisierung:** `autoUpdate: true` setzen und bei jeder Änderung die `version` in `plugin.json` erhöhen. `CHANGELOG.md` nennt je Version, was bestehende Projekte nachholen müssen; `/apptrellis:sync` wertet es aus.
-* **Programme:** `/apptrellis:setup` prüft die lokal nötigen Programme (Git, Python, je nach Technologie Docker u.a.) und meldet fehlende. Für Pull Requests aus einem Befehl heraus wird die GitHub CLI benötigt.
+* **Marketplace:** Das öffentliche Repo `jonazarov/apptrellis` enthält im Wurzelordner `.claude-plugin/marketplace.json`; der Eintrag verweist auf `./plugin`. Der Marketplace heißt `apptrellis` (DEC-006: stabil, ein Plugin je Repo); der Name wird in der Repo-Vorlage (`.claude/settings.json`) verwendet.
+* **Eintrag im Projekt:** `.claude/settings.json` enthält `extraKnownMarketplaces` und `enabledPlugins`. Das Plugin wird dadurch nicht installiert; je Klon ist einmal `claude plugin install apptrellis@apptrellis --scope project` auszuführen.
+* **Aktualisierung:** `autoUpdate: true` setzen und bei jeder Änderung die `version` in `plugin.json` erhöhen. `plugin/CHANGELOG.md` nennt je Version, was bestehende Projekte nachholen müssen; `/apptrellis:sync` wertet es aus.
+* **Programme:** `/apptrellis:setup` prüft die lokal nötigen Programme (Git, Python ab 3.10 mit PyYAML, je nach Technologie Docker u.a.) und meldet fehlende. Für Pull Requests aus einem Befehl heraus wird die GitHub CLI benötigt.
 * **Desktop-App:** Plugins, Skills und Subagents werden in lokalen Sitzungen unterstützt. Nicht in WSL-Sitzungen; in SSH-Sitzungen laufen Plugin-Hooks ggf. nicht.
 
 # 9. Einschränkungen und offene Punkte
@@ -434,13 +441,14 @@ Schritte 1 bis 4 gehören zu Phase 4, Schritte 5 und 6 liegen in Phase 5 zwische
 | 6 | Unkenntlichmachen von Text in Bildern braucht eine lokale Texterkennung; Auswahl und Trefferquote sind offen. | Test |
 | 7 | Modellzuordnung der Fachexperten ist nicht erprobt. | Durchlauf |
 | 8 | Der Name „AppTrellis“ ist nicht auf Marken und Domains geprüft. | Vor externer Verwendung |
-| 9 | Der Marketplace-Name ist nicht festgelegt; `.claude/settings.json` der Repo-Vorlage setzt ihn voraus und verweist bis dahin auf einen Marketplace, der nicht existiert. | Erstellung der Dateien (Plugin-Repo) |
+| 9 | Marketplace-Name: erledigt, `apptrellis` (siehe 8 und `spec/decisions.md`, DEC-006). | Erledigt |
 | 10 | `check_config.py` setzt voraus, dass jeder Baustein des Katalogs eine maschinenlesbare Definition unter `config/components/` hat; deren Format ist festzulegen. | Erstellung der Dateien |
 | 11 | Format von `config/permissions.yaml` und Umsetzung der Zugriffsschicht je Technologie sind festzulegen. | Erstellung der Dateien |
-| 12 | Die Prüflisten je Art des Ergebnisses (fachliche Spezifikation, technische Spezifikation, Mockups, Code, Härtung, Abgleich) sind zu erarbeiten; die Grenzen „fünf Hinweise“ und „eine Nachprüfung“ sind nicht erprobt. | Erstellung der Dateien; Durchlauf |
-| 13 | Die Vorlage für Schritt 2 der Phase 1 (Features in zwei Stufen, fachliche Lebenszyklen) braucht Umfangsgrenzen und ein Beispiel; die Grenzen (z.B. höchstens ca. 12 Features) sind nur an einem Projekt erprobt. | Erstellung der Dateien; Durchlauf |
+| 12 | Prüflisten: erledigt, siehe `spec/components/templates/TPL-08-checklists.md`; die Grenzen „fünf Hinweise“ und „eine Nachprüfung“ sind nicht erprobt. | Erledigt; Grenzen im Durchlauf |
+| 13 | Vorlage für Schritt 2 der Phase 1: erledigt, siehe `spec/components/templates/TPL-05-features-roles-lifecycles.md`; die Grenzen (z.B. höchstens ca. 12 Features) sind nur an einem Projekt erprobt. | Erledigt; Grenzen im Durchlauf |
 | 14 | Für Codex sind Pfad des Manifests, Format der Fachexperten (TOML), Hook-Ereignisse und Wahl des Modells je Subagent nur aus Community-Quellen bekannt. | Vor dem Bau des Codex-Adapters an der offiziellen Dokumentation prüfen |
 | 15 | Wie sich dialogische Befehle (Rückfragen, Freigaben) in Evals prüfen lassen, ist offen. | Erstellung der Evals |
+| 16 | Die Spezifikationen der einzelnen Technologie-Skills (`SKL-nn`, Ziel `plugin/skills/tech-<name>/SKILL.md`, Liste siehe 3.5.1) sind noch nicht geschrieben; Ordner und ID sind in `spec/components/README.md` festgelegt. | Vor dem Bau der Skills |
 
 Weitere Ideen und zurückgestellte Varianten: Dokument „Weiterentwicklung“ (`spec/evolution.md`).
 

@@ -1,0 +1,106 @@
+---
+status: draft
+version: 0.1.1
+date: 2026-12-14
+---
+
+# TPL-09 Technologie-Skill: Vorlage und initiale Skills
+
+## Inhalt
+
+1. [Zweck](#1-zweck)
+2. [Quellen](#2-quellen)
+3. [Auslöser und Voraussetzungen](#3-auslöser-und-voraussetzungen)
+4. [Gliederung der Vorlage](#4-gliederung-der-vorlage)
+5. [Initiale Technologie-Skills](#5-initiale-technologie-skills)
+6. [Regeln und Grenzen](#6-regeln-und-grenzen)
+7. [Abnahme](#7-abnahme)
+8. [Annahmen und offene Punkte](#8-annahmen-und-offene-punkte)
+9. [Änderungsprotokoll](#9-änderungsprotokoll)
+
+## 1. Zweck
+
+Vorlage für einen Technologie-Skill (Fachwissen je Technologie) mit den sieben Punkten der KI-Umsetzung, und Liste der Technologie-Skills, die die erste Version des Plugins enthält. Ziel in `plugin/`: `templates/technology-skill/SKILL.md` (Vorlage); die Skills selbst unter `skills/tech-<name>/SKILL.md` (jeder mit eigener Spezifikation `SKL-nn` in `spec/components/skills/`; noch nicht geschrieben, KI-Umsetzung 9 Nr. 16, B-05).
+
+## 2. Quellen
+
+KI-Umsetzung 3.5 (Inhalt, Nutzung, Lebenszyklus), 3.5.1 (Initiale Ausstattung), 3.1, 3.4 (`technology-expert`), 3.3 (`tech-add`, `tech-promote`), 9 Nr. 5. Konzept: Phase 2 (Architektur und Technologie).
+
+## 3. Auslöser und Voraussetzungen
+
+* **Anlegen:** `/apptrellis:tech-add` fragt die sieben Punkte ab, recherchiert die Dokumentation, legt den Skill im Projekt unter `.claude/skills/` nach dieser Vorlage an und lässt ihn prüfen; sofort nutzbar, wird am Projekt erprobt.
+* **Übernehmen:** `/apptrellis:tech-promote` erstellt einen Pull Request ins Plugin-Repo mit erhöhter Versionsnummer; Merge durch einen Menschen; danach Projektkopie entfernen.
+* **Nutzung:** Der Koordinator übergibt dem Fachexperten die passenden Skills; für Plattformvergleiche startet er den `technology-expert` je Technologie parallel. Fehlt ein Skill, schlägt er `tech-add` vor.
+* Voraussetzung: Zugangsdaten und Zugriff auf weitere Dokumentation hinter Zugangsdaten werden zu Beginn geklärt (Konzept, Phase 2); sie werden nie im Skill gespeichert.
+
+## 4. Gliederung der Vorlage
+
+Der Skill ist eine `SKILL.md` im Format der Plattform (Frontmatter mit Name und Beschreibung, wann der Skill zu laden ist) mit Kopf nach TPL-02 (Status, Version, Datum, Änderungsprotokoll). Sieben Pflichtabschnitte in dieser Reihenfolge:
+
+| Nr. | Abschnitt | Inhalt |
+|---|---|---|
+| 1 | Einsatzgebiet | Einsatzgebiet, Stärken, Grenzen, Lizenzmodell und Betriebskosten; Eignung nach Projektklasse (H: Betriebskosten nahe null) |
+| 2 | Dokumentation | Verweise auf die offizielle Dokumentation und Entwicklerdokumentation (Links mit Abrufdatum), Version(en) der Technologie, auf die sich der Skill bezieht |
+| 3 | Zugangsprüfung | welche Werkzeuge und Zugangsdaten zu Beginn abzufragen sind; was bei fehlendem Zugang geschieht; Hinweis, wem der Zugang gehört (privat/Organisation) ist im Projekt festzuhalten |
+| 4 | Prototyp, Entwicklung, Test | Vorgaben für Prototyp, Entwicklung und Test auf dieser Plattform (Umgebung, Werkzeuge, Teststrategie, Oberflächentests) |
+| 5 | Bausteine | wie der Baustein-Katalog umgesetzt wird (wiederverwendbare Komponenten, Konfiguration je Modul) und woran der `drift-checker` Einzelstücke erkennt |
+| 6 | Rechtemodell | wie die zentrale Zugriffsschicht umgesetzt wird (Durchsetzung auf dem Server, je Objekt) und woran der `drift-checker` Zugriffe an ihr vorbei erkennt |
+| 7 | Schemaänderungen und Rollback | wie Schemaänderungen rückwärtsverträglich erfolgen (erst erweitern, später aufräumen) und wie zurückgerollt wird |
+
+Kann-Abschnitte: Fallstricke, Beispiele (neutral, erfunden), Prüffragen für den `technology-expert`.
+
+Nicht in den Skill gehören: Angaben einer Organisation (Umgebungen, Konventionen, vorhandene Lizenzen; sie stehen im Regelwerk-Profil) und projektbezogene Angaben (Projektdokumentation).
+
+Bei Technologien ohne Datenhaltung oder ohne Oberfläche (z.B. Skriptsprachen) gilt: Abschnitte 5 bis 7 nennen „entfällt“ mit Begründung oder verweisen auf die Technologie, die die Aufgabe übernimmt (Annahme).
+
+## 5. Initiale Technologie-Skills
+
+Die erste Version des Plugins enthält Technologie-Skills für (KI-Umsetzung 3.5.1, 13 Einträge):
+
+| Nr. | Technologie | Ordner in `skills/` (Annahme) |
+|---|---|---|
+| 1 | Python | `tech-python` |
+| 2 | PowerShell | `tech-powershell` |
+| 3 | Microsoft Power Apps | `tech-power-apps` |
+| 4 | Microsoft Power Automate | `tech-power-automate` |
+| 5 | Microsoft Power BI | `tech-power-bi` |
+| 6 | Microsoft Teams Apps | `tech-teams-apps` |
+| 7 | Atlassian REST API | `tech-atlassian-rest-api` |
+| 8 | Atlassian Automatisierungen | `tech-atlassian-automation` |
+| 9 | Node.js | `tech-nodejs` |
+| 10 | TypeScript | `tech-typescript` |
+| 11 | React | `tech-react` |
+| 12 | HubSpot | `tech-hubspot` |
+| 13 | Docker | `tech-docker` |
+
+Docker ist aufgenommen (A-11; wird in Phase 3/4 für die lokale Zielumgebung gebraucht); der leere Punkt der Quelle ist gestrichen. Die Schreibweise „Power Apps“ und der Titel „Ausstattung“ sind in KI-Umsetzung 3.5.1 korrigiert (B-17).
+
+## 6. Regeln und Grenzen
+
+* Ein Skill enthält keine Zugangsdaten, keine Secrets, keine Projektinhalte und keine Inhalte einer Organisation.
+* Fakten (Preise, Lizenzen, Grenzen) tragen eine Quelle mit Abrufdatum; Unsicheres ist gekennzeichnet.
+* Für Werkzeuge zu Power Platform, HubSpot und Produktionsserver steht die Prüfung noch aus (KI-Umsetzung 9 Nr. 5); die Zugangsprüfung (Abschnitt 3) nennt das ausdrücklich.
+* Ein im Projekt angelegter Skill wird nach der Übernahme ins Plugin-Repo aus dem Projekt entfernt; Änderungen am Plugin gehen nur über `spec/` → `plugin/` → `plugin/CHANGELOG.md` (KI-Umsetzung 3.8).
+
+## 7. Abnahme
+
+* Die Vorlage enthält genau die sieben Pflichtabschnitte in der genannten Reihenfolge.
+* Jeder initiale Skill (Abschnitt 5) hat alle sieben Abschnitte (oder „entfällt“ mit Grund), Links zur offiziellen Dokumentation, und eine Beschreibung im Frontmatter, die das Laden steuert.
+* Abschnitt 5 und 6 eines jeden Skills sind so konkret, dass der `drift-checker` danach Einzelstücke und Zugriffe an der Zugriffsschicht vorbei erkennen kann (mindestens ein Erkennungsmerkmal je Punkt).
+* Kein Skill enthält Secrets oder Organisationsdaten.
+* Ein mit `tech-add` angelegter Skill besteht die Prüfung nach dieser Vorlage, bevor er als nutzbar gilt.
+
+## 8. Annahmen und offene Punkte
+
+* Annahme: Ordnernamen `tech-<technologie>`.
+* Erledigt (A-11): Der leere Punkt der Liste ist gestrichen, Docker aufgenommen (`tech-docker`).
+* Erledigt (B-17): Tippfehler „Auststattung“ und „Power App“ in KI-Umsetzung 3.5.1 korrigiert.
+* Offen: Die einzelnen Skill-Spezifikationen `SKL-nn` (B-05) sind noch zu schreiben (KI-Umsetzung 9 Nr. 16).
+* Offen: Wie ein Skill auf Plattformen ohne Skill-Format (Codex) abgebildet wird, regelt `spec/platforms.md`.
+
+## 9. Änderungsprotokoll
+
+| Version | Datum | Änderung |
+|---|---|---|
+| 0.1.0 | 2026-12-11 | Angelegt |
+| 0.1.1 | 2026-12-14 | A-11 (Docker, leerer Punkt), B-04 (`plugin/CHANGELOG.md`), B-05 (`SKL-nn`, `tech-<name>`), B-17 (Tippfehler) |

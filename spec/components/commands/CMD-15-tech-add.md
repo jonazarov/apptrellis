@@ -1,0 +1,101 @@
+---
+status: draft
+version: 0.1.0
+date: 2026-12-11
+---
+
+# CMD-15 `/apptrellis:tech-add`
+
+Ziel in `plugin/`: `skills/tech-add/SKILL.md`
+
+## Inhalt
+
+1. [Zweck](#zweck)
+2. [Quellen](#quellen)
+3. [Auslöser und Voraussetzungen](#auslöser-und-voraussetzungen)
+4. [Eingaben](#eingaben)
+5. [Ablauf](#ablauf)
+6. [Ergebnisse](#ergebnisse)
+7. [Regeln und Grenzen](#regeln-und-grenzen)
+8. [Modellklasse und Werkzeuge](#modellklasse-und-werkzeuge)
+9. [Abnahme](#abnahme)
+10. [Annahmen und offene Punkte](#annahmen-und-offene-punkte)
+11. [Änderungsprotokoll](#änderungsprotokoll)
+
+## Zweck
+
+Stufe 1 des Lebenszyklus eines Technologie-Skills: im Projekt einen neuen Skill mit dem Fachwissen zu einer Technologie anlegen, sofort nutzbar und am Projekt zu erproben. Statt ohne Fachwissen zu arbeiten, schlägt der Koordinator diesen Befehl vor, wenn ein Skill fehlt.
+
+## Quellen
+
+* Konzept: Phase 1/2 „Architektur und Technologie“ (Fachwissen je Technologie, Zugangsprüfung); Phase 0 (Zugänge); „Lernen aus der Zusammenarbeit“ (Zurückführen wie Technologie-Skills); Grundsatz Eigenständigkeit.
+* KI-Umsetzung: 3.3 (`tech-add`, letzter Absatz), 3.4 (`technology-expert`, `independent-reviewer`), 3.5 (Inhalt eines Technologie-Skills, Nutzung, Lebenszyklus Stufe 1, 3.5.1), 3.7 (Angaben einer Organisation im Regelwerk-Profil), 3.8.
+
+## Auslöser und Voraussetzungen
+
+* Auslöser: Befehl des Projektleiters, oder Vorschlag des Koordinators, wenn für eine infrage kommende Technologie kein Skill vorhanden ist.
+* Voraussetzung: Es liegt noch kein Skill zu dieser Technologie im Plugin (`skills/`) oder im Projekt vor; sonst melden und Erweiterung statt Neuanlage anbieten (Annahme A1).
+* Das Projekt benötigt keine freigegebenen Dokumente; Anlegen ist in jeder Phase möglich.
+
+## Eingaben
+
+* Gemeinsame Startschritte (KI-Umsetzung 3.3, letzter Absatz): Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen, `ways-of-working.md`, Projektkonfiguration lesen; fehlende Voraussetzungen melden, statt Annahmen zu treffen.
+* Pflichtlektüre: `project-profile.md` (Zugänge, Eigentümer, Zulässigkeit), `rulebook-profile.md` (soweit vorhanden; Vorgaben zu Technologie), `rules/core-rules.md`, Vorlage „Technologie-Skill“ aus `templates/`, vorhandene Technologie-Skills als Beispiel (Nachschlagen).
+* Angaben des Projektleiters: Technologie, Einsatzzweck im Projekt, vorhandene Zugänge zu Dokumentation, Lizenz- und Kostenrahmen, Wünsche an Tiefe.
+* Projektkonfiguration: keine Verzweigung; sie wird gelesen und im Auftrag mitgegeben.
+
+## Ablauf
+
+1. **Startschritte.** Gemeinsame Startschritte ausführen (Annahme A2: keine Eröffnung und kein Sitzungsziel).
+2. **Technologie klären.** Name und Einsatzgebiet erfragen (Rückfrage mit Optionen, auch Vorschläge aus der Liste der Erstausstattung in 3.5.1). Prüfen, ob schon ein Skill existiert.
+3. **Punkte abfragen.** Die sieben Inhalte eines Technologie-Skills sind Gliederung der Abfrage, nur was der Projektleiter beitragen kann: Einsatzgebiet, Stärken, Grenzen, Lizenzmodell und Betriebskosten; Verweise auf offizielle Dokumentation und Entwicklerdokumentation (auch Dokumentation hinter Zugangsdaten); Zugangsprüfung (welche Werkzeuge und Zugangsdaten zu Beginn abzufragen sind); Vorgaben für Prototyp, Entwicklung und Test; Bausteine (Umsetzung des Baustein-Katalogs auf der Plattform, Erkennung von Einzelstücken durch den `drift-checker`); Rechtemodell (Zugriffsschicht auf der Plattform, Erkennung von Zugriffen an ihr vorbei); Schemaänderungen und Rollback.
+4. **Recherchieren.** Der Koordinator beauftragt den `technology-expert` mit Auftrag, Pflichtlektüre und den Angaben des Projektleiters: Dokumentation recherchieren und je Inhaltspunkt einen belegten Entwurf liefern (nur Bericht; Fundstellen der Quellen). Zugangsdaten werden nie ausgelesen oder notiert; Zugänge einer Organisation nur, wenn der Projektleiter die Zulässigkeit laut Zugangsprüfung bestätigt hat.
+5. **Skill anlegen.** Der Koordinator legt den Skill nach Vorlage im Projektordner für Skills an (Claude Code: `.claude/skills/<technologie>/SKILL.md`; Namensschema: offener Punkt O1). Inhalt: nur Allgemeines zur Technologie. Angaben einer Organisation (Umgebungen, Konventionen, Lizenzen) gehören ins Regelwerk-Profil, projektbezogene Angaben in die Projektdokumentation, nicht in den Skill.
+6. **Prüfen lassen.** Der `independent-reviewer` stellt mit leerem Kontext anhand der Prüfliste „Technologie-Skill“ und `rules/review.md` fest, ob der Skill vollständig, belegt und frei von Projekt-, Organisations- und Personendaten ist (Annahme A3). Wesentliche Befunde werden behoben; höchstens eine Nachprüfung der geänderten Stellen. Befunde mit Wirkung für den Nutzer legt der Koordinator dem Projektleiter vor.
+7. **Übergabe.** Der Skill ist sofort nutzbar; der Koordinator ordnet ihn künftig den Fachexperten zu, die die Technologie betreffen. Er weist darauf hin, dass der Skill am Projekt erprobt wird und mit `/apptrellis:tech-promote` ins Plugin übernommen werden kann.
+8. **Abschluss.** Folge-Befehle je mit Zweck: `/apptrellis:tech-promote`, `/apptrellis:design` bzw. der Befehl der aktuellen Phase, `/apptrellis:status`.
+
+Rückfragen und Freigaben: Technologie und Umfang (Schritt 2), Quellenzugriff (Schritt 3/4), Entscheidung bei Befunden mit Wirkung (Schritt 6), Bestätigung des angelegten Skills (Annahme A4).
+
+## Ergebnisse
+
+* Skill `<technologie>/SKILL.md` im Projektordner für Skills, nach Vorlage.
+* Prüfbericht des `independent-reviewer` in `docs/03-review/`, falls Befunde bestehen; sonst Vermerk im Rückbericht.
+* Rückbericht an den Koordinator: Technologie, Quellen, Prüfergebnis, offene Punkte.
+
+## Regeln und Grenzen
+
+* Geltende Regeln: `rules/core-rules.md`, `rules/security-baseline.md`, `rules/review.md`, `rules/conversation.md`.
+* Keine Secrets, Zugangsdaten, Personendaten, Projektinhalte oder Organisationsangaben im Skill.
+* Änderungen am Plugin selbst gehen nicht von diesem Befehl aus (Projektkopie ist die einzige Ablage); dafür gilt `tech-promote`.
+* Der Befehl setzt keinen Status `approved` und ändert nichts an der Projektkonfiguration.
+* Beschränkte Schreibrechte: nur der Koordinator schreibt den Skill; der `technology-expert` liefert nur Bericht.
+
+## Modellklasse und Werkzeuge
+
+Beauftragte Fachexperten: `technology-expert` (mittel, nur Bericht; bei Bedarf mehrfach parallel, je Technologiebereich), `independent-reviewer` (hoch, nur Bericht). Werkzeuge: Datei lesen und schreiben, Webrecherche und Dokumentationszugriff, Rückfrage mit Optionen, Fachexperte beauftragen.
+
+## Abnahme
+
+* Der angelegte Skill enthält alle sieben Inhaltspunkte aus KI-Umsetzung 3.5, jeweils mit Verweis auf Quellen, wo zutreffend.
+* Er enthält keine Angaben einer Organisation, des Projekts oder von Personen und keine Zugangsdaten.
+* Er liegt im Projekt, nicht im Plugin, und ist ohne weiteren Schritt nutzbar.
+* Der Skill wurde vor Übergabe von einem Fachexperten mit leerem Kontext geprüft; höchstens eine Nachprüfung.
+* Existiert für die Technologie schon ein Skill, wird nichts überschrieben.
+* Der Rückbericht nennt gelesene Dateien und die Quellen der Recherche.
+
+## Annahmen und offene Punkte
+
+* A1: Ein vorhandener Skill wird nie überschrieben; stattdessen Rückfrage.
+* A2: Kein Phasen-Befehl: keine Eröffnung und kein Sitzungsziel.
+* A3: Die Prüfung erfolgt durch den `independent-reviewer`; KI-Umsetzung 3.5 sagt nur „lässt ihn prüfen“.
+* A4: Ein eigener Freigabeschritt (`approve`) für Skills ist nicht vorgesehen; ob Skills einen Dokumentstatus tragen (Mindestregel 2), ist offen.
+* O1: Namensschema für Technologie-Skills (z.B. Präfix) im Ordner `skills/`, der auch Befehle enthält; Kollisionsvermeidung festzulegen.
+* O2: Vorlage und Prüfliste für Technologie-Skills sind unter `templates/` noch zu spezifizieren.
+* O3: Schreibrechte: KI-Umsetzung 3.4 nennt für den `technology-expert` „nur Bericht“, 3.5 „Fachwissen je Technologie als Skill“; hier schreibt der Koordinator den Skill.
+
+## Änderungsprotokoll
+
+| Version | Datum | Änderung |
+|---|---|---|
+| 0.1.0 | 2026-12-11 | Angelegt |

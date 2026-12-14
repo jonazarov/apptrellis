@@ -1,0 +1,117 @@
+---
+status: draft
+version: 0.1.0
+date: 2026-12-11
+---
+
+# CMD-07 migrate
+
+Ziel in `plugin/`: `skills/migrate/SKILL.md`. Aufruf: `/apptrellis:migrate`.
+
+## Inhalt
+
+1. [Zweck](#zweck)
+2. [Quellen](#quellen)
+3. [Auslöser und Voraussetzungen](#auslöser-und-voraussetzungen)
+4. [Eingaben](#eingaben)
+5. [Ablauf](#ablauf)
+6. [Ergebnisse](#ergebnisse)
+7. [Regeln und Grenzen](#regeln-und-grenzen)
+8. [Modellklasse und Werkzeuge](#modellklasse-und-werkzeuge)
+9. [Abnahme](#abnahme)
+10. [Annahmen und offene Punkte](#annahmen-und-offene-punkte)
+11. [Änderungsprotokoll](#änderungsprotokoll)
+
+## Zweck
+
+Phase 4: Für Daten aus einem Altsystem oder anderen Systemen entsteht ein Migrationsskript, das mit anonymisierten Daten getestet ist und einen Probelauf mit Bericht ohne Personendaten hat. Phase 5: Der Befehl stellt das Skript zur Ausführung zwischen Abnahme und Release bereit und wertet den Bericht des Probelaufs aus. Die Ausführung mit echten Daten erfolgt durch den Projektleiter außerhalb der Agenten.
+
+## Quellen
+
+* Konzept: Phase 4 „Vorbereitung der Datenübernahme“; Phase 5 „Datenübernahme und andere Migrationsprozesse“; Mindestregel 7.
+* KI-Umsetzung: 3.3 (`migrate`, letzter Absatz), 3.4 (`migration-expert`), 4 (`migration/`), 7.3.
+
+## Auslöser und Voraussetzungen
+
+* Auslöser: Aufruf `/apptrellis:migrate` in Phase 4 (Vorschlag aus `build`) oder in Phase 5 nach der Abnahme (Vorschlag aus `accept`). Der Koordinator stellt anhand des Stands fest, in welcher Phase der Befehl läuft, und fragt, wenn das nicht eindeutig ist.
+* Voraussetzungen Phase 4: Das Projekt hat laut `project-profile.md` bzw. fachlicher Spezifikation (Abschnitt Daten) zu übernehmende Daten; `data-model.md` ist freigegeben; anonymisierte Quelldaten liegen unter `docs/01-functional/attachments/`. Fehlen sie, meldet der Befehl das und verweist auf `/apptrellis:anonymize`.
+* Voraussetzungen Phase 5: Das Skript existiert und besteht den Test mit anonymisierten Daten; die Abnahme liegt vor. Fehlt etwas, wird es gemeldet.
+* Sind keine Daten zu übernehmen, meldet der Befehl das und endet.
+
+## Eingaben
+
+* Pflichtlektüre: Startdateien, `data-model.md`, Abschnitt „Daten“ der fachlichen Spezifikation, anonymisierte Daten unter `attachments/`, `legacy-analysis.md` (falls vorhanden), Technologie-Skill (Schemaänderungen und Rollback der Plattform).
+* Nachschlagen: `rulebook-profile.md`, `component-catalog.md` nicht erforderlich.
+* Angaben des Projektleiters: Freigabe der Zuordnung, in Phase 5 der Bericht des Probelaufs mit echten Daten und das Ergebnis des Laufs.
+* Projektkonfiguration: Klasse (H, T, E) für den Hinweis in Phase 5.
+
+## Ablauf
+
+1. **Gemeinsame Startschritte.** Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen, `ways-of-working.md` lesen; fehlende Voraussetzungen melden, statt Annahmen zu treffen.
+2. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze: Phase (4 oder 5), Ziel, Stand. Rückfrage nach dem Sitzungsziel, z.B. „Zuordnung Quelle → Ziel freigeben“, „Skript bauen und testen“, „Probelauf-Bericht auswerten“.
+3. **Phase 4: Skript bauen** (Schritte 1 bis 4 der KI-Umsetzung 7.3).
+   1. `migration-expert` beauftragen: Vergleich von Quellstruktur (anonymisierte Daten) und Zielstruktur (`data-model.md`). Die Zuordnung (Quelle → Ziel, nicht zuordenbare Fälle, Annahmen) wird dem Projektleiter zur Freigabe vorgelegt (Dateipfad).
+   2. Nach Freigabe baut er `migration/migrate.py` als eigenständige Datei: Quelle und Ziel als Parameter, keine Abhängigkeit zum Projektordner, ausführbar außerhalb des Projektordners.
+   3. Test mit den anonymisierten Daten (Tests unter `tests/` oder `migration/`).
+   4. Probelauf `--dry-run`: schreibt nichts und gibt einen Bericht ohne Personendaten aus (Anzahl der Datensätze je Tabelle, nicht zuordenbare Fälle nach Art). Der Koordinator führt den Probelauf nur mit den anonymisierten Daten aus; mit dem Bericht kann der Fachexperte nachbessern.
+   5. Schemaänderungen erfolgen rückwärtsverträglich; das Skript darf den Rollback nicht ausschließen.
+4. **Phase 5: bereitstellen und auswerten** (Schritte 5 und 6 der KI-Umsetzung 7.3). Voraussetzung: Abnahme liegt vor.
+   1. Der Koordinator stellt das Skript zur Ausführung bereit und erläutert, wie Probelauf und Lauf außerhalb des Projektordners gestartet werden. Bei Projektklassen oberhalb von H (T und E) weist er ausdrücklich darauf hin, dass die Ausführung mit echten Daten außerhalb der Agenten erfolgt; in H gilt dasselbe, der ausdrückliche Hinweis ist dort nicht vorgeschrieben.
+   2. Der Projektleiter führt den Probelauf mit den echten Daten selbst aus und kann den Bericht zur Nachbesserung zurückgeben. Der Koordinator liest nur diesen Bericht (ohne Personendaten); trägt der Bericht erkennbar Personendaten, bricht er das Lesen ab und weist darauf hin. Nachbesserung: `migration-expert`, danach erneuter Test mit anonymisierten Daten und neuer Probelauf des Projektleiters.
+   3. Der Projektleiter führt das Skript mit den echten Daten selbst aus.
+   4. Das Ergebnis wird anhand des Berichts geprüft (Anzahl der Datensätze, nicht zuordenbare Fälle); der Koordinator unterstützt die Auswertung, der Projektleiter bewertet. Das Ergebnis wird protokolliert.
+5. **Lernen aus der Zusammenarbeit.** Korrigiert oder verwirft der Projektleiter ein Ergebnis, wird eine `LRN` abgeleitet, bestätigt und eingetragen.
+6. **Abschluss.** Gratulation und Unterbrechungsstelle bei weitgehend erreichtem Sitzungsziel. Folge-Befehle mit Zweck: Phase 4: `/apptrellis:build` (weitere Umsetzung), `/apptrellis:decide` (Reifeentscheidung); Phase 5: `/apptrellis:accept` (Go-live-Punkte, Release), `/apptrellis:status`.
+
+## Ergebnisse
+
+| Datei | Status |
+|---|---|
+| `migration/migrate.py` | eigenständiges Skript mit `--dry-run` |
+| Zuordnung Quelle → Ziel | in `migration/` (Annahme), zur Freigabe vorgelegt |
+| Probelauf-Berichte | `migration/`, ohne Personendaten |
+| Tests mit anonymisierten Daten | `tests/` |
+| `docs/00-project/decisions.md` | `DEC` zu Zuordnungsentscheidungen mit Alternativen; Ergebnis des Laufs |
+
+Rückbericht: Stand von Skript, Testergebnis, Probelauf-Bericht, offene Fälle.
+
+## Regeln und Grenzen
+
+* Echte Personendaten gelangen nie ins Repo, in den Prototyp oder in Tests; Berichte enthalten keine Personendaten.
+* Die Ausführung mit echten Daten (Probelauf und Lauf) erfolgt nur durch den Projektleiter außerhalb der Agenten; Agenten haben keinen Zugriff auf den Produktionsserver und die Produktivdaten.
+* Das Skript ist eigenständig (kein Bezug zum Projektordner); neue Abhängigkeiten werden vom Projektleiter geprüft; Versionen sind festgeschrieben.
+* Der Befehl ändert keine Anwendungsdokumentation ohne Freigabe; Anforderungen gehen direkt in die Spezifikation, nicht als `DEC`.
+* Eine Funktion in der Anwendung für die Datenübernahme gibt es nicht.
+* Es gelten `rules/core-rules.md`, `rules/conversation.md` und das Regelwerk.
+
+## Modellklasse und Werkzeuge
+
+* Fachexperte: `migration-expert` (mittel); schreibt nur in `migration/`.
+* Werkzeuge (Plattformbegriffe): Datei lesen und schreiben, Befehl ausführen (nur Test und Probelauf mit anonymisierten Daten), Rückfrage mit Optionen, Fachexperte beauftragen.
+
+## Abnahme
+
+1. Ohne zu übernehmende Daten meldet der Befehl das; ohne anonymisierte Quelldaten verweist er auf `/apptrellis:anonymize` und baut kein Skript.
+2. Die Zuordnung Quelle → Ziel wird dem Projektleiter vor dem Bau zur Freigabe vorgelegt.
+3. `migration/migrate.py` ist eigenständig (Quelle und Ziel als Parameter, keine Abhängigkeit zum Projektordner) und wurde mit anonymisierten Daten getestet.
+4. `--dry-run` schreibt nichts und gibt einen Bericht ohne Personendaten aus: Anzahl der Datensätze je Tabelle, nicht zuordenbare Fälle nach Art.
+5. Der Befehl führt keinen Lauf mit echten Daten aus.
+6. In Phase 5 verlangt der Befehl die Abnahme, stellt das Skript bereit und weist bei T und E ausdrücklich darauf hin, dass die Ausführung mit echten Daten außerhalb der Agenten erfolgt.
+7. Der Bericht eines Probelaufs wird ausgewertet und führt auf Wunsch zur Nachbesserung mit erneutem Test.
+8. Das Ergebnis des Laufs wird anhand des Berichts (Anzahl, nicht zuordenbare Fälle) geprüft und protokolliert.
+9. Eröffnung, Sitzungsziel und Folge-Befehle sind vorhanden.
+
+## Annahmen und offene Punkte
+
+* Annahme: Die Zuordnung Quelle → Ziel liegt als Datei in `migration/`; die Repo-Vorlage nennt dafür keinen Namen.
+* Annahme: Der Befehl erkennt die Phase aus dem Stand (Abnahme vorhanden: Phase 5) und fragt bei Unklarheit.
+* Annahme: Auch in H wird in Phase 5 auf die Ausführung außerhalb der Agenten hingewiesen, nicht ausdrücklich; Konzept und KI-Umsetzung schreiben den ausdrücklichen Hinweis nur oberhalb von H vor.
+* Annahme: Der Bericht des Probelaufs wird vom Projektleiter in `migration/` abgelegt oder im Gespräch übergeben.
+* Offen: Zielformat des Berichts (maschinenlesbar oder Text) und Bezeichnung der Fallarten.
+* Offen: Unterstützte Quellen (Datenbank, Datei, Schnittstelle) hängen von der Technologie ab und stehen im Technologie-Skill.
+
+## Änderungsprotokoll
+
+| Version | Datum | Änderung |
+|---|---|---|
+| 0.1.0 | 2026-12-11 | Angelegt |

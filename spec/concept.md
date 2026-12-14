@@ -1,6 +1,6 @@
 # AppTrellis – Konzept
 
-Stand: 11.12.2026
+Stand: 14.12.2026
 
 AppTrellis ist ein Satz aus Fachexperten, Befehlen und Regeln für die KI-gestützte Anwendungsentwicklung. Der Name verbindet „App“ mit „Trellis“ (Rankgitter): Anwendungen wachsen geordnet an einem Gerüst. Das Versprechen: von der ersten Idee über die fachliche und technische Umsetzung bis zur Produktion aus einer Hand, und danach dauerhaft einheitlich und wartbar. Es ist der Versuch, den Geschwindigkeitsvorteil aus Vibe Coding mit der Zuverlässigkeit klassischer Anwendungsentwicklung zu vereinen durch Konsistenz und Zuverlässigkeit by Design.
 
@@ -18,7 +18,6 @@ Name, Befehle, Namen der Fachexperten sowie Datei- und Ordnernamen sind englisch
 | Fachexperte | Ein Subagent mit fester Rolle, eigenem Modell und eigenen Werkzeugen. |
 | Werkzeug | Etwas, das ein Agent tatsächlich tun kann (Datei lesen, Befehl ausführen, auf ein System zugreifen); angeschlossen über MCP. |
 | Hook | Eine technisch erzwungene Regel der Arbeitsumgebung (Harness). |
-| Autonomiestufe | Wie viel ein Agent ohne Rückfrage tun darf: 0 berät nur, 1 handelt nach Bestätigung je Schritt, 2 arbeitet selbstständig bis zu Merge und Release, 3 arbeitet ohne Mensch und liefert ein Ergebnis zur Prüfung. Standard ist Stufe 2. |
 | Regelwerk | Vorgaben einer Organisation für ihre Anwendungen. |
 | Projektklasse | H – Hobby, T – Tool oder E – Enterprise; legt den Standard der Prozesselemente fest. |
 | Projektkonfiguration | Die im Repo festgeschriebenen Varianten der Prozesselemente für dieses Projekt. |
@@ -34,7 +33,7 @@ Name, Befehle, Namen der Fachexperten sowie Datei- und Ordnernamen sind englisch
 | Freigabe | Zustimmung des Projektleiters zu einem Dokument. |
 | Bestätigung | Ausdrückliche Zustimmung eines Menschen zu Merge oder Release. |
 | Release | Produktivstellung eines Stands, gekennzeichnet durch einen Release-Tag `vX.Y.Z`. Der erste Produktivbetrieb heißt Go-live. |
-| Change | Jede Änderung an einer produktiven Anwendung: Bug, kleine Änderung, neue Anforderung, Upgrade. |
+| Change | Jede Änderung an einer produktiven Anwendung: Bug, kleine Änderung, neue Anforderung, Upgrade; ferner Betrieb (Abhängigkeits-Updates, Benutzerdokumentation, Monitoring-Befunde) und Stilllegung. |
 
 # Grundsätze
 
@@ -93,14 +92,14 @@ Die Klasse legt für jedes Prozesselement den Standard fest. Jedes Prozesselemen
 | Fachliche Spezifikation (Phase 1) | Features, fachliche Rollen und fachliche Lebenszyklen, knapp | zusätzlich Abnahmekriterien für Muss-Anforderungen | vollständig, mit nicht-funktionalen und impliziten Anforderungen |
 | Gestaltungsvorschläge des Design-Beraters | eine Richtung | zwei bis drei Richtungen | zwei bis drei Richtungen |
 | Technologie-Empfehlung (Phase 2) | eine Empfehlung, Betriebskosten nahe null | ein bis zwei Optionen | Vergleich mehrerer Plattformen mit Lizenzkosten |
-| Technischer Entwurf (Phase 2) | Datenmodell, Baustein-Katalog, Rechtemodell, Kurzbeschreibung je Modul | zusätzlich Konfiguration je Modul, die jede Ansicht vollständig beschreibt | vollständig |
+| Technischer Entwurf (Phase 2) | Datenmodell, Baustein-Katalog, Rechtemodell (bei mehr als einer fachlichen Rolle), Kurzbeschreibung je Modul | zusätzlich Konfiguration je Modul, die jede Ansicht vollständig beschreibt | vollständig |
 | Mockups im Entwurf (Phase 2) | alle Oberflächen | alle Oberflächen | alle Oberflächen, einschließlich der Zustände (leer, Fehler, fehlendes Recht) |
 | Prototyp (Phase 3) | wird übersprungen | ja; kann auf Wunsch übersprungen werden | ja, präsentierbar |
 | Reifeentscheidung | formlos | knappe Vorlage: Nutzen, Sicherheit, offene Punkte | förmliche Vorlage: Nutzen, Kosten, Sicherheit, offene Punkte |
 | Unabhängige Prüfung | auf Wunsch; empfohlen für Rechte- und Sichtbarkeitsregeln | Fachliche Spezifikation und riskante Änderungen (Anmeldung, Rechte, Migration) | vor jeder Freigabe |
-| Tests | Grundfunktionen | zusätzlich Oberflächentests der Kernabläufe | zusätzlich Nutzertest und Härtungsprüfung |
-| Abnahme (Phase 5) | durch den Projektleiter | durch den Projektleiter, Härtungsprüfung | Fachbereich, Sicherheit, Datenschutz, Rollback |
-| Betrieb (Phase 6) | Schnellspur als Regelfall | Regelweg und Schnellspur | Regelweg und Schnellspur |
+| Tests | Grundfunktionen | zusätzlich Oberflächentests der Kernabläufe | zusätzlich Nutzertest |
+| Abnahme (Phase 5) | durch den Projektleiter; Härtungsprüfung auf Wunsch | durch den Projektleiter, Härtungsprüfung | Fachbereich, Sicherheit, Datenschutz, Rollback, Härtungsprüfung |
+| Betrieb (Phase 6) | Regelweg und Schnellspur | Regelweg und Schnellspur | Regelweg und Schnellspur |
 
 ## Schutzbedarf
 Neben der Klasse wird in Phase 0 der Schutzbedarf der Daten festgelegt. Er setzt Untergrenzen für einzelne Prozesselemente, unabhängig von der Klasse.
@@ -304,7 +303,7 @@ Die Design-Grundlage stammt aus dem Regelwerk oder, wenn dieses kein Design vorg
 ### Rechtemodell: Sicherheit durch Bauweise
 Für Zugriffsrechte und Sichtbarkeiten gilt dasselbe Prinzip wie für die Oberfläche: Jede Regel wird einmal festgelegt und an einer Stelle durchgesetzt. Das Rechtemodell gilt für jede Anwendung mit mehr als einer fachlichen Rolle, unabhängig von der Klasse.
 
-1. **Berechtigungsmatrix.** Sie legt fest, welche fachliche Rolle welche Operation (ansehen, anlegen, ändern, löschen, exportieren …) auf welchem Objekt ausführen darf. Fachlich stammt sie aus der fachlichen Spezifikation; hier wird sie vollständig und maschinenlesbar.
+1. **Berechtigungsmatrix.** Sie legt fest, welche technische Rolle welche Operation (ansehen, anlegen, ändern, löschen, exportieren …) auf welchem Objekt ausführen darf. Fachlich stammt sie aus der fachlichen Spezifikation (dort je fachlicher Rolle); hier wird sie je technischer Rolle vollständig und maschinenlesbar.
 2. **Sichtbarkeitsbereiche.** Welche Datensätze eines Objekts eine Rolle sieht, regelt ein benannter Bereich (z.B. „eigene“, „eigene Gruppe“, „alle“). Jeder Bereich wird einmal definiert und in der Matrix nur noch genannt.
 3. **Eine Zugriffsschicht.** Jeder Datenzugriff läuft über eine zentrale Zugriffsschicht, die Matrix und Sichtbarkeitsbereiche durchsetzt, auf dem Server und je Objekt. Was nicht ausdrücklich erlaubt ist, ist verboten.
 4. **Module verweisen nur.** Ein Modul nennt für jede Ansicht und jede Aktion die zugehörige Regel. Eigene Rechteprüfungen enthält es nicht.
@@ -382,7 +381,7 @@ Ergebnis ist eine von drei Möglichkeiten:
 | Ergebnis | Folge |
 |---|---|
 | Reif | weiter mit Phase 5 |
-| Weitere Schleife | zurück zu Phase 1, 2 oder 4, je nachdem, wo nachzubessern ist |
+| Weitere Schleife | zurück zu Phase 1, 2 oder 4, je nachdem, wo nachzubessern ist; zu Phase 3, wenn die Projektkonfiguration einen Prototyp vorsieht |
 | Abbruch | das Projekt endet; der Stand wird im Repo gekennzeichnet |
 
 Die Form der Vorlage richtet sich nach der Projektkonfiguration.
@@ -393,7 +392,7 @@ Vor dem Go-live, im Umfang der Projektkonfiguration:
 **Prüfungen, in dieser Reihenfolge**
 1. Automatische Tests.
 2. Nutzertest: Ein Fachexperte spielt per Browser einen ungeschickten Anwender (Standard bei Klasse E).
-3. Härtungsprüfung gegen die Sicherheits-Grundanforderungen, das Rechtemodell und das Regelwerk.
+3. Härtungsprüfung gegen die Sicherheits-Grundanforderungen, das Rechtemodell und das Regelwerk. Sie gehört zur Abnahme und ist Pflicht bei T und E sowie ab Schutzbedarf „normal“; bei H auf Wunsch.
 
 Die Reihenfolge hat einen Grund: Der Nutzertest findet oft Fehler, die zugleich Härtungsthemen sind; sind sie behoben, ist die Härtungsprüfung kürzer.
 
@@ -431,7 +430,9 @@ Feedback, Fehler und neue Anforderungen werden an einer Stelle erfasst und einge
 | Neue Anforderung / Umbau | Alles darüber hinaus | Regelweg |
 | Upgrade | Neue Bereiche, grundlegende Änderungen | Phase 1 |
 
-In der Variante H ist die Schnellspur der Regelfall; nur Upgrades führen zurück zu Phase 1.
+Die Einstufungstabelle gilt in allen Varianten, auch in H: Bug und kleine Änderung gehen in die Schnellspur, neue Anforderung und Umbau in den Regelweg, ein Upgrade zu Phase 1.
+
+Betrieb (Abhängigkeits-Updates, Benutzerdokumentation, Monitoring-Befunde) und Stilllegung (Phase 7) werden ebenfalls als Change erfasst, mit eigener Art; ihr Einstieg richtet sich nach ihrem Umfang gemäß der Tabelle.
 
 Zu Beginn jedes Change oberhalb der Schnellspur steht der Abgleich der Grundlagen (siehe Grundsätze).
 
@@ -446,13 +447,13 @@ Dieser Ansatz greift nicht nur bei der Realisierung komplett neuer Module, Daten
 Auch hier gilt: immer zuerst Dokumentation und Konfiguration, dann erst Code. Reduziert ist der Freigabeumfang:
 * Die fachliche Spezifikation wird nur angefasst, wenn die Änderung fachlich relevant ist.
 * Ich erhalte eine einzige knappe Freigabevorlage (was ändert sich in Dokumentation, Konfiguration und Code).
-* Die unabhängige Prüfung durch einen Prüf-Experten entfällt.
+* Die unabhängige Prüfung durch einen Prüf-Experten entfällt. Stattdessen prüft allein der Koordinator, ob die geänderte Anforderung gegen bestehende Anforderungen verstößt.
 * Bei einem Bug, bei dem die Dokumentation korrekt ist, wird nur der Code korrigiert und getestet.
 
 Stellt sich bei der Bearbeitung heraus, dass die Merkmale der Schnellspur nicht mehr zutreffen, wird der Wechsel auf den Regelweg vorgeschlagen.
 
 ## Phase 7: Stilllegung (optional)
-Wird eine Anwendung abgelöst, werden die Ablösung geplant, die Daten archiviert oder migriert und der letzte Stand des Repos gekennzeichnet.
+Wird eine Anwendung abgelöst, werden die Ablösung geplant, die Daten archiviert oder migriert und der letzte Stand des Repos gekennzeichnet. Dies wird als Change der Art „Stilllegung“ geführt.
 
 # Querschnittsthemen
 Diese Regeln gelten in allen Phasen, im Umfang der Projektkonfiguration.
@@ -469,12 +470,12 @@ Diese Regeln gelten in allen Phasen, im Umfang der Projektkonfiguration.
 Jede Anforderung erhält eine eindeutige ID. Technische Spezifikation, Konfiguration, Code und Tests verweisen auf diese ID, sodass sich jede Anforderung bis zum Test und jeder Code bis zur Anforderung zurückverfolgen lässt.
 
 ## Status und Versionierung der Dokumente
-Jedes Dokument trägt einen Status: Entwurf, zur Freigabe vorgelegt oder freigegeben. Fachexperten setzen nur auf freigegebenen Ständen auf; Entwürfe werden als solche behandelt. Jede Änderung an einem freigegebenen Dokument erzeugt eine neue Version, die erneut zur Freigabe vorgelegt wird.
+Jedes Dokument trägt einen Status: Entwurf, zur Freigabe vorgelegt oder freigegeben. Fachexperten setzen nur auf freigegebenen Ständen auf; Entwürfe werden als solche behandelt. Jede Änderung an einem freigegebenen Dokument erzeugt eine neue Version, die erneut zur Freigabe vorgelegt wird. Eine Freigabe kann auch einzelne Dateien oder Gruppen von Dateien betreffen, etwa die Baustein-Mockups oder die Oberflächen-Mockups (Teilfreigabe).
 
 Dokumente sind vom Allgemeinen zum Besonderen aufgebaut: vorn ein Überblick in wenigen Sätzen, dann die Gliederung, an deren Gabelungen ich gezielt vertiefen oder Stichproben nehmen kann. Ich soll ein Dokument überblicken können, ohne jede Einzelheit zu lesen.
 
 ## Unabhängige Prüfung
-* **Prüf-Experte:** Vor einer Freigabe durch mich prüft ein zweiter Fachexperte das Ergebnis (fachliche Spezifikation, technische Spezifikation, Konfiguration, Mockups, Code). Er kennt den Entstehungsverlauf nicht, sondern nur das Artefakt und die Regeln, und prüft auf Widersprüche, Lücken und Regelverstöße. Ich erhalte das Ergebnis zusammen mit seinem Prüfbericht. Wann geprüft wird, bestimmt die Projektkonfiguration; in der Schnellspur entfällt die Prüfung. Sieht die Projektkonfiguration keine Prüfung vor, empfiehlt der Koordinator sie dennoch, wenn das Ergebnis Rechte- oder Sichtbarkeitsregeln enthält.
+* **Prüf-Experte:** Vor einer Freigabe durch mich prüft ein zweiter Fachexperte das Ergebnis (fachliche Spezifikation, technische Spezifikation, Konfiguration, Mockups, Code). Er kennt den Entstehungsverlauf nicht, sondern nur das Artefakt und die Regeln, und prüft auf Widersprüche, Lücken und Regelverstöße. Ich erhalte das Ergebnis zusammen mit seinem Prüfbericht. Wann geprüft wird, bestimmt die Projektkonfiguration; in der Schnellspur entfällt die Prüfung durch den Prüf-Experten; dort prüft allein der Koordinator, ob die geänderte Anforderung gegen bestehende verstößt. Sieht die Projektkonfiguration keine Prüfung vor, empfiehlt der Koordinator sie dennoch, wenn das Ergebnis Rechte- oder Sichtbarkeitsregeln enthält.
 * **Maßstab der Prüfung:** Der Prüf-Experte hat nicht den Auftrag, Fehler zu finden, sondern festzustellen, ob das Ergebnis freigabereif ist. „Keine wesentlichen Befunde“ ist ein vollwertiges Ergebnis. Der Maßstab gilt für jede Prüfung in AppTrellis, auch für Schritt 3 der Phase 1, den Abgleich Dokumentation ↔ Code und den Nutzertest.
   * **Befundschwelle:** Ein Befund nennt die Fundstelle, die verletzte Anforderung oder Regel und die konkrete Folge. Fehlt eines davon, ist es kein Befund. Geschmacksfragen, alternative Lösungswege und Stil gehören nicht in den Bericht.
   * **Schwere:** *Wesentlich* ist, was zu falschem Verhalten, einer Sicherheitslücke, Datenverlust, einem Regelverstoß oder einem Widerspruch zwischen freigegebenen Dokumenten führt. Alles andere ist ein *Hinweis*. Nur wesentliche Befunde stehen der Freigabe entgegen. Hinweise sind auf die fünf wichtigsten begrenzt; für die Härtungsprüfung gilt diese Grenze nicht.
@@ -483,7 +484,7 @@ Dokumente sind vom Allgemeinen zum Besonderen aufgebaut: vorn ein Überblick in 
   * **Kein Nachfassen:** Der Koordinator beauftragt keine weitere Prüfung, nur weil die erste nichts ergeben hat.
 * **Umgang mit Prüfbefunden:** Der Prüf-Experte kennt die Absicht hinter meinen Entscheidungen nicht. Befunde, deren Behebung das Verhalten für den Nutzer ändert, werden mir deshalb vorgelegt, auch wenn die Behebung wie die konsequente Fortführung einer meiner Entscheidungen aussieht. Ohne Rückfrage behebt der Koordinator nur Inkonsistenzen ohne fachliche Wirkung (z.B. Schreibweisen, Verweise, Nummerierung).
 * **Entscheidungsvorlagen:** Befund, Optionen und Empfehlung des Koordinators stehen in einer Datei, in der Regel im Prüfbericht selbst; im Gespräch wird darauf verwiesen.
-* **Vollständigkeit bei Revisionen:** Wird die fachliche Spezifikation überarbeitet, wird die neue Version unabhängig gegen die Gesprächsnotizen und die Vorversion geprüft, damit kein Inhalt verloren geht. Das gilt in jeder Variante.
+* **Vollständigkeit bei Revisionen:** Wird die fachliche Spezifikation überarbeitet, wird die neue Version durch den Prüf-Experten unabhängig gegen die Gesprächsnotizen und die Vorversion geprüft, damit kein Inhalt verloren geht. Das gilt in jeder Variante, ausgenommen die Schnellspur (siehe Phase 6).
 * **Abgleich Dokumentation ↔ Code:** Vor jedem Release, und bei Bedarf zusätzlich, wird geprüft, ob die Anwendung noch dem dokumentierten Stand entspricht, ob Module am Baustein-Katalog vorbei gebaut wurden und ob Module an der Zugriffsschicht des Rechtemodells vorbei auf Daten zugreifen. Abweichungen werden mir gemeldet.
 
 ## Gesprächsführung
@@ -493,7 +494,7 @@ Dokumente sind vom Allgemeinen zum Besonderen aufgebaut: vorn ein Überblick in 
 
 **Folge-Befehle.** Am Ende einer Phase oder eines Befehls schlägt er passende Folge-Befehle vor, jeweils mit ihrem Zweck, z.B. „mit `/apptrellis:anonymize` übernommene Daten und Screenshots anonymisieren“.
 
-**Allgemeine Anweisungen.** Wenn nicht anders angegeben, gelten sie für jeden Koordinator, Berater und Fachexperten, der direkt mit mir spricht:
+**Allgemeine Anweisungen.** Sie gelten für den Koordinator, der als Einziger mit mir spricht; Fachexperten sprechen nicht direkt mit mir. Ein Projekt kann diese Anweisungen in seiner Projektanweisung überschreiben:
 * Reaktionen werden im Laufe der Konversation mit „## ~1“, „## ~2“ usw. nummeriert, damit ich darauf Bezug nehmen kann.
 * Fehlen Informationen, wird konkret nachgefragt, statt unaufgefordert Annahmen zu treffen. Wo sinnvoll, werden mehrere Antwortoptionen angeboten, einschließlich „Triff eine Annahme“, „Wähle passendste Option“ und der Möglichkeit einer eigenen Antwort.
 * Bei jeder Rückfrage kann ich unterbrechen: statt zu antworten eine andere Anweisung geben oder etwas Vorhergehendes ergänzen, bevor weiter gefragt wird.

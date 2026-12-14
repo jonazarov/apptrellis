@@ -1,6 +1,6 @@
 # AppTrellis – Entscheidungen zum Plugin
 
-Stand: 11.12.2026
+Stand: 14.12.2026
 
 Entscheidungen zur Entwicklung des Plugins selbst, mit Datum, Begründung und verworfenen Alternativen.
 
@@ -11,9 +11,11 @@ Entscheidungen zur Entwicklung des Plugins selbst, mit Datum, Begründung und ve
 | DEC-003 | 2026-12-11 | Plattformunabhängiger Kern mit Adaptern je Plattform; Claude Code zuerst, Codex als zweite Plattform, wenn der Kern stabil ist. | Skills, Subagents, Hooks und Plugins gibt es auf beiden Plattformen; Unterschiede liegen in Formaten und Ereignissen. | Nur Claude Code; beide Plattformen gleichzeitig |
 | DEC-004 | 2026-12-11 | `spec/` deutsch, `docs/` deutsch und englisch; Datei- und Ordnernamen englisch. | Konzept ist deutsch entstanden; Nutzerdokumentation soll international lesbar sein. | Spezifikation englisch oder zweisprachig |
 | DEC-005 | 2026-12-11 | Das Repo beginnt mit neuer Historie. Testdurchläufe und die Entstehungsgeschichte bleiben im privaten Arbeits-Repo. | Testdurchläufe enthalten Projektinhalte, die nicht öffentlich werden sollen. | Übernahme der bisherigen Git-Historie |
+| DEC-006 | 2026-12-14 | Der Marketplace des Plugins heißt `apptrellis`; installiert wird mit `apptrellis@apptrellis`. | Stabil, ein Plugin je Repo: Der Name hängt nicht an Nutzer oder Repo-Namen und bleibt bei Umzug oder weiteren Plugins gleich. | `apptrellis-marketplace`; `jonazarov-apptrellis` |
 
 ## Änderungsprotokoll
 
 | Datum | Änderung |
 |---|---|
 | 2026-12-11 | Angelegt mit DEC-001 bis DEC-005 |
+| 2026-12-14 | DEC-006 (Marketplace-Name, A-10) ergänzt |
