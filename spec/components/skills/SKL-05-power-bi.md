@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.0
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -81,3 +81,4 @@ Geprüft am 2026-12-14 (HTTP-Abruf erfolgreich, Inhalt nicht im Einzelnen geprü
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

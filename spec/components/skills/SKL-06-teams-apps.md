@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.0
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -85,3 +85,4 @@ Hinweis zum Toolkit: Die frühere Adresse `…/microsoftteams/platform/toolkit/t
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
