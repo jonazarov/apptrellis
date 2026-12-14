@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.0.2
 date: 2026-12-14
 ---
 
@@ -117,7 +117,7 @@ Ein Repo mit der Struktur aus KI-Umsetzung 4, in dem `apptrellis.yaml` ausgefül
 * Beim Bau festgelegt (3f): `raw/` liegt nicht in der Vorlage (die Vorlagen-`.gitignore` schließt es auch im Plugin-Repo aus); `setup` legt den Ordner an.
 * Beim Bau festgelegt (3f): Sperrregeln in `.claude/settings.json`: `deny` für Lesen/Schreiben von Secret-Dateien und für `git add` auf `raw/` sowie `git add -f`; `ask` für Tags, Release, Merge auf `main`/`master` und Server-Befehle (`ssh`, `scp`, `rsync`, Remoting u.a.), weil Einstellungen keine Hosts unterscheiden; den Produktionsserver blockiert HOK-07, Test-Systeme bleiben nach A-08 erlaubt.
 * Beim Bau festgelegt (3f): Platzhalter einheitlich `{{NAME}}`, erklärt in `templates/document-conventions.md`.
-* Beim Bau festgelegt (3f): Form von `extraKnownMarketplaces` (`{"apptrellis": {"source": {"source": "github", "repo": "jonazarov/apptrellis"}, "autoUpdate": true}}`) an einer Installation zu bestätigen (3g).
+* Beim Bau festgelegt (3f): Form von `extraKnownMarketplaces` (`{"apptrellis": {"source": {"source": "github", "repo": "jonazarov/apptrellis"}, "autoUpdate": true}}`) bei der Probeinstallation mit Claude Code 2.1.341 bestätigt (3g).
 
 ## 9. Änderungsprotokoll
 
@@ -127,3 +127,4 @@ Ein Repo mit der Struktur aus KI-Umsetzung 4, in dem `apptrellis.yaml` ausgefül
 | 0.1.1 | 2026-12-14 | A-07 (`docs/04-release/`, Umgebungen), A-08 (Test-System von Sperrregel ausgenommen), A-10 (Marketplace-Name), B-01 (`project_config.py`), B-03 (`changes.md`), B-14 (`access-model.md` bedingt) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |
+| 1.0.2 | 2026-12-14 | 3g: extraKnownMarketplaces bestätigt |

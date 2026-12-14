@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -85,7 +85,7 @@ Die Definitionen von Befundschwelle, Schwere, Prüfumfang und Ende der Prüfung 
 
 ## 8. Annahmen und offene Punkte
 
-* Annahme: Dateiname `<JJJJ-MM-TT> <gegenstand>.md`; Befund-IDs `W-n`/`H-n` lokal.
+* Erledigt (3g): Dateiname nach RUL-04 (`<JJJJ-MM-TT>-<art>[-<gegenstand>].md`). Annahme: Befund-IDs `W-n`/`H-n` lokal.
 * Annahme: Im Durchlauf gab es zusätzlich die Schwere „kritisch“; Konzept und KI-Umsetzung kennen nur wesentlich und Hinweis. Hier nicht übernommen.
 * Offen: Ob `submitted`/`approved` für Prüfberichte gelten (hier: Status `draft` bis zur Entscheidung des Projektleiters; danach `submitted`/`approved` über `approve`, das `submitted` beim Zeigen der Freigabevorlage setzt, B-16). In Phase 3 gibt es keinen Prüfbericht (B-06).
 * Offen: Die Grenzen „fünf Hinweise“ und „eine Nachprüfung“ sind nicht erprobt (KI-Umsetzung 9 Nr. 12).
@@ -97,3 +97,4 @@ Die Definitionen von Befundschwelle, Schwere, Prüfumfang und Ende der Prüfung 
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-06 (Phase 3 ohne Prüfbericht), B-16 (`approve` setzt `submitted`) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |

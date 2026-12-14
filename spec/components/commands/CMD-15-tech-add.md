@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.0.2
 date: 2026-12-14
 ---
 
@@ -91,7 +91,7 @@ Beauftragte Fachexperten: `technology-expert` (mittel, nur Bericht; bei Bedarf m
 * A3: Die Prüfung erfolgt durch den `independent-reviewer`; KI-Umsetzung 3.5 sagt nur „lässt ihn prüfen“.
 * A4: Ein eigener Freigabeschritt (`approve`) für Skills ist nicht vorgesehen; ob Skills einen Dokumentstatus tragen (Mindestregel 2), ist offen.
 * O1 erledigt (2026-12-14): Präfix `tech-` trennt Technologie-Skills von Befehlen (TPL-09, B-05).
-* O2: Vorlage und Prüfliste für Technologie-Skills sind unter `templates/` noch zu spezifizieren.
+* O2 erledigt (3g): Vorlage TPL-09; Prüfliste `templates/review/checklist-technology-skill.md` (TPL-08, Kürzel TK); Prüfbericht `<JJJJ-MM-TT>-review-tech-<name>.md` (RUL-04).
 * O3: Schreibrechte: KI-Umsetzung 3.4 nennt für den `technology-expert` „nur Bericht“, 3.5 „Fachwissen je Technologie als Skill“; hier schreibt der Koordinator den Skill.
 
 ## Änderungsprotokoll
@@ -101,3 +101,4 @@ Beauftragte Fachexperten: `technology-expert` (mittel, nur Bericht; bei Bedarf m
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | O1 erledigt: Projekt-Skills heißen `tech-<name>` wie im Plugin |
+| 1.0.2 | 2026-12-14 | 3g: Prüfliste Technologie-Skill |

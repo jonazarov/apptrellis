@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -70,7 +70,7 @@ Nachschlagen: Skills und Prüf-Agenten des Regelwerks, Vorlagen des Regelwerks, 
 |---|---|---|
 | `docs/00-project/rulebook-profile.md` | `draft` (Freigabe durch den Projektleiter), nur mit Regelwerk | Regelwerk-Profil, sechs Punkte |
 | `docs/00-project/rule-decisions.md` | `draft` (Einträge `RD-nnn`) | Vermerke zu strengeren und lockereren Regeln; Widersprüche mit Wortlaut beider Regeln, Entscheidung offen |
-| Bericht (Pfad nennt der Auftrag; Annahme: unter `docs/03-review/`) | `draft` | Abgleichsergebnis bzw. Liste der impliziten Anforderungen mit Quelle; Prüfbericht nach Konvention KI-Umsetzung 5, wenn er beim Abgleich prüft |
+| Bericht (Pfad nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT>-rules.md` nach RUL-04) | `draft` | Abgleichsergebnis bzw. Liste der impliziten Anforderungen mit Quelle; Prüfbericht nach Konvention KI-Umsetzung 5, wenn er beim Abgleich prüft |
 
 Rückbericht an den Koordinator: Zusammenfassung (Zahl strengerer, lockerer, widersprüchlicher Regeln; Zahl impliziter Anforderungen), gelesene Dateien, Widersprüche, die der Projektleiter entscheiden muss, Angaben zum Sehen echter Daten (Punkt 6 des Profils).
 
@@ -114,3 +114,4 @@ Rückbericht an den Koordinator: Zusammenfassung (Zahl strengerer, lockerer, wid
 | 0.1.1 | 2026-12-14 | B-04 (`plugin/CHANGELOG.md`), B-10 (Schreibrecht `rule-decisions.md`) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |

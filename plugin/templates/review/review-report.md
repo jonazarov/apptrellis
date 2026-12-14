@@ -1,7 +1,7 @@
 ---
 status: draft
-version: 0.1.0
-date: {{DATE}}
+version: 0.1.1
+date: 2026-12-14
 ---
 
 # Prüfbericht {{SUBJECT}}
@@ -10,7 +10,7 @@ date: {{DATE}}
 
 {{OVERVIEW}}
 
-<!-- Ablage: docs/03-review/<JJJJ-MM-TT> <gegenstand>.md. Füllt: der Prüfer (independent-reviewer, requirements-reviewer, drift-checker, user-tester oder rules-expert) mit leerem Kontext, anhand der Prüfliste aus templates/review/ und rules/review.md. Der Prüfer schreibt nur diesen Bericht, ändert nichts am Artefakt und setzt nie approved. Keine Personendaten und keine Secrets, auch nicht in Zitaten von Fundstellen. Der Bericht ist eine Datei; im Gespräch wird auf ihn verwiesen. Status draft bis zur Entscheidung des Projektleiters. -->
+<!-- Ablage: docs/03-review/<JJJJ-MM-TT>-<art>[-<gegenstand>].md (Arten und Beispiel: rules/review.md). Füllt: der Prüfer (independent-reviewer, requirements-reviewer, drift-checker, user-tester oder rules-expert) mit leerem Kontext, anhand der Prüfliste aus templates/review/ und rules/review.md. Der Prüfer schreibt nur diesen Bericht, ändert nichts am Artefakt und setzt nie approved. Keine Personendaten und keine Secrets, auch nicht in Zitaten von Fundstellen. Der Bericht ist eine Datei; im Gespräch wird auf ihn verwiesen. Status draft bis zur Entscheidung des Projektleiters. -->
 
 ## Inhalt
 
@@ -72,3 +72,4 @@ Befunde: {{COUNT_ESSENTIAL}} wesentlich, {{COUNT_NOTES}} Hinweis.
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | {{DATE}} | Angelegt |
+| 0.1.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |

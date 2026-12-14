@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -59,7 +59,7 @@ Verhalten des Koordinators gegenüber dem Bericht (RUL-06 enthält die vollstän
 ## 6. Ergebnisse
 
 * `plugin/rules/review.md`.
-* Je Prüfung ein Prüfbericht im Projekt unter `docs/03-review/` (Form siehe Abschnitt 8; Vorlage gehört zu den Vorlagen, nicht zu dieser Datei).
+* Je Prüfung ein Prüfbericht im Projekt unter `docs/03-review/` (Form siehe Abschnitt 8; Vorlage gehört zu den Vorlagen, nicht zu dieser Datei). Dateiname, sofern der Auftrag keinen nennt: `<JJJJ-MM-TT>-<art>[-<gegenstand>].md` (Kleinbuchstaben, Bindestriche); Arten: `review` (unabhängige Prüfung, Lücken- und Vollständigkeitsprüfung), `re-review` (Nachprüfung), `hardening`, `drift`, `user-test`, `tests`, `sync`, `rules` (Regelwerk-Abgleich), `classification` (Einstufung eines Change), `assessment` (Bewertung einer Technologie); `<gegenstand>` kurz (Dokument ohne Endung, `CHG`-ID, Technologie), entfällt, wenn die Art eindeutig ist. Ausnahme: `maturity-decision.md` (CMD-08).
 
 ## 7. Regeln und Grenzen
 
@@ -119,7 +119,7 @@ Verhalten des Koordinators gegenüber dem Bericht (RUL-06 enthält die vollstän
 
 ## 10. Annahmen und offene Punkte
 
-* Annahme: Der Prüfbericht liegt unter `docs/03-review/` (KI-Umsetzung 4: „Prüfberichte mit Entscheidungsvorlagen“); die Vorlage des Berichts ist eine eigene Spezifikation (Vorlagen).
+* Erledigt (3g): Benennung festgelegt (Abschnitt 6). Der Prüfbericht liegt unter `docs/03-review/` (KI-Umsetzung 4: „Prüfberichte mit Entscheidungsvorlagen“); die Vorlage des Berichts ist eine eigene Spezifikation (Vorlagen).
 * Annahme: Die Ich-Form des Konzepts wird in der Regeldatei auf „den Projektleiter“ umgestellt.
 * Annahme: Prüflisten sind nicht Teil dieser Datei, sondern Vorlagen (KI-Umsetzung 3.1: `templates/`: Dokumentvorlagen, Prüflisten je Art des Ergebnisses).
 * Erledigt: Prüflisten je Art des Ergebnisses liegen in TPL-08 vor (KI-Umsetzung 9, Nr. 12). Offen: die Grenzen „fünf Hinweise“ und „eine Nachprüfung“ sind nicht erprobt.
@@ -135,3 +135,4 @@ Verhalten des Koordinators gegenüber dem Bericht (RUL-06 enthält die vollstän
 | 0.1.1 | 2026-12-14 | A-03 (Schnellspur: Koordinator prüft Anforderung), B-06 (Phase 3 ohne Prüfbericht), B-09 (`requirements-reviewer` = Prüf-Experte), B-11 (`lifecycle-modeler`) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |

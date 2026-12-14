@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -69,7 +69,7 @@ Phase 3: Auf Basis des freigegebenen Entwurfs entsteht ein vorführbarer Prototy
 | Datei | Status |
 |---|---|
 | `prototype/` | vorführbarer Prototyp mit Musterdaten; kein Bestandteil von `src/` |
-| Testbericht Grundfunktionen | `docs/03-review/` (Annahme) |
+| Testbericht Grundfunktionen | `docs/03-review/<JJJJ-MM-TT>-tests.md` (RUL-04) |
 | neue Versionen von `requirements.md` bzw. Entwurfsdokumenten | `draft`, bei Änderungen aus der Vorführung |
 | `docs/00-project/decisions.md` | `DEC` zu Überspringen (T), Zielumgebung, Ausgang der Iteration |
 
@@ -104,7 +104,7 @@ Rückbericht im Gespräch: Prototyp-Stand, Ergebnis der Prüfung, Änderungsvors
 ## Annahmen und offene Punkte
 
 * Erledigt (A-07): Die Zielumgebung des Prototyps steht im Abschnitt „Umgebungen“ von `project-profile.md`.
-* Annahme: Der Testbericht liegt unter `docs/03-review/`.
+* Erledigt (3g): Der Testbericht liegt unter `docs/03-review/<JJJJ-MM-TT>-tests.md` (RUL-04).
 * Annahme: Der Prototyp-Stand ist in `prototype/` durch eine Kennzeichnung (Vermerk in der Wurzel des Ordners) als „nie in Produktion“ markiert.
 * Annahme: Wünscht der Projektleiter bei H einen Prototyp, geschieht das über `configure`; der Befehl ändert `apptrellis.yaml` nie selbst.
 * Offen: Ob der Fachexperte `tester` im Prototyp auch Tests aus dem Rechtemodell erzeugt; das Konzept beschränkt die Tests auf Grundfunktionen.
@@ -116,3 +116,4 @@ Rückbericht im Gespräch: Prototyp-Stand, Ergebnis der Prüfung, Änderungsvors
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-07 (Zielumgebung im Abschnitt „Umgebungen“), B-06 (`approve` in Phase 3 ohne Prüfbericht) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |

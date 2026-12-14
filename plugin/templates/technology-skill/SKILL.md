@@ -2,15 +2,15 @@
 name: {{SKILL_NAME}}
 description: {{DESCRIPTION}}
 status: draft
-version: 0.1.0
-date: {{DATE}}
+version: 0.1.1
+date: 2026-12-14
 ---
 
 # {{TECHNOLOGY}}
 
 {{OVERVIEW}}
 
-<!-- Vorlage eines Technologie-Skills (Fachwissen je Technologie). Name: tech-<technologie> (Kleinbuchstaben, Bindestriche). `description` im Kopf steuert das Laden: sie nennt die Technologie und wann der Skill zu laden ist (z.B. bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen oder Rechtemodell auf dieser Technologie). Ein im Projekt angelegter Skill liegt unter .claude/skills/<name>/SKILL.md (/apptrellis:tech-add); er wird nach der Übernahme ins Plugin-Repo (/apptrellis:tech-promote) aus dem Projekt entfernt. Nicht hineingehören: Zugangsdaten, Secrets, Projektinhalte, Angaben einer Organisation (Umgebungen, Konventionen, vorhandene Lizenzen; sie stehen im Regelwerk-Profil). Fakten (Preise, Lizenzen, Grenzen) tragen eine Quelle mit Abrufdatum; Unsicheres ist gekennzeichnet. Bei Technologien ohne Datenhaltung oder ohne Oberfläche nennen die Abschnitte 5 bis 7 „entfällt“ mit Begründung oder verweisen auf die Technologie, die die Aufgabe übernimmt. Kann-Abschnitte (nach Abschnitt 7, vor dem Änderungsprotokoll): Fallstricke, Beispiele (neutral, erfunden), Prüffragen für den technology-expert. -->
+<!-- Vorlage eines Technologie-Skills (Fachwissen je Technologie). Name: tech-<technologie> (Kleinbuchstaben, Bindestriche). `description` im Kopf steuert das Laden: sie nennt die Technologie und wann der Skill zu laden ist (z.B. bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen oder Rechtemodell auf dieser Technologie). Ein im Projekt angelegter Skill liegt unter .claude/skills/<name>/SKILL.md (/apptrellis:tech-add); er wird nach der Übernahme ins Plugin-Repo (/apptrellis:tech-promote) aus dem Projekt entfernt. Nicht hineingehören: Zugangsdaten, Secrets, Projektinhalte, Angaben einer Organisation (Umgebungen, Konventionen, vorhandene Lizenzen; sie stehen im Regelwerk-Profil). Fakten (Preise, Lizenzen, Grenzen) tragen eine Quelle mit Abrufdatum; Unsicheres ist gekennzeichnet. Bei Technologien ohne Datenhaltung oder ohne Oberfläche nennen die Abschnitte 5 bis 7 „entfällt“ mit Begründung oder verweisen auf die Technologie, die die Aufgabe übernimmt. Kann-Abschnitte (zusammen als Abschnitt 8 nach Abschnitt 7; das Änderungsprotokoll ist immer der letzte Abschnitt, also 8 ohne und 9 mit Kann-Abschnitten): Fallstricke, Beispiele (neutral, erfunden), Prüffragen für den technology-expert. -->
 
 ## Inhalt
 
@@ -74,3 +74,4 @@ Bezogene Version(en): {{TECHNOLOGY_VERSIONS}}
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | {{DATE}} | Angelegt |
+| 0.1.1 | 2026-12-14 | 3g: Nummerierung |

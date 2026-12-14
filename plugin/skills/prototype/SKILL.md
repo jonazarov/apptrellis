@@ -51,7 +51,7 @@ Jeder Auftrag enthält: Auftrag; Pflichtlektüre („muss vollständig gelesen w
 ## Ergebnisse
 
 * `prototype/`: vorführbarer Prototyp mit Musterdaten; kein Bestandteil von `src/`.
-* Testbericht Grundfunktionen unter `docs/03-review/`.
+* Testbericht Grundfunktionen unter `docs/03-review/<JJJJ-MM-TT>-tests.md`.
 * Neue Versionen von `requirements.md` bzw. Entwurfsdokumenten (`draft`), bei Änderungen aus der Vorführung.
 * `docs/00-project/decisions.md`: `DEC` zu Überspringen (T), Zielumgebung, Ausgang der Iteration.
 

@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -53,7 +53,7 @@ Verhalten des Koordinators, geordnet nach Anlass:
 3. Die Dateien sind in Pflichtlektüre („muss vollständig gelesen werden“) und Nachschlagen getrennt. Der Rückbericht nennt die gelesenen Dateien; fehlt eine Pflichtdatei, gibt der Koordinator den Auftrag zurück.
 4. Voneinander unabhängige Aufträge werden parallel gestartet.
 5. Für Iterationen am selben Ergebnis (z.B. Design-Varianten, Navigation, Nachbesserungen) wird derselbe Fachexperte mit einem kleinen Rückauftrag fortgesetzt; seine Erinnerung bleibt erhalten. Ausgenommen ist die unabhängige Prüfung: sie startet immer mit leerem Kontext.
-6. Prüfaufträge: neutral formuliert, Prüfliste nennen, auf `rules/review.md` verweisen; eine Nachprüfung erhält nur die wesentlichen Befunde und die geänderten Stellen.
+6. Prüfaufträge: neutral formuliert, Prüfliste nennen, auf `rules/review.md` verweisen; eine Nachprüfung erhält nur die wesentlichen Befunde und die geänderten Stellen. Stützt sich ein Auftrag auf einen Technologie-Skill im Status `draft`, lässt der Koordinator den Skill vorher vom `independent-reviewer` mit der Prüfliste TK (TPL-08) prüfen und nennt dem Projektleiter wesentliche Befunde; Korrekturen am Skill gehören ins Plugin-Repo (TPL-09).
 7. Ergebnisse eines Fachexperten sind Dateien im Repo; zurück an den Koordinator geht nur eine Zusammenfassung.
 
 **B. Anforderung oder Entscheidung**
@@ -161,3 +161,4 @@ Zwingend wörtlich sind die folgenden Formulierungen (sonst wird beschrieben); Q
 | 0.1.2 | 2026-12-14 | Annahme 1 erledigt: `coordination.md` in KI-Umsetzung 3.1 aufgenommen |
 | 0.1.3 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Prüfung von Technologie-Skills bei erster Nutzung |

@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -91,7 +91,7 @@ Beauftragter Fachexperte: `rules-expert` (mittel; Schreibrechte: Regelwerk-Profi
 ## Annahmen und offene Punkte
 
 * A1: Aus `change` aufgerufen übernimmt `sync` das Gespräch ohne eigene Eröffnung.
-* A2: Ablage des Abgleichsberichts in `docs/03-review/` („Prüfberichte, Abnahme, Abgleich“, KI-Umsetzung 4).
+* A2 erledigt (3g): Abgleichsbericht `docs/03-review/<JJJJ-MM-TT>-sync.md` (RUL-04); Ablage in `docs/03-review/` („Prüfberichte, Abnahme, Abgleich“, KI-Umsetzung 4).
 * A3: `synced` wird erst nach „jetzt abgleichen“ und abgeschlossenem Nachholen aktualisiert. Teilweises Nachholen: offen.
 * A4: Bei „bewusst nicht“ bleibt der vermerkte Stand; ob die Fassung als „zur Kenntnis genommen“ zu vermerken ist, damit nicht bei jedem Change erneut gefragt wird, ist nicht festgelegt.
 * O1: Erledigt (B-04): `CHANGELOG.md` liegt in `plugin/` und wird mitinstalliert. Offen bleibt, wie die „aktuelle Fassung“ ermittelt wird (Annahme: Version in `plugin.json`).
@@ -104,3 +104,4 @@ Beauftragter Fachexperte: `rules-expert` (mittel; Schreibrechte: Regelwerk-Profi
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-01 (`mark-synced`, O2 erledigt), B-04 (`plugin/CHANGELOG.md`, O1 erledigt) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |

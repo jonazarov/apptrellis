@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -45,7 +45,7 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 
 | Pfad | Inhalt | Status |
 |---|---|---|
-| `docs/03-review/` (Annahme: `user-test-<version>.md`) | Prüfbericht nach KI-Umsetzung 5: Gesamtergebnis (freigabereif / nicht freigabereif), je Prüflistenpunkt „geprüft, ohne Befund“ oder Verweis auf den Befund, je Befund Schwere, Fundstelle, verletzte Anforderung oder Regel, Befund mit konkreter Folge, Wirkung für den Nutzer, Optionen | Kopf mit `status: draft`, Version, Datum |
+| `docs/03-review/` (`<JJJJ-MM-TT>-user-test.md` nach RUL-04) | Prüfbericht nach KI-Umsetzung 5: Gesamtergebnis (freigabereif / nicht freigabereif), je Prüflistenpunkt „geprüft, ohne Befund“ oder Verweis auf den Befund, je Befund Schwere, Fundstelle, verletzte Anforderung oder Regel, Befund mit konkreter Folge, Wirkung für den Nutzer, Optionen | Kopf mit `status: draft`, Version, Datum |
 
 Die Felder „Empfehlung des Koordinators“ und „Entscheidung“ füllt der Fachexperte nicht. Höchstens fünf Hinweise. Befunde mit Wirkung für den Nutzer entscheidet der Projektleiter.
 
@@ -88,3 +88,4 @@ Die Felder „Empfehlung des Koordinators“ und „Entscheidung“ füllt der F
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-07 (Test-System aus „Umgebungen“) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |

@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.0.2
 date: 2026-12-14
 ---
 
@@ -47,7 +47,9 @@ Der Skill ist eine `SKILL.md` im Format der Plattform (Frontmatter mit Name und 
 | 6 | Rechtemodell | wie die zentrale Zugriffsschicht umgesetzt wird (Durchsetzung auf dem Server, je Objekt) und woran der `drift-checker` Zugriffe an ihr vorbei erkennt |
 | 7 | Schemaänderungen und Rollback | wie Schemaänderungen rückwärtsverträglich erfolgen (erst erweitern, später aufräumen) und wie zurückgerollt wird |
 
-Kann-Abschnitte: Fallstricke, Beispiele (neutral, erfunden), Prüffragen für den `technology-expert`.
+Kann-Abschnitte: Fallstricke, Beispiele (neutral, erfunden), Prüffragen für den `technology-expert`. Sie stehen zusammen als Abschnitt 8 nach Abschnitt 7; das Änderungsprotokoll ist immer der letzte Abschnitt (8 ohne, 9 mit Kann-Abschnitten).
+
+Ein Skill im Status `draft` wird bei seiner ersten Nutzung in einem Projekt vom `independent-reviewer` mit der Prüfliste TK (TPL-08) geprüft, bevor Ergebnisse auf ihm aufbauen (RUL-06). Korrekturen und die Freigabe (`approved`) erfolgen im Plugin-Repo.
 
 Nicht in den Skill gehören: Angaben einer Organisation (Umgebungen, Konventionen, vorhandene Lizenzen; sie stehen im Regelwerk-Profil) und projektbezogene Angaben (Projektdokumentation).
 
@@ -106,3 +108,4 @@ Docker ist aufgenommen (A-11; wird in Phase 3/4 für die lokale Zielumgebung geb
 | 0.1.1 | 2026-12-14 | A-11 (Docker, leerer Punkt), B-04 (`plugin/CHANGELOG.md`), B-05 (`SKL-nn`, `tech-<name>`), B-17 (Tippfehler) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | SKL-01 bis SKL-13 geschrieben; Muster `skills/tech-*/**` an die SKL-Spezifikationen abgegeben |
+| 1.0.2 | 2026-12-14 | 3g: Nummerierung der Kann-Abschnitte; Prüfung bei erster Nutzung |

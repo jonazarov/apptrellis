@@ -3,6 +3,9 @@
   "owner": {
     "name": "jonazarov"
   },
+  "metadata": {
+    "description": "Marketplace des Plugins AppTrellis: KI-gestützte Anwendungsentwicklung von der Idee bis zum Betrieb, Documentation first."
+  },
   "plugins": [
     {
       "name": "apptrellis",

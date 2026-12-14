@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -30,9 +30,9 @@ Fachwissen zu Apps für Microsoft Teams (Tabs, Bots, Nachrichtenerweiterungen, B
 ## Zu behandelnde Themen je Inhaltspunkt
 
 1. **Einsatzgebiet.** App-Arten (persönliche App, Kanal-/Gruppen-Tab, Bot, Nachrichtenerweiterung, Besprechungs-App), wann Teams als Auslieferung sinnvoll ist; Stärken (Nähe zu Nutzern, Anmeldung über Microsoft-Konto, Benachrichtigungen), Grenzen (Abhängigkeit von Mandanten-Richtlinien, Freigabe durch Administratoren, Plattformänderungen und Umbenennungen der Werkzeuge, Oberflächenvorgaben). Lizenzmodell und Betriebskosten (Teams/Microsoft-365-Lizenz der Nutzer, Hosting, Azure-Dienste) mit Datum und Quelle; Eignung nach Projektklasse.
-2. **Dokumentation.** Plattformdokumentation, App-Manifest-Schema, Authentifizierung/Single Sign-On, Entwicklerwerkzeuge (Entwicklerportal, Toolkit), Veröffentlichung, Designrichtlinien; Stand und Namensgebung der Werkzeuge mit Datum.
+2. **Dokumentation.** Plattformdokumentation, App-Manifest-Schema, Authentifizierung/Single Sign-On, Entwicklerwerkzeuge (Entwicklerportal, Teams SDK, Teams Developer CLI), Veröffentlichung, Designrichtlinien; Stand und Namensgebung der Werkzeuge mit Datum.
 3. **Zugangsprüfung.** Microsoft-365-Mandant mit zulässigen Sideloading-/Entwicklerrechten oder Entwicklermandant, Rechte zum Hochladen und Veröffentlichen von Apps, Administratorfreigabe, App-Registrierung für Anmeldung, Hosting-Umgebung für das Backend, Test-Konten; Zugang gehört privat oder der Organisation (im Projekt festhalten); keine Zugangsdaten im Skill.
-4. **Prototyp, Entwicklung, Test.** Lokale Entwicklung und Tunnel/Zugriff von Teams auf lokales Backend, Teams-Toolkit bzw. Nachfolgewerkzeug, Entwicklerportal, Manifest-Validierung, Test im Teams-Client (Web/Desktop) und in der Testumgebung, Oberflächentests (Screenshot im Teams-Web-Client, soweit zulässig; sonst Test der eingebetteten Seite), Test der Anmeldung und der Rechte je Rolle; Prototyp nur mit Testdaten und im Entwicklermandanten.
+4. **Prototyp, Entwicklung, Test.** Lokale Entwicklung und Tunnel/Zugriff von Teams auf lokales Backend, Teams SDK und Teams Developer CLI (Nachfolger; das Microsoft 365 Agents Toolkit, früher Teams Toolkit, ist für Teams-Apps laut Microsoft veraltet), Entwicklerportal, Manifest-Validierung, Test im Teams-Client (Web/Desktop) und in der Testumgebung, Oberflächentests (Screenshot im Teams-Web-Client, soweit zulässig; sonst Test der eingebetteten Seite), Test der Anmeldung und der Rechte je Rolle; Prototyp nur mit Testdaten und im Entwicklermandanten.
 5. **Bausteine.** Wiederverwendbare Komponenten der Oberfläche (Komponentenbibliothek, vorgegebene Teams-UI-Bibliothek/Designsystem der Plattform, Thema hell/dunkel/Kontrast), Konfiguration je Modul (Tab-Konfiguration, Manifest, Karten-Vorlagen für Bots und Nachrichtenerweiterungen). Erkennungsmerkmale für den `drift-checker`: eigene Oberflächenelemente oder fest eingetragene Farben/Schriften statt Bausteine und Theme der Plattform; mehrere nahezu gleiche Karten-/Tab-Implementierungen; Konfiguration im Code statt im Manifest/Modul-Konfiguration; Manifest-Einträge, die nicht im Katalog stehen.
 6. **Rechtemodell.** Identität über Microsoft Entra ID/Single Sign-On; Zugriffsschicht ist das Backend: Token (Zugriffstoken) wird serverseitig geprüft (Aussteller, Zielgruppe, Gültigkeit, Bereiche), Rechte je Objekt dort durchgesetzt; Teams-Kontextdaten (Benutzername, Team, Kanal) allein sind keine Berechtigung; Berechtigungen der App im Manifest und Zustimmung (Resource-specific Consent) nur so weit wie nötig; Weitergabe an andere Dienste (On-Behalf-Of). Erkennungsmerkmale: Schnittstellen des Backends ohne Token-Prüfung oder mit Prüfung nur im Client; Berechtigung nach Teams-Kontext statt serverseitiger Rolle; Datenzugriff mit Anwendungsrechten statt delegierten Rechten ohne Begründung; zu weit gefasste Berechtigungen im Manifest.
 7. **Schemaänderungen und Rollback.** Manifest-Versionierung und App-Update (Versionsnummer, Zustimmungen bei Rechteänderung), Verträglichkeit alter Client-/Backend-Versionen, Änderungen am Datenmodell des Backends nach der jeweiligen Technologie (erweitern vor aufräumen); Rollback durch Wiederveröffentlichung der Vorgängerversion von App-Paket und Backend, Möglichkeiten und Verzögerungen bei Veröffentlichung/Zwischenspeicher mit Datum belegen.
@@ -55,7 +55,7 @@ Geprüft am 2026-12-14 (HTTP-Abruf erfolgreich, Inhalt nicht im Einzelnen geprü
 * https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/design/design-teams-app-overview (Design)
 * https://learn.microsoft.com/en-us/microsoft-365/developer/ (Microsoft-365-Entwickler; aktueller Einstieg zum Toolkit)
 
-Hinweis zum Toolkit: Die frühere Adresse `…/microsoftteams/platform/toolkit/teams-toolkit-fundamentals` leitet auf eine Seite unter `previous-versions` mit dem Titel „Microsoft 365 Agents Toolkit“ um; das Werkzeug wurde umbenannt. Der Skill nennt den aktuellen Namen und Fundort mit Datum (Annahme: beim Bau erneut prüfen). Die Adresse `…/build-and-test/debug-local` lieferte 404 und wird nicht verwendet.
+Hinweis zum Toolkit: Die frühere Adresse `…/microsoftteams/platform/toolkit/teams-toolkit-fundamentals` leitet auf eine Seite unter `previous-versions` mit dem Titel „Microsoft 365 Agents Toolkit“ um; das Werkzeug wurde umbenannt. Der Skill nennt den aktuellen Namen und Fundort mit Datum (Annahme: beim Bau erneut prüfen). Die Adresse `…/build-and-test/debug-local` lieferte 404 und wird nicht verwendet. Beim Bau (3f) festgestellt: Für Teams-Apps nennt Microsoft das Agents Toolkit veraltet und verweist auf Teams SDK und Teams Developer CLI (Abruf 2026-12-14); der Skill folgt dem.
 
 ## Ergebnisse
 
@@ -86,3 +86,4 @@ Hinweis zum Toolkit: Die frühere Adresse `…/microsoftteams/platform/toolkit/t
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Teams SDK |

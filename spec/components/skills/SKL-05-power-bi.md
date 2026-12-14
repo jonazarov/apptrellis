@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -47,7 +47,8 @@ Geprüft am 2026-12-14 (HTTP-Abruf erfolgreich, Inhalt nicht im Einzelnen geprü
 * https://learn.microsoft.com/en-us/power-bi/developer/ (Entwickler)
 * https://learn.microsoft.com/en-us/power-bi/developer/embedded/ (Einbettung)
 * https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview (Power BI Projects)
-* https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-rls (Zeilenebenensicherheit)
+* https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security (Zeilenebenensicherheit, aktueller Ort)
+* https://learn.microsoft.com/en-us/power-bi/enterprise/service-admin-rls (Zeilenebenensicherheit, ältere Adresse)
 * https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-templates (Vorlagen)
 * https://learn.microsoft.com/en-us/power-bi/fundamentals/service-features-license-type (Lizenzarten)
 * https://learn.microsoft.com/en-us/power-bi/guidance/ (Leitfäden)
@@ -82,3 +83,4 @@ Geprüft am 2026-12-14 (HTTP-Abruf erfolgreich, Inhalt nicht im Einzelnen geprü
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Adresse RLS |

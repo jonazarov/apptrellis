@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -63,7 +63,7 @@ Nachschlagen: `docs/01-functional/features-roles-lifecycles.md`, `docs/01-functi
 
 | Datei | Status | Inhalt |
 |---|---|---|
-| `docs/03-review/` Prüfbericht zur fachlichen Spezifikation (Dateiname nennt der Auftrag) | `draft` | Gesamtergebnis (freigabereif / nicht freigabereif), je Prüflistenpunkt „geprüft, ohne Befund“ oder Verweis auf den Befund; je Befund: Schwere, Fundstelle, verletzte Anforderung oder Regel, Befund mit Folge, Wirkung für den Nutzer, Optionen; höchstens fünf Hinweise |
+| `docs/03-review/` Prüfbericht zur fachlichen Spezifikation (Dateiname nennt der Auftrag; sonst `<JJJJ-MM-TT>-review-<gegenstand>.md` nach RUL-04) | `draft` | Gesamtergebnis (freigabereif / nicht freigabereif), je Prüflistenpunkt „geprüft, ohne Befund“ oder Verweis auf den Befund; je Befund: Schwere, Fundstelle, verletzte Anforderung oder Regel, Befund mit Folge, Wirkung für den Nutzer, Optionen; höchstens fünf Hinweise |
 
 Die Spalten „Empfehlung des Koordinators“ und „Entscheidung“ füllen Koordinator bzw. Projektleiter (Konvention KI-Umsetzung 5); der Fachexperte lässt sie leer.
 
@@ -94,7 +94,7 @@ Rückbericht an den Koordinator: Gesamtergebnis, Zahl wesentlicher Befunde und H
 
 ## Annahmen und offene Punkte
 
-* Annahme: Der Dateiname des Prüfberichts in `docs/03-review/` ist im Auftrag festgelegt (Vorlage unter `templates/`, ID offen).
+* Erledigt (3g): Den Dateinamen nennt der Auftrag; sonst gilt die Benennung nach RUL-04. Vorlage TPL-07.
 * Annahme: Die Spalten „Empfehlung des Koordinators“ und „Entscheidung“ stehen im Bericht und werden nicht vom Prüfer gefüllt.
 * Offen: Prüfliste für die fachliche Spezifikation (KI-Umsetzung 9, Nr. 12) einschließlich einer Prüfung der Berechtigungen und Sichtbarkeitsregeln.
 * Offen: Umgang, wenn die Vorversion nur im Git-Verlauf liegt (Werkzeug „früheren Stand lesen“).
@@ -107,3 +107,4 @@ Rückbericht an den Koordinator: Gesamtergebnis, Zahl wesentlicher Befunde und H
 | 0.1.1 | 2026-12-14 | A-03 (Schnellspur ausgenommen), B-09 (Prüf-Experte) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |

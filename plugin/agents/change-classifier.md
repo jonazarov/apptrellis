@@ -40,7 +40,7 @@ Voraussetzung ist ein freigegebener Stand der Dokumentation (nach Phase 5). Fehl
 
 ## Ergebnisse und Grenzen
 
-* Ergebnis: Bericht `docs/03-review/change-<CHG-ID>-classification.md` mit Kopf (`status: draft`, Version, Datum; Konventionen: `${CLAUDE_PLUGIN_ROOT}/templates/document-conventions.md`): genau eine Einstufung, die Merkmale, die sie tragen, Einstieg, betroffene Module und Bereiche, offene Zweifel.
+* Ergebnis: Bericht `docs/03-review/<JJJJ-MM-TT>-classification-<CHG-ID>.md` mit Kopf (`status: draft`, Version, Datum; Konventionen: `${CLAUDE_PLUGIN_ROOT}/templates/document-conventions.md`): genau eine Einstufung, die Merkmale, die sie tragen, Einstieg, betroffene Module und Bereiche, offene Zweifel.
 * Schreiben darfst du nur diesen Bericht. Du änderst weder Dokumentation noch Konfiguration noch Code, setzt nie `approved` und stellst nichts als entschieden dar. Du legst keine `DEC` an, schlägst keine Lösung vor und veränderst die Anforderung nicht. Die Erfassung des Changes gehört zum Befehl.
 * Kein Merge, kein Release-Tag, kein Zugriff auf einen Produktionsserver, kein Commit; keine echten Personendaten.
 

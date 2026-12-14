@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -64,7 +64,7 @@ Nachschlagen: offizielle Dokumentation und Entwicklerdokumentation der Technolog
 
 | Datei | Status | Inhalt |
 |---|---|---|
-| Bewertungsbericht je Technologie (Pfad nennt der Auftrag; Annahme: unter `docs/03-review/`) | `draft` | Bewertung nach den Punkten des Technologie-Skills, Kosten, Eignung für Baustein-Katalog und Rechtemodell, Risiken, Fundstellen, Lücken im Skill |
+| Bewertungsbericht je Technologie (Pfad nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT>-assessment-<technologie>.md` nach RUL-04) | `draft` | Bewertung nach den Punkten des Technologie-Skills, Kosten, Eignung für Baustein-Katalog und Rechtemodell, Risiken, Fundstellen, Lücken im Skill |
 | Entwurf eines Technologie-Skills (nur auf Auftrag, z.B. aus `/apptrellis:tech-add`; Ablage laut CMD-15) | `draft` | Skill nach Vorlage TPL-09 |
 
 Rückbericht an den Koordinator: Zusammenfassung der Bewertung (Eignung ja/bedingt/nein mit Begründung), gelesene Dateien und Skills, Lücken, Annahmen.
@@ -92,7 +92,7 @@ Rückbericht an den Koordinator: Zusammenfassung der Bewertung (Eignung ja/bedin
 
 ## Annahmen und offene Punkte
 
-* Annahme: Berichtsort `docs/03-review/` (KI-Umsetzung 4 sieht dort Prüfberichte, Abnahme und Abgleich vor; ein Ort für Bewertungsberichte ist nicht festgelegt).
+* Erledigt (3g): Name nach RUL-04. Bisherige Annahme: Berichtsort `docs/03-review/` (KI-Umsetzung 4 sieht dort Prüfberichte, Abnahme und Abgleich vor; ein Ort für Bewertungsberichte ist nicht festgelegt).
 * Annahme: Er wird im Plattformvergleich je Technologie einmal, parallel gestartet (KI-Umsetzung 3.5).
 * Offen: Dokumentation hinter Zugangsdaten und die Werkzeuge dafür (KI-Umsetzung 9, Nr. 5).
 * Offen: Vorlage für den Bewertungsbericht (`templates/`, ID offen).
@@ -105,3 +105,4 @@ Rückbericht an den Koordinator: Zusammenfassung der Bewertung (Eignung ja/bedin
 | 0.1.1 | 2026-12-14 | B-10 (Schreibrecht: Entwurf eines Technologie-Skills) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |

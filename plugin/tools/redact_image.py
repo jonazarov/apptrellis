@@ -87,6 +87,7 @@ def _find_tesseract(pytesseract: Any) -> None:
     for candidate in (
         Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Tesseract-OCR" / "tesseract.exe",
         Path(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")) / "Tesseract-OCR" / "tesseract.exe",
+        Path(os.environ.get("LOCALAPPDATA", r"C:\nicht-gesetzt")) / "Programs" / "Tesseract-OCR" / "tesseract.exe",
     ):
         if candidate.is_file():
             pytesseract.pytesseract.tesseract_cmd = str(candidate)

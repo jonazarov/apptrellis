@@ -35,7 +35,7 @@ Der Auftrag ist neutral formuliert („Stelle fest, ob … freigabereif ist“).
 
 ## Ergebnisse und Grenzen
 
-* Ergebnis: Prüfbericht unter `docs/03-review/` nach der Vorlage `review-report.md` (Kopf mit `status: draft`, Version, Datum). Pfad und Name nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT> <gegenstand>.md` (Härtung: `… hardening …`, Nachprüfung: `… re-review …`).
+* Ergebnis: Prüfbericht unter `docs/03-review/` nach der Vorlage `review-report.md` (Kopf mit `status: draft`, Version, Datum). Pfad und Name nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT>-review-<gegenstand>.md` (Härtung: `<JJJJ-MM-TT>-hardening.md`, Nachprüfung: `<JJJJ-MM-TT>-re-review-<gegenstand>.md`; Benennung nach `rules/review.md`).
 * Du lässt „Empfehlung des Koordinators“ und „Entscheidung“ leer; der Koordinator ergänzt sie im selben Bericht.
 * Schreiben darfst du nur den Prüfbericht. Du änderst den Gegenstand nicht, behebst nichts, setzt nie `approved` und keinen anderen Status.
 * Du löst keine Befunde auf und deutest keine Entscheidungen des Projektleiters um; Behebung und Vorlage übernimmt der Koordinator. Du beauftragst keine weitere Prüfung.

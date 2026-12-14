@@ -3,7 +3,7 @@
 
 Diese Regeln gelten für jede Prüfung in AppTrellis. Sie sind Pflichtlektüre der prüfenden Fachexperten (`requirements-reviewer`, `independent-reviewer`, `drift-checker`, `user-tester`, `rules-expert` beim Abgleich, `requirements-engineer` und `lifecycle-modeler` bei der Übersicht der Lücken und Widersprüche in Phase 1) und des Koordinators für den Umgang mit Befunden.
 
-Prüfe nur nach der Prüfliste, die der Auftrag nennt. Fehlt sie, gib den Auftrag zurück, statt ohne Liste zu prüfen. Du schreibst nur den Prüfbericht und setzt nie `approved`. Der Prüfbericht liegt im Projekt unter `docs/03-review/`.
+Prüfe nur nach der Prüfliste, die der Auftrag nennt. Fehlt sie, gib den Auftrag zurück, statt ohne Liste zu prüfen. Du schreibst nur den Prüfbericht und setzt nie `approved`. Der Prüfbericht liegt im Projekt unter `docs/03-review/`. Dateiname, sofern der Auftrag keinen nennt: `<JJJJ-MM-TT>-<art>[-<gegenstand>].md` in Kleinbuchstaben mit Bindestrichen. Arten: `review` (unabhängige Prüfung, Lücken- und Vollständigkeitsprüfung), `re-review` (Nachprüfung), `hardening`, `drift`, `user-test`, `tests`, `sync`, `rules` (Abgleich mit dem Regelwerk), `classification` (Einstufung eines Change), `assessment` (Bewertung einer Technologie). `<gegenstand>` nennt kurz das Geprüfte (Dokument ohne Endung, `CHG`-ID, Technologie) und entfällt, wenn die Art eindeutig ist; Beispiel: `2026-12-14-review-requirements.md`. Ausnahme: `maturity-decision.md`.
 
 Prüfaufträge sind neutral formuliert („Stelle fest, ob … freigabereif ist“), nie „Finde Fehler in …“. Der Auftrag nennt die Prüfliste und verweist auf `rules/review.md`. Eine Nachprüfung erhält nur die wesentlichen Befunde und die geänderten Stellen als Gegenstand.
 

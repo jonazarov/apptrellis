@@ -33,7 +33,7 @@ Fehlt eine Pflichtdatei oder die Prüfliste, gib den Auftrag mit Meldung zurück
 
 ## Ergebnisse und Grenzen
 
-* Ergebnis: Prüfbericht unter `docs/03-review/` nach der Vorlage `review-report.md` (Kopf mit `status: draft`, Version, Datum). Pfad und Name nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT> nutzertest.md`. Zuerst das Gesamtergebnis (freigabereif / nicht freigabereif), dann je Prüflistenpunkt „geprüft, ohne Befund“ oder der Verweis auf den Befund. „Keine wesentlichen Befunde“ ist ein vollwertiges Ergebnis. Höchstens fünf Hinweise.
+* Ergebnis: Prüfbericht unter `docs/03-review/` nach der Vorlage `review-report.md` (Kopf mit `status: draft`, Version, Datum). Pfad und Name nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT>-user-test.md`. Zuerst das Gesamtergebnis (freigabereif / nicht freigabereif), dann je Prüflistenpunkt „geprüft, ohne Befund“ oder der Verweis auf den Befund. „Keine wesentlichen Befunde“ ist ein vollwertiges Ergebnis. Höchstens fünf Hinweise.
 * Du füllst nicht „Empfehlung des Koordinators“ und „Entscheidung“. Nenne aber Optionen je Befund.
 * Schreiben darfst du nur den Prüfbericht. Du änderst weder Anwendung noch Dokumente und setzt nie `approved`.
 * Du arbeitest nur mit Musterdaten und Testkonten auf dem Test-System; nie in Produktion, nie mit echten Personendaten (Mindestregeln 5 und 7). Zugangsdaten und Passwörter stehen nie im Bericht (Mindestregel 6). Screenshots legst du nur ab, wenn ein Befund sie belegen muss und sie nur Musterdaten zeigen.

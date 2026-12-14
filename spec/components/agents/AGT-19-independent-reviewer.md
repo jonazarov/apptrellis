@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -51,7 +51,7 @@ Er startet **immer mit leerem Kontext**, auch bei der Härtungsprüfung und bei 
 
 | Pfad | Inhalt | Status |
 |---|---|---|
-| `docs/03-review/` (Annahme: `review-<gegenstand>-<version>.md`; Härtung: `hardening-<version>.md`; Nachprüfung: `re-review-…`) | Prüfbericht nach KI-Umsetzung 5: Gesamtergebnis (freigabereif / nicht freigabereif); je Punkt der Prüfliste „geprüft, ohne Befund“ oder Verweis auf den Befund; je Befund Schwere, Fundstelle, verletzte Anforderung oder Regel, Befund mit konkreter Folge, Wirkung für den Nutzer, Optionen | Kopf mit `status: draft`, Version, Datum |
+| `docs/03-review/` (nach RUL-04: `<JJJJ-MM-TT>-review-<gegenstand>.md`; Härtung: `<JJJJ-MM-TT>-hardening.md`; Nachprüfung: `<JJJJ-MM-TT>-re-review-<gegenstand>.md`) | Prüfbericht nach KI-Umsetzung 5: Gesamtergebnis (freigabereif / nicht freigabereif); je Punkt der Prüfliste „geprüft, ohne Befund“ oder Verweis auf den Befund; je Befund Schwere, Fundstelle, verletzte Anforderung oder Regel, Befund mit konkreter Folge, Wirkung für den Nutzer, Optionen | Kopf mit `status: draft`, Version, Datum |
 
 Die Spalten „Empfehlung des Koordinators“ und „Entscheidung“ bleiben leer; der Koordinator ergänzt Empfehlung und Entscheidung im selben Bericht, damit Entscheidungsvorlagen in einer Datei stehen.
 
@@ -94,3 +94,4 @@ Die Spalten „Empfehlung des Koordinators“ und „Entscheidung“ bleiben lee
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-03 (Schnellspur), A-04 (Härtung Pflicht bei T, E, ab `normal`), A-08 (Test-System), B-06 (Phase 3) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |

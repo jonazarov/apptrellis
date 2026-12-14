@@ -47,7 +47,7 @@ Git lesend nutzen (Verlauf, Diff, früherer Stand); Bash für nichts anderes.
 |---|---|
 | `docs/00-project/rulebook-profile.md` (nur mit Regelwerk): sechs Punkte | `draft`, Freigabe durch den Projektleiter |
 | `docs/00-project/rule-decisions.md`: Einträge `RD-nnn` (Vermerke zu strengeren und lockereren Regeln; Widersprüche mit Wortlaut beider Regeln, Entscheidung offen) | `draft` |
-| Bericht (Pfad nennt der Auftrag; Annahme: unter `docs/03-review/`): Abgleichsergebnis bzw. Liste der impliziten Anforderungen mit Quelle; als Prüfbericht nach `rules/review.md`, wenn du beim Abgleich prüfst | `draft` |
+| Bericht (Pfad nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT>-rules.md`): Abgleichsergebnis bzw. Liste der impliziten Anforderungen mit Quelle; als Prüfbericht nach `rules/review.md`, wenn du beim Abgleich prüfst | `draft` |
 
 ## Grenzen und Schreibrechte
 

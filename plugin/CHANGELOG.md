@@ -5,13 +5,23 @@ Je Version: was sich ändert, was bestehende Projekte nachholen müssen.
 
 ## Unveröffentlicht
 
-* Nichts.
+### Änderungen
+
+* Einheitliche Benennung der Prüfberichte: `docs/03-review/<JJJJ-MM-TT>-<art>[-<gegenstand>].md` (`rules/review.md`).
+* Neue Prüfliste `templates/review/checklist-technology-skill.md`; Technologie-Skills im Status `draft` werden bei ihrer ersten Nutzung in einem Projekt geprüft (`rules/coordination.md`).
+* Technologie-Skill-Vorlage: Kann-Abschnitte stehen zusammen als Abschnitt 8, das Änderungsprotokoll ist immer der letzte Abschnitt.
+* `setup` nennt für die Anonymisierung von Bildern das Programm Tesseract mit den Sprachdaten `deu` und `eng`; `redact_image.py` findet Tesseract auch in einer Installation nur für den Nutzer (Windows).
+* Marketplace mit Beschreibung; README mit Installationszeile.
+
+### Nachholen in bestehenden Projekten
+
+* Nichts. Vorhandene Prüfberichte behalten ihren Namen.
 
 ## 0.1.0 – 2026-12-14
 
 ### Änderungen
 
-* Erste Version im Aufbau: Gerüst des Plugins mit Manifest (PKG-01), Marketplace-Katalog (PKG-02), Abgleich Spezifikation ↔ Plugin (PKG-03) und Änderungsprotokoll (PKG-04). Das Plugin enthält noch keine Befehle, Fachexperten, Regeln, Vorlagen und Hooks und ist noch nicht installierbar.
+* Erste Version für Claude Code: 18 Befehle, 21 Fachexperten, 6 Regeldateien, Vorlagen, 8 Hooks, 11 Werkzeuge und 13 Technologie-Skills (Status `draft`); Manifest (PKG-01), Marketplace-Katalog (PKG-02), Abgleich Spezifikation ↔ Plugin (PKG-03), Änderungsprotokoll (PKG-04).
 * Repo angelegt; Spezifikation übernommen (`spec/concept.md`, `spec/implementation.md`, `spec/evolution.md`, `spec/decisions.md`).
 * Phasen-Schaubild übernommen (`docs/de/phase-diagram.html`).
 

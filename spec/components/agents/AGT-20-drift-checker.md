@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -44,7 +44,7 @@ Er startet mit leerem Kontext (Annahme: wie jeder Prüfer; Prüfaufträge sind n
 
 | Pfad | Inhalt | Status |
 |---|---|---|
-| `docs/03-review/` (Annahme: `drift-<version>.md`) | Prüfbericht nach KI-Umsetzung 5: Gesamtergebnis; je Prüfpunkt (Dokumentation ↔ Code, Baustein-Katalog, Zugriffsschicht) „geprüft, ohne Befund“ oder Befund mit Schwere, Fundstelle, verletzter Anforderung oder Regel, Folge, Wirkung für den Nutzer, Optionen | Kopf mit `status: draft`, Version, Datum |
+| `docs/03-review/` (`<JJJJ-MM-TT>-drift.md` nach RUL-04) | Prüfbericht nach KI-Umsetzung 5: Gesamtergebnis; je Prüfpunkt (Dokumentation ↔ Code, Baustein-Katalog, Zugriffsschicht) „geprüft, ohne Befund“ oder Befund mit Schwere, Fundstelle, verletzter Anforderung oder Regel, Folge, Wirkung für den Nutzer, Optionen | Kopf mit `status: draft`, Version, Datum |
 
 „Empfehlung des Koordinators“ und „Entscheidung“ trägt der Koordinator ein.
 
@@ -85,3 +85,4 @@ Er startet mit leerem Kontext (Annahme: wie jeder Prüfer; Prüfaufträge sind n
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | KI-Umsetzung 9 Nr. 12 erledigt (Prüfliste in TPL-08) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |

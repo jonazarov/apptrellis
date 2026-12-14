@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -114,7 +114,7 @@ Die Formulierung „Finde Fehler in …“ ist nicht zulässig.
 * A2: Erledigt (B-16): `approve` setzt `submitted` beim Zeigen der Freigabevorlage.
 * A3: Der Commit je Freigabe wird vom Befehl selbst erstellt, ohne Push.
 * O1: Ob die Freigabe der Reifeentscheidung (`decide`) und von Prüfberichten ebenfalls über `approve` läuft, ist nicht festgelegt.
-* O2: Konzept nennt für Prüfberichte keinen festen Dateinamen; angenommen `docs/03-review/<dokument>-<datum>.md`.
+* O2 erledigt (3g): Dateiname nach RUL-04, hier `docs/03-review/<JJJJ-MM-TT>-review-<dokument>.md` (Härtung `<JJJJ-MM-TT>-hardening.md`).
 * O3: Wie der Hook die Statusänderung ausschließlich diesem Befehl erlaubt (Hook-Spezifikation), ist dort festzulegen (KI-Umsetzung 9, Nr. 2 betrifft einen ähnlichen Hook).
 
 ## Änderungsprotokoll
@@ -125,3 +125,4 @@ Die Formulierung „Finde Fehler in …“ ist nicht zulässig.
 | 0.1.1 | 2026-12-14 | A-03 (Schnellspur, A1 erledigt), A-06 (hält an, greift Fragen auf), B-02 (Teilfreigaben), B-06 (Phase 3 ohne Prüfbericht), B-09 (`requirements-reviewer` als Prüf-Experte), B-16 (`submitted`, A2 erledigt) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |

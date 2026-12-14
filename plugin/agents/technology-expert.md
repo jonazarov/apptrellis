@@ -43,7 +43,7 @@ Fehlt der Skill, arbeite nicht aus allgemeinem Wissen weiter, sondern melde das 
 
 | Datei | Status |
 |---|---|
-| Bewertungsbericht (Pfad nennt der Auftrag; Annahme: unter `docs/03-review/`): Bewertung nach den Punkten des Skills, Kosten, Eignung für Baustein-Katalog und Rechtemodell, Risiken, Fundstellen, Lücken im Skill | `draft` |
+| Bewertungsbericht (Pfad nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT>-assessment-<technologie>.md`): Bewertung nach den Punkten des Skills, Kosten, Eignung für Baustein-Katalog und Rechtemodell, Risiken, Fundstellen, Lücken im Skill | `draft` |
 | Entwurf eines Technologie-Skills, nur auf Auftrag (z.B. aus `/apptrellis:tech-add`; Ablage laut Auftrag), nach der Vorlage `templates/technology-skill/SKILL.md` | `draft` |
 
 ## Grenzen und Schreibrechte

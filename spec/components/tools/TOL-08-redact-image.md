@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -83,6 +83,7 @@ Testbasis: eine Sammlung erfundener Referenz-Screenshots (Tabellen, Formulare, d
 * **Annahme (Texterkennung):** Tesseract (über `pytesseract`) als Engine, weil sie lokal läuft und deutsche Sprachdaten kennt. Die Quelle nennt nur „lokale Texterkennung“; Auswahl und Trefferquote sind offen (KI-Umsetzung 9 Nr. 6, W-12). Die Engine ist austauschbar zu halten (Funktion `detect_text_boxes`).
 * **Annahme (Sichtprüfung):** Der Projektleiter prüft das Ergebnis, bevor das Modell es sieht. Die KI-Umsetzung 7.2 sagt, erst das Ergebnis werde dem Modell gezeigt; eine Sichtprüfung ist dort nicht vorgesehen, folgt aber aus der offenen Trefferquote.
 * **Annahme:** Schwärzung aller erkannten Wörter, nicht nur von Personendaten, weil die Erkennung von Personendaten im Bild nicht zuverlässiger ist als die Texterkennung selbst.
+* **Beim Bau ergänzt (3g):** Unter Windows sucht das Werkzeug Tesseract außer im Suchpfad in `%ProgramFiles%`, `%ProgramFiles(x86)%` und `%LOCALAPPDATA%\Programs` (Installation nur für den Nutzer), jeweils unter `Tesseract-OCR\`.
 * **Annahme:** Zusatzpakete: Pillow und `pytesseract`; Programm Tesseract. Die KI-Umsetzung 3.1 nennt nur „Zusatzpakete für Bilder“.
 * **Offen:** Bestehensgrenze für die Trefferquote und Referenzbilder (Test, offener Punkt 6); Verhalten bei Schrift in Grafiken, QR-Codes und Gesichtern.
 
@@ -93,3 +94,4 @@ Testbasis: eine Sammlung erfundener Referenz-Screenshots (Tabellen, Formulare, d
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-15 (Python ab 3.10) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Tesseract |

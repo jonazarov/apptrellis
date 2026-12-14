@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -29,7 +29,7 @@ Fachwissen zu Microsoft Power Automate (Cloud-Flows: automatisiert, sofort, gepl
 
 ## Zu behandelnde Themen je Inhaltspunkt
 
-1. **Einsatzgebiet.** Flow-Arten (automatisiert, sofort, geplant; Business-Process-Flows nur Verweis), geeignete Aufgaben (Benachrichtigung, Genehmigung, Synchronisation, Integration), Grenzen (Ausführungs- und Aufruflimits, Durchsatz, Laufzeit, Konnektor-Beschränkungen, Fehlerbehandlung, Komplexität großer Flows, Datenmengen). Lizenzmodell (Standard/Premium-Konnektoren, Planarten, Lizenz je Nutzer bzw. je Flow) und Betriebskosten mit Datum und Quelle; Eignung nach Projektklasse.
+1. **Einsatzgebiet.** Flow-Arten (automatisiert, sofort, geplant; Business-Process-Flows nur Verweis), geeignete Aufgaben (Benachrichtigung, Genehmigung, Synchronisation, Integration), Grenzen (Ausführungs- und Aufruflimits, Durchsatz, Laufzeit, Konnektor-Beschränkungen, Fehlerbehandlung, Komplexität großer Flows, Datenmengen). Lizenzmodell (Standard/Premium-Konnektoren, Planarten, Lizenz je Nutzer, je Flow bzw. je Bot bei Process) und Betriebskosten mit Datum und Quelle; Eignung nach Projektklasse.
 2. **Dokumentation.** Einstieg, Konnektoren, Limits und Konfiguration, Lösungen, Umgebungen, Datenverlustprävention, Ausdrucks- (Workflow-Definitions-)Sprache; Stand mit Datum.
 3. **Zugangsprüfung.** Umgebung und Lizenz, Besitz und Identität der Verbindungen (persönliche Konten, Dienstkonto, Dienstprinzipal), Rechte für Konnektoren, Datenverlustprävention-Richtlinien, Zugang zu den Zieldiensten; Zugangsdaten nie im Flow oder Skill (Secrets über Umgebungsvariablen vom Typ Secret/Schlüsseltresor, Zulässigkeit je Organisation klären); Zugang gehört privat oder der Organisation. Werkzeuge zu Power Platform sind noch nicht geprüft (KI-Umsetzung 9 Nr. 5).
 4. **Prototyp, Entwicklung, Test.** Entwicklung in Lösungen in der Entwicklungsumgebung, Namenskonventionen als Beispiel, Trigger-Bedingungen, Wiederholungsrichtlinien, Bereiche (Scopes) mit Fehlerbehandlung (Konfigurieren von „Ausführen nach“), Protokollierung, Testen mit Testdaten und Testkonten, Ausführungsverlauf, Fehlerfälle gezielt auslösen; Test der Rechte je Rolle; kein Test mit echten Daten im Prototyp.
@@ -81,3 +81,4 @@ Nicht geprüft bzw. nicht auffindbar (Annahme: Seiten zu Fehlerbehandlung, Umgeb
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Lizenzarten |

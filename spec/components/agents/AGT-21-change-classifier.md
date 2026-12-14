@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -54,7 +54,7 @@ Zusätzlich die Arten „Betrieb“ (Abhängigkeits-Updates, Benutzerdokumentati
 
 | Pfad | Inhalt | Status |
 |---|---|---|
-| `docs/03-review/` (Annahme: `change-<CHG-ID>-classification.md`; der Change selbst steht in `docs/00-project/changes.md`) | Einstufung, Merkmale, die sie tragen, Einstieg, betroffene Module und Bereiche, offene Zweifel | Kopf mit `status: draft`, Version, Datum |
+| `docs/03-review/` (`<JJJJ-MM-TT>-classification-<CHG-ID>.md` nach RUL-04; der Change selbst steht in `docs/00-project/changes.md`) | Einstufung, Merkmale, die sie tragen, Einstieg, betroffene Module und Bereiche, offene Zweifel | Kopf mit `status: draft`, Version, Datum |
 
 **Rückbericht** (kurz): gelesene Dateien; `CHG`-ID; Einstufung und Einstieg; Begründung in zwei, drei Sätzen; Hinweis auf nötigen Abgleich der Grundlagen und mögliche Prüfung; Zweifel; Pfad des Berichts.
 
@@ -81,7 +81,7 @@ Zusätzlich die Arten „Betrieb“ (Abhängigkeits-Updates, Benutzerdokumentati
 
 ## Annahmen und offene Punkte
 
-* Annahme: Berichtsname und -ablage unter `docs/03-review/`; Erledigt (B-03): Changes werden in `docs/00-project/changes.md` erfasst.
+* Erledigt (3g): Berichtsname nach RUL-04; Erledigt (B-03): Changes werden in `docs/00-project/changes.md` erfasst.
 * Annahme: „im Zweifel höher“ ist nicht in den Quellen; sie legen nur die Merkmale fest.
 * Annahme: Der Koordinator legt die Einstufung dem Projektleiter vor; die Quellen sagen nicht, wer entscheidet.
 * Offen: Einstufung eines Bugs, bei dem die Dokumentation selbst falsch ist: Die Quellen nennen „Dokumentation korrekt“ nur für den Weg der Schnellspur. Angenommen: Er benennt das und stuft den Fall als kleine Änderung oder höher ein.
@@ -95,3 +95,4 @@ Zusätzlich die Arten „Betrieb“ (Abhängigkeits-Updates, Benutzerdokumentati
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-02 (Tabelle auch in H, Offen erledigt), A-09 (Arten Betrieb und Stilllegung), B-03 (`changes.md`) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |

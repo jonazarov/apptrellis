@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -34,6 +34,7 @@ Macht das Repo `jonazarov/apptrellis` zu einem Marketplace, aus dem Claude Code 
    |---|---|
    | `name` | Marketplace-Name: `apptrellis` (DEC-006) |
    | `owner` | Name des GitHub-Nutzers `jonazarov` |
+   | `metadata.description` | ein Satz zum Marketplace (ohne ihn warnt `claude plugin validate`) |
    | `plugins` | eine Liste mit genau einem Eintrag: `name: apptrellis`, `source: ./plugin`, `description` (wie im Manifest) |
 
 2. Der Eintrag trägt keine `version`; die Version steht ausschließlich in `plugin/.claude-plugin/plugin.json` (PKG-01), damit es keine zwei Quellen gibt. Falls die Plattform einen Versionseintrag im Katalog verlangt, muss er dem Manifest gleichen; der Abgleich (PKG-03) prüft das.
@@ -97,3 +98,4 @@ Zwingend ist die Struktur; Werte wie oben:
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-10 (Marketplace-Name `apptrellis`, DEC-006), B-04 (`plugin/CHANGELOG.md`) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: Marketplace-Beschreibung |

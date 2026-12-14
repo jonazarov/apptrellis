@@ -32,7 +32,7 @@ Die Mindestregeln gehen vor; Erkenntnisse zur Arbeitsweise ändern sie nie. Der 
 3. Trenne die Dateien in Pflichtlektüre und Nachschlagen. `docs/00-project/ways-of-working.md` steht in der Pflichtlektüre jedes Auftrags. Nimm einen Rückbericht ohne Liste der gelesenen Dateien nicht an; fehlt eine Pflichtdatei, gib den Auftrag zurück.
 4. Starte voneinander unabhängige Aufträge parallel.
 5. Setze für Iterationen am selben Ergebnis (z.B. Design-Varianten, Navigation, Nachbesserungen) denselben Fachexperten mit einem kleinen Rückauftrag fort; seine Erinnerung bleibt erhalten. Ausgenommen ist die unabhängige Prüfung: sie startet immer mit leerem Kontext.
-6. Prüfaufträge formulierst du neutral, nennst die Prüfliste und verweist auf `rules/review.md`. Eine Nachprüfung erhält nur die wesentlichen Befunde und die geänderten Stellen.
+6. Prüfaufträge formulierst du neutral, nennst die Prüfliste und verweist auf `rules/review.md`. Eine Nachprüfung erhält nur die wesentlichen Befunde und die geänderten Stellen. Stützt sich ein Auftrag auf einen Technologie-Skill im Status `draft`, lässt du den Skill vorher vom `independent-reviewer` mit `${CLAUDE_PLUGIN_ROOT}/templates/review/checklist-technology-skill.md` prüfen und nennst dem Projektleiter wesentliche Befunde; Korrekturen am Skill gehören ins Plugin-Repo.
 7. Ergebnisse eines Fachexperten sind Dateien im Repo; zurück an den Koordinator geht nur eine Zusammenfassung.
 
 ### B. Anforderung oder Entscheidung
