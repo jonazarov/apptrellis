@@ -56,7 +56,7 @@ Konzept-Abschnitt → Bestandteil → Datei oder Muster in `plugin/` → Eval. G
 | Screenshots, Daten und Vorführungen im Gespräch | HOK-05 | `tools/hook_raw_guard.py, hooks/hooks.json` | `evals/HOK-05/**` |
 | Neue Abhängigkeiten prüft ein Mensch (existiert das Paket, wird es gepflegt?); Versionen sind festgeschrieben. | HOK-06 | `tools/hook_dependency_notice.py, hooks/hooks.json` | `evals/HOK-06/**` |
 | Release | HOK-07 | `tools/hook_block_rules.py, hooks/hooks.json` | `evals/HOK-07/**` |
-| Mindestregeln; Absicherung | HOK-08 | `hooks/hooks.json, hooks/launch*, tools/hook_session_check.py` | `evals/HOK-08/**` |
+| Mindestregeln; Absicherung | HOK-08 | `hooks/hooks.json, hooks/run-hook.sh, tools/hook_session_check.py` | `evals/HOK-08/**` |
 | (nur KI-Umsetzung) | PKG-01 | `.claude-plugin/plugin.json` | `evals/PKG-01/**` |
 | (nur KI-Umsetzung) | PKG-02 | `../.claude-plugin/marketplace.json (Repo-Wurzel)` | `evals/PKG-02/**` |
 | Ordner, IDs, Ziel in `plugin/`. | PKG-03 | `../scripts/check_spec.py (Repo-Wurzel, nicht in plugin/)` | `evals/PKG-03/**` |
