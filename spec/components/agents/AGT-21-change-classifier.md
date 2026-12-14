@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.0.2
 date: 2026-12-14
 ---
 
@@ -47,7 +47,7 @@ Zusätzlich die Arten „Betrieb“ (Abhängigkeits-Updates, Benutzerdokumentati
 
 3. Die Tabelle gilt in allen Varianten, auch in H (A-02): Bug und kleine Änderung führen in die Schnellspur, neue Anforderung und Umbau in den Regelweg, Upgrade zu Phase 1.
 4. Zusätzlich nennen: betroffene Module und Dokumente; ob Datenmodell, Rechtemodell, Sicherheit oder Baustein-Katalog berührt sind; ob der Abgleich der Grundlagen vor Beginn nötig ist (oberhalb der Schnellspur); ob eine unabhängige Prüfung laut Projektkonfiguration folgt (riskante Änderungen: Anmeldung, Rechte, Migration). Er führt weder den Abgleich noch die Prüfung selbst aus.
-5. Ist die Einstufung unsicher oder liegt der Change auf der Grenze zwischen zwei Stufen, nennt er beide mit Begründung und stuft im Zweifel höher ein (Annahme); die Entscheidung trifft der Projektleiter.
+5. Ist die Einstufung unsicher oder liegt der Change auf der Grenze zwischen zwei Stufen, legt er genau eine Einstufung fest, im Zweifel die höhere, und nennt die andere als Zweifel mit Begründung (festgelegt in 3g); über den Change entscheidet der Projektleiter.
 6. Bericht schreiben; Rückbericht.
 
 ## Ergebnisse
@@ -96,3 +96,4 @@ Zusätzlich die Arten „Betrieb“ (Abhängigkeits-Updates, Benutzerdokumentati
 | 0.1.1 | 2026-12-14 | A-02 (Tabelle auch in H, Offen erledigt), A-09 (Arten Betrieb und Stilllegung), B-03 (`changes.md`) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
+| 1.0.2 | 2026-12-14 | 3g: U-1: genau eine Einstufung, Zweifel als Begründung |

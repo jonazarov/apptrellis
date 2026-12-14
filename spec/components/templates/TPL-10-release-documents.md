@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -79,7 +79,7 @@ Kopf, Überblick, Inhaltsverzeichnis und Änderungsprotokoll nach TPL-02. Füllt
 
 * Annahme: Ablage in `plugin/templates/release/`; die Quellen legen das nicht fest.
 * Annahme: Die Pflichtabschnitte von `acceptance.md` und die Felder des Release-Log-Eintrags sind aus Konzept Phase 5 abgeleitet; die Quellen legen sie nicht im Einzelnen fest.
-* Annahme: Der Abgleich Dokumentation ↔ Code erscheint als fünfter Punkt der Go-live-Liste (das Konzept führt ihn unter den Go-live-Punkten).
+* Entschieden (3g): Der Abgleich Dokumentation ↔ Code erscheint als fünfter Punkt der Go-live-Liste und bleibt zugleich eigener Schritt von `accept` (das Konzept führt ihn unter den Go-live-Punkten).
 * Annahme: Die fortlaufenden Dokumente (`release-log.md`) werden wie die Listen in TPL-03 nicht förmlich freigegeben.
 * Offen: Wer die Anwenderhilfe erstellt (Annahme: Koordinator, bei Bedarf mit einem Fachexperten) und in welcher Form sie veröffentlicht wird.
 
@@ -89,3 +89,4 @@ Kopf, Überblick, Inhaltsverzeichnis und Änderungsprotokoll nach TPL-02. Füllt
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (A-07) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: U-3: Abgleich auch als Go-live-Punkt |

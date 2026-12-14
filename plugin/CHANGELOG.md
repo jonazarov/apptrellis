@@ -14,6 +14,9 @@ Je Version: was sich ändert, was bestehende Projekte nachholen müssen.
 * Marketplace mit Beschreibung; README mit Installationszeile.
 * Evals unter `plugin/evals/`: 136 Fälle für Befehle, Fachexperten, Regeln, Vorlagen und Technologie-Skills (Format `claude plugin eval`), mit Start- und Fortsetzungsfällen für dialogische Befehle. Hooks und Werkzeuge werden weiter über die Unit-Tests unter `tests/` abgenommen.
 * Technologie-Skills Docker, HubSpot, React und TypeScript: Kann-Abschnitte als Abschnitt 8 nummeriert.
+* `change-classifier` legt genau eine Einstufung fest (im Zweifel die höhere) und nennt eine zweite nur als Zweifel.
+* `drift-checker` prüft alle Punkte der Prüfliste Abgleich (AB-1 bis AB-7).
+* `accept`: Der Abgleich Dokumentation ↔ Code ist zusätzlich Punkt der Go-live-Liste.
 
 ### Nachholen in bestehenden Projekten
 

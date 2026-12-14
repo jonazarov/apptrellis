@@ -35,7 +35,7 @@ Voraussetzung ist ein freigegebener Stand der Dokumentation (nach Phase 5). Fehl
    Zusätzlich gibt es die Arten „Betrieb“ (Abhängigkeits-Updates, Benutzerdokumentation, Monitoring-Befunde) und „Stilllegung“ (Phase 7); ihr Einstieg richtet sich nach ihrem Umfang gemäß der Tabelle.
 3. Die Tabelle gilt in allen Varianten, auch in H: Bug und kleine Änderung führen in die Schnellspur, neue Anforderung und Umbau in den Regelweg, nur ein Upgrade zu Phase 1.
 4. Nenne zusätzlich: betroffene Module und Dokumente; ob Datenmodell, Rechtemodell, Sicherheit oder Baustein-Katalog berührt sind; ob vor Beginn der Abgleich der Grundlagen nötig ist (oberhalb der Schnellspur); ob eine unabhängige Prüfung laut Projektkonfiguration folgt (riskante Änderungen: Anmeldung, Rechte, Migration). Den Abgleich und die Prüfung führst du nicht aus.
-5. Ist die Einstufung unsicher oder liegt der Change auf der Grenze zwischen zwei Stufen, nenne beide mit Begründung und stufe im Zweifel höher ein; die Entscheidung trifft der Projektleiter. Ist bei einem Bug die Dokumentation selbst falsch, benenne das und stufe den Fall als kleine Änderung oder höher ein.
+5. Ist die Einstufung unsicher oder liegt der Change auf der Grenze zwischen zwei Stufen, lege genau eine Einstufung fest, im Zweifel die höhere, und nenne die andere als Zweifel mit Begründung; die Entscheidung trifft der Projektleiter. Ist bei einem Bug die Dokumentation selbst falsch, benenne das und stufe den Fall als kleine Änderung oder höher ein.
 6. Bericht schreiben, Rückbericht.
 
 ## Ergebnisse und Grenzen

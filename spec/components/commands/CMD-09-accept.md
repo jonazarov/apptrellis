@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -70,6 +70,7 @@ Phase 5: Vor dem Go-live führt der Befehl die Prüfungen in fester Reihenfolge 
    * Release-Log (`docs/04-release/release-log.md`) und Hilfe für Anwender (`docs/04-release/user-help/`) sind vorhanden.
    * Datenschutz ist geprüft: welche personenbezogenen Daten, welche Löschfristen.
    * Rollback-Plan: Wie wird bei Problemen der vorherige Stand wiederhergestellt? (Teil der Go-live-Liste bei E, A-07)
+   * Abgleich Dokumentation ↔ Code ist durchgeführt (Verweis auf den Bericht des `drift-checker` aus Schritt 8; Entscheidung des Projektleiters, 3g).
    * Fehlt ein Punkt, bleibt er als Lücke oder befristete Ausnahme (`EXC`) mit Überprüfungsanlass zu entscheiden; der Koordinator drängt nicht zum Release.
 8. **Abgleich Dokumentation ↔ Code** (vor jedem Release). `drift-checker` beauftragen: Entspricht die Anwendung dem dokumentierten Stand? Wurden Module am Baustein-Katalog vorbei gebaut? Greifen Module an der Zugriffsschicht des Rechtemodells vorbei auf Daten zu? Zusätzlich `tools/check_config.py`. Bericht nach dem Maßstab der Prüfung; Abweichungen meldet der Koordinator dem Projektleiter, der entscheidet.
 9. **Merge und Release.**
@@ -146,3 +147,4 @@ Rückbericht im Gespräch: Gesamtergebnis der Prüfungen, Abnahme, Go-live-Stand
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-01 (Autonomiestufe entfernt), A-04 (Härtungsprüfung zur Abnahme), A-07 (`docs/04-release/`, Rollback-Plan bei E) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | 3g: U-3: Abgleich auch als Go-live-Punkt |

@@ -48,6 +48,7 @@ Aus `apptrellis.yaml` zählen hier: `tests`, `acceptance`, `independent-review` 
    * Release-Log (`docs/04-release/release-log.md`) und Hilfe für Anwender (`docs/04-release/user-help/`) sind vorhanden.
    * Datenschutz ist geprüft: welche personenbezogenen Daten, welche Löschfristen.
    * Rollback-Plan: Wie wird bei Problemen der vorherige Stand wiederhergestellt? (Teil der Go-live-Liste bei E; in H und T empfohlen.)
+   * Abgleich Dokumentation ↔ Code ist durchgeführt (Verweis auf den Bericht des `drift-checker` aus Schritt 7).
    * Fehlt ein Punkt, bleibt er als Lücke oder befristete Ausnahme (`EXC`) mit Überprüfungsanlass zu entscheiden; dränge nicht zum Release.
 7. **Abgleich Dokumentation ↔ Code** (vor jedem Release). Beauftrage den `drift-checker` (mittel): Entspricht die Anwendung dem dokumentierten Stand? Wurden Module am Baustein-Katalog vorbei gebaut? Greifen Module an der Zugriffsschicht des Rechtemodells vorbei auf Daten zu? Zusätzlich `python "${CLAUDE_PLUGIN_ROOT}/tools/check_config.py"`. Bericht nach dem Maßstab der Prüfung; Abweichungen meldest du dem Projektleiter, der entscheidet.
 8. **Merge und Release.**

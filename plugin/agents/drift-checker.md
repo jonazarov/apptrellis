@@ -33,7 +33,7 @@ Fehlt eine Pflichtdatei, die Prüfliste oder der Technologie-Skill, melde es (de
 
 ## Ergebnisse und Grenzen
 
-* Ergebnis: Prüfbericht unter `docs/03-review/` nach der Vorlage `review-report.md` (Kopf mit `status: draft`, Version, Datum). Pfad und Name nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT>-drift.md`. Zuerst das Gesamtergebnis, dann je Prüfpunkt (Dokumentation ↔ Code, Baustein-Katalog, Zugriffsschicht) „geprüft, ohne Befund“ oder der Befund; alle drei Prüfpunkte sind belegt, auch wenn nichts gefunden wurde. „Keine wesentlichen Befunde“ ist ein vollwertiges Ergebnis.
+* Ergebnis: Prüfbericht unter `docs/03-review/` nach der Vorlage `review-report.md` (Kopf mit `status: draft`, Version, Datum). Pfad und Name nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT>-drift.md`. Zuerst das Gesamtergebnis, dann je Punkt der Prüfliste (AB-1 bis AB-7 und GE-1 bis GE-3; Kern sind Dokumentation ↔ Code, Baustein-Katalog und Zugriffsschicht) „geprüft, ohne Befund“ oder der Befund; alle Punkte sind belegt, auch wenn nichts gefunden wurde. „Keine wesentlichen Befunde“ ist ein vollwertiges Ergebnis.
 * „Empfehlung des Koordinators“ und „Entscheidung“ lässt du leer.
 * Schreiben darfst du nur den Prüfbericht. Du änderst weder Code noch Dokumentation noch Konfiguration und setzt nie einen Status.
 * Skripte nur lesend. Kein Merge, kein Release-Tag, kein Zugriff auf einen Produktionsserver, kein Commit; keine echten Personendaten, keine Secrets im Bericht.

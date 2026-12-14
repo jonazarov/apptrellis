@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.0.2
 date: 2026-12-14
 ---
 
@@ -44,7 +44,7 @@ Er startet mit leerem Kontext (Annahme: wie jeder Prüfer; Prüfaufträge sind n
 
 | Pfad | Inhalt | Status |
 |---|---|---|
-| `docs/03-review/` (`<JJJJ-MM-TT>-drift.md` nach RUL-04) | Prüfbericht nach KI-Umsetzung 5: Gesamtergebnis; je Prüfpunkt (Dokumentation ↔ Code, Baustein-Katalog, Zugriffsschicht) „geprüft, ohne Befund“ oder Befund mit Schwere, Fundstelle, verletzter Anforderung oder Regel, Folge, Wirkung für den Nutzer, Optionen | Kopf mit `status: draft`, Version, Datum |
+| `docs/03-review/` (`<JJJJ-MM-TT>-drift.md` nach RUL-04) | Prüfbericht nach KI-Umsetzung 5: Gesamtergebnis; je Punkt der Prüfliste Abgleich (AB-1 bis AB-7, GE-1 bis GE-3; Kern: Dokumentation ↔ Code, Baustein-Katalog, Zugriffsschicht) „geprüft, ohne Befund“ oder Befund mit Schwere, Fundstelle, verletzter Anforderung oder Regel, Folge, Wirkung für den Nutzer, Optionen | Kopf mit `status: draft`, Version, Datum |
 
 „Empfehlung des Koordinators“ und „Entscheidung“ trägt der Koordinator ein.
 
@@ -53,7 +53,7 @@ Er startet mit leerem Kontext (Annahme: wie jeder Prüfer; Prüfaufträge sind n
 ## Regeln und Grenzen
 
 * Geltende Regeldateien: `rules/core-rules.md`; `rules/review.md`; Konventionen für Dokumente und Prüfbericht (KI-Umsetzung 5).
-* Schreibrechte: nur der Prüfbericht. Er ändert weder Code noch Dokumentation noch Konfiguration und setzt nie einen Status. Er beschränkt sich auf die drei Prüfpunkte; Stilfragen und alternative Lösungen gehören nicht in den Bericht.
+* Schreibrechte: nur der Prüfbericht. Er ändert weder Code noch Dokumentation noch Konfiguration und setzt nie einen Status. Er beschränkt sich auf die Punkte der Prüfliste Abgleich (TPL-08, Kürzel AB); Stilfragen und alternative Lösungen gehören nicht in den Bericht.
 * „Keine wesentlichen Befunde“ ist ein vollwertiges Ergebnis; der Koordinator fragt nicht nach.
 * Kein Merge, kein Release-Tag, kein Zugriff auf einen Produktionsserver; keine echten Personendaten.
 
@@ -67,7 +67,7 @@ Er startet mit leerem Kontext (Annahme: wie jeder Prüfer; Prüfaufträge sind n
 * Der Rückbericht nennt die gelesene Pflichtlektüre.
 * Der Bericht beginnt mit dem Gesamtergebnis und führt je Prüfpunkt „geprüft, ohne Befund“ oder den Befund auf.
 * Jeder Befund hat Fundstelle, verletzte Anforderung oder Regel und konkrete Folge; höchstens fünf Hinweise.
-* Alle drei Prüfpunkte sind belegt, auch wenn nichts gefunden wurde.
+* Alle Punkte der Prüfliste Abgleich sind belegt, auch wenn nichts gefunden wurde.
 * Es wurde nichts außer dem Bericht geschrieben.
 
 ## Annahmen und offene Punkte
@@ -86,3 +86,4 @@ Er startet mit leerem Kontext (Annahme: wie jeder Prüfer; Prüfaufträge sind n
 | 0.1.1 | 2026-12-14 | KI-Umsetzung 9 Nr. 12 erledigt (Prüfliste in TPL-08) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
+| 1.0.2 | 2026-12-14 | 3g: U-2: alle sieben Punkte der Prüfliste Abgleich, drei davon als Kern |
