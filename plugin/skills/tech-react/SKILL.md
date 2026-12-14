@@ -1,6 +1,6 @@
 ---
 name: tech-react
-description: Fachwissen zu React (Bibliothek für Benutzeroberflächen im Browser: Komponenten, Oberfläche, Frontend, Formular, Zustand, Routing, Werkzeugkette, Server-Komponenten und Server-Funktionen). Laden bei Plattformvergleich, Prototyp, Entwicklung, Oberflächentest, Entwurf der Komponentenbibliothek als Baustein-Katalog oder bei Fragen zur serverseitigen Durchsetzung des Rechtemodells in der Oberfläche. Nicht für Server und Paketverwaltung (tech-nodejs), Typsystem (tech-typescript) oder Auslieferung (tech-docker).
+description: "Fachwissen zu React (Bibliothek für Benutzeroberflächen im Browser: Komponenten, Oberfläche, Frontend, Formular, Zustand, Routing, Werkzeugkette, Server-Komponenten und Server-Funktionen). Laden bei Plattformvergleich, Prototyp, Entwicklung, Oberflächentest, Entwurf der Komponentenbibliothek als Baustein-Katalog oder bei Fragen zur serverseitigen Durchsetzung des Rechtemodells in der Oberfläche. Nicht für Server und Paketverwaltung (tech-nodejs), Typsystem (tech-typescript) oder Auslieferung (tech-docker)."
 status: draft
 version: 0.1.0
 date: 2026-12-14

@@ -1,6 +1,6 @@
 ---
 name: anonymize
-description: Anonymisiert Screenshots und Daten aus raw/ (nicht im Repo) so, dass nur Fassungen ohne echte Personendaten unter docs/01-functional/ ins Repo gelangen. In allen Phasen nutzbar (Phase 1: Quellen der fachlichen Spezifikation; Phase 4: Testdaten für die Migration).
+description: "Anonymisiert Screenshots und Daten aus raw/ (nicht im Repo) so, dass nur Fassungen ohne echte Personendaten unter docs/01-functional/ ins Repo gelangen. In allen Phasen nutzbar (Phase 1: Quellen der fachlichen Spezifikation; Phase 4: Testdaten für die Migration)."
 argument-hint: "[optional: Dateien in raw/ oder Zweck]"
 disable-model-invocation: true
 ---

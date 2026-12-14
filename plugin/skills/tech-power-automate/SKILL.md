@@ -1,6 +1,6 @@
 ---
 name: tech-power-automate
-description: Fachwissen zu Microsoft Power Automate (Cloud-Flows: automatisiert, sofort, geplant; Trigger, Konnektoren, Genehmigungen, Child Flows, Umgebungsvariablen, Lösungen). Laden bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen (Child Flows) oder Rechtemodell (Identität der Verbindungen) für Abläufe, Benachrichtigungen, Synchronisation oder Integration als Flows. Desktop-Flows nur abgegrenzt.
+description: "Fachwissen zu Microsoft Power Automate (Cloud-Flows: automatisiert, sofort, geplant; Trigger, Konnektoren, Genehmigungen, Child Flows, Umgebungsvariablen, Lösungen). Laden bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen (Child Flows) oder Rechtemodell (Identität der Verbindungen) für Abläufe, Benachrichtigungen, Synchronisation oder Integration als Flows. Desktop-Flows nur abgegrenzt."
 status: draft
 version: 0.1.0
 date: 2026-12-14

@@ -1,6 +1,6 @@
 ---
 name: tech-hubspot
-description: Fachwissen zu HubSpot (CRM-Plattform als Datenquelle oder Zielsystem einer Anwendung: CRM, Kontakte, Unternehmen, Deals, Tickets, Eigenschaften, Pipelines, HubSpot-API mit datumsbasierten Versionen, Webhooks, Entwicklerprojekte, Testkonten, Ratenbegrenzung). Laden bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen oder Rechtemodell, wenn HubSpot als Datenquelle oder Zielsystem infrage kommt oder gewählt ist. Nicht für die aufrufende Sprache (tech-nodejs, tech-typescript, tech-python), nicht für Atlassian-Systeme.
+description: "Fachwissen zu HubSpot (CRM-Plattform als Datenquelle oder Zielsystem einer Anwendung: CRM, Kontakte, Unternehmen, Deals, Tickets, Eigenschaften, Pipelines, HubSpot-API mit datumsbasierten Versionen, Webhooks, Entwicklerprojekte, Testkonten, Ratenbegrenzung). Laden bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen oder Rechtemodell, wenn HubSpot als Datenquelle oder Zielsystem infrage kommt oder gewählt ist. Nicht für die aufrufende Sprache (tech-nodejs, tech-typescript, tech-python), nicht für Atlassian-Systeme."
 status: draft
 version: 0.1.0
 date: 2026-12-14

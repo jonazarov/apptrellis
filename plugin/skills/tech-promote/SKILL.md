@@ -1,6 +1,6 @@
 ---
 name: tech-promote
-description: Übernimmt einen am Projekt erprobten Technologie-Skill per Pull Request mit erhöhter Versionsnummer ins Plugin-Repo (Documentation first: erst spec/, dann plugin/ und docs/); den Merge bestätigt ein Mensch, danach wird die Projektkopie entfernt.
+description: "Übernimmt einen am Projekt erprobten Technologie-Skill per Pull Request mit erhöhter Versionsnummer ins Plugin-Repo (Documentation first: erst spec/, dann plugin/ und docs/); den Merge bestätigt ein Mensch, danach wird die Projektkopie entfernt."
 argument-hint: "[Name des Projekt-Skills]"
 disable-model-invocation: true
 ---

@@ -1,6 +1,6 @@
 ---
 name: tech-docker
-description: Fachwissen zu Docker (Container, Images, Dockerfile, Compose) in zwei getrennten Rollen: als lokales Test-System bzw. lokale Zielumgebung für Prototyp, Entwicklung und Test (Phase 3 und 4) und als Auslieferungsform (Image, Compose-Beschreibung). Laden bei Plattformvergleich, Aufbau eines Test-Systems, Paketierung für die Auslieferung, Entwurf von Basis-Images, Netzwerk- und Rechtefragen der Container oder bei Lizenzfragen zu Docker Desktop. Nicht für Sprache und Inhalt der Anwendung (tech-nodejs, tech-typescript, tech-python, tech-react); Docker ist keine Zugriffsschicht.
+description: "Fachwissen zu Docker (Container, Images, Dockerfile, Compose) in zwei getrennten Rollen: als lokales Test-System bzw. lokale Zielumgebung für Prototyp, Entwicklung und Test (Phase 3 und 4) und als Auslieferungsform (Image, Compose-Beschreibung). Laden bei Plattformvergleich, Aufbau eines Test-Systems, Paketierung für die Auslieferung, Entwurf von Basis-Images, Netzwerk- und Rechtefragen der Container oder bei Lizenzfragen zu Docker Desktop. Nicht für Sprache und Inhalt der Anwendung (tech-nodejs, tech-typescript, tech-python, tech-react); Docker ist keine Zugriffsschicht."
 status: draft
 version: 0.1.0
 date: 2026-12-14

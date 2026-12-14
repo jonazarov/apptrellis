@@ -1,6 +1,6 @@
 ---
 name: migrate
-description: Datenübernahme aus Altsystem oder anderen Systemen. Phase 4: Migrationsskript bauen und mit anonymisierten Daten testen, Probelauf mit Bericht ohne Personendaten. Phase 5: Skript zur Ausführung zwischen Abnahme und Release bereitstellen und den Bericht des Probelaufs auswerten. Die Ausführung mit echten Daten erfolgt durch den Projektleiter außerhalb der Agenten.
+description: "Datenübernahme aus Altsystem oder anderen Systemen. Phase 4: Migrationsskript bauen und mit anonymisierten Daten testen, Probelauf mit Bericht ohne Personendaten. Phase 5: Skript zur Ausführung zwischen Abnahme und Release bereitstellen und den Bericht des Probelaufs auswerten. Die Ausführung mit echten Daten erfolgt durch den Projektleiter außerhalb der Agenten."
 argument-hint: "[optional: Phase 4 oder 5, Sitzungsziel]"
 disable-model-invocation: true
 ---
