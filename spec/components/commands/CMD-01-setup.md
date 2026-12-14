@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -80,7 +80,7 @@ Phase 0: Der Befehl ordnet das Projekt im Dialog ein (Zweck, Zielgruppe, Kostenr
    * Festgestellt wird, welche Zugänge und Werkzeuge vorhanden sind (z.B. Power Platform, HubSpot, Produktionsserver, zusätzliche Dokumentation hinter Zugangsdaten, lokale Programme).
    * Je Zugang wird in `project-profile.md` (Abschnitt Zugänge) festgehalten, wem er gehört (privat oder Organisation) und ob er für dieses Projekt genutzt werden darf. Ein Zugang einer Organisation steht einem privaten Projekt nur zur Verfügung, wenn der Projektleiter die Zulässigkeit ausdrücklich bestätigt; dasselbe gilt umgekehrt. Ohne Bestätigung gilt der Zugang als nicht nutzbar.
    * Zugangsdaten werden nicht abgefragt, nicht notiert und nicht in Repo oder Chat übernommen (Mindestregel 6).
-   * Lokale Programme: Git; Python ab 3.10 (Interpreter wie der Startaufruf der Hooks: `python3`, `python`, `py -3`, nur ein tatsächlich startender ab 3.10; fehlt er, Installationsweg für das Betriebssystem nennen und nur nach Rückfrage installieren; ohne Python endet `setup` hier, weil die Hooks sonst blockieren, KI-Umsetzung 3.1); PyYAML für Werkzeuge außerhalb der Hooks (z.B. `check_config.py`; B-15); je nach Technologie Docker u.a., GitHub CLI (für Pull Requests aus Befehlen); Zusatzpakete für die Anonymisierung von Bildern und Excel-Dateien. Fehlendes wird gemeldet; installiert wird nur nach Rückfrage (Mindestregel 8: neue Abhängigkeiten prüft ein Mensch).
+   * Lokale Programme: Git (unter Windows Git for Windows mit Git Bash, weil die Hooks in Bash starten, DEC-007); Python ab 3.10 (Interpreter wie der Startaufruf der Hooks: `python3`, `python`, `py -3`, nur ein tatsächlich startender ab 3.10; fehlt er, Installationsweg für das Betriebssystem nennen und nur nach Rückfrage installieren; ohne Python endet `setup` hier, weil die Hooks sonst blockieren, KI-Umsetzung 3.1); PyYAML für Werkzeuge außerhalb der Hooks (z.B. `check_config.py`; B-15); je nach Technologie Docker u.a., GitHub CLI (für Pull Requests aus Befehlen); Zusatzpakete für die Anonymisierung von Bildern und Excel-Dateien. Fehlendes wird gemeldet; installiert wird nur nach Rückfrage (Mindestregel 8: neue Abhängigkeiten prüft ein Mensch).
 8. **Abschluss.** Kurze Zusammenfassung (Einordnung, Projektkonfiguration, Regelwerk, Zugänge, Hinweise). Ist das Sitzungsziel weitgehend erreicht, kurze Gratulation und Nennung der Stelle, an der sich die Arbeit unterbrechen lässt. Der Stand steht in den Dateien. Rückfrage, ob die Einordnung so bestätigt wird. Folge-Befehle mit Zweck: `/apptrellis:idea` (Phase 1: fachliche Idee), `/apptrellis:anonymize` (falls Daten oder Screenshots eines Vorgängers vorliegen), `/apptrellis:configure` (Projektkonfiguration ändern), `/apptrellis:status` (Stand abrufen).
 
 ## Ergebnisse
@@ -143,3 +143,4 @@ Rückbericht an den Projektleiter im Gespräch: Zusammenfassung wie in Schritt 8
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 0.1.3 | 2026-12-14 | Python-Voraussetzung abgesichert: Interpreter-Suche, Installationsweg, Abbruch ohne Python |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | Git Bash unter Windows prüfen (DEC-007) |

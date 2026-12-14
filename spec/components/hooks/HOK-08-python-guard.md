@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -20,7 +20,7 @@ Stellt sicher, dass die Hooks HOK-01 bis HOK-07 nicht unbemerkt wirkungslos werd
 
 * **Startaufruf:** bei jedem Hook-Ereignis, das `hooks/hooks.json` verdrahtet (vor Schreibzugriff, vor Shell-Befehl).
 * **Prüfung:** Ereignis „bei Sitzungsbeginn“.
-* **Dateien:** Startaufruf unter `hooks/` (Form je Shell, siehe Annahmen); Skript `tools/hook_session_check.py` für die Prüfung bei Sitzungsbeginn, nutzt TOL-05.
+* **Dateien:** Startaufruf `hooks/run-hook.sh` (POSIX-Shell, DEC-007), in `hooks/hooks.json` aufgerufen als `bash "${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.sh" <skript>`; Skript `tools/hook_session_check.py` für die Prüfung bei Sitzungsbeginn, nutzt TOL-05.
 
 ## Eingaben
 
@@ -68,8 +68,8 @@ Stellt sicher, dass die Hooks HOK-01 bis HOK-07 nicht unbemerkt wirkungslos werd
 
 ## Annahmen und offene Punkte
 
-* Annahme: Die Form des Startaufrufs hängt von der Shell ab, in der die Plattform Hook-Befehle ausführt (unter Windows ggf. eine andere als unter macOS und Linux). Sie wird vor dem Bau gegen die Dokumentation der Plattform geprüft und in `platforms.md` festgehalten.
-* Annahme: Der Exitcode für „blockieren“ ist der der Plattform (Claude Code: 2).
+* Erledigt (DEC-007): Claude Code führt Hook-Befehle in Bash aus, unter Windows in Git Bash. Fehlt Git Bash, nutzt Claude Code PowerShell; dann scheitert der Startaufruf als nicht blockierender Fehler. Diese Restlücke schließen `setup` (prüft Git Bash unter Windows) und die Startschritte der Befehle (prüfen Python selbst).
+* Bestätigt: Exitcode 2 blockiert, die Fehlerausgabe ist die Begründung; andere Exitcodes außer 0 blockieren nicht. Die Ausgabe bei Sitzungsbeginn gelangt in den Kontext.
 
 ## Änderungsprotokoll
 
@@ -77,3 +77,4 @@ Stellt sicher, dass die Hooks HOK-01 bis HOK-07 nicht unbemerkt wirkungslos werd
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt: Absicherung der Python-Voraussetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | Plattformprüfung 3f: Form des Startaufrufs festgelegt (DEC-007), Exitcodes bestätigt |

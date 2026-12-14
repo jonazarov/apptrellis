@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -20,11 +20,11 @@ Die Spezifikation verwendet Plattformbegriffe. Dieses Dokument übersetzt sie je
 |---|---|---|
 | Plugin-Manifest | `plugin/.claude-plugin/plugin.json` | `plugin/.codex-plugin/plugin.json` |
 | Marketplace-Katalog | `.claude-plugin/marketplace.json` im Repo-Wurzelordner | Marketplace von Codex |
-| Pfad des Plugins zur Laufzeit | Umgebungsvariable `CLAUDE_PLUGIN_ROOT` | offen |
+| Pfad des Plugins zur Laufzeit | `${CLAUDE_PLUGIN_ROOT}`: ersetzt in `SKILL.md`, Fachexperten-Dateien und Hook-Befehlen, nicht in Shell-Befehlen des Modells; ändert sich je Version (Plugin liegt als Kopie im Cache). Dauerhafte Daten nie im Plugin-Ordner | offen |
 | Projektanweisungen | `CLAUDE.md` | `AGENTS.md` |
 | Projekteinstellungen, Sperrregeln | `.claude/settings.json` (`permissions.deny`) | Konfiguration von Codex |
-| Befehl | Skill `plugin/skills/<befehl>/SKILL.md`, Aufruf `/apptrellis:<befehl>` | Skill mit `SKILL.md` |
-| Fachexperte | Subagent `plugin/agents/<name>.md` mit Frontmatter `name`, `description`, `tools`, `model` | Agent als TOML-Datei |
+| Befehl | Skill `plugin/skills/<befehl>/SKILL.md` (Kopf: `name`, `description`, ggf. `argument-hint`, `allowed-tools`, `disable-model-invocation`; Argumente über `$ARGUMENTS`), Aufruf `/apptrellis:<befehl>` | Skill mit `SKILL.md` |
+| Fachexperte | Subagent `plugin/agents/<name>.md` mit Kopf `name`, `description`, `tools`, `model`; `hooks`, `mcpServers`, `permissionMode` werden bei Plugin-Fachexperten ignoriert | Agent als TOML-Datei |
 | Modellklasse hoch / mittel / niedrig | `opus` / `sonnet` / `haiku` | offen |
 | Fachexperte beauftragen | Subagent starten (leerer Kontext) | Subagent starten |
 | Fachexperte fortsetzen | Nachricht an laufenden Subagent | offen |
@@ -34,10 +34,10 @@ Die Spezifikation verwendet Plattformbegriffe. Dieses Dokument übersetzt sie je
 | Shell-Befehl ausführen | Shell-Werkzeug | entsprechend |
 | Websuche, Webseite lesen | Websuche, Abruf einer Seite | entsprechend |
 | Browser bedienen, Screenshot | Browser-Werkzeuge der Umgebung | offen |
-| Hook „vor Schreibzugriff“ | Ereignis `PreToolUse`, Werkzeuge zum Schreiben und Ändern | Hook-Ereignis von Codex |
-| Hook „vor Shell-Befehl“ | Ereignis `PreToolUse`, Shell-Werkzeug | Hook-Ereignis von Codex |
-| Hook „bei Sitzungsbeginn“ | Ereignis `SessionStart` (HOK-08: Prüfung der Python-Voraussetzung) | offen |
-| Hook-Verdrahtung | `plugin/hooks/hooks.json`, Aufruf von Python-Skripten unter `tools/` über den gemeinsamen Startaufruf (Interpreter `python3`, `python`, `py -3`, ab 3.10; fehlt er: blockieren); Form je Shell vor dem Bau prüfen | `hooks.json` von Codex; Startaufruf entsprechend |
+| Hook „vor Schreibzugriff“ | Ereignis `PreToolUse`, Matcher `Write\|Edit\|MultiEdit\|NotebookEdit` (Matcher mit `\|` ist ein regulärer Ausdruck; nicht vorhandene Namen schaden nicht) | Hook-Ereignis von Codex |
+| Hook „vor Shell-Befehl“ | Ereignis `PreToolUse`, Matcher `Bash\|PowerShell` (Shell-Werkzeug; unter Windows ohne Git Bash heißt es PowerShell) | Hook-Ereignis von Codex |
+| Hook „bei Sitzungsbeginn“ | Ereignis `SessionStart`; Ausgabe gelangt in den Kontext (HOK-08: Prüfung der Python-Voraussetzung) | offen |
+| Hook-Verdrahtung | `plugin/hooks/hooks.json` (oberster Schlüssel `hooks`, je Ereignis Liste mit `matcher` und `hooks`), Befehl `bash "${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.sh" <skript>`; Bash unter Windows ist Git Bash (DEC-007). Exitcode 2 blockiert mit Fehlerausgabe als Begründung | `hooks.json` von Codex; Startaufruf entsprechend |
 | Pull Request anlegen | GitHub CLI | GitHub CLI |
 
 ## Ersatzlösungen
@@ -50,7 +50,7 @@ Die Spezifikation verwendet Plattformbegriffe. Dieses Dokument übersetzt sie je
 
 ## Stand der Prüfung
 
-* Claude Code: Begriffe entsprechen der Dokumentation zum Zeitpunkt des Baus; vor 3f am Stand der Plattform zu bestätigen.
+* Claude Code: am 2026-12-14 gegen die Dokumentation (code.claude.com: Plugins, Marketplaces, Skills, Subagents, Hooks, Einrichtung) geprüft. Weitere Befunde: Ordner `rules/` und `templates/` werden nicht automatisch geladen, sondern über `${CLAUDE_PLUGIN_ROOT}` gelesen; eine `CLAUDE.md` im Plugin wird nicht geladen; die Version im Manifest bestimmt Aktualisierungen; automatische Aktualisierung ist für eigene Marketplaces standardmäßig aus; `claude plugin validate` prüft das Plugin. Nicht bestätigt: genaue Form von `extraKnownMarketplaces` (beim Bau an einer Installation prüfen).
 * Codex: Angaben aus Community-Quellen (KI-Umsetzung 9, Punkt 14); vor dem Bau des Adapters an der offiziellen Dokumentation zu prüfen. Einträge „offen“ sind dann zu füllen.
 
 ## Änderungsprotokoll
@@ -60,3 +60,4 @@ Die Spezifikation verwendet Plattformbegriffe. Dieses Dokument übersetzt sie je
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | Startaufruf der Hooks und Prüfung bei Sitzungsbeginn (HOK-08) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | Plattformprüfung 3f: Angaben für Claude Code bestätigt und ergänzt; Startaufruf (DEC-007) |

@@ -66,7 +66,7 @@ Skripte sind in Python geschrieben, nicht als Shell-Skript (Git Bash ließ sich 
 3. **Bei Sitzungsbeginn:** Ein Hook „bei Sitzungsbeginn“ prüft dasselbe und meldet einen fehlenden oder zu alten Interpreter sofort, statt erst bei der ersten blockierten Aktion.
 4. **Zu Beginn jedes Befehls:** Die gemeinsamen Startschritte (3.3) prüfen, ob Python ab 3.10 startet, und für Befehle, die Werkzeuge mit Zusatzpaketen nutzen, ob diese Pakete vorhanden sind. Fehlt etwas, bricht der Befehl mit Hinweis auf `/apptrellis:setup` ab, statt ohne Werkzeuge weiterzuarbeiten.
 5. **`setup`** nennt bei fehlendem Python den Installationsweg für das Betriebssystem (z.B. Windows: `winget install Python.Python.3.12`, macOS: Homebrew, Linux: Paketverwaltung) und bei fehlendem PyYAML `python -m pip install pyyaml`. Installiert wird nur nach Rückfrage.
-6. Die genaue Form des Startaufrufs hängt von der Shell ab, in der die Plattform Hooks ausführt (unter Windows ggf. anders als unter macOS und Linux); sie wird vor dem Bau gegen die Dokumentation der Plattform geprüft (`platforms.md`).
+6. Der Startaufruf ist ein kurzes Shell-Skript `hooks/run-hook.sh`, das Claude Code in Bash ausführt, unter Windows in Git Bash (DEC-007). Unter Windows ist deshalb Git for Windows mit Git Bash Voraussetzung; `setup` prüft es.
 
 ## 3.2 Koordination
 
