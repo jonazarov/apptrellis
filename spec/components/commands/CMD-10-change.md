@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.2
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -133,3 +133,4 @@ Beauftragte Fachexperten (Modellklassen laut KI-Umsetzung 3.4): `change-classifi
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-02 (Tabelle auch in H, A3 erledigt), A-03 (Koordinator prüft in der Schnellspur), A-09 (Arten Betrieb und Stilllegung, O1 erledigt), B-03 (`changes.md`, O2 erledigt), B-12 (`spec-author`, `developer`, `tester` im Regelweg) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

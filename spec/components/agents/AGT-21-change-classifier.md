@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -94,3 +94,4 @@ Zusätzlich die Arten „Betrieb“ (Abhängigkeits-Updates, Benutzerdokumentati
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-02 (Tabelle auch in H, Offen erledigt), A-09 (Arten Betrieb und Stilllegung), B-03 (`changes.md`) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

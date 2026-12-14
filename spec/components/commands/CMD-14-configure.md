@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.2
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -103,3 +103,4 @@ Verzweigung nach Projektkonfiguration: Maßgeblich ist stets die Projektkonfigur
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-01 (Schreibweg `project_config.py set`, O1 erledigt) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

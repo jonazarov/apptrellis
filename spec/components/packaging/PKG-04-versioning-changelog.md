@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -107,3 +107,4 @@ Bis zur ersten Fassung, deren Evals bestehen, bleibt `x` gleich 0 (`0.y.z`); die
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-04 (`CHANGELOG.md` liegt in `plugin/`), A-10 (Marketplace-Name) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -115,3 +115,4 @@ Rückbericht im Gespräch: Prototyp-Stand, Ergebnis der Prüfung, Änderungsvors
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-07 (Zielumgebung im Abschnitt „Umgebungen“), B-06 (`approve` in Phase 3 ohne Prüfbericht) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

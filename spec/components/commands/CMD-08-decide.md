@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -126,3 +126,4 @@ Rückbericht im Gespräch: Entscheidung, Folge-Befehl.
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-05 (Rücksprung zu Phase 3) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

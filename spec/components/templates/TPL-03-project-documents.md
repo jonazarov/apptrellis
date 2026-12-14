@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -132,3 +132,4 @@ Kopf, Überblick, Inhaltsverzeichnis und Änderungsprotokoll nach TPL-02. Die Do
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-06 (`approve` hält an), A-07/A-08 (Abschnitt „Umgebungen“), A-09 (Arten „Betrieb“, „Stilllegung“), B-03 (`changes.md`) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -103,3 +103,4 @@ Beauftragter Fachexperte (optional): `independent-reviewer` (hoch, nur Bericht).
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-04 (`plugin/CHANGELOG.md`), B-05 (Ordner `skills/`, O1 erledigt) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

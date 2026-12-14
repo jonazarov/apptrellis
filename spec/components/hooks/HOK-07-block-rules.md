@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -122,3 +122,4 @@ Testbasis: normierte Ereignisse (TOL-05), Git-Repo mit Branch `main` und Feature
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-01 (Autonomiestufe entfernt), A-07/A-08 (Test-System von der Server-Sperre ausgenommen) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

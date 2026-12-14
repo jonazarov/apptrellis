@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.2
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -272,3 +272,4 @@ Schutzbedarf-Stufen: `low` = keine Untergrenze; `normal` = Abnahme mindestens T,
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-02 (`operations` H), A-04 (Härtungsprüfung zur Abnahme), B-14 (Rechtemodell bei H nur bei mehr als einer fachlichen Rolle) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.2
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -149,3 +149,4 @@ Fixtures: ein kleiner Katalog (`table`, `form`, `modal`, `filter`) mit mehrstufi
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-13 (technische Rolle), B-14 (Rechtemodell bedingt), B-15 (Python ab 3.10, PyYAML) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

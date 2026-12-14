@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -145,3 +145,4 @@ Rückbericht im Gespräch: Gesamtergebnis der Prüfungen, Abnahme, Go-live-Stand
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-01 (Autonomiestufe entfernt), A-04 (Härtungsprüfung zur Abnahme), A-07 (`docs/04-release/`, Rollback-Plan bei E) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

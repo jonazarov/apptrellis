@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.2
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -107,3 +107,4 @@ Je Mockup eine Datei mit Status (Konvention KI-Umsetzung 5). Rückbericht an den
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-02 (Teilfreigaben über `approve`) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

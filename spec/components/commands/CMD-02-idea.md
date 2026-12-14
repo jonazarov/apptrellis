@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.2
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -176,3 +176,4 @@ Rückbericht im Gespräch: Stand, erreichte Schritte, offene und zurückgestellt
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-06 (`approve` hält bei zurückgestellten Fragen an), B-09 (`requirements-reviewer` als Prüf-Experte), B-16 (`submitted` durch `approve`); KI-Umsetzung 9 Nr. 12, 13 erledigt |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

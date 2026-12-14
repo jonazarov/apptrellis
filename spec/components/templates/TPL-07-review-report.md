@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -96,3 +96,4 @@ Die Definitionen von Befundschwelle, Schwere, Prüfumfang und Ende der Prüfung 
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-06 (Phase 3 ohne Prüfbericht), B-16 (`approve` setzt `submitted`) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

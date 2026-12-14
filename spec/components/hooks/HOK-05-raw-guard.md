@@ -1,7 +1,7 @@
 ---
-status: draft
-version: 0.1.0
-date: 2026-12-11
+status: approved
+version: 1.0.0
+date: 2026-12-14
 ---
 
 # HOK-05 – Keine Dateien aus `raw/` ins Repo
@@ -90,3 +90,4 @@ Testbasis: temporäres Git-Repo mit `apptrellis.yaml`, `raw/kunden.csv`, `.gitig
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

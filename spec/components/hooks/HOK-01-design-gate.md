@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -102,3 +102,4 @@ Testbasis: Projekt-Fixture mit `apptrellis.yaml` und Dokumenten in wählbaren St
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-01 (Autonomiestufe entfernt) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

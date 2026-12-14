@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.2
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -93,3 +93,4 @@ Konzept-Abschnitt → Bestandteil → Datei oder Muster in `plugin/` → Eval. G
 | 0.1.0 | 2026-12-11 | Angelegt aus den Spezifikationen der Bestandteile |
 | 0.1.1 | 2026-12-14 | TPL-10 ergänzt (A-07); B-04: `CHANGELOG.md` liegt in `plugin/` |
 | 0.1.2 | 2026-12-14 | HOK-08 ergänzt |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

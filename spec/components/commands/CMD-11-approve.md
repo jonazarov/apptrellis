@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.2
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -124,3 +124,4 @@ Die Formulierung „Finde Fehler in …“ ist nicht zulässig.
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-03 (Schnellspur, A1 erledigt), A-06 (hält an, greift Fragen auf), B-02 (Teilfreigaben), B-06 (Phase 3 ohne Prüfbericht), B-09 (`requirements-reviewer` als Prüf-Experte), B-16 (`submitted`, A2 erledigt) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

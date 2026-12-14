@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -112,3 +112,4 @@ Ergänzung aus der KI-Umsetzung 3.2 (beschreibend, nicht wörtlich): Eröffnung 
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-07 (nur der Koordinator spricht mit dem Projektleiter), B-08 (Überschreiben im Konzept) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

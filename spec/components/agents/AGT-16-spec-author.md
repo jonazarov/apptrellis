@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -99,3 +99,4 @@ Neue Versionen eines freigegebenen Dokuments tragen Status `draft` und einen Ein
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-12 (Beauftragung aus `change`), B-14 (`access-model.md` bedingt), B-16 (`submitted` durch `approve`) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

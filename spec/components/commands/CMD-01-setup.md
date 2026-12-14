@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.3
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -142,3 +142,4 @@ Rückbericht an den Projektleiter im Gespräch: Zusammenfassung wie in Schritt 8
 | 0.1.1 | 2026-12-14 | A-01 (Autonomiestufe erledigt), A-07 (Umgebungen, `changes.md`, `docs/04-release/`), A-10 (Marketplace-Name), B-01 (`project_config.py init`), B-15 (Python ab 3.10, PyYAML) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 0.1.3 | 2026-12-14 | Python-Voraussetzung abgesichert: Interpreter-Suche, Installationsweg, Abbruch ohne Python |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

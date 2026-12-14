@@ -1,7 +1,7 @@
 ---
-status: draft
-version: 0.1.0
-date: 2026-12-11
+status: approved
+version: 1.0.0
+date: 2026-12-14
 ---
 
 # HOK-04 – Keine Secrets in Commits
@@ -97,3 +97,4 @@ Testbasis: temporäres Git-Repo, Änderungen per `git add` bereitstellen, Hook m
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

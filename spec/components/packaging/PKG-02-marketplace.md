@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -96,3 +96,4 @@ Zwingend ist die Struktur; Werte wie oben:
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-10 (Marketplace-Name `apptrellis`, DEC-006), B-04 (`plugin/CHANGELOG.md`) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

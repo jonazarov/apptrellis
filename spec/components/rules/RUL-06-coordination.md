@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.3
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -160,3 +160,4 @@ Zwingend wörtlich sind die folgenden Formulierungen (sonst wird beschrieben); Q
 | 0.1.1 | 2026-12-14 | A-01 (Merge und Release immer nur mit Rückfrage), A-06 (`approve` hält bei zurückgestellten Fragen an) |
 | 0.1.2 | 2026-12-14 | Annahme 1 erledigt: `coordination.md` in KI-Umsetzung 3.1 aufgenommen |
 | 0.1.3 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

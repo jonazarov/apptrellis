@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -103,3 +103,4 @@ Beauftragter Fachexperte: `rules-expert` (mittel; Schreibrechte: Regelwerk-Profi
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-01 (`mark-synced`, O2 erledigt), B-04 (`plugin/CHANGELOG.md`, O1 erledigt) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

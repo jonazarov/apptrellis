@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -101,3 +101,4 @@ Einleitung und zehn Regeln wörtlich (Konzept, „Mindestregeln“):
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-01 (Autonomiestufe erledigt), B-04 (`plugin/CHANGELOG.md`) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

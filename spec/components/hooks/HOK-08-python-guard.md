@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.0
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -76,3 +76,4 @@ Stellt sicher, dass die Hooks HOK-01 bis HOK-07 nicht unbemerkt wirkungslos werd
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt: Absicherung der Python-Voraussetzung |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

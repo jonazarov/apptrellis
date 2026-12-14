@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -84,3 +84,4 @@ Er startet mit leerem Kontext (Annahme: wie jeder Prüfer; Prüfaufträge sind n
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | KI-Umsetzung 9 Nr. 12 erledigt (Prüfliste in TPL-08) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

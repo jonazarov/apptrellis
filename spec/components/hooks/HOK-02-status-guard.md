@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -97,3 +97,4 @@ Verhindert, dass ein Dokument den Status `approved` auf einem anderen Weg erhäl
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-02 (Teilfreigaben über `approve`), B-16 (wer `submitted` setzt) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

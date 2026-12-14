@@ -1,7 +1,7 @@
 ---
-status: draft
-version: 0.1.0
-date: 2026-12-11
+status: approved
+version: 1.0.0
+date: 2026-12-14
 ---
 
 # RUL-02 – Sicherheits-Grundanforderungen (`security-baseline`)
@@ -99,3 +99,4 @@ Einleitung und sieben Anforderungen wörtlich (Konzept, Phase 2 „Sicherheits-G
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

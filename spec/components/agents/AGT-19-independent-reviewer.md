@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -93,3 +93,4 @@ Die Spalten „Empfehlung des Koordinators“ und „Entscheidung“ bleiben lee
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-03 (Schnellspur), A-04 (Härtung Pflicht bei T, E, ab `normal`), A-08 (Test-System), B-06 (Phase 3) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

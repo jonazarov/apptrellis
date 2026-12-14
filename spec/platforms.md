@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -59,3 +59,4 @@ Die Spezifikation verwendet Plattformbegriffe. Dieses Dokument übersetzt sie je
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | Startaufruf der Hooks und Prüfung bei Sitzungsbeginn (HOK-08) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

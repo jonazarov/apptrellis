@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -114,3 +114,4 @@ Rückbericht: Liste der verarbeiteten Dateien (Art, Ergebnisort), Hinweise.
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-10 (Pseudonymtabelle in `raw/` nur über das Skript) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

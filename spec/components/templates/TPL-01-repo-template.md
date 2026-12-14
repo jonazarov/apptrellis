@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -119,3 +119,4 @@ Ein Repo mit der Struktur aus KI-Umsetzung 4, in dem `apptrellis.yaml` ausgefül
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-07 (`docs/04-release/`, Umgebungen), A-08 (Test-System von Sperrregel ausgenommen), A-10 (Marketplace-Name), B-01 (`project_config.py`), B-03 (`changes.md`), B-14 (`access-model.md` bedingt) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

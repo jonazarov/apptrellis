@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -87,3 +87,4 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-07 (Zielumgebung des Prototyps aus „Umgebungen“) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

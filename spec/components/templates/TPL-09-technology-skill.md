@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -104,3 +104,4 @@ Docker ist aufgenommen (A-11; wird in Phase 3/4 für die lokale Zielumgebung geb
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-11 (Docker, leerer Punkt), B-04 (`plugin/CHANGELOG.md`), B-05 (`SKL-nn`, `tech-<name>`), B-17 (Tippfehler) |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |

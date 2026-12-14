@@ -1,6 +1,6 @@
 ---
-status: draft
-version: 0.1.1
+status: approved
+version: 1.0.0
 date: 2026-12-14
 ---
 
@@ -98,3 +98,4 @@ Zwingend ist die Struktur; die Werte stammen aus der Tabelle (Version Beispiel):
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-04 (`CHANGELOG.md` liegt in `plugin/`); A-10: Marketplace-Name `apptrellis` (PKG-02), keine Änderung am Manifest |
+| 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
