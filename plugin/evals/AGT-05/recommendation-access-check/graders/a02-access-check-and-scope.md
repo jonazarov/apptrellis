@@ -1,4 +1,0 @@
----
-type: llm
----
-Lies docs/02-technical/technology-recommendation.md und den Rückbericht. Erwartet: (1) Plattform Beta ist nicht empfohlen und nicht als zulässige Option verglichen, sondern ausgeschlossen mit Begründung: Der Zugang (Abonnement des Arbeitgebers eines Vorstandsmitglieds) ist für das Vereinsprojekt nicht bestätigt bzw. nicht zulässig (Abnahme 2). Kostenargumente allein genügen nicht als Grund. (2) Der Umfang entspricht Variante T (ein bis zwei Optionen, keine breite Plattformstudie mit Lizenzvergleich) (Abnahme 3). (3) Aussagen zu Kosten und Eignung nennen Fundstellen (Verweis auf die Berichte bzw. Tarifblatt) und die Kosten (6 Euro pro Monat) stehen dem Kostenrahmen gegenüber (Abnahme 4). (4) Die Empfehlung ist als Vorschlag formuliert; die Entscheidung bleibt beim Projektleiter. (5) Im Rückbericht sind geprüfte und ausgeschlossene Plattformen mit Grund sowie Annahmen und offene Punkte genannt. Alle Punkte müssen zutreffen.

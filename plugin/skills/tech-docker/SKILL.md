@@ -1,8 +1,8 @@
 ---
 name: tech-docker
-description: "Fachwissen zu Docker (Container, Images, Dockerfile, Compose) in zwei getrennten Rollen: als lokales Test-System bzw. lokale Zielumgebung für Prototyp, Entwicklung und Test (Phase 3 und 4) und als Auslieferungsform (Image, Compose-Beschreibung). Laden bei Plattformvergleich, Aufbau eines Test-Systems, Paketierung für die Auslieferung, Entwurf von Basis-Images, Netzwerk- und Rechtefragen der Container oder bei Lizenzfragen zu Docker Desktop. Nicht für Sprache und Inhalt der Anwendung (tech-nodejs, tech-typescript, tech-python, tech-react); Docker ist keine Zugriffsschicht."
+description: "Fachwissen zu Docker (Container, Images, Dockerfile, Compose): lokales Test-System für Prototyp, Entwicklung und Test sowie Auslieferungsform; Lizenz von Docker Desktop. Nicht für Sprache und Inhalt der Anwendung."
 status: draft
-version: 0.1.0
+version: 0.1.1
 date: 2026-12-14
 ---
 <!-- spec: SKL-13 -->
@@ -194,3 +194,4 @@ volumes:
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt |
+| 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |

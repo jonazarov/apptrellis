@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -37,20 +37,21 @@ Den dokumentierten Stand des Projekts jederzeit abrufbar machen, auch in einer n
 
 ## Eingaben
 
-* Gemeinsame Startschritte (KI-Umsetzung 3.3, letzter Absatz): Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen, `ways-of-working.md` und Projektkonfiguration lesen (Pflichtlektüre); fehlende Voraussetzungen melden.
-* Nachschlagen: Köpfe aller Dokumente unter `docs/`, `rules/process-elements.yaml` (Standard je Klasse zur Kennzeichnung von Abweichungen), Version des installierten Plugins.
+* Start (KI-Umsetzung 3.3, letzter Absatz): `tools/brief.py start status` (TOL-09) prüft Voraussetzungen (Zeilen `STOP`, `HINWEIS`) und gibt den Stand in Kurzform aus: Konfiguration mit vermerkten Fassungen `synced` und Plugin-Version (Kopfzeile), alle Prozesselemente mit Variante, Inhalt und gekennzeichneten Abweichungen vom Standard der Klasse, Status der Dokumente, offene und zurückgestellte Fragen, Lücken und Ausnahmen, Regelentscheidungen, Zahl der Entscheidungen, offene Changes. Fehlende Voraussetzungen werden gemeldet.
+* Pflichtlektüre: die Leseliste aus der Ausgabe (Lesetabelle `rules/reading.yaml`: `rules/core-rules.md`, `rules/conversation.md`; `docs/00-project/ways-of-working.md`, soweit Einträge vorhanden). Der Befehl berichtet aus der Ausgabe und liest dafür weder `rules/process-elements.yaml` noch das Manifest des Plugins noch die Register.
+* Nachschlagen: Einzelheiten eines Registers unter `docs/00-project/` nur, wenn die Kurzfassung nicht reicht.
 * Keine Angaben des Projektleiters erforderlich.
 
 ## Ablauf
 
-1. Gemeinsame Startschritte ausführen. Der Befehl ist kein Phasen-Befehl; Eröffnung und Sitzungsziel entfallen (Annahme A1).
+1. Start über `tools/brief.py` ausführen. Der Befehl ist kein Phasen-Befehl; Eröffnung und Sitzungsziel entfallen (Annahme A1).
 2. **Phase bestimmen.** Aus dem Status der Dokumente und vorhandenen Ergebnissen ableiten, in welcher Phase das Projekt steht (0 bis 7, Reifeentscheidung); die Herleitung kurz benennen (Annahme A2).
 3. **Projektkonfiguration** als Tabelle: Klasse, Schutzbedarf, Prozesselement mit Variante; Abweichungen vom Standard der Klasse gekennzeichnet, mit `DEC`-ID, bzw. `EXC`-ID bei Unterschreiten einer Untergrenze; `design-mockups: reduced` als Abweichung.
 4. **Offene Fragen:** Zahl je Status (`open`, `deferred`, `resolved`), die offenen und zurückgestellten einzeln mit ID und Adressat.
 5. **Dokumente je Status:** Tabelle (Pfad, Status `draft`/`submitted`/`approved`, Version, Datum), gruppiert nach Status; Entwürfe sind als solche zu kennzeichnen.
 6. **Changes** (ab Phase 6, `docs/00-project/changes.md`): offene Changes mit ID, Art (Bug, kleine Änderung, neue Anforderung/Umbau, Upgrade, Betrieb, Stilllegung) und Weg (Schnellspur, Regelweg, Phase 1).
 7. **Lücken und Ausnahmen:** befristete Ausnahmen mit Fälligkeit bzw. Überprüfungsanlass; abgelaufene hervorheben.
-8. **Fassungen:** Fassung von AppTrellis laut Installation und Vermerk `synced.apptrellis`, Fassung des Regelwerks laut `synced.rulebook`; Abweichung als Hinweis auf `/apptrellis:sync`. Der Befehl prüft nicht selbst auf neuere Fassungen und gleicht nichts ab.
+8. **Fassungen:** Fassung von AppTrellis laut Installation (Plugin-Version in der Kopfzeile der Ausgabe) und Vermerk `synced.apptrellis`, Fassung des Regelwerks laut `synced.rulebook`; Abweichung als Hinweis auf `/apptrellis:sync`. Der Befehl prüft nicht selbst auf neuere Fassungen und gleicht nichts ab.
 9. **Hinweise zur Arbeitsweise:** Anzahl der Erkenntnisse (`LRN`) mit Geltung „allgemein“, die noch nicht übernommen sind (Hinweis auf `learn-promote`).
 10. **Abschluss.** Antwort knapp, ausgeführt wird nur auf Nachfrage; Folge-Befehle je mit Zweck, abgeleitet aus dem Stand (z.B. `approve` bei `draft`-Dokumenten, `configure` bei Abweichungen, `sync` bei abweichenden Fassungen).
 
@@ -88,3 +89,5 @@ Rückfragen: keine zwingenden; am Ende optional eine Rückfrage mit Optionen, we
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | Changes aus `changes.md` angezeigt (B-03, A-09) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`; der Bericht stützt sich auf die Ausgabe von `brief.py` |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |

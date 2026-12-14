@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -28,7 +28,7 @@ Schreibt in Phase 2 die technische Spezifikation: Datenmodell, Baustein-Katalog 
 
 Der Auftrag enthält (KI-Umsetzung 3.2):
 
-* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`; `rules/security-baseline.md`; `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml` (Elemente `technical-design`, `design-mockups`); die freigegebene fachliche Spezifikation (`requirements.md`, `features-roles-lifecycles.md`); `docs/01-functional/design-notes.md`; `docs/02-technical/technology-recommendation.md` und die Entscheidung dazu; die Technologie-Skills (Punkte 5 bis 7); vorhandene Dokumente unter `docs/02-technical/`.
+* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten); `rules/security-baseline.md`; `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml` (Elemente `technical-design`, `design-mockups`); die freigegebene fachliche Spezifikation (`requirements.md`, `features-roles-lifecycles.md`); `docs/01-functional/design-notes.md`; `docs/02-technical/technology-recommendation.md` und die Entscheidung dazu; vom Technologie-Skill nur die Punkte 5 bis 7; vorhandene Dokumente unter `docs/02-technical/`.
 * **Nachschlagen:** `docs/02-technical/design-basis.md`, `access-model.md`, `config/permissions.yaml`, Mockups der Bausteine und Oberflächen; `rulebook-profile.md` (Design, Technologie, Kennzeichnungen).
 * **Geltende Regeln** einschließlich `rule-decisions.md` und `gaps-and-exceptions.md`.
 * **Entscheidungen** des Projektleiters zu den Vormerkungen aus Phase 1 und zu Vermerken „Entscheidung im Entwurf“, vom Koordinator im Auftrag genannt.
@@ -61,6 +61,7 @@ Neue Versionen eines freigegebenen Dokuments tragen Status `draft` und einen Ein
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; `rules/security-baseline.md`; Konventionen für Dokumente (KI-Umsetzung 5: Status, IDs, Aufbau, Versionen, Baustein-Katalog, Rechtemodell). `rules/review.md` gilt nicht.
 * Schreibrechte: technische Spezifikation (die oben genannten Pfade). Nicht: `technology-recommendation.md`, `design-basis.md`, `access-model.md`, `config/permissions.yaml`, Mockups, `decisions.md`, fachliche Spezifikation, `src/`. Er setzt nie `approved`; die Freigabe liegt bei `/apptrellis:approve` und dem Projektleiter.
 * Widerspruch zwischen einer Anforderung und der vorhandenen Dokumentation oder Konfiguration löst er nicht selbst, sondern meldet ihn zur Entscheidung (generell lösen oder befristete Ausnahme).
@@ -100,3 +101,5 @@ Neue Versionen eines freigegebenen Dokuments tragen Status `draft` und einen Ein
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-12 (Beauftragung aus `change`), B-14 (`access-model.md` bedingt), B-16 (`submitted` durch `approve`) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

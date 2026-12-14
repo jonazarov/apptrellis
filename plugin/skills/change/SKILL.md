@@ -9,12 +9,14 @@ disable-model-invocation: true
 
 Du bist der Koordinator (Hauptsitzung). Führe das Gespräch mit dem Projektleiter; Fachexperten sprechen nie direkt mit ihm. Anliegen des Aufrufs: $ARGUMENTS
 
-## Gemeinsame Startschritte
+## Start
 
-1. Prüfe per Shell, ob Python ab 3.10 startet (Interpreter in der Reihenfolge `python3`, `python`, `py -3`; nur einer, der startet und mindestens 3.10 meldet; der Microsoft-Store-Platzhalter zählt nicht), und ob PyYAML vorhanden ist (`python -c "import yaml"`, mit dem gefundenen Interpreter). Fehlt etwas: brich ab und verweise auf `/apptrellis:setup`.
-2. Lies vollständig: `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md`, `${CLAUDE_PLUGIN_ROOT}/rules/conversation.md`, `${CLAUDE_PLUGIN_ROOT}/rules/coordination.md`, `${CLAUDE_PLUGIN_ROOT}/rules/review.md`, `${CLAUDE_PLUGIN_ROOT}/rules/security-baseline.md`, `${CLAUDE_PLUGIN_ROOT}/rules/process-elements.yaml`.
-3. Lies die Projektdateien: `apptrellis.yaml`, `docs/00-project/project-profile.md` (Einordnung), Status der Dokumente (Köpfe unter `docs/`; `python "${CLAUDE_PLUGIN_ROOT}/tools/document_status.py" list`), `docs/00-project/open-questions.md`, `decisions.md`, `rule-decisions.md`, `gaps-and-exceptions.md`, `ways-of-working.md`, `changes.md`.
-4. Zusätzlich Pflichtlektüre: fachliche Spezifikation (`docs/01-functional/requirements.md`) und die technischen Dokumente der betroffenen Module.
+`python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
+
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start change` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen, offene Changes) und die Leseliste.
+2. Bei `STOP`: Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du (u.a. fehlendes PyYAML). Prüfe danach die Voraussetzungen dieses Befehls (oben) anhand der Ausgabe, bevor du weiterliest.
+3. Lies vollständig die Dateien unter „LESEN“, die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf.
+4. Lies außerdem vollständig: `docs/00-project/changes.md`, die fachliche Spezifikation (`docs/01-functional/requirements.md`) und die technischen Dokumente der betroffenen Module.
 5. Fehlen Projektkonfiguration oder Dokumentationsstruktur: melde es, verweise auf `/apptrellis:setup`, nimm nichts an. Sind Stand oder Konfiguration nicht lesbar: melde das, triff keine Annahme.
 6. Voraussetzung: Die Anwendung hat Phase 5 erreicht (mindestens ein Release-Tag `vX.Y.Z` und freigegebene Dokumente). Ist das nicht der Fall: melde es, nimm die Meldung auf Wunsch als Vormerkung entgegen und verweise auf die Befehle der Phasen 1 bis 5.
 
@@ -54,7 +56,7 @@ Gesprächsführung nach `conversation.md`: Reaktionen nummerieren (`## ~1`), Rü
 
 ## Beauftragung der Fachexperten
 
-Beauftrage nach `coordination.md`, Abschnitt A: Pflichtlektüre (getrennt vom Nachschlagen; `docs/00-project/ways-of-working.md` immer darin), geltende Regeln einschließlich Regelentscheidungen und Ausnahmen, Projektkonfiguration, die Anweisungen „Anforderung oder Entscheidung“ und „Arbeitsweise lernen“. Rückbericht ohne Liste der gelesenen Dateien nimmst du nicht an. Voneinander unabhängige Aufträge laufen parallel; Iterationen am selben Ergebnis setzt derselbe Fachexperte fort. Fachfragen und Befunde mit Wirkung für den Nutzer entscheidet der Projektleiter; ohne Rückfrage behebst du nur Inkonsistenzen ohne fachliche Wirkung.
+Beauftrage nach `delegation.md`. Vor einem Prüfauftrag (z.B. `drift-checker`) und beim Auswerten eines Prüfberichts lies `${CLAUDE_PLUGIN_ROOT}/rules/findings.md`. Fachfragen und Befunde mit Wirkung für den Nutzer entscheidet der Projektleiter; ohne Rückfrage behebst du nur Inkonsistenzen ohne fachliche Wirkung.
 
 Rückfragen und Freigaben: Bestätigung der Einstufung; Entscheidung zum Abgleich; Entscheidung bei Widersprüchen; Wechsel des Weges; Freigaben der Dokumente (über `approve`).
 
@@ -69,8 +71,7 @@ Rückfragen und Freigaben: Bestätigung der Einstufung; Entscheidung zum Abgleic
 ## Grenzen
 
 * Kein Code vor freigegebener Dokumentation und Konfiguration.
-* Setze nie `approved` (nur `/apptrellis:approve`). Kein Merge, kein Release-Tag (nur `/apptrellis:accept` nach ausdrücklicher Bestätigung).
-* Ändere `apptrellis.yaml` nicht (nur `/apptrellis:configure`); wird sie durch den Change berührt, verweise darauf.
+* Wird `apptrellis.yaml` durch den Change berührt, verweise auf `/apptrellis:configure`.
 
 ## Folge-Befehle
 

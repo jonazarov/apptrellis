@@ -1,8 +1,8 @@
 ---
 name: tech-atlassian-rest-api
-description: Fachwissen zur Anbindung von Atlassian Jira und Confluence über ihre REST-Schnittstellen aus eigenem Code (REST-Aufruf, JQL, Webhook, API-Token, OAuth 2.0, Paginierung, Ratenbegrenzung, Atlassian Document Format). Laden bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen oder Rechtemodell, wenn Jira oder Confluence Datenquelle oder -senke einer Anwendung ist. Nicht für Automatisierungsregeln innerhalb von Jira oder Confluence (tech-atlassian-automation), nicht für die aufrufende Sprache (tech-nodejs, tech-typescript, tech-python).
+description: "Fachwissen zur Anbindung von Jira und Confluence über REST aus eigenem Code: JQL, Webhook, API-Token, OAuth 2.0, Paginierung, Ratenbegrenzung. Nicht für Automatisierungsregeln (tech-atlassian-automation)."
 status: draft
-version: 0.1.0
+version: 0.1.1
 date: 2026-12-14
 ---
 <!-- spec: SKL-07 -->
@@ -170,3 +170,4 @@ Wem Instanz, Token und Konto gehören (privat oder Organisation), ist im Projekt
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) nach SKL-07 |
+| 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |

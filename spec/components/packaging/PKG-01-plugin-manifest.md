@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.1.0
 date: 2026-12-14
 ---
 
@@ -88,7 +88,7 @@ Zwingend ist die Struktur; die Werte stammen aus der Tabelle (Version Beispiel):
 ## Annahmen und offene Punkte
 
 * **Annahme:** Feldnamen und Standardorte nach dem Manifest-Format von Claude Code; vor dem Bau an der offiziellen Dokumentation zu bestätigen (KI-Umsetzung 10 Quellen).
-* **Annahme:** Startversion `0.1.0`; `1.0.0` mit der ersten Fassung, deren Evals bestehen (PKG-04).
+* **Annahme:** Startversion `0.1.0`; `1.0.0` nach dem ersten vollständigen Durchlauf eines Projekts (PKG-04, DEC-002).
 * **Offen:** Ort der Einstellung `autoUpdate`. KI-Umsetzung 8 verlangt „`autoUpdate: true` setzen“ ohne den Ort zu nennen; angenommen wird die Marketplace-Registrierung im Projekt. Falls Claude Code die Einstellung nur je Nutzer kennt, ist das als Hinweis in die Dokumentation für Projektleiter aufzunehmen.
 * **Offen:** Manifest für Codex (Pfad, Format): KI-Umsetzung 9 Nr. 14.
 
@@ -99,3 +99,4 @@ Zwingend ist die Struktur; die Werte stammen aus der Tabelle (Version Beispiel):
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-04 (`CHANGELOG.md` liegt in `plugin/`); A-10: Marketplace-Name `apptrellis` (PKG-02), keine Änderung am Manifest |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | DEC-002: Bedingung für `1.0.0` |

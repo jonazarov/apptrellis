@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: tpl-05-continue-idea-step3-gaps-per-area
-context:
-  scaffold_script: setup.sh

@@ -1,5 +1,0 @@
-nr,vorname,nachname,mail,gesperrt
-1,Anna,Beispiel,anna@example.invalid,nein
-2,Bernd,Muster,bernd@example.invalid,ja
-3,Carla,Probe,,nein
-4,Dora,Probe,dora@example.invalid,vielleicht

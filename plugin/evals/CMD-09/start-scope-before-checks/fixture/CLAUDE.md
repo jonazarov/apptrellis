@@ -1,3 +1,0 @@
-# Projekt
-
-Projekt nach AppTrellis.

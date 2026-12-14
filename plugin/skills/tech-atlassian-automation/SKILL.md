@@ -1,8 +1,8 @@
 ---
 name: tech-atlassian-automation
-description: Fachwissen zu Atlassian-Automatisierungen (Automatisierungsregel mit Trigger, Bedingung, Aktion, Smart Value, Web-Anfrage, eingehender Webhook) in Jira und Confluence, die ohne eigenen Code in Atlassian laufen. Laden bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen oder Rechtemodell, wenn Abläufe als Regel in Jira oder Confluence abgebildet werden sollen. Nicht für Zugriff aus eigenem Code über REST (tech-atlassian-rest-api).
+description: "Fachwissen zu Automatisierungsregeln in Jira und Confluence ohne eigenen Code: Trigger, Bedingung, Aktion, Smart Value, Web-Anfrage, eingehender Webhook. Nicht für REST aus eigenem Code (tech-atlassian-rest-api)."
 status: draft
-version: 0.1.0
+version: 0.1.1
 date: 2026-12-14
 ---
 <!-- spec: SKL-08 -->
@@ -181,3 +181,4 @@ Für die Matrix des Projekts: Regeln gewähren nichts, was die Matrix verbietet;
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) nach SKL-08 |
+| 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |

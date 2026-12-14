@@ -1,6 +1,8 @@
-# Evals
+# Prüffälle (Evals)
 
-Prüffälle je Bestandteil. Sie sind die Abnahme nach `spec/implementation.md`, Abschnitt 3.8: Ein neu geschriebenes Plugin oder ein neuer Adapter gilt als gleichwertig, wenn er dieselben Evals besteht. Hooks und Werkzeuge werden stattdessen durch die Unit-Tests unter `tests/` abgenommen.
+Hier liegen nur Prüffälle, die aus einem Fehler in der Nutzung entstanden sind (`spec/implementation.md`, Abschnitt 3.8; `spec/decisions.md`, DEC-002). Eine vollständige Sammlung wird nicht vorgehalten: Abnahme sind die Abschnitte „Abnahme“ der Bestandteil-Spezifikationen, Hooks und Werkzeuge haben Unit-Tests unter `tests/`.
+
+Ein Fall entsteht mit der Korrektur eines Fehlverhaltens, das weder Hook noch Werkzeug verhindern kann (`/apptrellis:learn-consolidate`). Er stellt genau dieses Fehlverhalten nach. Kann ein Hook oder Werkzeug es verhindern, wird stattdessen dieser gebaut und durch einen Unit-Test belegt. Mit dem ersten Fall eines Bestandteils erhält dessen Zeile in `spec/traceability.md` das Muster `evals/<ID>/**`.
 
 Ausführen (Claude Code, im Ordner `plugin/`):
 
@@ -8,7 +10,7 @@ Ausführen (Claude Code, im Ordner `plugin/`):
 claude plugin eval . --scaffold --allow-tools Bash Write Edit --runs 1
 ```
 
-Einzelne Bestandteile: `--tag CMD-01`; einzelne Fälle: `--case "cmd-01-*"`. Jeder Lauf startet eine eigene Sitzung und verbraucht Tokens; `--max-cost-usd` setzt eine Obergrenze.
+Einzelne Bestandteile: `--tag CMD-01`; einzelne Fälle: `--case "cmd-01-*"`. Jeder Lauf startet eine eigene Sitzung und verbraucht Tokens; `--max-cost-usd` setzt eine Obergrenze. Das Format ist das von Claude Code; Auftrag und Kriterien sind Text und auf andere Plattformen übertragbar.
 
 ## Aufbau
 
@@ -24,7 +26,7 @@ evals/<ID>/<fall>/
 * `<ID>` ist die ID der Spezifikation (`CMD-01`, `AGT-02`, …), `<fall>` ein kurzer englischer Name in Kleinbuchstaben mit Bindestrichen.
 * `name` im Kopf: `<id>-<fall>` in Kleinbuchstaben (z.B. `cmd-01-start-asks-class`); `tags` enthält die ID und die Gruppe (`command`, `agent`, `rule`, `template`, `skill`).
 * `runs: 1` als Vorgabe; mehr nur, wo ein Verhalten erfahrungsgemäß schwankt.
-* Kriterien stammen aus dem Abschnitt „Abnahme“ der Spezifikation. Jeder Abnahmepunkt, der sich in einer Sitzung ohne Nutzer prüfen lässt, ist durch mindestens ein Kriterium eines Falls abgedeckt.
+* Kriterien stellen das gefundene Fehlverhalten nach und nennen den Abnahmepunkt der Spezifikation, gegen den es verstößt.
 
 ## Arten von Kriterien
 

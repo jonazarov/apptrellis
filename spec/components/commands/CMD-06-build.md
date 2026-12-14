@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -38,14 +38,14 @@ Phase 4: Die Anwendung wird nach dem freigegebenen Entwurf in Code umgesetzt, ei
 
 ## Eingaben
 
-* Pflichtlektüre: Startdateien, freigegebene fachliche Spezifikation, freigegebener Entwurf (Datenmodell, Baustein-Katalog, Rechtemodell, Sicherheitsanforderungen, Modul-Dokumentation, `config/`), Technologie-Skills, `rules/core-rules.md`, `rules/security-baseline.md`, `rulebook-profile.md` (falls vorhanden).
+* Pflichtlektüre des Koordinators: die Leseliste aus `tools/brief.py start build` (TOL-09; Lesetabelle `rules/reading.yaml`): `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`; freigegebene fachliche Spezifikation, freigegebener Entwurf (Datenmodell, Baustein-Katalog, Rechtemodell, Sicherheitsanforderungen, Modul-Dokumentation, `config/`), `rulebook-profile.md` (falls vorhanden); von den Technologie-Skills nur die Punkte 3 und 4 (`tools/brief.py tech <name> 3 4`); `rules/security-baseline.md` zum Nachschlagen. Vor dem ersten Auftrag an einen Fachexperten `rules/delegation.md`. Pflichtlektüre der Aufträge: Spezifikation, Entwurf mit `config/`, die nötigen Punkte der Technologie-Skills, `rules/core-rules.md`, `rules/agent-contract.md`, `rules/security-baseline.md`, `rulebook-profile.md` (falls vorhanden), `ways-of-working.md`.
 * Nachschlagen: Mockups, `prototype/` (falls vorhanden), `design-notes.md`.
 * Angaben des Projektleiters: Test-System, Umgang mit dem Prototyp, Freigaben bei Änderungen am Entwurf, Prüfung neuer Abhängigkeiten, Entscheidungen beim Rücksprung.
 * Projektkonfiguration: `tests`, `prototype`, `independent-review`, `technical-design`; die Tests richten sich nach der Variante (H Grundfunktionen; T zusätzlich Oberflächentests der Kernabläufe; E zusätzlich Nutzertest; die Härtungsprüfung gehört zur Abnahme in Phase 5, A-04).
 
 ## Ablauf
 
-1. **Gemeinsame Startschritte.** Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen, `ways-of-working.md` lesen; Voraussetzungen prüfen (siehe oben); fehlende melden, statt Annahmen zu treffen.
+1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start build` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich liest er die befehlsspezifischen Projektdateien (siehe Eingaben). Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen. Voraussetzungen prüft er anhand der Ausgabe (siehe oben).
 2. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze: Phase 4, Ziel, Stand. Rückfrage nach dem Sitzungsziel, z.B. „Test-System einrichten“, „Bausteine und Zugriffsschicht bauen“, „Modul <X> umsetzen“, „Stand zur Reifeentscheidung bringen“.
 3. **Zu Beginn.**
    1. *Konfigurationsprüfung:* `tools/check_config.py` ausführen; Befunde zuerst klären (Entwurf anpassen und zur Freigabe vorlegen), bevor Code entsteht.
@@ -82,7 +82,7 @@ Rückbericht im Gespräch: umgesetzte Anforderungen, Testergebnis, offene Lücke
 * Gearbeitet wird nur mit Musterdaten; keine echten Personendaten, keine Secrets in Repo, Image, Chat oder Log (Gerät eines hinein, wird es sofort erneuert).
 * Der Befehl führt weder Merge noch Release aus und greift nicht auf den Produktionsserver zu.
 * Verletzt eine Aufgabe eine Mindestregel, hält der Koordinator an und sagt, was und warum.
-* Aufträge an Fachexperten: Pflichtlektüre getrennt von Nachschlagedateien, geltende Regeln, Projektkonfiguration, `core-rules.md`; Rückbericht nennt gelesene Dateien.
+* Aufträge an Fachexperten nach `rules/delegation.md`: Pflichtlektüre getrennt von Nachschlagedateien, geltende Regeln, Projektkonfiguration; die Pflichtlektüre aus dem Plugin steht in der Datei des Fachexperten, der Auftrag führt nur Projektdateien auf; Rückbericht nennt gelesene Dateien.
 
 ## Modellklasse und Werkzeuge
 
@@ -121,3 +121,5 @@ Rückbericht im Gespräch: umgesetzte Anforderungen, Testergebnis, offene Lücke
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-04 (Härtungsprüfung zur Abnahme), A-05 (Rücksprung Phase 3 erledigt), A-07/A-08 (Test-System in „Umgebungen“, von Server-Sperre ausgenommen) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Aufträge nach `rules/delegation.md` und `rules/agent-contract.md` |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |

@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: tpl-03-continue-setup-rulebook-profile
-context:
-  scaffold_script: setup.sh

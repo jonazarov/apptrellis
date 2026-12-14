@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -44,9 +44,9 @@ Pflichtlektüre („muss vollständig gelesen werden“):
 * `docs/01-functional/features-roles-lifecycles.md` (fachliche Lebenszyklen, nach denen geordnet wird) und `docs/01-functional/requirements.md` (Anforderungen, `REQ`-IDs)
 * `docs/02-technical/data-model.md`, `docs/02-technical/access-model.md`, `config/permissions.yaml` (für Zustand „fehlendes Recht“ und sichtbare Schaltflächen)
 * Modul-Dokumentation `docs/02-technical/modules/` und Konfiguration `config/modules/`, `config/components/` (Spalten, Felder, Filter je Ansicht und Dialog; Gegenstand laut Auftrag)
-* Technologie-Skill der gewählten Plattform
+* Technologie-Skill der gewählten Plattform (nur Punkt 5, Bausteine)
 * `docs/00-project/ways-of-working.md`, `docs/00-project/rule-decisions.md`, `docs/00-project/gaps-and-exceptions.md`
-* `rules/core-rules.md`
+* `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten)
 * Projektkonfiguration `apptrellis.yaml` (Prozesselement „Mockups im Entwurf“, Wert `reduced`)
 
 Nachschlagen: `docs/01-functional/mockups/` (Phase 1), `docs/01-functional/design-notes.md` und Entscheidungen zu den Vormerkungen, `docs/02-technical/security.md`.
@@ -72,6 +72,7 @@ Je Mockup eine Datei mit Status (Konvention KI-Umsetzung 5). Rückbericht an den
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; Konventionen KI-Umsetzung 5 (Mockups im Entwurf, Baustein-Katalog). `rules/review.md` gilt nicht.
 * Schreibrechte: nur Mockups des Entwurfs (`docs/02-technical/mockups/`). Nicht: Baustein-Katalog, Konfiguration, Rechtemodell, Modul-Dokumentation. Setzt nie `approved`.
 * Ausschließlich freigegebene Bausteine und die Konfiguration; keine Einzelstücke, keine Sonderlösung für ein Modul ohne dokumentierte Ausnahme (`EXC`/`DEC`).
@@ -108,3 +109,5 @@ Je Mockup eine Datei mit Status (Konvention KI-Umsetzung 5). Rückbericht an den
 | 0.1.1 | 2026-12-14 | B-02 (Teilfreigaben über `approve`) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

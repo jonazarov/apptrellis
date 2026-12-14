@@ -1,6 +1,6 @@
 # AppTrellis – KI-Umsetzung
 
-Stand: 14.12.2026
+Stand: 14.12.2026 (Token-Sparsamkeit Stufe 1 und 2: Startwerkzeug, Lesen nur nach Bedarf, eine Stelle je Angabe, 3.1 bis 3.6)
 
 Dieses Dokument legt fest, wie das Konzept (`spec/concept.md`) technisch umgesetzt wird. Begriffe wie im Konzept, Abschnitt „Begriffe und Sprache“. Namen von Befehlen, Fachexperten, Dateien und Ordnern sind englisch, Inhalte deutsch.
 
@@ -48,11 +48,16 @@ apptrellis/                      Repo, zugleich Marketplace
    │  ├─ core-rules.md           Mindestregeln
    │  ├─ security-baseline.md    Sicherheits-Grundanforderungen
    │  ├─ conversation.md         Gesprächsführung: Eröffnung, Sitzungsziel, Folge-Befehle, allgemeine Anweisungen
-   │  ├─ review.md               Maßstab der Prüfung: Befundschwelle, Schwere, Prüfumfang, Ende der Prüfung
-   │  ├─ coordination.md         Regeln für den Koordinator: Aufträge an Fachexperten, Anforderung oder Entscheidung, Prüfbefunde, Arbeitsweise lernen (siehe 3.2)
+   │  ├─ review.md               Maßstab der Prüfung für Prüfer: Befundschwelle, Schwere, Prüfumfang, Ende der Prüfung, Form des Prüfberichts
+   │  ├─ review-step3.md         Maßstab in Schritt 3 der Phase 1
+   │  ├─ findings.md             Koordinator: Prüfaufträge, Umgang mit Prüfbefunden
+   │  ├─ coordination.md         Koordinator: Anforderung oder Entscheidung, zurückgestellte Fragen, Arbeitsweise lernen (siehe 3.2)
+   │  ├─ delegation.md           Koordinator: Aufträge an Fachexperten
+   │  ├─ agent-contract.md       Regeln für alle Fachexperten
+   │  ├─ reading.yaml            Lesetabelle: welcher Befehl welche Regeldatei wann liest (siehe 3.3)
    │  └─ process-elements.yaml   Prozesselemente, ihre Varianten, Standard je Klasse, Untergrenzen je Schutzbedarf
    ├─ templates/                 Dokumentvorlagen, Prüflisten je Art des Ergebnisses und Repo-Vorlage
-   ├─ evals/                     Prüffälle je Bestandteil (siehe 3.8); liegen im Plugin, weil Claude Code sie nur dort ausführt
+   ├─ evals/                     Prüffälle aus Fehlern in der Nutzung (siehe 3.8); liegen im Plugin, weil Claude Code sie nur dort ausführt
    └─ learnings/                 Aus Projekten übernommene Erkenntnisse zur Arbeitsweise (inbox/), Ergebnis der Konsolidierung
 ```
 
@@ -65,7 +70,7 @@ Skripte sind in Python geschrieben, nicht als Shell-Skript (Git Bash ließ sich 
 1. **Startaufruf der Hooks:** Jeder Eintrag in `hooks/hooks.json` ruft sein Skript über einen gemeinsamen Startaufruf. Er sucht den Interpreter in der Reihenfolge `python3`, `python`, `py -3` und nimmt nur einen, der tatsächlich startet und mindestens Version 3.10 meldet; Platzhalter wie der Microsoft-Store-Eintrag unter Windows zählen nicht. Den Exitcode des Skripts reicht er unverändert durch.
 2. **Fail closed:** Findet der Startaufruf keinen geeigneten Interpreter, blockiert der Hook die Aktion, die er schützt (Exitcode für „blockieren“), mit dem Hinweis, Python ab 3.10 zu installieren und `/apptrellis:setup` erneut auszuführen. Ohne Python bleibt damit das Lesen möglich, geschützte Schreib- und Shell-Aktionen nicht.
 3. **Bei Sitzungsbeginn:** Ein Hook „bei Sitzungsbeginn“ prüft dasselbe und meldet einen fehlenden oder zu alten Interpreter sofort, statt erst bei der ersten blockierten Aktion.
-4. **Zu Beginn jedes Befehls:** Die gemeinsamen Startschritte (3.3) prüfen, ob Python ab 3.10 startet, und für Befehle, die Werkzeuge mit Zusatzpaketen nutzen, ob diese Pakete vorhanden sind. Fehlt etwas, bricht der Befehl mit Hinweis auf `/apptrellis:setup` ab, statt ohne Werkzeuge weiterzuarbeiten.
+4. **Zu Beginn jedes Befehls:** Der Befehl ruft das Startwerkzeug `tools/brief.py` auf (3.3). Startet kein Python ab 3.10, bricht er mit Hinweis auf `/apptrellis:setup` ab, statt ohne Werkzeuge weiterzuarbeiten. Fehlende Zusatzpakete meldet das Startwerkzeug für Befehle, die sie nutzen.
 5. **`setup`** nennt bei fehlendem Python den Installationsweg für das Betriebssystem (z.B. Windows: `winget install Python.Python.3.12`, macOS: Homebrew, Linux: Paketverwaltung) und bei fehlendem PyYAML `python -m pip install pyyaml`. Installiert wird nur nach Rückfrage.
 6. Der Startaufruf ist ein kurzes Shell-Skript `hooks/run-hook.sh`, das Claude Code in Bash ausführt, unter Windows in Git Bash (DEC-007). Unter Windows ist deshalb Git for Windows mit Git Bash Voraussetzung; `setup` prüft es.
 
@@ -85,6 +90,9 @@ Der Koordinator ist der einzige Agent, der mit dem Projektleiter spricht; für i
 
 **Aufträge an Fachexperten**
 * **Pflichtlektüre:** Der Auftrag führt die zu lesenden Dateien als Pflichtlektüre auf („muss vollständig gelesen werden“), getrennt von Dateien, die nur zum Nachschlagen dienen. Der Rückbericht nennt die gelesenen Dateien. Fehlt eine Pflichtdatei, gibt der Koordinator den Auftrag zurück.
+* **Eine Stelle je Angabe:** Die Pflichtlektüre aus dem Plugin (Regeln, Vorlagen) steht in der Datei des Fachexperten; der Auftrag führt nur die Dateien des Projekts, bei Prüfaufträgen die Prüfliste und vom Technologie-Skill die Punkte auf. Befehle wiederholen weder Regeln aus den Regeldateien noch Verbote, die ein Hook erzwingt. Abschnitte eines Befehls, die nur unter einer Bedingung gelten, können als eigene Datei im Ordner des Befehls liegen und werden erst dann gelesen. Die Form der Dokumente prüft `tools/check_docs.py`; die Dokumentkonventionen dienen zum Nachschlagen.
+* **Schlank bleiben:** `scripts/check_budget.py` prüft Zeichenbudgets (je Befehl, Fachexperte, Regeldatei, Technologie-Skill und Punkt, Beschreibung im Kopf, Lektüre beim Start eines Befehls) und meldet Sätze, die in zusammen gelesenen Dateien doppelt stehen. Die Budgets stehen in `scripts/budgets.yaml`; sie werden nur bewusst angehoben. Die Prüfung läuft mit den Unit-Tests und in den Befehlen, die das Plugin weiterentwickeln (`tech-promote`, `learn-consolidate`). Eine Erkenntnis wird zuerst als Hook oder Werkzeug umgesetzt, nur sonst als Text.
+* **Regeln für Fachexperten:** Jeder Fachexperte liest `rules/core-rules.md` und `rules/agent-contract.md`; diese Datei enthält die Regeln, die für alle Fachexperten gelten, und ersetzt für sie `coordination.md`. Die Dateien der Fachexperten wiederholen sie nicht.
 * **Fortsetzen statt Neustart:** Für Iterationen am selben Ergebnis (z.B. Design-Varianten, Navigation, Nachbesserungen) setzt der Koordinator denselben Fachexperten mit einem kleinen Rückauftrag fort; dessen Kontext bleibt erhalten. Ausgenommen ist die unabhängige Prüfung: Sie startet immer mit leerem Kontext.
 * **Parallel:** Voneinander unabhängige Aufträge startet der Koordinator parallel.
 * **Prüfaufträge:** Sie sind neutral formuliert („Stelle fest, ob … freigabereif ist“), nie „Finde Fehler in …“. Der Auftrag nennt die Prüfliste und verweist auf `rules/review.md`. Eine Nachprüfung erhält nur die wesentlichen Befunde und die geänderten Stellen als Gegenstand.
@@ -120,7 +128,13 @@ Der Koordinator ist der einzige Agent, der mit dem Projektleiter spricht; für i
 | `/apptrellis:learn-promote` | alle | Erkenntnisse zur Arbeitsweise mit Geltung „allgemein“ verallgemeinern (ohne Projektinhalte und Personendaten), dem Projektleiter zeigen und per Pull Request nach `learnings/inbox/` im Plugin-Repo übernehmen; im Projekt als übernommen kennzeichnen |
 | `/apptrellis:learn-consolidate` | nur im Plugin-Repo | Gesammelte Erkenntnisse zusammenführen, Gleiches vereinen, Widersprüche benennen; je Erkenntnis Vorschlag: Regel oder Vorlage ändern, als Möglichkeit erhalten, verwerfen. Ein Mensch entscheidet; übernommene Änderungen mit erhöhter Version und Eintrag in `plugin/CHANGELOG.md` |
 
-Jeder Befehl beginnt mit denselben Schritten: Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen sowie Erkenntnisse zur Arbeitsweise (`ways-of-working.md`) lesen; prüfen, ob Python ab 3.10 und die benötigten Zusatzpakete starten (3.1, Absicherung); fehlende Voraussetzungen melden, statt Annahmen zu treffen. Phasen-Befehle folgen danach der Gesprächsführung aus 3.2 (Eröffnung, Sitzungsziel); jeder Befehl endet mit Folge-Befehlen.
+Jeder Befehl beginnt mit demselben Schritt: Er ruft das Startwerkzeug `tools/brief.py start <befehl>` auf. Es prüft die Voraussetzungen (Projektkonfiguration, Zusatzpakete; 3.1, Absicherung), gibt den Stand in Kurzform aus (Konfiguration, die Prozesselemente des Befehls mit Variante und Inhalt, Status der Dokumente, offene und zurückgestellte Fragen, Lücken und Ausnahmen, Regelentscheidungen) und nennt die Leseliste. Fehlende Voraussetzungen meldet der Befehl, statt Annahmen zu treffen. Phasen-Befehle folgen danach der Gesprächsführung aus 3.2 (Eröffnung, Sitzungsziel); jeder Befehl endet mit Folge-Befehlen.
+
+**Lesen nur nach Bedarf.** Eine Regel, ein Register oder ein Skill gelangt nur dort in den Kontext, wo er gebraucht wird:
+* Die Lesetabelle `rules/reading.yaml` legt je Befehl fest, welche Regeldateien der Koordinator zu Beginn liest, welche erst vor dem ersten Auftrag an einen Fachexperten (`delegation.md`), welche erst vor einem Prüfauftrag oder bei einem Prüfbericht (`findings.md`) und welche nur zum Nachschlagen dienen. Befehle nennen Regeldateien nicht selbst als Pflichtlektüre.
+* Die Register unter `docs/00-project/` und `rules/process-elements.yaml` liest der Koordinator nicht vorab; ihr Stand steht in der Ausgabe des Startwerkzeugs. `ways-of-working.md` liest er vollständig, sobald sie Einträge hat.
+* Voraussetzungen, die einen Befehl beenden (z.B. fehlende Konfiguration, übersprungene Phase, gleiche Fassung), werden vor dem Lesen geprüft.
+* Das Plugin arbeitet ohne `spec/`: Kein Befehl eines Projekts liest die Spezifikation. Nur die Befehle, die im Plugin-Repo laufen, lesen dort die betroffenen Bestandteile.
 
 ## 3.4 Fachexperten (Subagents)
 
@@ -148,7 +162,7 @@ Jeder Befehl beginnt mit denselben Schritten: Einordnung, Status der Dokumente, 
 | `drift-checker` | Abgleich Dokumentation ↔ Code; Module am Baustein-Katalog vorbei; Datenzugriffe an der Zugriffsschicht vorbei | mittel | nur Bericht |
 | `change-classifier` | Bug / kleine Änderung / neue Anforderung / Upgrade / Betrieb / Stilllegung | niedrig | nur Bericht |
 
-Für jeden Fachexperten, der prüft, gilt `rules/review.md` (Konzept, „Maßstab der Prüfung“): `requirements-reviewer`, `independent-reviewer`, `drift-checker`, `user-tester`, `rules-expert` beim Abgleich sowie `requirements-engineer` und `lifecycle-modeler` bei der Übersicht der Lücken und Widersprüche in Phase 1. Dort unterscheidet er Fundstellen, die der Projektleiter klären muss, von solchen, die sich beim Ausarbeiten mit einer gekennzeichneten Annahme schließen lassen. Der `requirements-reviewer` mit leerem Kontext ist der Prüf-Experte des Konzepts bei der Vollständigkeit von Revisionen der fachlichen Spezifikation.
+Für jeden Fachexperten, der prüft, gilt `rules/review.md` (Konzept, „Maßstab der Prüfung“): `requirements-reviewer`, `independent-reviewer`, `drift-checker`, `user-tester`, `rules-expert` beim Abgleich. Für `requirements-engineer` und `lifecycle-modeler` gilt bei der Übersicht der Lücken und Widersprüche in Phase 1 der Maßstab in der Form von `rules/review-step3.md`. Dort unterscheidet er Fundstellen, die der Projektleiter klären muss, von solchen, die sich beim Ausarbeiten mit einer gekennzeichneten Annahme schließen lassen. Der `requirements-reviewer` mit leerem Kontext ist der Prüf-Experte des Konzepts bei der Vollständigkeit von Revisionen der fachlichen Spezifikation.
 
 Modellklassen: hoch = Opus, mittel = Sonnet, niedrig = Haiku. Die Zuordnung steht je Fachexperte in dessen Datei (`model`) und ist dort mit einer Zeile änderbar. Sie ist ein Vorschlag und wird im Durchlauf erprobt.
 
@@ -171,6 +185,8 @@ Angaben einer Organisation (Umgebungen, Konventionen, vorhandene Lizenzen) stehe
 
 **Nutzung**
 * Der Koordinator ermittelt die infrage kommenden Technologien und übergibt dem beauftragten Fachexperten die passenden Skills.
+* Der Auftrag nennt die Inhaltspunkte, die der Fachexperte braucht (z.B. Test: 4; Bausteine und Rechtemodell: 5 und 6; Schemaänderungen: 7; Bewertung: alle); gelesen werden nur diese (`tools/brief.py tech`).
+* Die Beschreibung im Kopf eines Skills steht in jeder Sitzung im Kontext; sie ist deshalb kurz (höchstens etwa 200 Zeichen: Technologie, Stichworte, Abgrenzung).
 * Für einen Plattformvergleich startet er den Technologie-Experten mehrfach parallel, je einmal pro Technologie.
 * Fehlt ein Skill, schlägt der Koordinator `/apptrellis:tech-add` vor, statt ohne Fachwissen zu arbeiten.
 
@@ -224,7 +240,7 @@ synced:
   rulebook: none
 ```
 
-* `rules/process-elements.yaml` im Plugin beschreibt je Prozesselement die Varianten H, T und E, den Standard je Klasse und die Untergrenzen je Schutzbedarf. Der Umfang steht damit an einer Stelle, nicht in den einzelnen Befehlen.
+* `rules/process-elements.yaml` im Plugin beschreibt je Prozesselement die Varianten H, T und E, den Standard je Klasse und die Untergrenzen je Schutzbedarf. Der Umfang steht damit an einer Stelle, nicht in den einzelnen Befehlen. Befehle lesen die Datei nicht selbst; `tools/brief.py` gibt Variante und Inhalt der Prozesselemente aus.
 * `/apptrellis:setup` legt `apptrellis.yaml` aus Klasse und Schutzbedarf über `tools/project_config.py init` an, zeigt sie als Tabelle (Prozesselement, Variante, Inhalt) und fragt nach Abweichungen.
 * Jede Abweichung vom Standard der Klasse trägt einen Vermerk mit `DEC`-ID. Eine Variante unterhalb der Untergrenze des Schutzbedarfs verlangt eine `EXC`-ID. Dasselbe gilt für eine Schutzbedarfsstufe unterhalb des Merkmals der Daten (z.B. `low` trotz personenbezogener Daten); der Eintrag in `gaps-and-exceptions.md` nennt einen Überprüfungsanlass.
 * `design-mockups` kennt neben H, T und E den Wert `reduced` (nur Kernansichten und Baustein-Mockups); er ist immer eine Abweichung mit `DEC`-ID.
@@ -265,7 +281,7 @@ Für das Plugin gilt dasselbe wie für Projekte: erst Dokumentation, dann Umsetz
 | Technische Spezifikation (WIE) | `spec/implementation.md` (dieses Dokument) |
 | Modul-Dokumentation und Konfiguration | `spec/components/`: je Befehl, Fachexperte, Regeldatei, Vorlage, Hook und Technologie-Skill (`skills/`, `SKL-nn`) eine Datei |
 | Code | `plugin/` |
-| Tests | `plugin/evals/` (Evals), `tests/` (Unit-Tests der Hooks und Werkzeuge) |
+| Tests | `tests/` (Unit-Tests der Hooks, Werkzeuge und Skripte), `plugin/evals/` (Prüffälle aus Fehlern) |
 
 ```
 spec/
@@ -275,15 +291,15 @@ spec/
 ├─ platforms.md          Zuordnung der Plattformbegriffe je Plattform (siehe 3.9)
 ├─ components/           Spezifikation je Bestandteil
 ├─ decisions.md          Entscheidungen zum Plugin (DEC)
-└─ traceability.md       Konzept-Abschnitt → Bestandteil → Datei in plugin/ → Eval
+└─ traceability.md       Konzept-Abschnitt → Bestandteil → Datei in plugin/ → Test bzw. Fall
 ```
 
 Regeln:
 * **Je Bestandteil eine Spezifikation:** Zweck, Auslöser, Eingaben, Ablauf, Ergebnisse, geltende Regeln, Modellklasse, Grenzen.
 * **Wortlaut nur, wo er zählt:** Zwingende Formulierungen (z.B. Mindestregeln, Maßstab der Prüfung) stehen wörtlich in der Spezifikation; sonst wird beschrieben, nicht wörtlich vorgegeben. Ein Neubau ist damit gleichwertig, nicht textgleich.
-* **Evals als Abnahme:** Ein neu geschriebenes Plugin oder ein neuer Adapter gilt als gleichwertig, wenn er dieselben Evals besteht. Hooks und Werkzeuge werden durch Unit-Tests unter `tests/` abgenommen, alle übrigen Bestandteile durch Evals unter `plugin/evals/<ID>/<fall>/`.
-* **Aufbau eines Evals:** je Fall ein Ordner mit `prompt.md` (Auftrag, Kopf mit Grenzen wie Zügen und Werkzeugen) und `graders/` (je Kriterium eine Datei: Textmuster, Werkzeugaufruf, erzeugte Datei oder Bewertung durch ein Modell); bei Bedarf `case.yaml` mit Startskript, das Ausgangsdateien (`fixture/`) in den Arbeitsordner kopiert. Kriterien stammen aus dem Abschnitt „Abnahme“ der Spezifikation. Ausgangsdaten sind erfunden. Format: Claude Code (`claude plugin eval`); Auftrag und Kriterien sind Text und auf andere Plattformen übertragbar.
-* **Dialogische Befehle:** Ein Eval läuft ohne Nutzer. Je Rückfrage oder Freigabe gibt es zwei Arten von Fällen: Der *Startfall* prüft, dass der Befehl an der vorgesehenen Stelle fragt und vorher nichts freigibt oder festlegt. Der *Fortsetzungsfall* enthält den bisherigen Gesprächsverlauf mit den Antworten des Projektleiters im Auftrag und prüft den nächsten Schritt.
+* **Abnahme:** Jede Bestandteil-Spezifikation nennt im Abschnitt „Abnahme“ prüfbare, plattformunabhängige Kriterien. Hooks, Werkzeuge und Skripte werden durch Unit-Tests unter `tests/` abgenommen. Befehle, Fachexperten, Regeln, Vorlagen und Technologie-Skills werden in der Nutzung erprobt; eine vollständige Sammlung von Prüffällen (Evals) wird nicht vorgehalten (DEC-002).
+* **Fälle aus Fehlern:** Zeigt die Nutzung ein Fehlverhalten, das weder Hook noch Werkzeug verhindern kann, entsteht mit der Korrektur genau ein Prüffall unter `plugin/evals/<ID>/<fall>/`, der es nachstellt (Aufbau: `plugin/evals/README.md`). Kann ein Hook oder Werkzeug es verhindern, wird stattdessen dieser gebaut und durch einen Unit-Test belegt.
+* **Rückweg aus der Nutzung:** Fehler im Plugin und Erkenntnisse zur Arbeitsweise gelangen über `/apptrellis:learn-promote` in den Eingang `plugin/learnings/inbox/` und werden mit `/apptrellis:learn-consolidate` verarbeitet; erprobte Technologie-Skills über `/apptrellis:tech-promote`.
 * **Abgleich:** Ein Skript prüft, dass jede Datei in `plugin/` auf ihre Spezifikation verweist und umgekehrt, und meldet fehlende oder verwaiste Teile.
 * **Änderungsweg:** Erst `spec/`, dann `plugin/` und `docs/`, dazu `plugin/CHANGELOG.md`. Das gilt auch für Ergebnisse von `learn-consolidate` und `tech-promote`.
 * **Sprache:** `spec/` deutsch, `docs/` deutsch und englisch; Datei- und Ordnernamen englisch.
@@ -303,7 +319,7 @@ Die Spezifikation verwendet nur Plattformbegriffe (z.B. „Fachexperte mit Model
 
 * Claude Code wird zuerst gebaut; Kern und Adapter sind von Anfang an getrennt. Codex folgt, wenn der Kern stabil ist.
 * Fehlt einer Plattform ein Gegenstück (z.B. Rückfrage mit Auswahloptionen, Modell je Subagent), gilt eine in `spec/platforms.md` dokumentierte Ersatzlösung, etwa Optionen als nummerierte Liste.
-* Ein Adapter ist erst gleichwertig, wenn er die Evals auf seiner Plattform besteht.
+* Einen Adapter kann bauen, wer die Plattform nutzt: aus `spec/` und `spec/platforms.md`, mit dem Modell der Plattform. Er ist gleichwertig, wenn er die Abnahme-Abschnitte der Bestandteil-Spezifikationen erfüllt und ein Durchlauf an einem Beispielprojekt (Phase 0 bis 5) gelingt; der Pull Request ins Plugin-Repo nennt, was geprüft wurde und was auf der Plattform durch eine Ersatzlösung abgedeckt ist.
 
 # 4. Repo-Vorlage
 
@@ -459,7 +475,7 @@ Schritte 1 bis 4 gehören zu Phase 4, Schritte 5 und 6 liegen in Phase 5 zwische
 | 12 | Prüflisten: erledigt, siehe `spec/components/templates/TPL-08-checklists.md`; die Grenzen „fünf Hinweise“ und „eine Nachprüfung“ sind nicht erprobt. | Erledigt; Grenzen im Durchlauf |
 | 13 | Vorlage für Schritt 2 der Phase 1: erledigt, siehe `spec/components/templates/TPL-05-features-roles-lifecycles.md`; die Grenzen (z.B. höchstens ca. 12 Features) sind nur an einem Projekt erprobt. | Erledigt; Grenzen im Durchlauf |
 | 14 | Für Codex sind Pfad des Manifests, Format der Fachexperten (TOML), Hook-Ereignisse und Wahl des Modells je Subagent nur aus Community-Quellen bekannt. | Vor dem Bau des Codex-Adapters an der offiziellen Dokumentation prüfen |
-| 15 | Dialogische Befehle in Evals: erledigt, siehe 3.8 (Start- und Fortsetzungsfall). Beim ersten Lauf zu prüfen: Verhalten der Rückfrage-Werkzeuge im Eval-Lauf, Startskript für Ausgangsdateien. | Erster Lauf der Evals |
+| 15 | Dialogische Befehle in Evals: entfällt mit DEC-002 (keine vollständige Sammlung von Prüffällen). Aufbau eines Falls für dialogische Befehle: `plugin/evals/README.md`. | Entfällt |
 | 16 | Spezifikationen der Technologie-Skills (`SKL-nn`, Ziel `plugin/skills/tech-<name>/SKILL.md`, Liste siehe 3.5.1). | Erledigt: SKL-01 bis SKL-13 in `spec/components/skills/` |
 
 Weitere Ideen und zurückgestellte Varianten: Dokument „Weiterentwicklung“ (`spec/evolution.md`).

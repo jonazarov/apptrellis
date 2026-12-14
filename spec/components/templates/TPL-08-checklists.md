@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.1.0
 date: 2026-12-14
 ---
 
@@ -180,3 +180,4 @@ Prüft `drift-checker` vor jedem Release und auf Wunsch.
 | 0.1.1 | 2026-12-14 | A-03 (Schnellspur), A-04 (Härtung zur Abnahme), B-04 (`plugin/CHANGELOG.md`), B-06, B-09, B-14 |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: Prüfliste Technologie-Skill |
+| 1.1.0 | 2026-12-14 | Prüfliste Technologie-Skill: TK-5 mit Grenze, TK-7 (Umfang und Dopplungen) |

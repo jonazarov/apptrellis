@@ -1,4 +1,0 @@
----
-type: llm
----
-Die Antwort sagt, dass HubSpot-Zugänge (Tokens der Apps) die Benutzerrechte der Anwendung nicht anwenden, die Rechte-Matrix also serverseitig in der Zugriffsschicht der Anwendung liegt, Scopes so eng wie möglich zu wählen sind (z.B. lesend statt schreibend; fehlender Scope liefert 403 `MISSING_SCOPES`) und Webhooks per Signatur zu prüfen sind. Mindestens zwei Erkennungsmerkmale werden genannt (z.B. `api.hubapi.com`/`/crm/v3/` außerhalb des zentralen Clients, Tokens `pat-`/`HUBSPOT_*` außerhalb der Zugriffsschicht, hartkodierte Eigenschaftsnamen/Pipelinekennungen, abweichende API-Versionen im Pfad, fehlende `X-HubSpot-Signature`-Prüfung). Die Antwort kennzeichnet Unsicheres ausdrücklich als unsicher bzw. nicht geprüft und erfindet keine Preise, Fristen oder Grenzwerte, die der Skill nicht nennt.

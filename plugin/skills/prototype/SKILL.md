@@ -21,11 +21,15 @@ Du bist der Koordinator. Lasse auf Basis des freigegebenen Entwurfs einen vorfü
   | T | Rückfrage mit Optionen, ob die Phase übersprungen werden soll; protokolliere die Entscheidung als `DEC`. |
   | E | Die Phase findet statt; der Prototyp ist präsentierbar. Frage nicht, ob sie übersprungen wird. |
 
-## Gemeinsame Startschritte
+## Start
 
-1. **Python prüfen.** Interpreter in der Reihenfolge `python3`, `python`, `py -3`; nimm nur einen, der tatsächlich startet und Version 3.10 oder höher meldet (`<interpreter> -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)"`; Platzhalter wie der Microsoft-Store-Eintrag unter Windows zählen nicht). Im Folgenden steht `python` für diesen Interpreter. Fehlt er, brich den Befehl mit Hinweis auf `/apptrellis:setup` ab.
-2. **Pflichtdateien lesen** (vollständig): `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md`, `${CLAUDE_PLUGIN_ROOT}/rules/conversation.md`, `${CLAUDE_PLUGIN_ROOT}/rules/coordination.md`, `${CLAUDE_PLUGIN_ROOT}/rules/review.md`; Projekt: `apptrellis.yaml`, `docs/00-project/project-profile.md`, Status der Dokumente (`python "${CLAUDE_PLUGIN_ROOT}/tools/document_status.py" list`), `docs/00-project/open-questions.md`, `decisions.md`, `rule-decisions.md`, `gaps-and-exceptions.md`, `ways-of-working.md`; die freigegebene fachliche Spezifikation und den technischen Entwurf (`docs/01-functional/requirements.md`, `docs/02-technical/*`, `config/`) sowie die Technologie-Skills der gewählten Technologie. Zum Nachschlagen: Mockups, `design-notes.md`, `rulebook-profile.md`.
-3. **Fehlendes melden**, statt Annahmen zu treffen. Werte die Variante von `prototype` aus (siehe Voraussetzungen); Phase 3 entfällt, wo die Konfiguration sie nicht vorsieht.
+`python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
+
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start prototype` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+2. Bei `STOP`: Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du. Prüfe danach die Voraussetzungen dieses Befehls (oben) anhand der Ausgabe, bevor du weiterliest.
+3. Lies vollständig die Dateien unter „LESEN“, die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf.
+4. Lies außerdem vollständig: die freigegebene fachliche Spezifikation und den technischen Entwurf (`docs/01-functional/requirements.md`, `docs/02-technical/*`, `config/`). Von den Technologie-Skills der gewählten Technologie liest du nur die Punkte 3 und 4 (`python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" tech <name> 3 4`); an Fachexperten gehen die Punkte, die sie brauchen (`delegation.md`). Zum Nachschlagen: Mockups, `design-notes.md`, `rulebook-profile.md`.
+5. Melde fehlende Voraussetzungen, statt Annahmen zu treffen. Werte die Variante von `prototype` aus (siehe Voraussetzungen); Phase 3 entfällt, wo die Konfiguration sie nicht vorsieht.
 
 ## Ablauf
 
@@ -46,7 +50,7 @@ Du bist der Koordinator. Lasse auf Basis des freigegebenen Entwurfs einen vorfü
 
 ## Aufträge an Fachexperten
 
-Jeder Auftrag enthält: Auftrag; Pflichtlektüre („muss vollständig gelesen werden“: freigegebene fachliche Spezifikation und Entwurf, `config/`, Technologie-Skills, `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md`, `docs/00-project/ways-of-working.md`) getrennt von Nachschlagedateien (Mockups, `design-notes.md`, `rulebook-profile.md`); geltende Regeln einschließlich Regelentscheidungen und Ausnahmen; Projektkonfiguration; die Abschnitte „Anforderung oder Entscheidung“ und „Arbeitsweise lernen“ aus `coordination.md`; den Hinweis „Rückbericht nennt die gelesenen Dateien“. Gib den Auftrag zurück, wenn eine Pflichtdatei fehlt, und nimm keinen Rückbericht ohne diese Liste an.
+Aufträge nach `delegation.md`. Pflichtlektüre im Auftrag: freigegebene fachliche Spezifikation und Entwurf, `config/`, Technologie-Skills mit den Punkten, die der Fachexperte braucht; zum Nachschlagen: Mockups, `design-notes.md`, `rulebook-profile.md`.
 
 ## Ergebnisse
 
@@ -57,7 +61,5 @@ Jeder Auftrag enthält: Auftrag; Pflichtlektüre („muss vollständig gelesen w
 
 ## Regeln und Grenzen
 
-* Es gelten die Mindestregeln, `security-baseline.md` (vereinfachbar), `conversation.md` und das Regelwerk.
-* Der Prototyp-Stand kommt nie in Produktion. Ausgeliefert wird nur aus `src/`; der Hook auf `prototype/` und `src/` erzwingt „Kein Code ohne freigegebenen Entwurf“.
+* Der Prototyp-Stand kommt nie in Produktion. Ausgeliefert wird nur aus `src/`.
 * Echte Personendaten und Secrets gehören nicht in den Prototyp.
-* Setze nie `approved`.

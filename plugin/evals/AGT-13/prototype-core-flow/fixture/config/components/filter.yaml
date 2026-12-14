@@ -1,4 +1,0 @@
-component: filter
-settings:
-  field: {type: string, required: true}
-  operator: {type: enum, values: [eq, like]}

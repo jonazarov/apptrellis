@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -39,14 +39,14 @@ Phase 5: Vor dem Go-live führt der Befehl die Prüfungen in fester Reihenfolge 
 
 ## Eingaben
 
-* Pflichtlektüre: Startdateien, `requirements.md` (Abnahmekriterien), Entwurf, `access-model.md` und `config/permissions.yaml`, `security.md`, `rules/security-baseline.md`, `rules/review.md`, `rulebook-profile.md` (falls vorhanden), Prüfberichte in `docs/03-review/`, Reifeentscheidung.
+* Pflichtlektüre des Koordinators: die Leseliste aus `tools/brief.py start accept` (TOL-09; Lesetabelle `rules/reading.yaml`): `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`; `requirements.md` (Abnahmekriterien), Entwurf, `access-model.md` und `config/permissions.yaml`, `security.md`, `rulebook-profile.md` (falls vorhanden), Prüfberichte in `docs/03-review/`, Reifeentscheidung (`decisions.md`). Vor dem ersten Auftrag an einen Fachexperten `rules/delegation.md`, vor einem Prüfauftrag und beim Auswerten eines Prüfberichts `rules/findings.md`; `rules/security-baseline.md` zum Nachschlagen. Prüfaufträge verweisen auf `rules/review.md` (Pflichtlektüre des Prüfers).
 * Nachschlagen: Prüflisten (Härtung, Abgleich), Vorlagen der Phase-5-Dokumente (TPL-10), `project-profile.md` (Abschnitt „Umgebungen“: Test-System).
 * Angaben des Projektleiters: Abnahme (in E durch den Fachbereich, Sicherheit, Datenschutz und Rollback), Bestätigung der Go-live-Punkte, Bestätigung von Merge und Release-Tag, Entscheidungen zu Befunden.
 * Projektkonfiguration: `tests`, `acceptance`, `independent-review`, Schutzbedarf (Untergrenzen: normal mindestens Abnahme in Variante T; hoch mindestens E für Entwurf, Prüfung, Tests und Abnahme).
 
 ## Ablauf
 
-1. **Gemeinsame Startschritte.** Einordnung, Status der Dokumente, offene Fragen, Entscheidungen (insbesondere Reifeentscheidung), Regelentscheidungen, Lücken und Ausnahmen, `ways-of-working.md` lesen; fehlende Voraussetzungen melden, statt Annahmen zu treffen.
+1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start accept` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich liest er die befehlsspezifischen Projektdateien (siehe Eingaben), insbesondere die Reifeentscheidung. Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen.
 2. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze: Phase 5, Ziel, Stand. Rückfrage nach dem Sitzungsziel, z.B. „Prüfungen durchführen“, „Abnahme abschließen“, „Go-live vorbereiten“, „Release“.
 3. **Umfang festlegen.** Aus der Projektkonfiguration und dem Schutzbedarf bestimmt der Koordinator, welche Prüfungen und Punkte gelten, und nennt sie dem Projektleiter in einer kurzen Übersicht:
 
@@ -60,7 +60,7 @@ Phase 5: Vor dem Go-live führt der Befehl die Prüfungen in fester Reihenfolge 
    1. *Automatische Tests:* `tester` beauftragen (Unit-Tests, Oberflächentests nach Variante, Tests aus dem Rechtemodell); der Koordinator führt sie aus. Fehlgeschlagene Tests sind zu beheben, bevor es weitergeht.
    2. *Nutzertest:* `user-tester` beauftragen; er spielt per Browser einen ungeschickten Anwender; Standard bei E, sonst auf Wunsch des Projektleiters. Nur Bericht.
    3. *Härtungsprüfung:* `independent-reviewer` beauftragen, mit leerem Kontext, gegen die Sicherheits-Grundanforderungen, das Rechtemodell und das Regelwerk; Prüfliste „Härtung“; im Umfang der Projektkonfiguration (H: nicht vorgesehen, auf Wunsch; T und E: ja; Schutzbedarf ≥ normal: ja).
-   * Prüfaufträge sind neutral formuliert („Stelle fest, ob … freigabereif ist“), nennen die Prüfliste und verweisen auf `rules/review.md`. Prüfberichte stehen in `docs/03-review/` (Gesamtergebnis, je Punkt der Prüfliste „geprüft, ohne Befund“ oder Verweis auf den Befund; je Befund Schwere, Fundstelle, verletzte Regel, Folge, Wirkung für den Nutzer, Optionen, Empfehlung, Entscheidung). Hinweise höchstens fünf, außer bei der Härtungsprüfung.
+   * Prüfaufträge sind neutral formuliert („Stelle fest, ob … freigabereif ist“), nennen die Prüfliste und verweisen auf `rules/review.md` (der Koordinator liest vorher `rules/findings.md`). Prüfberichte stehen in `docs/03-review/` (Gesamtergebnis, je Punkt der Prüfliste „geprüft, ohne Befund“ oder Verweis auf den Befund; je Befund Schwere, Fundstelle, verletzte Regel, Folge, Wirkung für den Nutzer, Optionen, Empfehlung, Entscheidung). Hinweise höchstens fünf, außer bei der Härtungsprüfung.
    * Wesentliche Befunde stehen der Abnahme entgegen. Befunde mit Wirkung für den Nutzer entscheidet der Projektleiter; ohne Rückfrage behebt der Koordinator nur Inkonsistenzen ohne fachliche Wirkung. Nach einer Behebung gibt es höchstens eine Nachprüfung (Gegenstand: wesentliche Befunde und geänderte Stellen); bleibt ein wesentlicher Befund offen, entscheidet der Projektleiter. „Keine wesentlichen Befunde“ wird als Ergebnis angenommen, ohne weitere Prüfung zu beauftragen.
 5. **Abnahme.** Anhand der Abnahmekriterien der fachlichen Spezifikation, Kriterium für Kriterium: Die Liste und der Stand je Kriterium werden dem Projektleiter vorgelegt. Variante H und T: der Projektleiter nimmt ab; Variante E: der Fachbereich (der Projektleiter holt die Abnahme ein), außerdem Sicherheit, Datenschutz und Rollback. Das Abnahmeergebnis wird in `docs/04-release/acceptance.md` festgehalten, mit Entscheidung und Datum; abgelehnte Kriterien führen zu einer Schleife: Befunde, ggf. Rücksprung (Vorschlag `/apptrellis:build`, `/apptrellis:design` oder `/apptrellis:idea`).
 6. **Datenübernahme und andere Migrationsprozesse** (zwischen Abnahme und Release; nur wenn Daten zu übernehmen sind). Der Koordinator übergibt an `/apptrellis:migrate` (Phase 5): Probelauf mit echten Daten und Lauf durch den Projektleiter außerhalb der Agenten; bei Klassen oberhalb von H ausdrücklicher Hinweis; Ergebnisprüfung anhand des Berichts. Eine Funktion in der Anwendung gibt es dafür nicht.
@@ -104,7 +104,7 @@ Rückbericht im Gespräch: Gesamtergebnis der Prüfungen, Abnahme, Go-live-Stand
 * Echte Daten werden nur vom Projektleiter außerhalb der Agenten verarbeitet.
 * Es gelten `rules/review.md` (Befundschwelle, Schwere, Prüfumfang, Ende der Prüfung, Kein Nachfassen), `rules/core-rules.md`, `rules/conversation.md`, das Regelwerk.
 * Verletzt eine Aufgabe eine Mindestregel, hält der Koordinator an und sagt, was und warum; keine Umwege.
-* Aufträge an Fachexperten: Pflichtlektüre getrennt von Nachschlagedateien, Regeln, Projektkonfiguration; Rückbericht nennt gelesene Dateien; Prüfaufträge neutral.
+* Aufträge an Fachexperten nach `rules/delegation.md`: Pflichtlektüre (nur Projektdateien; die Plugin-Pflichtlektüre steht in der Datei des Fachexperten) getrennt von Nachschlagedateien, Regeln, Projektkonfiguration; Rückbericht nennt gelesene Dateien; Prüfaufträge neutral.
 * Der Befehl setzt keinen Dokumentstatus `approved`; das bleibt `/apptrellis:approve`.
 
 ## Modellklasse und Werkzeuge
@@ -148,3 +148,5 @@ Rückbericht im Gespräch: Gesamtergebnis der Prüfungen, Abnahme, Go-live-Stand
 | 0.1.1 | 2026-12-14 | A-01 (Autonomiestufe entfernt), A-04 (Härtungsprüfung zur Abnahme), A-07 (`docs/04-release/`, Rollback-Plan bei E) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: U-3: Abgleich auch als Go-live-Punkt |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Aufträge nach `rules/delegation.md` und `rules/agent-contract.md` |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |

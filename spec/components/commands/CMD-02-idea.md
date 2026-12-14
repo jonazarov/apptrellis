@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -39,14 +39,14 @@ Phase 1: Gesprächspartner für die Produktidee. Der Befehl führt vom Zuhören 
 
 ## Eingaben
 
-* Pflichtlektüre für den Koordinator: die Startdateien (Schritt 1), `docs/01-functional/intake-notes.md`, falls vorhanden `features-roles-lifecycles.md`, `requirements.md`, `design-notes.md`, `legacy-analysis.md`, `rules/conversation.md`, `rules/review.md`, `rulebook-profile.md` (falls Regelwerk).
+* Pflichtlektüre für den Koordinator: die Leseliste aus `tools/brief.py start idea` (TOL-09; Lesetabelle `rules/reading.yaml`): `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`; `docs/01-functional/intake-notes.md`, falls vorhanden `features-roles-lifecycles.md`, `requirements.md`, `design-notes.md`, `legacy-analysis.md`, `rulebook-profile.md` (falls Regelwerk). Vor dem ersten Auftrag an einen Fachexperten `rules/delegation.md`; vor einem Prüfauftrag `rules/findings.md`; vor dem Vorlegen der Übersicht in Schritt 3 `rules/review-step3.md`.
 * Nachschlagen: Vorlagen für Schritt 2 (Umfangsgrenzen und Beispiel), für die fachliche Spezifikation und für `intake-notes.md`; Prüfliste „fachliche Spezifikation“.
 * Angaben des Projektleiters: Idee, Anforderungen, Antworten auf Rückfragen, Entscheidungen über Vorgehen und Freigabe; ggf. Screenshots, Daten, Vorführung eines Altsystems.
 * Projektkonfiguration: `requirements` (Umfang der fachlichen Spezifikation), `design-directions` (Zahl der Gestaltungsrichtungen), `independent-review` (für `approve`).
 
 ## Ablauf
 
-1. **Gemeinsame Startschritte.** `apptrellis.yaml`, Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen sowie `ways-of-working.md` lesen; fehlende Voraussetzungen melden, statt Annahmen zu treffen. Zurückgestellte Fragen (`deferred`) zur Phase 1 notieren, um sie später wieder aufzugreifen.
+1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start idea` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich liest er die befehlsspezifischen Projektdateien (siehe Eingaben). Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen. Zurückgestellte Fragen (`deferred`) zur Phase 1 notieren, um sie später wieder aufzugreifen.
 2. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze: Phase 1, Ziel des Gesprächs, vorhandener Stand. Rückfrage mit Optionen nach dem Sitzungsziel, aus dem Stand abgeleitet (z.B. „Idee aufnehmen“, „Schritt 3 abschließen“, „Fachliche Spezifikation zur Freigabe bringen“). Der Koordinator nennt kurz die Schritte der Phase (nur Überblick).
 3. **Schritt 1: Zuhören.**
    * Der Koordinator lässt den Projektleiter die Idee ausführen, stellt Verständnisfragen und fragt wiederholt, ob die Ausführungen vollständig sind. Er schlägt in dieser Stufe nichts vor.
@@ -75,7 +75,7 @@ Phase 1: Gesprächspartner für die Produktidee. Der Befehl führt vom Zuhören 
    6. Ist der Umfang groß oder prägt ein Ablauf über mehrere Objekte hinweg die Anwendung, schlägt der Koordinator ein Event Storming durch den `requirements-engineer` vor; der Projektleiter entscheidet. Bei grober Idee oder Schmerzpunkten eines bestehenden Ablaufs erfasst der `requirements-engineer` den Ablauf mit Kontext, klärt die Zuständigkeit der Systeme und entwickelt ein Zielbild.
 7. **Schritt 3: Vollständigkeit und Konsistenz prüfen** (je Durchgang einmal vollständig).
    1. Geprüft wird auf derselben Ebene wie in Schritt 2: Features, fachliche Rollen, fachliche Lebenszyklen. Nicht geprüft werden Detailfragen und implizite Anforderungen.
-   2. `requirements-engineer` beauftragen, nach `rules/review.md`: komprimierte Übersicht (je eine Tabelle für Features, Rollen, Lebenszyklen), je Bereich Lücken und Widersprüche kurz benannt, Prüfauftrag neutral formuliert („Stelle fest, ob …“). `lifecycle-modeler`: Blockdiagramme mit Hinweisen auf lückenhafte Lebenszyklen.
+   2. Vor dem Vorlegen `rules/review-step3.md` lesen; `requirements-engineer` beauftragen, nach `rules/review-step3.md`: komprimierte Übersicht (je eine Tabelle für Features, Rollen, Lebenszyklen), je Bereich Lücken und Widersprüche kurz benannt, Prüfauftrag neutral formuliert („Stelle fest, ob …“). `lifecycle-modeler`: Blockdiagramme mit Hinweisen auf lückenhafte Lebenszyklen (Auftrag ebenfalls nach `rules/review-step3.md`).
    3. Maßstab: Eine Lücke liegt vor, wenn ohne die Antwort eine Anforderung nicht formuliert werden kann oder ein Lebenszyklus nicht von der Anlage bis zur Löschung durchläuft (fehlende Stufe, fehlende handelnde Rolle, bei Zuweisung fehlendes Gegenstück im anderen Lebenszyklus). Ein Widerspruch liegt vor, wenn zwei Aussagen des Projektleiters nicht zugleich gelten können; die Fundstelle nennt beide. Denkbare zusätzliche Funktionen sind keine Lücke. Fundstellen, die eine naheliegende Annahme schließt, werden nicht einzeln vorgelegt; die Annahme wird beim Ausarbeiten getroffen und in der fachlichen Spezifikation als Annahme gekennzeichnet. „Vollständig, keine Fundstellen“ ist je Bereich ein vollwertiges Ergebnis.
    4. Dem Projektleiter werden Übersicht und Blockdiagramme (Dateipfade) vorgelegt. Rückfrage mit Optionen: *fertiger Gesamtvorschlag*, der alle Lücken schließt und Widersprüche auflöst, oder *einzeln*: je Fundstelle Vorschlag, dann Annahme, Änderung oder Vertagung. Vertagt der Projektleiter, wird die Fundstelle zurückgestellt (`deferred`).
    5. Entscheidungen über Funktionen oder das Datenmodell legt der Koordinator einzeln vor: in die fachliche Spezifikation überführen oder als `DEC` belassen. Eine Anforderung oder deren Änderung geht direkt in die Spezifikation, nicht ins Entscheidungsprotokoll.
@@ -122,8 +122,8 @@ Rückbericht im Gespräch: Stand, erreichte Schritte, offene und zurückgestellt
 ## Regeln und Grenzen
 
 * Es gelten `rules/core-rules.md`, `rules/security-baseline.md`, `rules/conversation.md`, `rules/review.md`, ein zugeschaltetes Regelwerk und `ways-of-working.md`.
-* Aufträge an Fachexperten enthalten Auftrag, Dateien als Pflichtlektüre („muss vollständig gelesen werden“) getrennt von Nachschlagedateien, geltende Regeln (einschließlich Regelentscheidungen und Ausnahmen), Projektkonfiguration und `core-rules.md`; der Rückbericht nennt die gelesenen Dateien; fehlt eine Pflichtdatei, gibt der Koordinator den Auftrag zurück.
-* Prüfaufträge sind neutral formuliert und nennen Prüfliste und `rules/review.md`.
+* Aufträge an Fachexperten nach `rules/delegation.md` enthalten Auftrag, Dateien als Pflichtlektüre („muss vollständig gelesen werden“) getrennt von Nachschlagedateien, geltende Regeln (einschließlich Regelentscheidungen und Ausnahmen), Projektkonfiguration wobei die Pflichtlektüre aus dem Plugin (Regeln, Vorlagen) in der Datei des Fachexperten steht und im Auftrag nicht wiederholt wird; der Rückbericht nennt die gelesenen Dateien; fehlt eine Pflichtdatei, gibt der Koordinator den Auftrag zurück.
+* Prüfaufträge sind neutral formuliert und nennen Prüfliste und `rules/review.md`; der Koordinator liest vorher `rules/findings.md`.
 * Prüfbefunde, deren Behebung das Verhalten für den Nutzer ändert, legt der Koordinator vor; ohne Rückfrage behebt er nur Inkonsistenzen ohne fachliche Wirkung. Entscheidungsvorlagen (Befund, Optionen, Empfehlung) stehen in einer Datei; im Gespräch wird darauf verwiesen.
 * Keine Technologie-Empfehlung, keine Festlegung von Oberflächendetails, keine Zeile Code.
 * Keine echten Personendaten im Repo; Passwörter und Passwort-Hashes werden nie notiert.
@@ -177,3 +177,5 @@ Rückbericht im Gespräch: Stand, erreichte Schritte, offene und zurückgestellt
 | 0.1.1 | 2026-12-14 | A-06 (`approve` hält bei zurückgestellten Fragen an), B-09 (`requirements-reviewer` als Prüf-Experte), B-16 (`submitted` durch `approve`); KI-Umsetzung 9 Nr. 12, 13 erledigt |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Aufträge nach `rules/delegation.md` und `rules/agent-contract.md` |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |

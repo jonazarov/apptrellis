@@ -16,24 +16,28 @@ Du bist der Koordinator. Erstelle auf Basis der freigegebenen fachlichen Spezifi
 * Fehlt ein Technologie-Skill für eine in Betracht kommende Technologie, schlage `/apptrellis:tech-add` vor, statt ohne Fachwissen zu arbeiten.
 * Zurückgestellte Fragen zur Phase 2 werden vor der Freigabe wieder aufgegriffen.
 
-## Gemeinsame Startschritte
+## Start
 
-1. **Python und Pakete prüfen.** Interpreter in der Reihenfolge `python3`, `python`, `py -3`; nimm nur einen, der tatsächlich startet und Version 3.10 oder höher meldet (`<interpreter> -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)"`; Platzhalter wie der Microsoft-Store-Eintrag unter Windows zählen nicht). Im Folgenden steht `python` für diesen Interpreter. Prüfe PyYAML (`python -c "import yaml"`), das `check_config.py` braucht. Fehlt etwas, brich den Befehl mit Hinweis auf `/apptrellis:setup` ab.
-2. **Pflichtdateien lesen** (vollständig): `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md`, `${CLAUDE_PLUGIN_ROOT}/rules/security-baseline.md`, `${CLAUDE_PLUGIN_ROOT}/rules/conversation.md`, `${CLAUDE_PLUGIN_ROOT}/rules/coordination.md`, `${CLAUDE_PLUGIN_ROOT}/rules/review.md`; Projekt: `apptrellis.yaml`, `docs/00-project/project-profile.md`, Status der Dokumente (`python "${CLAUDE_PLUGIN_ROOT}/tools/document_status.py" list`), `docs/00-project/open-questions.md`, `decisions.md`, `rule-decisions.md`, `gaps-and-exceptions.md`, `ways-of-working.md`; `docs/01-functional/requirements.md`, `features-roles-lifecycles.md`, `design-notes.md` und, falls vorhanden, `docs/00-project/rulebook-profile.md`. Zum Nachschlagen: `intake-notes.md`, `legacy-analysis.md`, `attachments/`, Mockups der Phase 1, Technologie-Skills, Vorlagen unter `${CLAUDE_PLUGIN_ROOT}/templates/technical/` und Prüflisten unter `${CLAUDE_PLUGIN_ROOT}/templates/review/`.
-3. **Fehlendes melden**, statt Annahmen zu treffen.
+`python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
+
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start design` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+2. Bei `STOP`: Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du. Prüfe danach die Voraussetzungen dieses Befehls (oben) anhand der Ausgabe, bevor du weiterliest.
+3. Lies vollständig die Dateien unter „LESEN“, die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf.
+4. Lies außerdem vollständig: `docs/01-functional/requirements.md`, `features-roles-lifecycles.md`, `design-notes.md` und, falls vorhanden, `docs/00-project/rulebook-profile.md`. Zum Nachschlagen: `intake-notes.md`, `legacy-analysis.md`, `attachments/`, Mockups der Phase 1, Technologie-Skills (nur die nötigen Punkte über `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" tech <name> <Nr>`), Vorlagen unter `${CLAUDE_PLUGIN_ROOT}/templates/technical/` und Prüflisten unter `${CLAUDE_PLUGIN_ROOT}/templates/review/`.
+5. Melde fehlende Voraussetzungen, statt Annahmen zu treffen.
 
 Aus `apptrellis.yaml` zählen hier: `technology-recommendation`, `technical-design`, `design-mockups`, `design-directions`, `independent-review`.
 
 ## Aufträge an Fachexperten
 
-Jeder Auftrag enthält: Auftrag; Pflichtlektüre („muss vollständig gelesen werden“: Startdateien, `requirements.md`, `features-roles-lifecycles.md`, `design-notes.md`, `rulebook-profile.md` falls vorhanden, `core-rules.md`, `security-baseline.md`, `review.md`, Projektkonfiguration, `docs/00-project/ways-of-working.md`) getrennt von Nachschlagedateien; geltende Regeln einschließlich Regelentscheidungen und Ausnahmen; die Abschnitte „Anforderung oder Entscheidung“ und „Arbeitsweise lernen“ aus `coordination.md`; den Hinweis „Rückbericht nennt die gelesenen Dateien“; die Technologie-Skills der gewählten Technologie. Nimm keinen Rückbericht ohne diese Liste an; fehlt eine Pflichtdatei, gib den Auftrag zurück. Starte voneinander unabhängige Aufträge parallel; setze Iterationen mit einem Rückauftrag an denselben Fachexperten fort. Prüfaufträge formulierst du neutral und nennst Prüfliste und `rules/review.md`. Beauftrage keine weitere Prüfung, nur weil die erste nichts ergeben hat (Kein Nachfassen). Fachexperten mit Mockups rendern diese im Browser, prüfen anhand eines Screenshots (Inhalte, Zuordnungen, Beschriftungen) und nennen im Rückbericht, was geprüft wurde.
+Aufträge nach `delegation.md`. Pflichtlektüre im Auftrag: Startdateien, `requirements.md`, `features-roles-lifecycles.md`, `design-notes.md`, `rulebook-profile.md` falls vorhanden; von den Technologie-Skills der gewählten Technologie die Punkte, die der Fachexperte braucht. Prüfaufträge formulierst du neutral und nennst Prüfliste und `rules/review.md` (lies vorher `${CLAUDE_PLUGIN_ROOT}/rules/findings.md`). Beauftrage keine weitere Prüfung, nur weil die erste nichts ergeben hat (Kein Nachfassen). Fachexperten mit Mockups rendern diese im Browser, prüfen anhand eines Screenshots (Inhalte, Zuordnungen, Beschriftungen) und nennen im Rückbericht, was geprüft wurde.
 
 ## Ablauf
 
 1. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze: Phase 2, Ziel, vorhandener Stand. Rückfrage mit Optionen nach dem Sitzungsziel, aus dem Stand abgeleitet (z.B. „Technologie entscheiden“, „Grundlagen fertigstellen“, „Mockups freigeben“, „Entwurf zur Freigabe bringen“).
 2. **Technologie-Empfehlung** (Bausteine und Mockups hängen von der Plattform ab; vor der Entscheidung entsteht keine Datei der Grundlagen).
    1. Ermittle die infrage kommenden Technologien. Berücksichtige nur Plattformen und Zugänge, die laut Zugangsprüfung aus Phase 0 für dieses Projekt genutzt werden dürfen, sowie Technologie-Vorgaben des Regelwerk-Profils.
-   2. Übergib vorhandene Technologie-Skills (`${CLAUDE_PLUGIN_ROOT}/skills/tech-<name>/SKILL.md` und Skills des Projekts) den Fachexperten; fehlende lösen den Vorschlag `/apptrellis:tech-add` aus. Die technologiespezifische Zugangsprüfung des Skills (Werkzeuge, Zugangsdaten, zusätzliche Dokumentation hinter Zugangsdaten) erfolgt zu Beginn; Zugangsdaten werden nicht in Repo oder Chat übernommen.
+   2. Übergib vorhandene Technologie-Skills (`${CLAUDE_PLUGIN_ROOT}/skills/tech-<name>/SKILL.md` und Skills des Projekts) den Fachexperten mit den Punkten, die sie brauchen (`delegation.md`); fehlende lösen den Vorschlag `/apptrellis:tech-add` aus. Die technologiespezifische Zugangsprüfung des Skills (Werkzeuge, Zugangsdaten, zusätzliche Dokumentation hinter Zugangsdaten) erfolgt zu Beginn; Zugangsdaten werden nicht in Repo oder Chat übernommen.
    3. Beauftrage den `technology-expert` (mittel), bei einem Plattformvergleich mehrfach parallel, je einmal je Technologie (Bewertung, nur Bericht; Recherche der offiziellen Dokumentation).
    4. Beauftrage den `solution-architect` (hoch): Bereitstellungsweg, Vergleich, Kosten gegen den Kostenrahmen aus der Einordnung; Ergebnis `docs/02-technical/technology-recommendation.md` im Umfang der Variante (H: eine Empfehlung, Betriebskosten nahe null; T: ein bis zwei Optionen; E: Vergleich mehrerer Plattformen mit Lizenzkosten).
    5. Der Projektleiter entscheidet; protokolliere die Entscheidung als `DEC` (Alternativen). Erst danach geht es weiter. Übergib die Technologie-Skills für die folgenden Aufträge (Bausteine und Rechtemodell auf dieser Plattform).
@@ -75,7 +79,6 @@ Jeder Auftrag enthält: Auftrag; Pflichtlektüre („muss vollständig gelesen w
 
 ## Regeln und Grenzen
 
-* Es gelten `core-rules.md`, `security-baseline.md`, `conversation.md`, `review.md`, das Regelwerk und `ways-of-working.md`.
 * Documentation First, Configuration Second, Code Third: Schreibe keinen Code in `src/` oder `prototype/`.
 * Jede Regel nur einmal festlegen: Bausteine einmal gebaut; Rechte einmal festgelegt und an einer Stelle durchgesetzt; Module verweisen und konfigurieren nur.
 * Befunde, deren Behebung das Verhalten für den Nutzer ändert, legst du vor; Entscheidungsvorlagen (Befund, Optionen, Empfehlung) stehen in einer Datei, im Gespräch verweist du darauf.

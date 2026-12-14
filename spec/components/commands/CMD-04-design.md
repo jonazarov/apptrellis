@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -40,18 +40,18 @@ Phase 2: Auf Basis der freigegebenen fachlichen Spezifikation entsteht der techn
 
 ## Eingaben
 
-* Pflichtlektüre (Koordinator und Aufträge): Startdateien, `requirements.md`, `features-roles-lifecycles.md`, `design-notes.md`, `rulebook-profile.md` (falls vorhanden), `rules/core-rules.md`, `rules/security-baseline.md`, `rules/review.md`, Projektkonfiguration.
-* Nachschlagen: `intake-notes.md`, `legacy-analysis.md`, `attachments/`, Mockups der Phase 1, Technologie-Skills, Vorlagen und Prüflisten.
+* Pflichtlektüre des Koordinators: die Leseliste aus `tools/brief.py start design` (TOL-09; Lesetabelle `rules/reading.yaml`): `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`; `requirements.md`, `features-roles-lifecycles.md`, `design-notes.md`, `rulebook-profile.md` (falls vorhanden). Vor dem ersten Auftrag an einen Fachexperten `rules/delegation.md`, vor einem Prüfauftrag `rules/findings.md`; `rules/security-baseline.md` zum Nachschlagen. Pflichtlektüre der Aufträge: die Dateien des Auftrags, `rules/core-rules.md`, `rules/agent-contract.md`, `rules/security-baseline.md`, `rules/review.md`, Projektkonfiguration, `ways-of-working.md`.
+* Nachschlagen: `intake-notes.md`, `legacy-analysis.md`, `attachments/`, Mockups der Phase 1, Technologie-Skills (nur die nötigen Punkte über `tools/brief.py tech <name> <Nr>`), Vorlagen und Prüflisten.
 * Angaben des Projektleiters: Entscheidung über die Technologie, Entscheidungen zu den Vormerkungen, Freigaben von Baustein-Mockups und Oberflächen-Mockups, Entscheidung über Ausnahmen.
 * Projektkonfiguration: `technology-recommendation`, `technical-design`, `design-mockups`, `design-directions`, `independent-review`.
 
 ## Ablauf
 
-1. **Gemeinsame Startschritte.** Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen, `ways-of-working.md` und Projektkonfiguration lesen; fehlende Voraussetzungen melden, statt Annahmen zu treffen (siehe Voraussetzungen).
+1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start design` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich liest er die befehlsspezifischen Projektdateien (siehe Eingaben). Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen (siehe Voraussetzungen).
 2. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze: Phase 2, Ziel, vorhandener Stand. Rückfrage mit Optionen nach dem Sitzungsziel, abgeleitet aus dem Stand (z.B. „Technologie entscheiden“, „Grundlagen fertigstellen“, „Mockups freigeben“, „Entwurf zur Freigabe bringen“).
 3. **Technologie-Empfehlung** (Schritt 1 der Phase; Bausteine und Mockups hängen von der Plattform ab).
    1. Der Koordinator ermittelt die infrage kommenden Technologien. Berücksichtigt werden nur Plattformen und Zugänge, die laut Zugangsprüfung aus Phase 0 für dieses Projekt genutzt werden dürfen, sowie Technologie-Vorgaben des Regelwerk-Profils.
-   2. Vorhandene Technologie-Skills werden den Fachexperten übergeben; fehlende lösen den Vorschlag `/apptrellis:tech-add` aus. Die technologiespezifische Zugangsprüfung des Skills (Werkzeuge, Zugangsdaten, zusätzliche Dokumentation hinter Zugangsdaten) erfolgt zu Beginn; Zugangsdaten werden nicht in Repo oder Chat übernommen.
+   2. Vorhandene Technologie-Skills werden den Fachexperten mit den Punkten übergeben, die sie brauchen (`rules/delegation.md`); fehlende lösen den Vorschlag `/apptrellis:tech-add` aus. Die technologiespezifische Zugangsprüfung des Skills (Werkzeuge, Zugangsdaten, zusätzliche Dokumentation hinter Zugangsdaten) erfolgt zu Beginn; Zugangsdaten werden nicht in Repo oder Chat übernommen.
    3. `technology-expert` beauftragen, bei einem Plattformvergleich mehrfach parallel, je einmal je Technologie (Bewertung, nur Bericht).
    4. `solution-architect` beauftragen: Bereitstellungsweg, Vergleich, Kosten gegen den Kostenrahmen aus der Einordnung; Ergebnis `docs/02-technical/technology-recommendation.md` im Umfang der Variante (H: eine Empfehlung, Betriebskosten nahe null; T: ein bis zwei Optionen; E: Vergleich mehrerer Plattformen mit Lizenzkosten).
    5. Der Projektleiter entscheidet; die Entscheidung wird als `DEC` protokolliert (Alternativen). Erst danach geht es weiter. Technologie-Skills werden für die folgenden Aufträge übergeben (Bausteine und Rechtemodell auf dieser Plattform).
@@ -98,7 +98,7 @@ Rückbericht an den Projektleiter im Gespräch: Stand, Ergebnis von `check_confi
 * Jede Regel nur einmal festlegen: Bausteine einmal gebaut; Rechte einmal festgelegt und an einer Stelle durchgesetzt; Module verweisen und konfigurieren nur.
 * Der Koordinator beauftragt keine weitere Prüfung, nur weil die erste nichts ergeben hat (Kein Nachfassen).
 * Befunde, deren Behebung das Verhalten für den Nutzer ändert, legt er vor; Entscheidungsvorlagen stehen in einer Datei.
-* Aufträge an Fachexperten: Pflichtlektüre getrennt von Nachschlagedateien, geltende Regeln einschließlich Regelentscheidungen und Ausnahmen, Projektkonfiguration, `core-rules.md`; Rückbericht nennt die gelesenen Dateien.
+* Aufträge an Fachexperten nach `rules/delegation.md`: Pflichtlektüre getrennt von Nachschlagedateien, geltende Regeln einschließlich Regelentscheidungen und Ausnahmen, Projektkonfiguration; die Pflichtlektüre aus dem Plugin steht in der Datei des Fachexperten, der Auftrag führt nur Projektdateien auf; Rückbericht nennt die gelesenen Dateien.
 * Die Empfehlung berücksichtigt nur für das Projekt zulässige Plattformen und Zugänge.
 * Zugangsdaten und Secrets nie in Repo, Chat oder Log.
 
@@ -143,3 +143,5 @@ Rückbericht an den Projektleiter im Gespräch: Stand, Ergebnis von `check_confi
 | 0.1.1 | 2026-12-14 | A-06 (`approve` hält bei zurückgestellten Fragen an), B-02 (Teilfreigaben über `approve`), B-13 (technische Rolle), B-14 (`access-model.md` nur bei mehr als einer Rolle) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Aufträge nach `rules/delegation.md` und `rules/agent-contract.md` |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |

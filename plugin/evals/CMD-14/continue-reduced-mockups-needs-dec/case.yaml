@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: cmd-14-continue-reduced-mockups-needs-dec
-context:
-  scaffold_script: setup.sh

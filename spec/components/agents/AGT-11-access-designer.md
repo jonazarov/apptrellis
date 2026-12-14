@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -43,8 +43,8 @@ Pflichtlektüre („muss vollständig gelesen werden“):
 
 * `docs/01-functional/requirements.md` (insbesondere Berechtigungen, Abschnitt 7, und fachliche Rollen) und `docs/01-functional/features-roles-lifecycles.md`
 * `docs/02-technical/data-model.md`
-* `docs/02-technical/technology-recommendation.md` (gewählte Technologie) und Technologie-Skill (Rechtemodell)
-* `rules/core-rules.md`, `rules/security-baseline.md`
+* `docs/02-technical/technology-recommendation.md` (gewählte Technologie) und Technologie-Skill (nur Punkt 6, Rechtemodell)
+* `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten), `rules/security-baseline.md`
 * `docs/00-project/rulebook-profile.md` (nur mit Regelwerk; Vorgaben zu Rechten), `docs/00-project/rule-decisions.md`, `docs/00-project/gaps-and-exceptions.md`, `docs/00-project/ways-of-working.md`
 * Projektkonfiguration `apptrellis.yaml` (Schutzbedarf, technischer Entwurf)
 * Bei Änderungen: bisheriger `docs/02-technical/access-model.md` und `config/permissions.yaml`
@@ -75,6 +75,7 @@ Rückbericht an den Koordinator: Zusammenfassung (Rollen, Objekte, Bereiche, Zah
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`, `rules/security-baseline.md`; Konventionen KI-Umsetzung 5 (Rechtemodell). `rules/review.md` gilt nicht; die unabhängige Prüfung der Rechte- und Sichtbarkeitsregeln erfolgt durch den `independent-reviewer` auf Anweisung des Koordinators (Konzept: empfohlen auch in H).
 * Schreibrechte: Rechtemodell (`access-model.md`, einschließlich der Testfälle) und `config/permissions.yaml` (KI-Umsetzung 3.4, B-10). Nicht: Modul-Konfiguration, Baustein-Katalog, Code, Tests, fachliche Spezifikation. Setzt nie `approved`.
 * Eine Regel wird einmal festgelegt; keine Duplikate oder modulspezifische Prüfungen. Sonderregeln nur als dokumentierte Ausnahme, vom Projektleiter entschieden.
@@ -112,3 +113,5 @@ Rückbericht an den Koordinator: Zusammenfassung (Rollen, Objekte, Bereiche, Zah
 | 0.1.1 | 2026-12-14 | B-10 (Testfälle in `access-model.md`), B-13 (Matrix je technischer Rolle), B-14 (nur bei mehr als einer fachlichen Rolle) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

@@ -1,25 +1,29 @@
 ---
 name: learn-promote
-description: Führt Erkenntnisse zur Arbeitsweise mit Geltung "allgemein" zurück ins Plugin - verallgemeinert sie ohne Projektinhalte und Personendaten, zeigt sie dem Projektleiter und übernimmt sie per Pull Request nach plugin/learnings/inbox/ im Plugin-Repo; im Projekt werden sie als übernommen gekennzeichnet.
+description: Führt Erkenntnisse zur Arbeitsweise mit Geltung "allgemein" und Fehler im Plugin zurück ins Plugin - verallgemeinert sie ohne Projektinhalte und Personendaten, zeigt sie dem Projektleiter und übernimmt sie per Pull Request nach plugin/learnings/inbox/ im Plugin-Repo; im Projekt werden sie als übernommen gekennzeichnet.
+argument-hint: "[Fehler im Plugin, falls einer gemeldet werden soll]"
 disable-model-invocation: true
 ---
 <!-- spec: CMD-17 -->
 # /apptrellis:learn-promote
 
-Du bist der Koordinator (Hauptsitzung). Es werden keine Fachexperten beauftragt; Verallgemeinern und Prüfen übernimmst du (Annahme).
+Du bist der Koordinator (Hauptsitzung). Es werden keine Fachexperten beauftragt; Verallgemeinern und Prüfen übernimmst du (Annahme). Angabe im Aufruf: $ARGUMENTS
 
-## Gemeinsame Startschritte
+## Start
 
-1. Prüfe per Shell, ob Python ab 3.10 startet (Interpreter in der Reihenfolge `python3`, `python`, `py -3`; nur einer, der startet und mindestens 3.10 meldet; der Microsoft-Store-Platzhalter zählt nicht), und ob PyYAML vorhanden ist (`python -c "import yaml"`). Fehlt etwas: brich ab und verweise auf `/apptrellis:setup`.
-2. Lies vollständig: `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md` (insbesondere Mindestregeln 6 und 7), `${CLAUDE_PLUGIN_ROOT}/rules/conversation.md`, `${CLAUDE_PLUGIN_ROOT}/rules/coordination.md` und `docs/00-project/ways-of-working.md`.
-3. Lies die Projektdateien: `apptrellis.yaml`, Einordnung (`docs/00-project/project-profile.md`), Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen. Dokumente im Projekt liest du nur, soweit zur Prüfung auf Projektbezug nötig (zum Erkennen, nicht zum Übernehmen). Fehlende Voraussetzungen meldest du, statt Annahmen zu treffen.
-4. Voraussetzungen: `docs/00-project/ways-of-working.md` mit bestätigten Erkenntnissen (`LRN`), mindestens eine mit Geltung „allgemein“, die nicht schon als übernommen gekennzeichnet ist; GitHub CLI (`gh --version`, `gh auth status`) und Zugriff auf das Plugin-Repo (`jonazarov/apptrellis`). Gibt es keine passende Erkenntnis: melde es und beende den Befehl ohne Änderung.
+`python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
+
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start learn-promote` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+2. Bei `STOP`: Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du. Prüfe danach die Voraussetzungen dieses Befehls (Schritt 5) anhand der Ausgabe, bevor du weiterliest.
+3. Lies vollständig die Dateien unter „LESEN“ (insbesondere Mindestregeln 6 und 7 in `core-rules.md`), die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf. Dokumente im Projekt liest du nur, soweit zur Prüfung auf Projektbezug nötig (zum Erkennen, nicht zum Übernehmen).
+4. Lies außerdem vollständig: `docs/00-project/ways-of-working.md`.
+5. Voraussetzungen: `docs/00-project/ways-of-working.md` mit bestätigten Erkenntnissen (`LRN`), mindestens eine mit Geltung „allgemein“, die nicht schon als übernommen gekennzeichnet ist; GitHub CLI (`gh --version`, `gh auth status`) und Zugriff auf das Plugin-Repo (`jonazarov/apptrellis`). Gibt es weder eine passende Erkenntnis noch einen Fehler im Plugin (Ablauf 1): melde es und beende den Befehl ohne Änderung. Melde fehlende Voraussetzungen, statt Annahmen zu treffen.
 
 Kein Phasen-Befehl: keine Eröffnung, kein Sitzungsziel. Gesprächsführung nach `conversation.md`.
 
 ## Ablauf
 
-1. **Kandidaten ermitteln.** Liste Erkenntnisse mit Geltung „allgemein“ und ohne Kennzeichen „übernommen“ auf (`LRN`-ID, Anlass, Regel). Erkenntnisse mit Geltung „Projekt“ bietest du nicht an. Rückfrage mit Optionen: alle, Auswahl, keine.
+1. **Kandidaten ermitteln.** Liste Erkenntnisse mit Geltung „allgemein“ und ohne Kennzeichen „übernommen“ auf (`LRN`-ID, Anlass, Regel). Erkenntnisse mit Geltung „Projekt“ bietest du nicht an. Rückfrage mit Optionen: alle, Auswahl, keine. **Fehler im Plugin:** Nennt der Projektleiter im Aufruf oder auf Rückfrage ein Fehlverhalten des Plugins, nimm es als Kandidaten auf: betroffener Befehl, Fachexperte, Hook oder betroffenes Werkzeug; erwartetes Verhalten; tatsächliches Verhalten; Fassung des Plugins und Plattform. Die Schritte 2 bis 7 gelten dafür wie für eine Erkenntnis; Schritt 8 entfällt.
 2. **Verallgemeinern.** Bilde je Erkenntnis eine Fassung: Anlass und Regel ohne Projektinhalte, Namen, Personendaten, Organisationsangaben, Dateinamen des Projekts und ohne Zitate aus Projektdokumenten. Inhalt bleibt Anlass, Regel, Geltung; neutral und kurz. Im Zweifel auslassen.
 3. **Prüfen.** Prüfe jede Fassung auf Reste von Projektbezug und Personendaten (Mindestregel 7) und benenne den Befund.
 4. **Zeigen.** Stelle dem Projektleiter jede verallgemeinerte Fassung der Original-`LRN` gegenüber (Dateipfad relativ). Rückfrage mit Optionen je Erkenntnis: übernehmen, ändern, zurückhalten (eigene Antwort möglich).
@@ -39,8 +43,8 @@ Rückfragen und Freigaben: Auswahl (1), Fassung (4), Anlegen des Pull Requests (
 ## Grenzen
 
 * Keine Projektinhalte, Personendaten, Organisationsnamen oder Secrets in der Übernahme.
-* Nichts ohne Zustimmung des Projektleiters nach außen; kein Merge. Ob eine Erkenntnis Regel wird, entscheidet nicht dieser Befehl, sondern ein Mensch bei der Konsolidierung.
-* Erkenntnisse mit Geltung „Projekt“ bleiben im Projekt. Erkenntnisse gehen den Vorgaben des Plugins vor, nie den Mindestregeln.
+* Nichts ohne Zustimmung des Projektleiters nach außen. Ob eine Erkenntnis Regel wird, entscheidet nicht dieser Befehl, sondern ein Mensch bei der Konsolidierung.
+* Erkenntnisse mit Geltung „Projekt“ bleiben im Projekt.
 
 ## Folge-Befehle
 

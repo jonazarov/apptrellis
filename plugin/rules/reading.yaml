@@ -1,0 +1,113 @@
+# spec: TOL-09
+# Lesetabelle: Welche Regeldateien der Koordinator je Befehl liest. Ausgewertet von tools/brief.py.
+# read:     zu Beginn vollständig lesen
+# delegate: vor dem ersten Auftrag an einen Fachexperten lesen
+# review:   vor einem Prüfauftrag und beim Umgang mit einem Prüfbericht lesen
+# lookup:   nur bei Bedarf
+# elements: Prozesselemente, deren Variante der Befehl braucht (all = alle)
+# config:   required = ohne apptrellis.yaml anhalten; optional = Stand nur, wenn vorhanden; none = kein Projektstand
+# Dateien relativ zu rules/. Änderung nur nach dem Änderungsweg (erst spec/, dann plugin/).
+
+schema: 1
+commands:
+  setup:
+    config: optional
+    read: [core-rules.md, conversation.md, coordination.md]
+    delegate: [delegation.md]
+    lookup: [security-baseline.md]
+  idea:
+    config: required
+    read: [core-rules.md, conversation.md, coordination.md]
+    delegate: [delegation.md]
+    review: [findings.md, review-step3.md]
+    elements: [rulebook, requirements, design-directions, independent-review]
+  anonymize:
+    config: required
+    read: [core-rules.md, conversation.md, coordination.md]
+    delegate: [delegation.md]
+    packages: [openpyxl, pytesseract]
+  design:
+    config: required
+    read: [core-rules.md, conversation.md, coordination.md]
+    delegate: [delegation.md]
+    review: [findings.md]
+    lookup: [security-baseline.md]
+    elements: [technology-recommendation, technical-design, design-mockups, independent-review]
+    packages: [yaml]
+  prototype:
+    config: required
+    read: [core-rules.md, conversation.md, coordination.md]
+    delegate: [delegation.md]
+    elements: [prototype, tests]
+  build:
+    config: required
+    read: [core-rules.md, conversation.md, coordination.md]
+    delegate: [delegation.md]
+    review: [findings.md]
+    lookup: [security-baseline.md]
+    elements: [technical-design, tests]
+    packages: [yaml]
+  migrate:
+    config: required
+    read: [core-rules.md, conversation.md, coordination.md]
+    delegate: [delegation.md]
+  decide:
+    config: required
+    read: [core-rules.md, conversation.md, coordination.md]
+    review: [findings.md]
+    elements: [maturity-decision, prototype]
+  accept:
+    config: required
+    read: [core-rules.md, conversation.md, coordination.md]
+    delegate: [delegation.md]
+    review: [findings.md]
+    lookup: [security-baseline.md]
+    elements: [tests, acceptance, independent-review]
+    packages: [yaml]
+  change:
+    config: required
+    read: [core-rules.md, conversation.md, coordination.md]
+    delegate: [delegation.md]
+    review: [findings.md]
+    lookup: [security-baseline.md]
+    elements: [operations, independent-review, tests]
+    packages: [yaml]
+  approve:
+    config: required
+    read: [core-rules.md, conversation.md, coordination.md]
+    delegate: [delegation.md]
+    review: [findings.md]
+    elements: [independent-review]
+    packages: [yaml]
+  status:
+    config: required
+    read: [core-rules.md, conversation.md]
+    elements: all
+  sync:
+    config: required
+    read: [core-rules.md, conversation.md, coordination.md]
+    delegate: [delegation.md]
+    review: [findings.md]
+    lookup: [security-baseline.md]
+    elements: [rulebook]
+  configure:
+    config: required
+    read: [core-rules.md, conversation.md, coordination.md]
+    elements: all
+  tech-add:
+    config: required
+    read: [core-rules.md, conversation.md, coordination.md]
+    delegate: [delegation.md]
+    review: [findings.md]
+    lookup: [security-baseline.md]
+  tech-promote:
+    config: optional
+    read: [core-rules.md, conversation.md]
+    review: [findings.md]
+  learn-promote:
+    config: required
+    read: [core-rules.md, conversation.md, coordination.md]
+  learn-consolidate:
+    config: none
+    read: [core-rules.md, conversation.md]
+    review: [findings.md]

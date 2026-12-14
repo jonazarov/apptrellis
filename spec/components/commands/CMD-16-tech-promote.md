@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.4.0
 date: 2026-12-14
 ---
 
@@ -36,24 +36,24 @@ Stufe 2 des Lebenszyklus eines Technologie-Skills: einen am Projekt erprobten Sk
 
 * Auslöser: Befehl des Projektleiters, wenn ein mit `tech-add` angelegter Skill erprobt ist.
 * Voraussetzungen: Projektkopie des Skills im Projektordner für Skills; Zugriff auf das Plugin-Repo (`jonazarov/apptrellis`) und die GitHub CLI (von `setup` geprüft). Fehlt eines: melden, nichts annehmen.
-* Wird kein Skill genannt, bietet der Befehl die Projekt-Skills zur Auswahl an.
+* Wird kein Skill genannt, bietet der Befehl die Projekt-Skills zur Auswahl an (Liste mit Status: `tools/brief.py tech --list`).
 
 ## Eingaben
 
-* Gemeinsame Startschritte (KI-Umsetzung 3.3, letzter Absatz): Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen, `ways-of-working.md`, Projektkonfiguration lesen; fehlende Voraussetzungen melden, statt Annahmen zu treffen.
-* Pflichtlektüre: der Skill (Projektkopie), Vorlage „Technologie-Skill“ und deren Prüfliste, `rules/core-rules.md`, `spec/components/README.md` des Plugin-Repos.
+* Start (KI-Umsetzung 3.3, letzter Absatz): `tools/brief.py start tech-promote` (TOL-09) prüft Voraussetzungen (Zeilen `STOP`, `HINWEIS`) und gibt den Stand in Kurzform aus, soweit eine Projektkonfiguration vorhanden ist; ohne Konfiguration nur `HINWEIS`. Im Plugin-Repo, wo die Plattformvariable für das Plugin-Verzeichnis nicht gesetzt ist, lautet der Aufruf `python plugin/tools/brief.py start tech-promote`. Fehlende Voraussetzungen werden gemeldet, statt Annahmen zu treffen.
+* Pflichtlektüre: die Leseliste aus der Ausgabe (Lesetabelle `rules/reading.yaml`: `rules/core-rules.md`, `rules/conversation.md`), der Skill (Projektkopie), Vorlage „Technologie-Skill“ und deren Prüfliste, `spec/components/README.md` des Plugin-Repos. Vor einem Prüfauftrag und beim Umgang mit einem Prüfbericht: `rules/findings.md`.
 * Nachschlagen: `plugin/.claude-plugin/plugin.json` (Version), `plugin/CHANGELOG.md`, Konzept und KI-Umsetzung des Plugin-Repos.
 * Angaben des Projektleiters: Bestätigung der Übernahme, Art der Versionserhöhung (Annahme A1), Ablage der Arbeitskopie des Plugin-Repos.
 
 ## Ablauf
 
-1. **Startschritte.** Gemeinsame Startschritte ausführen (Annahme A2: keine Eröffnung und kein Sitzungsziel).
+1. **Startschritte.** Start über `tools/brief.py` ausführen (Annahme A2: keine Eröffnung und kein Sitzungsziel).
 2. **Skill auswählen und Reife klären.** Rückfrage mit Optionen: Wurde der Skill am Projekt erprobt? Welche Korrekturen sind eingeflossen?
 3. **Allgemeingültigkeit prüfen.** Der Skill darf nichts Projektbezogenes, Organisationsspezifisches, keine Personendaten und keine Zugangsdaten enthalten. Fundstellen werden entfernt oder in Regelwerk-Profil bzw. Projektdokumentation verschoben; Änderungen an der Projektkopie legt der Koordinator dem Projektleiter vor. Der `independent-reviewer` kann mit leerem Kontext prüfen lassen (Annahme A3).
 4. **Arbeitskopie des Plugin-Repos beschaffen.** Fork bzw. Klon außerhalb des Projektordners (Ort: Rückfrage; Annahme A4). Das Projekt-Repo wird nicht verändert, bis die Übernahme bestätigt ist.
 5. **Documentation first.** In der Arbeitskopie zuerst `spec/`: Spezifikation des Skills bzw. Ergänzung der Übersicht der Technologie-Skills (Format: offener Punkt O1), Verzeichnis in `spec/components/README.md`, Änderungsprotokoll und Version dort; danach `plugin/skills/<technologie>/SKILL.md`, `docs/` (deutsch und englisch, soweit zutreffend) und `plugin/CHANGELOG.md` (Eintrag: was sich ändert, was bestehende Projekte nachholen müssen).
 6. **Version erhöhen.** In `plugin/.claude-plugin/plugin.json` die Version erhöhen (neuer Skill: Minor-Erhöhung; Annahme A1) und, wo nötig, in weiteren Manifesten, damit alle Fassungen übereinstimmen.
-7. **Abgleich Spezifikation ↔ Plugin.** Das Abgleich-Skript (Spezifikationsbestandteil PKG) ausführen; fehlende oder verwaiste Teile beheben. Evals für den Skill ergänzen, soweit vorgesehen.
+7. **Abgleich Spezifikation ↔ Plugin.** Das Abgleich-Skript (Spezifikationsbestandteil PKG) ausführen; fehlende oder verwaiste Teile beheben.
 8. **Vorlage und Bestätigung.** Dem Projektleiter wird gezeigt: geänderte Dateien (Pfade im Plugin-Repo), Versionsnummer, Changelog-Eintrag, Zusammenfassung des Pull Requests. Ausdrückliche Zustimmung zum Anlegen erforderlich.
 9. **Pull Request anlegen.** Zweig im Plugin-Repo, Commit, Pull Request mit erhöhter Versionsnummer; Beschreibung nach den Vorgaben des Plugin-Repos. Merge nicht durch den Befehl; ihn bestätigt ein Mensch (Mindestregel 5).
 10. **Projektkopie entfernen.** Nach dem Merge und nachdem das Plugin im Projekt aktualisiert wurde (Bestätigung durch den Projektleiter, Annahme A5) wird die Projektkopie des Skills entfernt; der Plugin-Skill ersetzt sie. Vor dem Löschen ausdrückliche Rückfrage mit Nennung der Pfade. Bis dahin bleibt die Projektkopie bestehen.
@@ -69,7 +69,7 @@ Rückfragen und Freigaben: Reife (2), Änderungen am Skill (3), Ort der Arbeitsk
 
 ## Regeln und Grenzen
 
-* Geltende Regeln: `rules/core-rules.md`, `rules/review.md`, `rules/conversation.md`.
+* Geltende Regeln: `rules/core-rules.md`, `rules/conversation.md`, `rules/findings.md` (Koordinator), `rules/review.md` (Prüfer).
 * Kein Merge, kein Release-Tag durch den Befehl. Keine Secrets, keine echten Personendaten, keine Projekt- oder Organisationsinhalte im Pull Request.
 * Der Änderungsweg gilt: erst `spec/`, dann `plugin/`, `docs/`, `plugin/CHANGELOG.md`; eine Version und ein Änderungsprotokoll für alles.
 * Es werden nur Dateien des betreffenden Skills und der zugehörigen Spezifikation angefasst.
@@ -77,7 +77,7 @@ Rückfragen und Freigaben: Reife (2), Änderungen am Skill (3), Ort der Arbeitsk
 
 ## Modellklasse und Werkzeuge
 
-Beauftragter Fachexperte (optional): `independent-reviewer` (hoch, nur Bericht). Werkzeuge: Datei lesen und schreiben, Befehl ausführen (Git, GitHub CLI, Python-Abgleich), „Pull Request anlegen“, Rückfrage mit Optionen.
+Beauftragter Fachexperte (optional): `independent-reviewer` (hoch, nur Bericht). Werkzeuge: Datei lesen und schreiben, Befehl ausführen (`brief.py`, Git, GitHub CLI, Python-Abgleich), „Pull Request anlegen“, Rückfrage mit Optionen.
 
 ## Abnahme
 
@@ -104,3 +104,7 @@ Beauftragter Fachexperte (optional): `independent-reviewer` (hoch, nur Bericht).
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-04 (`plugin/CHANGELOG.md`), B-05 (Ordner `skills/`, O1 erledigt) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09; im Plugin-Repo `plugin/tools/brief.py`), Leseliste nach `rules/reading.yaml` (ohne `coordination.md`), Liste der Projekt-Skills über `brief.py tech --list`, Prüfauftrag nach `rules/findings.md` |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |
+| 1.3.0 | 2026-12-14 | Schlank bleiben (PKG-05): eine Stelle je Angabe, `scripts/check_budget.py` nach dem Abgleich |
+| 1.4.0 | 2026-12-14 | DEC-002: keine Evals für Technologie-Skills |

@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -28,7 +28,7 @@ Baut in Phase 3 einen vorführbaren Prototyp der Kernabläufe mit Musterdaten na
 
 Der Auftrag enthält (KI-Umsetzung 3.2):
 
-* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`; `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml`; die fachliche Spezifikation (`requirements.md`, `features-roles-lifecycles.md`); die technische Spezifikation (`data-model.md`, `component-catalog.md`, `design-basis.md`, Modul-Dokumentation und `config/`); die Mockups unter `docs/02-technical/mockups/`; die Technologie-Skills der Zielplattform (insbesondere Punkt 4: Vorgaben für Prototyp, Entwicklung und Test); die Kernabläufe, die der Prototyp zeigen soll.
+* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten); `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml`; die fachliche Spezifikation (`requirements.md`, `features-roles-lifecycles.md`); die technische Spezifikation (`data-model.md`, `component-catalog.md`, `design-basis.md`, Modul-Dokumentation und `config/`); die Mockups unter `docs/02-technical/mockups/`; vom Technologie-Skill der Zielplattform nur Punkt 4 (Vorgaben für Prototyp, Entwicklung und Test); die Kernabläufe, die der Prototyp zeigen soll.
 * **Nachschlagen:** `docs/02-technical/access-model.md`, `config/permissions.yaml`, `docs/02-technical/security.md` (dürfen im Prototyp vereinfacht sein); `docs/01-functional/attachments/` (anonymisierte Daten als Vorlage für Musterdaten).
 * **Geltende Regeln** einschließlich `rule-decisions.md` und `gaps-and-exceptions.md`.
 * **Angaben des Projektleiters** über den Koordinator: Zielumgebung, Auswahl der vorzuführenden Kernabläufe.
@@ -53,6 +53,7 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; `rules/security-baseline.md` nur als Orientierung (Vereinfachung erlaubt); Konventionen für Dokumente (KI-Umsetzung 5), soweit Dokumente entstehen. `rules/review.md` gilt nicht.
 * Schreibrechte: nur `prototype/`. Keine Änderung an Spezifikation, Entwurf, Konfiguration oder Tests. Nie Status `approved`.
 * Ausliefern aus `prototype/` nie; Code kommt nur über `/apptrellis:build` und nach Entscheidung des Projektleiters in `src/`.
@@ -88,3 +89,5 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-07 (Zielumgebung des Prototyps aus „Umgebungen“) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

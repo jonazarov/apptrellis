@@ -1,8 +1,8 @@
 ---
 name: tech-power-automate
-description: "Fachwissen zu Microsoft Power Automate (Cloud-Flows: automatisiert, sofort, geplant; Trigger, Konnektoren, Genehmigungen, Child Flows, Umgebungsvariablen, Lösungen). Laden bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen (Child Flows) oder Rechtemodell (Identität der Verbindungen) für Abläufe, Benachrichtigungen, Synchronisation oder Integration als Flows. Desktop-Flows nur abgegrenzt."
+description: "Fachwissen zu Microsoft Power Automate: Cloud-Flows, Trigger, Konnektoren, Genehmigungen, Child Flows, Lösungen; Abläufe, Benachrichtigungen, Synchronisation, Integration. Desktop-Flows nur abgegrenzt."
 status: draft
-version: 0.1.0
+version: 0.1.1
 date: 2026-12-14
 ---
 <!-- spec: SKL-04 -->
@@ -152,3 +152,4 @@ Flows haben keine eigene Datenhaltung. Die Zugriffsschicht liegt im Zieldienst (
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) nach SKL-04 |
+| 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |

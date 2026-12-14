@@ -1,8 +1,8 @@
 ---
 name: tech-power-apps
-description: Fachwissen zu Microsoft Power Apps (Canvas-Apps, Model-driven Apps, Code-Komponenten, Power Fx, Dataverse, Lösungen, Umgebungen, Datenverlustprävention) auf der Power Platform. Laden bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen (Komponentenbibliothek), Rechtemodell (Dataverse-Sicherheitsrollen) oder Schemaänderungen mit Power Apps. Enthält die gemeinsamen Plattformthemen, auf die tech-power-automate und tech-power-bi verweisen.
+description: "Fachwissen zu Microsoft Power Apps: Canvas-Apps, Model-driven Apps, Code-Komponenten, Power Fx, Dataverse, Lösungen, Umgebungen; gemeinsame Themen der Power Platform."
 status: draft
-version: 0.1.0
+version: 0.1.1
 date: 2026-12-14
 ---
 <!-- spec: SKL-03 -->
@@ -162,3 +162,4 @@ Stand: Die Prüfung der Werkzeuge zu Power Platform steht noch aus (KI-Umsetzung
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) nach SKL-03 |
+| 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |

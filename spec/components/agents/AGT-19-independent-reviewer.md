@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -32,7 +32,7 @@ Voraussetzung: Der Gegenstand liegt als Datei vor; die Prüfliste je Art des Erg
 
 Er startet **immer mit leerem Kontext**, auch bei der Härtungsprüfung und bei der Nachprüfung; er wird nie fortgesetzt. Der Auftrag enthält (KI-Umsetzung 3.2):
 
-* **Pflichtlektüre (muss vollständig gelesen werden):** der Gegenstand (fachliche Spezifikation, technische Spezifikation, Konfiguration, Mockups, Code oder, bei der Härtungsprüfung, die Anwendung samt Entwurf); die Prüfliste der Art des Ergebnisses aus `templates/`; `rules/review.md`; `rules/core-rules.md`; `rules/security-baseline.md`; `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml`; bei Härtungsprüfung zusätzlich `access-model.md`, `config/permissions.yaml` und das Regelwerk-Profil.
+* **Pflichtlektüre (muss vollständig gelesen werden):** der Gegenstand (fachliche Spezifikation, technische Spezifikation, Konfiguration, Mockups, Code oder, bei der Härtungsprüfung, die Anwendung samt Entwurf); die Prüfliste der Art des Ergebnisses aus `templates/`; `rules/review.md`; `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten); `rules/security-baseline.md`; `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml`; bei Härtungsprüfung zusätzlich `access-model.md`, `config/permissions.yaml` und das Regelwerk-Profil.
 * **Geltende Regeln** einschließlich `rule-decisions.md` und `gaps-and-exceptions.md`.
 * **Nachprüfung:** nur die wesentlichen Befunde des ersten Berichts und die geänderten Stellen als Gegenstand.
 * **Nicht übergeben:** Gesprächsverlauf, Entstehungsgeschichte, Absichten hinter Entscheidungen. `decisions.md` und Gesprächsnotizen gehören nicht zum Auftrag, es sei denn, der Koordinator nennt sie als Nachschlagen (Annahme).
@@ -59,6 +59,7 @@ Die Spalten „Empfehlung des Koordinators“ und „Entscheidung“ bleiben lee
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; `rules/review.md` (Befundschwelle, Schwere, Prüfumfang, Ende der Prüfung); `rules/security-baseline.md`; Konventionen für Dokumente und Prüfbericht (KI-Umsetzung 5).
 * Schreibrechte: nur der Prüfbericht. Er ändert den Gegenstand nicht, behebt nichts, setzt nie `approved` und keinen anderen Status.
 * Er löst keine Befunde auf und deutet keine Entscheidungen des Projektleiters um; Behebung und Vorlage übernimmt der Koordinator.
@@ -95,3 +96,5 @@ Die Spalten „Empfehlung des Koordinators“ und „Entscheidung“ bleiben lee
 | 0.1.1 | 2026-12-14 | A-03 (Schnellspur), A-04 (Härtung Pflicht bei T, E, ab `normal`), A-08 (Test-System), B-06 (Phase 3) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -42,7 +42,7 @@ Der Fachexperte ermittelt implizite Anforderungen (aus Mindestregeln, Sicherheit
 
 Pflichtlektüre („muss vollständig gelesen werden“):
 
-* `rules/core-rules.md`, `rules/security-baseline.md`, `rules/review.md` (beim Abgleich), `rules/process-elements.yaml`
+* `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten), `rules/security-baseline.md`, `rules/review.md` (beim Abgleich), `rules/process-elements.yaml`
 * Quelle des Regelwerks mit vermerkter Fassung (Version oder Commit) – Gegenstand des Auftrags
 * `docs/00-project/project-profile.md`, `docs/00-project/rule-decisions.md`, `docs/00-project/gaps-and-exceptions.md`, `docs/00-project/ways-of-working.md`
 * `docs/00-project/rulebook-profile.md` (bei Folgeaufträgen) und Projektkonfiguration `apptrellis.yaml`
@@ -76,6 +76,7 @@ Rückbericht an den Koordinator: Zusammenfassung (Zahl strengerer, lockerer, wid
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`, `rules/security-baseline.md`, `rules/review.md` beim Abgleich; Konventionen KI-Umsetzung 5.
 * Schreibrechte: Regelwerk-Profil, `rule-decisions.md` und Bericht (KI-Umsetzung 3.4, B-10; Einträge laut 3.7). Nicht: `apptrellis.yaml`, `decisions.md`, Spezifikationen. Setzt nie `approved`; ein Regelwerk-Profil bleibt `draft`, bis es der Projektleiter freigibt.
 * Er entscheidet keinen Widerspruch; die Entscheidung mit Begründung, Geltungsbereich und Datum trägt der Koordinator nach der Entscheidung des Projektleiters ein (Annahme). Sie gilt für das Projekt und ändert AppTrellis nicht.
@@ -115,3 +116,5 @@ Rückbericht an den Koordinator: Zusammenfassung (Zahl strengerer, lockerer, wid
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

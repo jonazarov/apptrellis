@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -27,7 +27,7 @@ Setzt in Phase 4 Bausteine, Zugriffsschicht und Code nach dem freigegebenen Entw
 
 Der Auftrag enthält (KI-Umsetzung 3.2):
 
-* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`; `rules/security-baseline.md`; `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml`; die Anforderungen des aktuellen Stücks (`requirements.md`, `REQ`-IDs); `data-model.md`, `component-catalog.md`, `design-basis.md`, `access-model.md`, `config/permissions.yaml`, `security.md`; Dokumentation und Konfiguration der betroffenen Module (`modules/`, `config/`); die Technologie-Skills (Punkte 4 bis 7).
+* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten); `rules/security-baseline.md`; `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml`; die Anforderungen des aktuellen Stücks (`requirements.md`, `REQ`-IDs); `data-model.md`, `component-catalog.md`, `design-basis.md`, `access-model.md`, `config/permissions.yaml`, `security.md`; Dokumentation und Konfiguration der betroffenen Module (`modules/`, `config/`); vom Technologie-Skill nur die Punkte 4 bis 7.
 * **Nachschlagen:** Mockups; `prototype/` (nur bei Übernahme); vorhandener Code unter `src/`.
 * **Geltende Regeln** einschließlich `rule-decisions.md` und `gaps-and-exceptions.md`.
 * **Angaben:** Umfang des Stücks, Test-System, Entscheidung zum Prototyp.
@@ -54,6 +54,7 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; `rules/security-baseline.md`; Konventionen für Dokumente (KI-Umsetzung 5, soweit er Dokumente berührt). `rules/review.md` gilt nicht.
 * Schreibrechte: nur `src/`. Keine Änderung an Spezifikation, Entwurf, Konfiguration, `config/permissions.yaml` oder Tests. Nie Status `approved`.
 * Gearbeitet wird nur mit Musterdaten; keine echten Personendaten (Mindestregel 7), keine Secrets in Repo, Image, Chat oder Log (Mindestregel 6).
@@ -93,3 +94,5 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-07 (Umgebungen), B-12 (Beauftragung aus `change` im Regelweg) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

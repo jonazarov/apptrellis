@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -43,8 +43,8 @@ Pflichtlektüre („muss vollständig gelesen werden“):
 * `docs/01-functional/intake-notes.md` (vorrangige Grundlage der Ableitung)
 * `docs/00-project/project-profile.md`
 * `docs/00-project/ways-of-working.md`, `docs/00-project/rule-decisions.md`, `docs/00-project/gaps-and-exceptions.md`
-* `rules/core-rules.md`
-* `rules/review.md` (bei der Übersicht der Lücken und Widersprüche)
+* `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten)
+* `rules/review-step3.md` (bei der Übersicht der Lücken und Widersprüche)
 * Vorlage für Schritt 2 mit Umfangsgrenzen und Beispiel (unter `templates/`, ID offen)
 * Projektkonfiguration `apptrellis.yaml` (Umfang: H knapp, T und E wie im Auftrag)
 * Bei Folgeaufträgen: `docs/01-functional/features-roles-lifecycles.md` (bisheriger Stand, vom Projektleiter bestätigte Teile)
@@ -59,7 +59,7 @@ Nachschlagen: `docs/01-functional/requirements.md` (nur zum Abgleich, nie als Vo
    * Fachliche Rollen (müssen nicht mit technischen Nutzerrollen zusammenfallen).
    * Fachliche Lebenszyklen der Fachobjekte (angelegt, gelesen, verändert, zugewiesen, gelöscht; je Stufe die handelnden Rollen); Hilfs-Lebenszyklen (z.B. Konto) gekennzeichnet. Die Darstellung als Blockdiagramm mit Tabelle Stufe × Rolle übernimmt der `lifecycle-modeler` (AGT-04); der Fachexperte liefert die inhaltliche Grundlage (Objekte, Stufen, Rollen, Zuweisungen).
    * Ist nicht erkennbar, welche Anforderungen Kern-Features und welche unterstützende Features sind, nennt er Nachfragen (mit Bezug auf Zweck und Mehrwert) im Rückbericht; der Koordinator stellt sie.
-3. **Schritt 3, Übersicht**: komprimierte Übersicht der Features, Rollen und Lebenszyklen (je eine Tabelle) mit je Bereich kurz benannten Lücken und Widersprüchen, auf derselben Ebene wie Schritt 2. Maßstab: `rules/review.md` und Konzept Phase 1 Schritt 3. Eine Lücke liegt vor, wenn ohne Antwort eine Anforderung nicht formuliert werden kann oder ein Lebenszyklus nicht von der Anlage bis zur Löschung durchläuft (fehlende Stufe, handelnde Rolle, bei Zuweisung das Gegenstück im anderen Lebenszyklus); ein Widerspruch liegt vor, wenn zwei Aussagen des Projektleiters nicht zugleich gelten können (Fundstelle nennt beide). Denkbare zusätzliche Funktionen sind keine Lücke. Implizite Anforderungen sind nicht Gegenstand. „Vollständig, keine Fundstellen“ ist je Bereich ein vollwertiges Ergebnis.
+3. **Schritt 3, Übersicht**: komprimierte Übersicht der Features, Rollen und Lebenszyklen (je eine Tabelle) mit je Bereich kurz benannten Lücken und Widersprüchen, auf derselben Ebene wie Schritt 2. Maßstab: `rules/review-step3.md` und Konzept Phase 1 Schritt 3. Eine Lücke liegt vor, wenn ohne Antwort eine Anforderung nicht formuliert werden kann oder ein Lebenszyklus nicht von der Anlage bis zur Löschung durchläuft (fehlende Stufe, handelnde Rolle, bei Zuweisung das Gegenstück im anderen Lebenszyklus); ein Widerspruch liegt vor, wenn zwei Aussagen des Projektleiters nicht zugleich gelten können (Fundstelle nennt beide). Denkbare zusätzliche Funktionen sind keine Lücke. Implizite Anforderungen sind nicht Gegenstand. „Vollständig, keine Fundstellen“ ist je Bereich ein vollwertiges Ergebnis.
    * Fundstellen, die sich mit einer naheliegenden Annahme schließen lassen, trennt er ab: Sie erscheinen als Annahmen für das Ausarbeiten, nicht als einzeln vorzulegende Fundstellen.
    * Die Kennzeichnungen des `lifecycle-modeler` (lückenhafte Stellen) fließen in dieselbe Übersicht ein; es gibt eine einzige Fundstellenliste.
 4. **Vorschläge**: Je Fundstelle ein Vorschlag, dazu (auf Auftrag) ein Gesamtvorschlag, der alle Lücken schließt und alle Widersprüche auflöst. Der Projektleiter entscheidet über die Form (Gesamtvorschlag oder einzelne Durchsicht); der Koordinator führt sie.
@@ -84,7 +84,8 @@ Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Pfade der Er
 
 ## Regeln und Grenzen
 
-* Geltende Regeldateien: `rules/core-rules.md`; `rules/review.md` bei der Übersicht der Lücken und Widersprüche; Konventionen KI-Umsetzung 5.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Geltende Regeldateien: `rules/core-rules.md`; `rules/review-step3.md` bei der Übersicht der Lücken und Widersprüche; Konventionen KI-Umsetzung 5.
 * Schreibrechte: Entwürfe laut KI-Umsetzung 3.4, hier `features-roles-lifecycles.md` und `legacy-analysis.md`. Nicht `requirements.md`, `intake-notes.md`, `design-notes.md`. Setzt nie `approved`.
 * Den Abschnitt Lebenszyklen schreibt später der `lifecycle-modeler`; beide arbeiten nicht gleichzeitig an derselben Datei (Reihenfolge legt der Koordinator).
 * Leitet aus den Gesprächsnotizen ab, nicht aus einer vorhandenen fachlichen Spezifikation.
@@ -104,7 +105,7 @@ Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Pfade der Er
 * Feature-Liste ist zweistufig, höchstens ca. 12 Features, je unterstützendem Feature ist das Kern-Feature genannt, keine Dopplungen wie „ansehen“ neben „verwalten“.
 * Lebenszyklen nur für Fachobjekte und gekennzeichnete Hilfsobjekte; keine Swimlane-Abläufe; Dokument im Umfang der Vorlage.
 * Übersicht: je Bereich Fundstellen oder „vollständig, keine Fundstellen“; jede Fundstelle nennt Fundstelle, Regel bzw. Folge; Annahmen sind getrennt aufgeführt; eine einzige Fundstellenliste.
-* Prüfmaßstab nach `rules/review.md`; keine impliziten Anforderungen in Schritt 3.
+* Prüfmaßstab nach `rules/review-step3.md`; keine impliziten Anforderungen in Schritt 3.
 * Ist-Analyse enthält keine Anforderungen an das Zielsystem.
 * Nur die zugewiesenen Dateien geschrieben; Status `draft`.
 
@@ -123,3 +124,5 @@ Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Pfade der Er
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; `rules/review-step3.md` statt `rules/review.md` |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

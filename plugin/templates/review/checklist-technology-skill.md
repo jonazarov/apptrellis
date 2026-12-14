@@ -1,6 +1,6 @@
 ---
 status: draft
-version: 0.1.0
+version: 0.1.1
 date: 2026-12-14
 ---
 
@@ -30,8 +30,9 @@ Prüft `independent-reviewer` mit leerem Kontext: bei `tech-add`, vor `tech-prom
 | TK-2 | Fakten (Preise, Lizenzen, Grenzen, Versionen) tragen Quelle und Abrufdatum; nicht Belegtes ist als unsicher gekennzeichnet | Vorlage, Kopfkommentar | alle |
 | TK-3 | Abschnitte 5 und 6 nennen konkrete, prüfbare Erkennungsmerkmale für den `drift-checker` (Einzelstücke am Baustein-Katalog vorbei, Zugriffe an der Zugriffsschicht vorbei) | Vorlage, Abschnitte 5 und 6 | alle mit Datenhaltung oder Oberfläche |
 | TK-4 | Keine Projekt-, Organisations- oder Personendaten, keine Zugangsdaten oder Secrets | Mindestregeln 6, 7; Vorlage | alle |
-| TK-5 | `description` nennt die Technologie und den Anlass zum Laden | Vorlage, Kopf | alle |
+| TK-5 | `description` nennt Technologie, Stichworte und Abgrenzung in höchstens 240 Zeichen | Vorlage, Kopf | alle |
 | TK-6 | Abgrenzung zu verwandten Skills ist benannt (was gehört in welchen Skill) | Vorlage, Abschnitt 1 | alle |
+| TK-7 | Jeder Punkt ist für sich lesbar (Fachexperten lesen nur einzelne Punkte) und hat höchstens 4.000 Zeichen; keine Aussage steht in zwei Punkten; nichts wiederholt Regeln des Plugins oder allgemeines Wissen über die Technologie, das ein Modell ohnehin hat | Vorlage; KI-Umsetzung 3.5 | alle |
 
 ## 3. Gemeinsame Punkte
 
@@ -46,3 +47,4 @@ Prüft `independent-reviewer` mit leerem Kontext: bei `tech-add`, vor `tech-prom
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (3g) |
+| 0.1.1 | 2026-12-14 | TK-5 mit Grenze, TK-7 (Umfang und Dopplungen) |

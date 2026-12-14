@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -46,7 +46,7 @@ Pflichtlektüre („muss vollständig gelesen werden“), im Auftrag aufgeführt
 * `docs/01-functional/requirements.md` (Vorversion, soweit vorhanden)
 * `docs/00-project/project-profile.md` (für Abschnitt „Ausgangslage und Ziel“)
 * `docs/00-project/ways-of-working.md`, `docs/00-project/rule-decisions.md`, `docs/00-project/gaps-and-exceptions.md`
-* `rules/core-rules.md`
+* `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten)
 * Projektkonfiguration `apptrellis.yaml` (im Auftrag übergeben; maßgeblich ist das Prozesselement „Fachliche Spezifikation“)
 
 Nachschlagen: `docs/01-functional/design-notes.md`, `docs/01-functional/legacy-analysis.md`, `docs/01-functional/attachments/` (nur anonymisierte Fassungen), `docs/00-project/open-questions.md`, `docs/00-project/decisions.md`, Bericht des `rules-expert` zu impliziten Anforderungen (AGT-07), Dateien, die der Projektleiter als Listen bereitgestellt hat. Dateien aus `raw/` liest er nie.
@@ -79,6 +79,7 @@ Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, geänderte D
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; die Konventionen aus KI-Umsetzung 5 (Status, IDs, Aufbau, Versionen, fachliche Spezifikation). `rules/review.md` gilt nicht, da der Fachexperte nicht prüft.
 * Schreibrechte: nur der Entwurf der fachlichen Spezifikation. Nie `design-notes.md`, `decisions.md`, `open-questions.md`, `features-roles-lifecycles.md`.
 * Setzt nie `approved` und nie `submitted`.
@@ -124,3 +125,5 @@ User Story (Konzept, Phase 1 Schritt 5; wörtlich zu übernehmen):
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

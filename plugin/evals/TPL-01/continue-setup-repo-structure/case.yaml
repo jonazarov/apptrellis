@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: tpl-01-continue-setup-repo-structure
-context:
-  scaffold_script: setup.sh

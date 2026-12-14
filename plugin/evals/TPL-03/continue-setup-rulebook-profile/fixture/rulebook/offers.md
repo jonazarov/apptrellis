@@ -1,3 +1,0 @@
-# Angebote
-
-* Gemeinsame Komponentenbibliothek (optional).

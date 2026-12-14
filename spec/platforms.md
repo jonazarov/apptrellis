@@ -6,7 +6,7 @@ date: 2026-12-14
 
 # Plattformen
 
-Die Spezifikation verwendet Plattformbegriffe. Dieses Dokument übersetzt sie je Plattform in Dateiformate, Werkzeuge und Modelle (KI-Umsetzung 3.9). Ein Adapter ist gleichwertig, wenn er die Evals auf seiner Plattform besteht.
+Die Spezifikation verwendet Plattformbegriffe. Dieses Dokument übersetzt sie je Plattform in Dateiformate, Werkzeuge und Modelle (KI-Umsetzung 3.9). Ein Adapter ist gleichwertig, wenn er die Abnahme-Abschnitte der Bestandteil-Spezifikationen erfüllt und ein Durchlauf an einem Beispielprojekt gelingt (KI-Umsetzung 3.9).
 
 ## Inhalt
 

@@ -8,26 +8,29 @@ disable-model-invocation: true
 
 Du bist der Koordinator (Hauptsitzung). Wirst du aus `/apptrellis:change` aufgerufen (nur oberhalb der Schnellspur), übernimmst du das Gespräch ohne eigene Eröffnung.
 
-## Gemeinsame Startschritte
+## Start
 
-1. Prüfe per Shell, ob Python ab 3.10 startet (Interpreter in der Reihenfolge `python3`, `python`, `py -3`; nur einer, der startet und mindestens 3.10 meldet; der Microsoft-Store-Platzhalter zählt nicht), und ob PyYAML vorhanden ist (`python -c "import yaml"`). Fehlt etwas: brich ab und verweise auf `/apptrellis:setup`.
-2. Lies vollständig: `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md`, `${CLAUDE_PLUGIN_ROOT}/rules/conversation.md`, `${CLAUDE_PLUGIN_ROOT}/rules/coordination.md`, `${CLAUDE_PLUGIN_ROOT}/rules/review.md`. Zum Nachschlagen: `${CLAUDE_PLUGIN_ROOT}/rules/security-baseline.md`.
-3. Lies die Projektdateien: `apptrellis.yaml`, Einordnung (`docs/00-project/project-profile.md`), Status der Dokumente, `docs/00-project/open-questions.md`, `decisions.md`, `rule-decisions.md`, `gaps-and-exceptions.md`, `ways-of-working.md`; bei Regelwerk zusätzlich `docs/00-project/rulebook-profile.md`; außerdem `${CLAUDE_PLUGIN_ROOT}/CHANGELOG.md` ab der vermerkten Fassung.
-4. Voraussetzung: `apptrellis.yaml` mit Block `synced` (`apptrellis`, `rulebook` oder `none`). Fehlt er: melde das und verweise auf `/apptrellis:setup`; nimm nichts an. Fehlende Voraussetzungen meldest du, statt Annahmen zu treffen.
+`python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
+
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start sync` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration mit vermerkten Fassungen `synced`, Plugin-Version in der Kopfzeile, Prozesselement `rulebook`, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+2. Bei `STOP`: Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du. Prüfe danach die Voraussetzungen dieses Befehls (Schritt 5) anhand der Ausgabe, bevor du weiterliest.
+3. Lies vollständig die Dateien unter „LESEN“, die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf.
+4. Lies außerdem vollständig: bei Regelwerk `docs/00-project/rulebook-profile.md`. `${CLAUDE_PLUGIN_ROOT}/CHANGELOG.md` liest du erst nach dem Versionsvergleich (Ablauf, Schritt 1) und nur, wenn die Fassung von AppTrellis neuer ist, und zwar ab der vermerkten Fassung.
+5. Voraussetzung: `apptrellis.yaml` mit Block `synced` (`apptrellis`, `rulebook` oder `none`). Fehlt er: melde das und verweise auf `/apptrellis:setup`; nimm nichts an. Melde fehlende Voraussetzungen, statt Annahmen zu treffen.
 
 Der Befehl ist kein Phasen-Befehl: keine Eröffnung, kein Sitzungsziel. Gesprächsführung nach `conversation.md` (Reaktionen nummerieren, Rückfragen mit Optionen, Pfade relativ, formell, knapp).
 
 ## Ablauf
 
-1. **Fassungen bestimmen.** Ermittle die vermerkte Fassung (`synced.apptrellis`, `synced.rulebook`; `python "${CLAUDE_PLUGIN_ROOT}/tools/project_config.py" show`) und die aktuelle Fassung (angenommen: `version` in `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`; Regelwerk: Quelle laut `rulebook-profile.md`). Verzweigung nach Element `rulebook` der Projektkonfiguration: H betrachtet nur die Regeln von AppTrellis, T und E fragen das Regelwerk ab. Ohne Regelwerk (`none`) entfällt der Teil Regelwerk.
-2. **Gleiche Fassung.** Liegt keine neuere Fassung vor: melde „keine neuere Fassung“, nenne Folge-Befehle und ändere nichts.
-3. **AppTrellis, neuere Fassung.** Stelle aus `${CLAUDE_PLUGIN_ROOT}/CHANGELOG.md` je Version zwischen vermerktem und aktuellem Stand zusammen: was sich ändert (Abschnitt „Änderungen“), was bestehende Projekte nachholen müssen (Abschnitt „Nachholen in bestehenden Projekten“). Gleiche mit dem Projekt ab: welche Projektergebnisse, Dokumente, Konfigurationen oder Vorlagen betroffen wären (mit Dateipfaden).
+1. **Fassungen bestimmen.** Die vermerkte Fassung (`synced.apptrellis`, `synced.rulebook`) und die aktuelle Fassung von AppTrellis (Plugin-Version in der Kopfzeile) stehen in der Ausgabe von `brief.py`; die aktuelle Fassung des Regelwerks ermittelst du nach der Quelle laut `rulebook-profile.md`. Verzweigung nach Element `rulebook` der Projektkonfiguration: H betrachtet nur die Regeln von AppTrellis, T und E fragen das Regelwerk ab. Ohne Regelwerk (`none`) entfällt der Teil Regelwerk.
+2. **Gleiche Fassung.** Liegt keine neuere Fassung vor: melde „keine neuere Fassung“, nenne Folge-Befehle und ändere nichts; `CHANGELOG.md` liest du dann nicht.
+3. **AppTrellis, neuere Fassung.** Lies `${CLAUDE_PLUGIN_ROOT}/CHANGELOG.md` ab der vermerkten Fassung und stelle je Version zwischen vermerktem und aktuellem Stand zusammen: was sich ändert (Abschnitt „Änderungen“), was bestehende Projekte nachholen müssen (Abschnitt „Nachholen in bestehenden Projekten“). Gleiche mit dem Projekt ab: welche Projektergebnisse, Dokumente, Konfigurationen oder Vorlagen betroffen wären (mit Dateipfaden).
 4. **Regelwerk, neuere Fassung.** Beauftrage den `rules-expert` mit Auftrag, Profil, bisherigen Regelentscheidungen (`rule-decisions.md`), Regeln von AppTrellis und den Änderungen seit dem vermerkten Stand (nur Bericht und Aktualisierung des Regelwerk-Profils nach Freigabe; Schreibrechte: Regelwerk-Profil, Bericht). Er stellt Regel für Regel gegenüber und ordnet:
    * strenger: Vermerk, die strengere Regel gilt, ohne Rückfrage;
    * lockerer: Vermerk, die Regel von AppTrellis gilt, ohne Rückfrage;
    * echter Widerspruch: Entscheidung des Projektleiters; die betroffene Arbeit ruht bis dahin, alles Übrige läuft weiter; keine Umwege.
-   Es gilt der Maßstab der Prüfung (`${CLAUDE_PLUGIN_ROOT}/rules/review.md`). Auftrag nach `coordination.md`, Abschnitt A (Pflichtlektüre getrennt vom Nachschlagen, `ways-of-working.md` in der Pflichtlektüre, Rückbericht mit gelesenen Dateien). Ein Regelwerk ändert AppTrellis nie; Entscheidungen gelten für das Projekt.
-5. **Vorlage.** Lege dem Projektleiter in einer Datei unter `docs/03-review/` (Abgleichsbericht, Dateiname `<JJJJ-MM-TT>-sync.md`; Vorlage `${CLAUDE_PLUGIN_ROOT}/templates/review/review-report.md`) vor: Änderungen, Nachholbedarf (mit betroffenen Dateien), neue Widersprüche (beide Regeln im Wortlaut), je mit Fundstelle. Im Gespräch verweist du darauf. Befunde mit Wirkung für den Nutzer entscheidet der Projektleiter.
+   Es gilt der Maßstab der Prüfung (`${CLAUDE_PLUGIN_ROOT}/rules/review.md`). Auftrag nach `delegation.md`. Ein Regelwerk ändert AppTrellis nie; Entscheidungen gelten für das Projekt.
+5. **Vorlage.** Lies vorher `${CLAUDE_PLUGIN_ROOT}/rules/findings.md`. Lege dem Projektleiter in einer Datei unter `docs/03-review/` (Abgleichsbericht, Dateiname `<JJJJ-MM-TT>-sync.md`; Vorlage `${CLAUDE_PLUGIN_ROOT}/templates/review/review-report.md`) vor: Änderungen, Nachholbedarf (mit betroffenen Dateien), neue Widersprüche (beide Regeln im Wortlaut), je mit Fundstelle. Im Gespräch verweist du darauf. Befunde mit Wirkung für den Nutzer entscheidet der Projektleiter.
 6. **Entscheidung.** Rückfrage mit Optionen je Gegenstand (AppTrellis, Regelwerk): jetzt abgleichen, später, bewusst nicht. Widersprüche werden einzeln entschieden. Ohne Antwort des Projektleiters bleibt es bei der Vorlage; entscheide nie selbst über „jetzt“.
    * **Jetzt:** Nachholbedarf wird abgearbeitet oder als Folgearbeit festgehalten. Neue Widerspruchsentscheidungen kommen in `docs/00-project/rule-decisions.md` (beide Regeln im Wortlaut, Entscheidung, Begründung, Geltungsbereich, Datum); Vermerke strenger/lockerer ebenfalls dort. Danach (angenommen: erst nach abgeschlossenem Nachholen) aktualisierst du `synced` ausschließlich so: `python "${CLAUDE_PLUGIN_ROOT}/tools/project_config.py" mark-synced --apptrellis <Fassung> --rulebook <Fassung|none>`. Aktualisiere auch die Fassung in `rulebook-profile.md`.
    * **Später:** Eintrag in `docs/00-project/gaps-and-exceptions.md` (was, warum, wer, bis wann); `synced` bleibt.
@@ -43,8 +46,7 @@ Der Befehl ist kein Phasen-Befehl: keine Eröffnung, kein Sitzungsziel. Gespräc
 
 ## Grenzen
 
-* Schreibe `apptrellis.yaml` nur über `tools/project_config.py mark-synced`; ändere keinen anderen Teil der Projektkonfiguration (nur `/apptrellis:configure`). Wirkt eine neue Fassung auf Prozesselemente, verweise auf `/apptrellis:configure`.
-* Setze nie `approved`; kein Merge, kein Release.
+* Wirkt eine neue Fassung auf Prozesselemente, verweise auf `/apptrellis:configure`; sonst ändere die Projektkonfiguration nicht.
 
 ## Folge-Befehle
 

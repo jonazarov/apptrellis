@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -40,14 +40,14 @@ Phase 4: Für Daten aus einem Altsystem oder anderen Systemen entsteht ein Migra
 
 ## Eingaben
 
-* Pflichtlektüre: Startdateien, `data-model.md`, Abschnitt „Daten“ der fachlichen Spezifikation, anonymisierte Daten unter `attachments/`, `legacy-analysis.md` (falls vorhanden), Technologie-Skill (Schemaänderungen und Rollback der Plattform).
+* Pflichtlektüre: die Leseliste aus `tools/brief.py start migrate` (TOL-09; Lesetabelle `rules/reading.yaml`): `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`; `data-model.md`, Abschnitt „Daten“ der fachlichen Spezifikation, anonymisierte Daten unter `attachments/`, `legacy-analysis.md` (falls vorhanden); vom Technologie-Skill der Plattform nur Punkt 7 (Schemaänderungen und Rollback; `tools/brief.py tech <name> 7`). Vor dem ersten Auftrag an den `migration-expert` `rules/delegation.md`; der Auftrag führt als Pflichtlektüre nur Projektdateien auf (die Plugin-Pflichtlektüre steht in der Datei des Fachexperten) und nennt die Punkte des Technologie-Skills, die der Fachexperte braucht.
 * Nachschlagen: `rulebook-profile.md`, `component-catalog.md` nicht erforderlich.
 * Angaben des Projektleiters: Freigabe der Zuordnung, in Phase 5 der Bericht des Probelaufs mit echten Daten und das Ergebnis des Laufs.
 * Projektkonfiguration: Klasse (H, T, E) für den Hinweis in Phase 5.
 
 ## Ablauf
 
-1. **Gemeinsame Startschritte.** Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen, `ways-of-working.md` lesen; fehlende Voraussetzungen melden, statt Annahmen zu treffen.
+1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start migrate` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich liest er die befehlsspezifischen Projektdateien (siehe Eingaben). Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen.
 2. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze: Phase (4 oder 5), Ziel, Stand. Rückfrage nach dem Sitzungsziel, z.B. „Zuordnung Quelle → Ziel freigeben“, „Skript bauen und testen“, „Probelauf-Bericht auswerten“.
 3. **Phase 4: Skript bauen** (Schritte 1 bis 4 der KI-Umsetzung 7.3).
    1. `migration-expert` beauftragen: Vergleich von Quellstruktur (anonymisierte Daten) und Zielstruktur (`data-model.md`). Die Zuordnung (Quelle → Ziel, nicht zuordenbare Fälle, Annahmen) wird dem Projektleiter zur Freigabe vorgelegt (Dateipfad).
@@ -116,3 +116,5 @@ Rückbericht: Stand von Skript, Testergebnis, Probelauf-Bericht, offene Fälle.
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Aufträge nach `rules/delegation.md` und `rules/agent-contract.md` |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |

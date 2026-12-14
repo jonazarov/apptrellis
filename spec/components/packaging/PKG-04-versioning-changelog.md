@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.1.0
 date: 2026-12-14
 ---
 
@@ -38,7 +38,7 @@ Version `x.y.z` (SemVer):
 | `y` (Nebenversion) | neue oder erweiterte Funktion ohne Pflicht zum Nachziehen (neuer Befehl, neuer Fachexperte, neuer Technologie-Skill, neue Regel mit Übergangsfrist) |
 | `z` (Fassung) | Korrektur ohne Wirkung auf Projektergebnisse (Textfehler, Prüffehler, Skriptfehler) |
 
-Bis zur ersten Fassung, deren Evals bestehen, bleibt `x` gleich 0 (`0.y.z`); die erste vollständige Fassung ist `1.0.0`. Die Version steht an einer Stelle: `plugin/.claude-plugin/plugin.json` (PKG-01); alle anderen Stellen (Marketplace, `plugin/CHANGELOG.md`, Hinweise) folgen ihr.
+Bis zur ersten Fassung, mit der ein Projekt die Phasen 0 bis 5 durchlaufen hat, bleibt `x` gleich 0 (`0.y.z`); die erste vollständige Fassung ist `1.0.0`. Die Version steht an einer Stelle: `plugin/.claude-plugin/plugin.json` (PKG-01); alle anderen Stellen (Marketplace, `plugin/CHANGELOG.md`, Hinweise) folgen ihr.
 
 **Wann erhöht wird**
 
@@ -96,7 +96,7 @@ Bis zur ersten Fassung, deren Evals bestehen, bleibt `x` gleich 0 (`0.y.z`); die
 
 * **Annahme:** Versionsschema, Aufbau und Tag wie oben. Die KI-Umsetzung legt nur fest, dass die Version bei jeder Änderung erhöht wird und `plugin/CHANGELOG.md` je Version „was sich ändert, was bestehende Projekte nachholen müssen“ nennt.
 * **Annahme:** Reine `spec/`- oder `docs/`-Änderungen erhöhen die Version nicht (siehe oben). Die Aussage „eine Version … gelten für alles“ ließe auch die Erhöhung bei jedem Pull Request zu; Entscheidung des Projektleiters.
-* **Annahme:** Startversion `0.1.0`, `1.0.0` mit bestandenen Evals.
+* **Annahme:** Startversion `0.1.0`, `1.0.0` nach dem ersten vollständigen Durchlauf eines Projekts (DEC-002).
 * **Offen:** Format der `### Nachholen`-Punkte für die maschinelle Auswertung durch `sync` (Spezifikation von `sync`, CMD).
 * **Erledigt (A-10):** Der Marketplace-Name `apptrellis` ist festgelegt (DEC-006); ein späterer Wechsel erhöht `x`.
 * **Offen:** Ob ein Hinweis auf mehrere Plugin-Versionen nebeneinander nötig ist (offener Punkt 4: zwei Plugins).
@@ -108,3 +108,4 @@ Bis zur ersten Fassung, deren Evals bestehen, bleibt `x` gleich 0 (`0.y.z`); die
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-04 (`CHANGELOG.md` liegt in `plugin/`), A-10 (Marketplace-Name) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | DEC-002: `1.0.0` nach dem ersten vollständigen Durchlauf statt nach bestandenen Evals |

@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.3.0
 date: 2026-12-14
 ---
 
@@ -39,15 +39,15 @@ Das „Zurückführen“ des Lernens aus der Zusammenarbeit: Erkenntnisse zur Ar
 
 ## Eingaben
 
-* Gemeinsame Startschritte (KI-Umsetzung 3.3, letzter Absatz): Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen, `ways-of-working.md`, Projektkonfiguration lesen; fehlende Voraussetzungen melden, statt Annahmen zu treffen.
-* Pflichtlektüre: `ways-of-working.md`, `rules/core-rules.md`.
+* Start (KI-Umsetzung 3.3, letzter Absatz): `tools/brief.py start learn-promote` (TOL-09) prüft Voraussetzungen (Zeilen `STOP`, `HINWEIS`) und gibt den Stand des Projekts in Kurzform aus (Konfiguration, Status der Dokumente, offene Fragen, Lücken und Ausnahmen); fehlende Voraussetzungen werden gemeldet, statt Annahmen zu treffen.
+* Pflichtlektüre: die Leseliste aus der Ausgabe (Lesetabelle `rules/reading.yaml`: `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`), `ways-of-working.md` (immer vollständig). Weitere Register unter `docs/00-project/` nur bei Bedarf.
 * Nachschlagen: Dokumente im Projekt, soweit zur Prüfung auf Projektbezug nötig (nur zum Erkennen, nicht zum Übernehmen); Eingang `learnings/inbox/` des Plugin-Repos zur Vermeidung von Dubletten.
 * Angaben des Projektleiters: Auswahl der zu übernehmenden Erkenntnisse, Bestätigung der verallgemeinerten Fassung, Bestätigung zum Anlegen des Pull Requests.
 
 ## Ablauf
 
-1. **Startschritte.** Gemeinsame Startschritte ausführen (Annahme A1: keine Eröffnung und kein Sitzungsziel).
-2. **Kandidaten ermitteln.** Erkenntnisse mit Geltung „allgemein“ und ohne Kennzeichen „übernommen“ auflisten (`LRN`-ID, Anlass, Regel). Erkenntnisse mit Geltung „Projekt“ werden nicht angeboten. Rückfrage mit Optionen: alle, Auswahl, keine.
+1. **Startschritte.** Start über `tools/brief.py` ausführen (Annahme A1: keine Eröffnung und kein Sitzungsziel).
+2. **Kandidaten ermitteln.** Erkenntnisse mit Geltung „allgemein“ und ohne Kennzeichen „übernommen“ auflisten (`LRN`-ID, Anlass, Regel). Erkenntnisse mit Geltung „Projekt“ werden nicht angeboten. Rückfrage mit Optionen: alle, Auswahl, keine. **Fehler im Plugin** (KI-Umsetzung 3.8, „Rückweg aus der Nutzung“): Nennt der Projektleiter im Aufruf oder auf Rückfrage ein Fehlverhalten des Plugins, wird es als Kandidat aufgenommen (betroffener Befehl, Fachexperte, Hook oder betroffenes Werkzeug; erwartetes und tatsächliches Verhalten; Fassung des Plugins; Plattform). Verallgemeinern, Prüfen, Zeigen, Bestätigung und Pull Request gelten wie für eine Erkenntnis; die Kennzeichnung im Projekt entfällt.
 3. **Verallgemeinern.** Je Erkenntnis eine Fassung bilden: Anlass und Regel ohne Projektinhalte, Namen, Personendaten, Organisationsangaben, Dateinamen des Projekts und ohne Zitate aus Projektdokumenten. Inhalt bleibt Anlass, Regel, Geltung; neutral und kurz. Im Zweifel auslassen.
 4. **Prüfen.** Der Koordinator prüft jede Fassung auf Reste von Projektbezug und Personendaten (Mindestregel 7); der Befund wird benannt.
 5. **Zeigen.** Dem Projektleiter wird jede verallgemeinerte Fassung mit der Original-`LRN` gegenübergestellt (Dateipfad relativ). Rückfrage mit Optionen je Erkenntnis: übernehmen, ändern, zurückhalten (eigene Antwort möglich).
@@ -100,3 +100,6 @@ Keine Fachexperten beauftragt (Verallgemeinern und Prüfen durch den Koordinator
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-04 (`plugin/CHANGELOG.md`) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`; `ways-of-working.md` weiterhin vollständig |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |
+| 1.3.0 | 2026-12-14 | DEC-002: überträgt auch Fehler im Plugin (Bestandteil, erwartetes und tatsächliches Verhalten, Fassung, Plattform) in den Eingang |

@@ -14,11 +14,15 @@ Du bist der Koordinator. Lasse die Anwendung nach dem freigegebenen Entwurf in C
 * Aufruf nach Freigabe des Entwurfs (und gegebenenfalls Abschluss der Phase 3); auch beim Regelweg eines Change (Umsetzung) und nach einer Reifeentscheidung „weitere Schleife: Phase 4“.
 * Voraussetzungen: Der technische Entwurf (`docs/02-technical/*`, `config/`) und die fachliche Spezifikation haben `status: approved`; ist `prototype` in der Projektkonfiguration vorgesehen, ist Phase 3 abgeschlossen oder bewusst übersprungen (`DEC`). Fehlt etwas, melde es und verweise auf `/apptrellis:design`, `/apptrellis:approve` bzw. `/apptrellis:prototype`. Schreibe keinen Code ohne freigegebenen Entwurf (Hook auf `src/`).
 
-## Gemeinsame Startschritte
+## Start
 
-1. **Python und Pakete prüfen.** Interpreter in der Reihenfolge `python3`, `python`, `py -3`; nimm nur einen, der tatsächlich startet und Version 3.10 oder höher meldet (`<interpreter> -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)"`; Platzhalter wie der Microsoft-Store-Eintrag unter Windows zählen nicht). Im Folgenden steht `python` für diesen Interpreter. Prüfe PyYAML (`python -c "import yaml"`) für `check_config.py`. Fehlt etwas, brich den Befehl mit Hinweis auf `/apptrellis:setup` ab.
-2. **Pflichtdateien lesen** (vollständig): `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md`, `${CLAUDE_PLUGIN_ROOT}/rules/security-baseline.md`, `${CLAUDE_PLUGIN_ROOT}/rules/conversation.md`, `${CLAUDE_PLUGIN_ROOT}/rules/coordination.md`, `${CLAUDE_PLUGIN_ROOT}/rules/review.md`; Projekt: `apptrellis.yaml`, `docs/00-project/project-profile.md`, Status der Dokumente (`python "${CLAUDE_PLUGIN_ROOT}/tools/document_status.py" list`), `docs/00-project/open-questions.md`, `decisions.md`, `rule-decisions.md`, `gaps-and-exceptions.md`, `ways-of-working.md`; die freigegebene fachliche Spezifikation, den freigegebenen Entwurf (Datenmodell, Baustein-Katalog, Rechtemodell, Sicherheitsanforderungen, Modul-Dokumentation, `config/`), die Technologie-Skills und, falls vorhanden, `docs/00-project/rulebook-profile.md`. Zum Nachschlagen: Mockups, `prototype/` (falls vorhanden), `design-notes.md`, Prüfliste `${CLAUDE_PLUGIN_ROOT}/templates/review/checklist-code.md`.
-3. **Voraussetzungen prüfen** (siehe oben); melde Fehlendes, statt Annahmen zu treffen.
+`python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
+
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start build` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+2. Bei `STOP`: Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du. Prüfe danach die Voraussetzungen dieses Befehls (oben) anhand der Ausgabe, bevor du weiterliest.
+3. Lies vollständig die Dateien unter „LESEN“, die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf.
+4. Lies außerdem vollständig: die freigegebene fachliche Spezifikation, den freigegebenen Entwurf (Datenmodell, Baustein-Katalog, Rechtemodell, Sicherheitsanforderungen, Modul-Dokumentation, `config/`) und, falls vorhanden, `docs/00-project/rulebook-profile.md`. Von den Technologie-Skills der gewählten Technologie liest du nur die Punkte 3 und 4 (`python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" tech <name> 3 4`); an Fachexperten gehen die Punkte, die sie brauchen (`delegation.md`). Zum Nachschlagen: Mockups, `prototype/` (falls vorhanden), `design-notes.md`, Prüfliste `${CLAUDE_PLUGIN_ROOT}/templates/review/checklist-code.md`.
+5. Melde fehlende Voraussetzungen, statt Annahmen zu treffen.
 
 Aus `apptrellis.yaml` zählen hier: `tests`, `prototype`, `independent-review`, `technical-design`. Die Tests richten sich nach der Variante: H Grundfunktionen; T zusätzlich Oberflächentests der Kernabläufe; E zusätzlich Nutzertest (die Härtungsprüfung gehört zur Abnahme in Phase 5).
 
@@ -47,7 +51,7 @@ Aus `apptrellis.yaml` zählen hier: `tests`, `prototype`, `independent-review`, 
 
 ## Aufträge an Fachexperten
 
-Jeder Auftrag enthält: Auftrag; Pflichtlektüre („muss vollständig gelesen werden“: freigegebene fachliche Spezifikation, freigegebener Entwurf mit `config/`, Technologie-Skills, `core-rules.md`, `security-baseline.md`, `rulebook-profile.md` falls vorhanden, `docs/00-project/ways-of-working.md`) getrennt von Nachschlagedateien (Mockups, `prototype/`, `design-notes.md`); geltende Regeln einschließlich Regelentscheidungen und Ausnahmen; Projektkonfiguration; die Abschnitte „Anforderung oder Entscheidung“ und „Arbeitsweise lernen“ aus `coordination.md`; den Hinweis „Rückbericht nennt die gelesenen Dateien“. Gib den Auftrag zurück, wenn eine Pflichtdatei fehlt; nimm keinen Rückbericht ohne diese Liste an.
+Aufträge nach `delegation.md`. Pflichtlektüre im Auftrag: freigegebene fachliche Spezifikation, freigegebener Entwurf mit `config/`, Technologie-Skills mit den Punkten, die der Fachexperte braucht, `rulebook-profile.md` falls vorhanden; zum Nachschlagen: Mockups, `prototype/`, `design-notes.md`.
 
 ## Ergebnisse
 
@@ -61,6 +65,3 @@ Jeder Auftrag enthält: Auftrag; Pflichtlektüre („muss vollständig gelesen w
 * Alle Regeln gelten in vollem Umfang: Mindestregeln, Sicherheits-Grundanforderungen, Baustein-Katalog (Module konfigurieren nur), Rechtemodell (nur über die Zugriffsschicht), Regelwerk.
 * Kein Code ohne freigegebenen Entwurf; keine Änderung des Entwurfs ohne Freigabe der neuen Version.
 * Gearbeitet wird nur mit Musterdaten; keine echten Personendaten, keine Secrets in Repo, Image, Chat oder Log (gerät eines hinein, wird es sofort erneuert).
-* Führe weder Merge noch Release aus und greife nicht auf den Produktionsserver zu.
-* Verletzt eine Aufgabe eine Mindestregel, halte an und sage, was und warum; keine Umwege.
-* Setze nie `approved`.

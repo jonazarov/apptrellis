@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.1.0
 date: 2026-12-14
 ---
 
@@ -24,7 +24,7 @@ Ziel in `plugin/`: `rules/process-elements.yaml`
 
 ## 1. Zweck
 
-Die Datei beschreibt maschinenlesbar an einer Stelle, welche Prozesselemente es gibt, was ihre Varianten H, T und E bedeuten, welchen Standard jede Klasse setzt und welche Untergrenzen der Schutzbedarf erzwingt. Befehle und Fachexperten lesen den Umfang von hier, nicht aus den einzelnen Befehlen. Die Projektkonfiguration des Projekts (`apptrellis.yaml`) wählt je Element eine Variante.
+Die Datei beschreibt maschinenlesbar an einer Stelle, welche Prozesselemente es gibt, was ihre Varianten H, T und E bedeuten, welchen Standard jede Klasse setzt und welche Untergrenzen der Schutzbedarf erzwingt. Der Umfang steht hier, nicht in den einzelnen Befehlen. Befehle lesen die Datei nicht selbst: `tools/brief.py` (TOL-09) gibt je Befehl Variante und Inhalt der benötigten Prozesselemente und die Untergrenzen aus. Die Projektkonfiguration des Projekts (`apptrellis.yaml`) wählt je Element eine Variante.
 
 ## 2. Quellen
 
@@ -275,3 +275,4 @@ Schutzbedarf-Stufen: `low` = keine Untergrenze; `normal` = Abnahme mindestens T,
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Befehle lesen die Datei über `tools/brief.py` (TOL-09), nicht mehr direkt |

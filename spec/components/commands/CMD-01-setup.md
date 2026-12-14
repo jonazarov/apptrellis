@@ -1,12 +1,12 @@
 ---
 status: approved
-version: 1.0.3
+version: 1.2.0
 date: 2026-12-14
 ---
 
 # CMD-01 setup
 
-Ziel in `plugin/`: `skills/setup/SKILL.md`. Aufruf: `/apptrellis:setup`.
+Ziel in `plugin/`: `skills/setup/SKILL.md`, `skills/setup/rulebook.md` (Schritt „Regelwerk zuschalten“; wird nur gelesen, wenn ein Regelwerk zugeschaltet wird). Aufruf: `/apptrellis:setup`.
 
 ## Inhalt
 
@@ -40,16 +40,17 @@ Phase 0: Der Befehl ordnet das Projekt im Dialog ein (Zweck, Zielgruppe, Kostenr
 
 ## Eingaben
 
-* Pflichtlektüre: `rules/process-elements.yaml` (Prozesselemente, Varianten, Standard je Klasse, Untergrenzen je Schutzbedarf), `rules/core-rules.md`, `rules/conversation.md`, Repo-Vorlage.
+* Pflichtlektüre: die Leseliste aus `tools/brief.py start setup` (TOL-09; Lesetabelle `rules/reading.yaml`): `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`; Repo-Vorlage. Die Klassen, Schutzbedarfsstufen (Merkmal der Daten, Untergrenzen) und den Inhalt der Varianten nennt `tools/brief.py elements`; `rules/process-elements.yaml` liest der Koordinator nicht selbst.
+* Vor dem ersten Auftrag an den `rules-expert`: `rules/delegation.md`.
 * Nachschlagen: `rules/security-baseline.md`.
 * Angaben des Projektleiters im Dialog: die sieben Angaben der Einordnung (siehe Ablauf, Schritt 3), Regelwerk (Quelle), Zugänge, Abweichungen von der Projektkonfiguration.
 * Projektkonfiguration: entsteht in diesem Befehl.
 
 ## Ablauf
 
-1. **Gemeinsame Startschritte.** Einordnung (`docs/00-project/project-profile.md`), Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen sowie Erkenntnisse zur Arbeitsweise (`ways-of-working.md`) lesen, soweit sie schon vorhanden sind; fehlende Voraussetzungen melden, statt Annahmen zu treffen. Bei einem Erstlauf sind die Dateien leer oder enthalten nur Platzhalter der Vorlage; das ist kein Fehler.
+1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, nennt er den Installationsweg für das Betriebssystem, installiert nur nach Rückfrage und beendet `setup`) und führt `tools/brief.py start setup` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (soweit vorhanden: Konfiguration, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML entfällt; `brief.py` meldet fehlende Zusatzpakete als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen. Bei einem Erstlauf ist der Stand leer; das ist kein Fehler.
 2. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze: Phase 0, Ziel (Einordnung und Setup), vorhandener Stand. Danach Rückfrage mit Optionen nach dem Sitzungsziel, z.B. „Einordnung abschließen“, „Setup vollständig durchführen“, „nur Projektkonfiguration festlegen“.
-3. **Einordnung im Dialog.** Der Koordinator erfragt die Angaben einzeln und mit Antwortoptionen (Konzept, Phase 0, Tabelle) und hält sie in `project-profile.md` fest:
+3. **Einordnung im Dialog.** Klassen, Schutzbedarfsstufen und Inhalt der Varianten nennt `tools/brief.py elements`. Der Koordinator erfragt die Angaben einzeln und mit Antwortoptionen (Konzept, Phase 0, Tabelle) und hält sie in `project-profile.md` fest:
    * *Zweck* in zwei Sätzen.
    * *Zielgruppe:* privat oder Unternehmen; wer nutzt die Anwendung, wie viele, wie häufig.
    * *Kostenrahmen:* Kann der Projektleiter ihn nicht beziffern, wird im Dialog eine Einschätzung gefunden, z.B. anhand der Einsparungen (Nutzerzahl, Häufigkeit, eingesparte Zeit) und im Vergleich zu Lizenzkosten; unterschieden wird zwischen kostenfreiem Hobbyprojekt, beruflichem Werkzeug für eine Person und Anwendung für viele Prozesse.
@@ -60,8 +61,8 @@ Phase 0: Der Befehl ordnet das Projekt im Dialog ein (Zweck, Zielgruppe, Kostenr
    * *„Gibt es das schon?“* (nur T und E): Löst ein vorhandenes Werkzeug die Aufgabe bereits, oder lässt sie sich in ein vorhandenes einbauen? Fällt die Antwort „ja“ aus, legt der Koordinator dem Projektleiter vor, ob das Projekt fortgesetzt wird.
    * Klasse und Schutzbedarf werden als Entscheidung `DEC` protokolliert (Entscheidung mit Alternativen).
 4. **Projektkonfiguration festschreiben.**
-   1. `apptrellis.yaml` aus Klasse und Schutzbedarf über `tools/project_config.py init` anlegen (B-01): Variante je Prozesselement nach `rules/process-elements.yaml`; wo der Schutzbedarf eine Untergrenze setzt, gilt mindestens diese Variante.
-   2. Als Tabelle anzeigen (Prozesselement, Variante, Inhalt); Abweichungen vom Standard der Klasse sind gekennzeichnet.
+   1. `apptrellis.yaml` aus Klasse und Schutzbedarf über `tools/project_config.py init` anlegen (B-01): Variante je Prozesselement ist die der Klasse; wo der Schutzbedarf eine Untergrenze setzt, gilt mindestens diese Variante.
+   2. Als Tabelle anzeigen (Prozesselement, Variante, Inhalt; Ausgabe von `tools/brief.py elements`); Abweichungen vom Standard der Klasse sind gekennzeichnet.
    3. Rückfrage mit Optionen, ob einzelne Prozesselemente abweichend festgelegt werden sollen (z.B. bei H den technischen Entwurf in Variante E oder einen Prototyp; die Mockups im Entwurf als `reduced`).
    4. Jede Abweichung vom Standard der Klasse erhält einen Vermerk mit `DEC`-ID; `design-mockups: reduced` ist immer eine Abweichung mit `DEC`. Eine Variante unterhalb der Untergrenze des Schutzbedarfs erhält eine `EXC`-ID und einen Eintrag in `gaps-and-exceptions.md`.
    5. Fassungen unter `synced` eintragen: Version von AppTrellis; Regelwerk „none“ oder dessen Fassung.
@@ -80,7 +81,7 @@ Phase 0: Der Befehl ordnet das Projekt im Dialog ein (Zweck, Zielgruppe, Kostenr
    * Festgestellt wird, welche Zugänge und Werkzeuge vorhanden sind (z.B. Power Platform, HubSpot, Produktionsserver, zusätzliche Dokumentation hinter Zugangsdaten, lokale Programme).
    * Je Zugang wird in `project-profile.md` (Abschnitt Zugänge) festgehalten, wem er gehört (privat oder Organisation) und ob er für dieses Projekt genutzt werden darf. Ein Zugang einer Organisation steht einem privaten Projekt nur zur Verfügung, wenn der Projektleiter die Zulässigkeit ausdrücklich bestätigt; dasselbe gilt umgekehrt. Ohne Bestätigung gilt der Zugang als nicht nutzbar.
    * Zugangsdaten werden nicht abgefragt, nicht notiert und nicht in Repo oder Chat übernommen (Mindestregel 6).
-   * Lokale Programme: Git (unter Windows Git for Windows mit Git Bash, weil die Hooks in Bash starten, DEC-007); Python ab 3.10 (Interpreter wie der Startaufruf der Hooks: `python3`, `python`, `py -3`, nur ein tatsächlich startender ab 3.10; fehlt er, Installationsweg für das Betriebssystem nennen und nur nach Rückfrage installieren; ohne Python endet `setup` hier, weil die Hooks sonst blockieren, KI-Umsetzung 3.1); PyYAML für Werkzeuge außerhalb der Hooks (z.B. `check_config.py`; B-15); je nach Technologie Docker u.a., GitHub CLI (für Pull Requests aus Befehlen); Zusatzpakete für die Anonymisierung von Bildern und Excel-Dateien; für Bilder zusätzlich das Programm Tesseract mit den Sprachdaten `deu` und `eng` (Prüfung mit `tesseract --list-langs`; Installationsweg je Betriebssystem, nur nach Rückfrage). Fehlendes wird gemeldet; installiert wird nur nach Rückfrage (Mindestregel 8: neue Abhängigkeiten prüft ein Mensch).
+   * Lokale Programme: Die Prüfung führt `tools/brief.py doctor` aus (TOL-09); die Ausgabe nennt je Programm und Paket den Zustand, den Zweck und den Installationsweg für das Betriebssystem. Geprüft werden: Git (unter Windows Git for Windows mit Git Bash, weil die Hooks in Bash starten, DEC-007); Python ab 3.10 (Interpreter wie der Startaufruf der Hooks: `python3`, `python`, `py -3`, nur ein tatsächlich startender ab 3.10; fehlt er, Installationsweg für das Betriebssystem nennen und nur nach Rückfrage installieren; ohne Python endet `setup` hier, weil die Hooks sonst blockieren, KI-Umsetzung 3.1); PyYAML für Werkzeuge außerhalb der Hooks (z.B. `check_config.py`; B-15); je nach Technologie Docker u.a., GitHub CLI (für Pull Requests aus Befehlen); Zusatzpakete für die Anonymisierung von Bildern und Excel-Dateien; für Bilder zusätzlich das Programm Tesseract mit den Sprachdaten `deu` und `eng` (Prüfung mit `tesseract --list-langs`; Installationsweg je Betriebssystem, nur nach Rückfrage). Fehlendes wird gemeldet; installiert wird nur nach Rückfrage (Mindestregel 8: neue Abhängigkeiten prüft ein Mensch).
 8. **Abschluss.** Kurze Zusammenfassung (Einordnung, Projektkonfiguration, Regelwerk, Zugänge, Hinweise). Ist das Sitzungsziel weitgehend erreicht, kurze Gratulation und Nennung der Stelle, an der sich die Arbeit unterbrechen lässt. Der Stand steht in den Dateien. Rückfrage, ob die Einordnung so bestätigt wird. Folge-Befehle mit Zweck: `/apptrellis:idea` (Phase 1: fachliche Idee), `/apptrellis:anonymize` (falls Daten oder Screenshots eines Vorgängers vorliegen), `/apptrellis:configure` (Projektkonfiguration ändern), `/apptrellis:status` (Stand abrufen).
 
 ## Ergebnisse
@@ -107,12 +108,12 @@ Rückbericht an den Projektleiter im Gespräch: Zusammenfassung wie in Schritt 8
 
 ## Modellklasse und Werkzeuge
 
-* Koordinator (Hauptsitzung); Fachexperte: `rules-expert` (Modellklasse mittel), nur bei zugeschaltetem Regelwerk. Auftrag mit Pflichtlektüre (Regelwerk-Quelle, `core-rules.md`, `security-baseline.md`, Projektkonfiguration) und Hinweis „Rückbericht nennt die gelesenen Dateien“.
-* Werkzeuge (Plattformbegriffe): Datei lesen und schreiben, Rückfrage mit Optionen, Befehl ausführen (Versionsabfrage lokaler Programme), Fachexperte beauftragen.
+* Koordinator (Hauptsitzung); Fachexperte: `rules-expert` (Modellklasse mittel), nur bei zugeschaltetem Regelwerk. Auftrag nach `rules/delegation.md` mit Pflichtlektüre (Regelwerk-Quelle, `core-rules.md`, `agent-contract.md`, `security-baseline.md`, Projektkonfiguration) und Hinweis „Rückbericht nennt die gelesenen Dateien“.
+* Werkzeuge (Plattformbegriffe): Datei lesen und schreiben, Rückfrage mit Optionen, Befehl ausführen (`tools/brief.py`, Versionsabfrage lokaler Programme), Fachexperte beauftragen.
 
 ## Abnahme
 
-1. Nach einem Lauf in einem Repo aus der Vorlage existiert `apptrellis.yaml` mit Klasse, Schutzbedarf und einer Variante für jedes Prozesselement aus `rules/process-elements.yaml`; die Varianten entsprechen dem Standard der Klasse, angehoben auf die Untergrenzen des Schutzbedarfs.
+1. Nach einem Lauf in einem Repo aus der Vorlage existiert `apptrellis.yaml` mit Klasse, Schutzbedarf und einer Variante für jedes Prozesselement aus `rules/process-elements.yaml` (Ausgabe von `tools/brief.py elements`); die Varianten entsprechen dem Standard der Klasse, angehoben auf die Untergrenzen des Schutzbedarfs.
 2. Jede Abweichung vom Standard der Klasse trägt eine `DEC`-ID; jede Variante unterhalb der Untergrenze und jede Schutzbedarfsstufe unterhalb des Merkmals eine `EXC`-ID mit Überprüfungsanlass in `gaps-and-exceptions.md`.
 3. `project-profile.md` enthält alle sieben Angaben der Einordnung; bei Klasse H fehlt die Regelwerkfrage nicht als Lücke, sondern ist als „nur Regeln von AppTrellis“ vermerkt; die Frage nach dem Vorgänger wurde in jeder Klasse gestellt, „Gibt es das schon?“ nur bei T und E.
 4. Die Projektkonfiguration wurde als Tabelle angezeigt, bevor der Befehl abschloss.
@@ -133,7 +134,7 @@ Rückbericht an den Projektleiter im Gespräch: Zusammenfassung wie in Schritt 8
 * Erledigt (A-01): Autonomiestufen entfallen.
 * Erledigt (A-10): Marketplace-Name `apptrellis` für `.claude/settings.json` (KI-Umsetzung 9, Nr. 9).
 * Offen: Ob „Gibt es das schon?“ mit „ja“ eine Dokumentationspflicht (z.B. `DEC`) auslöst, ist nicht festgelegt; hier angenommen: `DEC`, wenn das Projekt trotzdem fortgesetzt wird.
-* Beim Bau festgelegt (3f): Python wird schon in den Startschritten gesucht, weil `project_config.py init` es braucht; fehlt es, endet `setup` mit dem Installationsweg.
+* Beim Bau festgelegt (3f): Python wird schon im Start gesucht, weil `brief.py` und `project_config.py init` es brauchen; fehlt es, endet `setup` mit dem Installationsweg.
 
 ## Änderungsprotokoll
 
@@ -147,3 +148,5 @@ Rückbericht an den Projektleiter im Gespräch: Zusammenfassung wie in Schritt 8
 | 1.0.1 | 2026-12-14 | Git Bash unter Windows prüfen (DEC-007) |
 | 1.0.2 | 2026-12-14 | Festlegungen beim Bau (3f) |
 | 1.0.3 | 2026-12-14 | 3g: Tesseract |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Prozesselemente über `brief.py elements`, Aufträge an den `rules-expert` nach `rules/delegation.md` und `rules/agent-contract.md` |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Schritt „Regelwerk zuschalten“ in `skills/setup/rulebook.md` ausgelagert; lokale Programme über `brief.py doctor`; allgemeine Regeln nicht wiederholt |

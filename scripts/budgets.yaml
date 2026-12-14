@@ -1,0 +1,45 @@
+# Zeichenbudgets des Plugins (PKG-05), geprüft von scripts/check_budget.py.
+# Werte in Zeichen (Tokens ≈ Zeichen / 3). Ein Budget wird nur bewusst angehoben:
+# im selben Pull Request, mit Begründung in der Beschreibung. Vorher prüfen, ob anderswo gekürzt werden kann.
+
+# Befehl: skills/<befehl>/SKILL.md
+command_skill:
+  default: 10200
+  idea: 18200
+  design: 14500
+  accept: 12000
+
+# Lektüre beim Start eines Befehls: SKILL.md und die Regeldateien unter "read" in rules/reading.yaml
+start_reading:
+  default: 19200
+  idea: 27200
+  design: 23500
+  accept: 21000
+
+# Fachexperte: agents/<name>.md
+agent:
+  default: 6100
+  requirements-engineer: 6800
+
+# Regeldatei: rules/<datei>
+rule:
+  default: 4200
+
+# Technologie-Skill: skills/tech-<name>/SKILL.md und jeder Punkt "## <Nr>. …"
+tech_skill:
+  default: 20000
+tech_section:
+  default: 4000
+
+# Beschreibung im Kopf (steht bei Technologie-Skills und Fachexperten in jeder Sitzung im Kontext)
+description:
+  command: 400
+  tech_skill: 240
+  agent: 130
+
+# Dopplungen: Sätze ab min_chars Zeichen, die in zwei zusammen gelesenen Dateien stehen.
+# allowed: Paare "<datei> + <datei>", bei denen die Spezifikation denselben Wortlaut an beiden Stellen verlangt.
+duplicates:
+  min_chars: 50
+  allowed:
+    - agent-contract.md + coordination.md

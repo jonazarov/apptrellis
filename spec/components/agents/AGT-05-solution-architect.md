@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -44,9 +44,9 @@ Pflichtlektüre („muss vollständig gelesen werden“):
 * `docs/00-project/project-profile.md` (Zweck, Zielgruppe, Kostenrahmen, Vorgänger, Zugänge mit Eigentümer und Zulässigkeit)
 * `docs/00-project/rulebook-profile.md` (Vorgaben zu Technologie und Design; nur mit Regelwerk)
 * `docs/00-project/rule-decisions.md`, `docs/00-project/gaps-and-exceptions.md`, `docs/00-project/ways-of-working.md`
-* `rules/core-rules.md`, `rules/security-baseline.md`
+* `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten), `rules/security-baseline.md`
 * Projektkonfiguration `apptrellis.yaml` (Prozesselement „Technologie-Empfehlung“)
-* Berichte des `technology-expert` je Plattform; die vom Koordinator übergebenen Technologie-Skills
+* Berichte des `technology-expert` je Plattform; die vom Koordinator übergebenen Technologie-Skills (nur die Punkte 1 bis 3 und was der Auftrag nennt)
 
 Nachschlagen: `docs/01-functional/legacy-analysis.md`, `docs/00-project/decisions.md`, `docs/00-project/open-questions.md`, offizielle Dokumentation und Preisangaben der Plattformen.
 
@@ -73,6 +73,7 @@ Rückbericht an den Koordinator: Zusammenfassung mit Empfehlung, gelesene Dateie
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`, `rules/security-baseline.md`; Konventionen KI-Umsetzung 5. Ein zugeschaltetes Regelwerk (Technologievorgaben) hat Vorrang nach den Regeln aus `rule-decisions.md`.
 * Schreibrechte: nur die Technologie-Empfehlung. Setzt nie `approved`, legt keine `DEC` an.
 * Berücksichtigt keine Plattform oder Zugang ohne bestätigte Zulässigkeit; ein Zugang einer Organisation steht einem privaten Projekt nur nach ausdrücklicher Bestätigung des Projektleiters zur Verfügung, und umgekehrt.
@@ -108,3 +109,5 @@ Rückbericht an den Koordinator: Zusammenfassung mit Empfehlung, gelesene Dateie
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

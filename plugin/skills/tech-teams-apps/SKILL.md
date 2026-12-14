@@ -1,8 +1,8 @@
 ---
 name: tech-teams-apps
-description: Fachwissen zu Apps für Microsoft Teams (Tab, Bot, Nachrichtenerweiterung, Besprechungs-App, App-Manifest, Teams-Single-Sign-On, Sideloading, Veröffentlichung) und zu Microsoft 365 Apps, soweit die Teams-Plattform sie gemeinsam beschreibt. Laden bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen oder Rechtemodell, wenn die Anwendung in Teams ausgeliefert oder bedient werden soll. Nicht für Power Apps (tech-power-apps), nicht für Hosting- und Oberflächencode (tech-nodejs, tech-typescript, tech-react, tech-python).
+description: "Fachwissen zu Apps für Microsoft Teams: Tab, Bot, Nachrichtenerweiterung, Besprechungs-App, App-Manifest, Teams-Single-Sign-On, Veröffentlichung. Nicht für Power Apps (tech-power-apps) oder Hosting- und Oberflächencode."
 status: draft
-version: 0.1.0
+version: 0.1.1
 date: 2026-12-14
 ---
 <!-- spec: SKL-06 -->
@@ -201,3 +201,4 @@ Wem Mandant, Registrierung und Hosting gehören (privat oder Organisation), ist 
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) nach SKL-06 |
+| 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |

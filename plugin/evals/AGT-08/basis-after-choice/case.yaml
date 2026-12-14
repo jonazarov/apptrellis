@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: agt-08-basis-after-choice
-context:
-  scaffold_script: setup.sh

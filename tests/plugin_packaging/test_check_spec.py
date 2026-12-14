@@ -325,6 +325,12 @@ class CheckSpecTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("CHANGELOG_FORMAT", codes)
 
+    # 18 (DEC-002): Bestandteile ohne Unit-Test-Pflicht dürfen ohne Fall bleiben
+    def test_18_0_behaviour_component_needs_no_case(self) -> None:
+        self.s.replace_row("CMD-01", row("CMD-01", "`skills/x/SKILL.md`", evals="–"))
+        code, codes, data = self.s.codes()
+        self.assertEqual((code, data["warnings"], data["findings"]), (0, [], []))
+
     # 18
     def test_18_eval_undefined_is_warning(self) -> None:
         self.s.replace_row("TOL-01", row("TOL-01", "`tools/a.py`", evals="–"))

@@ -1,8 +1,8 @@
 ---
 name: tech-typescript
-description: Fachwissen zu TypeScript (typisierte Sprache für Server und Oberfläche, Typsystem, tsconfig, Compiler-Einstellungen, strenger Modus, typisierte Schnittstellen und Zugriffsschicht, Laufzeitvalidierung an Systemgrenzen). Laden bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen oder Rechtemodell, wenn TypeScript infrage kommt oder gewählt ist. Nicht für Laufzeit und Paketverwaltung (tech-nodejs) und nicht für React-Komponenten (tech-react).
+description: "Fachwissen zu TypeScript: Typsystem, tsconfig, strenger Modus, typisierte Schnittstellen und Zugriffsschicht, Laufzeitvalidierung an Systemgrenzen. Nicht für Laufzeit und Pakete (tech-nodejs) oder React-Komponenten (tech-react)."
 status: draft
-version: 0.1.0
+version: 0.1.1
 date: 2026-12-14
 ---
 <!-- spec: SKL-10 -->
@@ -162,3 +162,4 @@ function parseArtikel(eingabe: unknown): { id: string; menge: number } {
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt |
+| 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |

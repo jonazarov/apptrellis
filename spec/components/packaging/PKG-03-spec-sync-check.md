@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.3
+version: 1.1.0
 date: 2026-12-14
 ---
 
@@ -47,7 +47,7 @@ python scripts/check_spec.py [--root <Repo>] [--base <Git-Verweis>] [--format te
    * ID kommt in der Zuordnung nicht vor: `SPEC_UNMAPPED`.
    * Die Muster einer ID treffen keine Datei in `plugin/`: `TARGET_MISSING` (Plugin-Teil fehlt).
    * Hook-Spezifikationen (`HOK-nn`): `plugin/hooks/hooks.json` enthält einen Eintrag, dessen Befehl das zugeordnete Skript unter `tools/` aufruft: sonst `HOOK_NOT_WIRED`.
-   * Eval-Muster nennt Dateien, die in `plugin/evals/` bzw. (Muster mit `../`) im Repo fehlen: `EVAL_MISSING` (Warnung). Eine Spezifikation ohne Eval-Muster: Warnung `EVAL_UNDEFINED`.
+   * Eval-Muster nennt Dateien, die in `plugin/evals/` bzw. (Muster mit `../`) im Repo fehlen: `EVAL_MISSING` (Warnung). Ohne Muster: Warnung `EVAL_UNDEFINED` nur bei Hooks, Werkzeugen und Packaging (`HOK`, `TOL`, `PKG`), die einen Unit-Test brauchen; bei allen anderen Bestandteilen ist „–“ der Regelfall (DEC-002).
 4. **Plugin → Spezifikation.** Jede Datei unter `plugin/` (rekursiv) außer den Ausnahmen:
    * trifft kein Muster in der Zuordnung: `PLUGIN_ORPHAN` (verwaiste Datei);
    * trifft Muster mehrerer IDs: `PLUGIN_AMBIGUOUS`;
@@ -69,7 +69,7 @@ python scripts/check_spec.py [--root <Repo>] [--base <Git-Verweis>] [--format te
 
 ## Regeln und Grenzen
 
-* Das Skript prüft Verweise und Versionen, nicht den Inhalt. Dass eine Datei ihrer Spezifikation inhaltlich entspricht, belegen die Evals (KI-Umsetzung 3.8: „Evals als Abnahme“).
+* Das Skript prüft Verweise und Versionen, nicht den Inhalt. Dass eine Datei ihrer Spezifikation inhaltlich entspricht, belegen Unit-Tests, die Nutzung und Prüffälle aus Fehlern (KI-Umsetzung 3.8: „Abnahme“).
 * Es prüft nicht, ob `docs/` deutsch und englisch zur Spezifikation passt (Änderungsweg ist Prozess).
 * `spec/traceability.md` ist von Menschen gepflegt; das Skript erzeugt sie nicht.
 * Läuft im Plugin-Repo, nicht in Projekten.
@@ -97,7 +97,7 @@ Testbasis: ein kleines Beispielrepo mit zwei Spezifikationen und passendem `plug
 | 15 | `--base v0.1.0`, Datei in `plugin/` geändert, `version` unverändert | `VERSION_NOT_RAISED` |
 | 16 | `--base v0.1.0`, nur `spec/` geändert | kein Befund |
 | 17 | Versionsabschnitt ohne „Nachholen in bestehenden Projekten“ | `CHANGELOG_FORMAT` |
-| 18 | Spezifikation ohne Eval | Warnung `EVAL_UNDEFINED`, Exitcode 0 (mit `--strict`: 1) |
+| 18 | Hook, Werkzeug oder Packaging ohne Test; anderer Bestandteil ohne Fall | Warnung `EVAL_UNDEFINED`, Exitcode 0 (mit `--strict`: 1); keine Warnung |
 | 19 | Doppelte ID in zwei Dateien / Kopf ohne `status` | `SPEC_FORMAT` |
 | 20 | `traceability.md` fehlt | Exitcode 2 |
 | 21 | Windows-Pfade mit Backslash und Leerzeichen | gleiches Ergebnis wie unter Linux |
@@ -130,3 +130,4 @@ Testbasis: ein kleines Beispielrepo mit zwei Spezifikationen und passendem `plug
 | 1.0.1 | 2026-12-14 | Offener Punkt zu `skills/tech-*/**` erledigt (SKL-01 bis SKL-13) |
 | 1.0.2 | 2026-12-14 | Festlegungen beim Bau (3f) |
 | 1.0.3 | 2026-12-14 | 3g: Evals in plugin/evals/, Unit-Tests als Abnahme für Hooks, Werkzeuge und Packaging |
+| 1.1.0 | 2026-12-14 | DEC-002: Prüffall nur noch für Hooks, Werkzeuge und Packaging erwartet |

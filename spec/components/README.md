@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.4.1
 date: 2026-12-14
 ---
 
@@ -43,7 +43,7 @@ Kopf mit `status`, `version`, `date`. Danach diese Abschnitte, soweit sie für d
 7. **Regeln und Grenzen:** geltende Regeldateien, Schreibrechte, was ausdrücklich nicht geschieht.
 8. **Modellklasse und Werkzeuge:** nur bei Fachexperten und Befehlen, die Fachexperten beauftragen; Plattformbegriffe, keine Werkzeugnamen einer Plattform.
 9. **Wortlaut:** nur wo eine Formulierung zwingend ist (z.B. Mindestregeln); als Zitatblock, wörtlich zu übernehmen.
-10. **Abnahme:** prüfbare Kriterien, aus denen die Evals entstehen.
+10. **Abnahme:** prüfbare, plattformunabhängige Kriterien. Punkte, die mit „Eval“ beginnen, beschreiben Verhalten eines Modells; sie werden in der Nutzung erprobt und sind Maßstab für einen Adapter. Ein Prüffall dazu entsteht erst aus einem Fehler (KI-Umsetzung 3.8, DEC-002).
 11. **Annahmen und offene Punkte:** was die Quellen nicht festlegen und hier angenommen wurde; als „Annahme“ gekennzeichnet.
 
 Am Ende: Änderungsprotokoll.
@@ -127,6 +127,7 @@ Ziel in `plugin/` je Bestandteil: `../traceability.md`.
 | PKG-02 | marketplace | [packaging/PKG-02-marketplace.md](packaging/PKG-02-marketplace.md) | approved |
 | PKG-03 | spec-sync-check | [packaging/PKG-03-spec-sync-check.md](packaging/PKG-03-spec-sync-check.md) | approved |
 | PKG-04 | versioning-changelog | [packaging/PKG-04-versioning-changelog.md](packaging/PKG-04-versioning-changelog.md) | approved |
+| PKG-05 | budget-check | [packaging/PKG-05-budget-check.md](packaging/PKG-05-budget-check.md) | approved |
 | RUL-01 | core-rules | [rules/RUL-01-core-rules.md](rules/RUL-01-core-rules.md) | approved |
 | RUL-02 | security-baseline | [rules/RUL-02-security-baseline.md](rules/RUL-02-security-baseline.md) | approved |
 | RUL-03 | conversation | [rules/RUL-03-conversation.md](rules/RUL-03-conversation.md) | approved |
@@ -151,6 +152,8 @@ Ziel in `plugin/` je Bestandteil: `../traceability.md`.
 | TOL-06 | inspect-structure | [tools/TOL-06-inspect-structure.md](tools/TOL-06-inspect-structure.md) | approved |
 | TOL-07 | anonymize-data | [tools/TOL-07-anonymize-data.md](tools/TOL-07-anonymize-data.md) | approved |
 | TOL-08 | redact-image | [tools/TOL-08-redact-image.md](tools/TOL-08-redact-image.md) | approved |
+| TOL-09 | brief | [tools/TOL-09-brief.md](tools/TOL-09-brief.md) | approved |
+| TOL-10 | check-docs | [tools/TOL-10-check-docs.md](tools/TOL-10-check-docs.md) | approved |
 
 ## Änderungsprotokoll
 
@@ -162,3 +165,8 @@ Ziel in `plugin/` je Bestandteil: `../traceability.md`.
 | 0.1.3 | 2026-12-14 | HOK-08 (Startaufruf der Hooks, Prüfung bei Sitzungsbeginn) im Verzeichnis (75 Bestandteile) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | SKL-01 bis SKL-13 im Verzeichnis (88 Bestandteile) |
+| 1.1.0 | 2026-12-14 | TOL-09 (Startwerkzeug) im Verzeichnis (89 Bestandteile) |
+| 1.2.0 | 2026-12-14 | TOL-10 (Formprüfung der Dokumente) im Verzeichnis (90 Bestandteile) |
+| 1.3.0 | 2026-12-14 | PKG-05 (Zeichenbudgets und Dopplungen) im Verzeichnis (91 Bestandteile) |
+| 1.4.0 | 2026-12-14 | DEC-002: Abnahme ohne vollständige Evals |
+| 1.4.1 | 2026-12-14 | TOL-09, TOL-10 und PKG-05 freigegeben |

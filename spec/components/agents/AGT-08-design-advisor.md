@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -45,7 +45,7 @@ Pflichtlektüre („muss vollständig gelesen werden“):
 * `docs/01-functional/features-roles-lifecycles.md`
 * `docs/00-project/rulebook-profile.md` (nur mit Regelwerk; Vorgaben zu Design)
 * `docs/00-project/ways-of-working.md`, `docs/00-project/rule-decisions.md`, `docs/00-project/gaps-and-exceptions.md`
-* `rules/core-rules.md`
+* `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten)
 * Projektkonfiguration `apptrellis.yaml` (Anzahl der Richtungen)
 * Bei Fortsetzung: Wahl bzw. Änderungswünsche des Projektleiters laut Rückauftrag
 
@@ -73,6 +73,7 @@ Rückbericht an den Koordinator: Zusammenfassung (Richtungen mit je einem Satz),
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; Konventionen KI-Umsetzung 5 (Status, Aufbau, Mockups mit Status). `rules/review.md` gilt nicht.
 * Schreibrechte: Mockups und Design-Grundlage (KI-Umsetzung 3.4). Nicht: Baustein-Katalog, Spezifikationen. Setzt nie `approved`.
 * Die Mockups vermitteln Richtung und Stil; sie legen keine Einzelheiten der Oberfläche fest (Anordnung, Schaltflächen sind Sache der Phase 2). Wünsche zum WIE nennt er im Rückbericht für `design-notes.md`.
@@ -108,3 +109,5 @@ Rückbericht an den Koordinator: Zusammenfassung (Richtungen mit je einem Satz),
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

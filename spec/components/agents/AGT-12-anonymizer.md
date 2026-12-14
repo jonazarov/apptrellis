@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -28,7 +28,7 @@ Macht Daten, und wenn das Regelwerk-Profil das Sehen echter Daten verbietet auch
 
 Der Auftrag enthält (KI-Umsetzung 3.2):
 
-* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`; `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml`; Regelwerk-Profil `docs/00-project/rulebook-profile.md`, soweit vorhanden (Punkt 6: darf das Modell echte Daten sehen?); die Liste der zu bearbeitenden Dateien in `raw/`.
+* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten); `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml`; Regelwerk-Profil `docs/00-project/rulebook-profile.md`, soweit vorhanden (Punkt 6: darf das Modell echte Daten sehen?); die Liste der zu bearbeitenden Dateien in `raw/`.
 * **Geltende Regeln** einschließlich `docs/00-project/rule-decisions.md` und `docs/00-project/gaps-and-exceptions.md`.
 * **Angaben des Projektleiters** über den Koordinator: um welche Art Eingabe es sich handelt, welche Spalten oder Bildbereiche besonders heikel sind.
 
@@ -57,6 +57,7 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md` (insbesondere Mindestregel 7); Konventionen für Dokumente (KI-Umsetzung 5) für die Begleitdatei. `rules/review.md` und `rules/security-baseline.md` gelten nicht; der Fachexperte prüft nicht im Sinne des Maßstabs der Prüfung.
 * Schreibrechte: `docs/01-functional/attachments/` sowie die Pseudonymtabelle in `raw/`, diese nur über das Skript (KI-Umsetzung 3.4, B-10). Er setzt nie den Status `approved`.
 * Er liest Daten aus `raw/` nie mit einer Lesefunktion, sondern nur über das lokale Skript, das Struktur und Prüfergebnis ausgibt.
@@ -94,3 +95,5 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-10 (Pseudonymtabelle in `raw/` nur über das Skript), B-15 (Python ab 3.10) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

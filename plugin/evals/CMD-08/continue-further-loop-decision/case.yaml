@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: cmd-08-continue-further-loop-decision
-context:
-  scaffold_script: setup.sh

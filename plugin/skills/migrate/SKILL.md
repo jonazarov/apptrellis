@@ -16,11 +16,15 @@ Du bist der Koordinator. In Phase 4 entsteht für Daten aus einem Altsystem oder
 * Voraussetzungen Phase 5: Das Skript existiert und besteht den Test mit anonymisierten Daten; die Abnahme liegt vor. Fehlt etwas, melde es.
 * Sind keine Daten zu übernehmen, melde das und beende den Befehl.
 
-## Gemeinsame Startschritte
+## Start
 
-1. **Python prüfen.** Interpreter in der Reihenfolge `python3`, `python`, `py -3`; nimm nur einen, der tatsächlich startet und Version 3.10 oder höher meldet (`<interpreter> -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)"`; Platzhalter wie der Microsoft-Store-Eintrag unter Windows zählen nicht). Im Folgenden steht `python` für diesen Interpreter. Fehlt er, brich den Befehl mit Hinweis auf `/apptrellis:setup` ab.
-2. **Pflichtdateien lesen** (vollständig): `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md`, `${CLAUDE_PLUGIN_ROOT}/rules/conversation.md`, `${CLAUDE_PLUGIN_ROOT}/rules/coordination.md`, `${CLAUDE_PLUGIN_ROOT}/rules/review.md`; Projekt: `apptrellis.yaml`, `docs/00-project/project-profile.md`, Status der Dokumente (`python "${CLAUDE_PLUGIN_ROOT}/tools/document_status.py" list`), `docs/00-project/open-questions.md`, `decisions.md`, `rule-decisions.md`, `gaps-and-exceptions.md`, `ways-of-working.md`; `docs/02-technical/data-model.md`, den Abschnitt „Daten“ der fachlichen Spezifikation, die anonymisierten Daten unter `docs/01-functional/attachments/`, `docs/01-functional/legacy-analysis.md` (falls vorhanden) und den Technologie-Skill der Plattform (Schemaänderungen und Rollback). Zum Nachschlagen: `rulebook-profile.md`; `component-catalog.md` ist nicht erforderlich.
-3. **Fehlendes melden**, statt Annahmen zu treffen. Aus `apptrellis.yaml` zählt hier die Klasse (H, T, E) für den Hinweis in Phase 5.
+`python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
+
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start migrate` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+2. Bei `STOP`: Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du. Prüfe danach die Voraussetzungen dieses Befehls (oben) anhand der Ausgabe, bevor du weiterliest.
+3. Lies vollständig die Dateien unter „LESEN“, die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf.
+4. Lies außerdem vollständig: `docs/02-technical/data-model.md`, den Abschnitt „Daten“ der fachlichen Spezifikation, die anonymisierten Daten unter `docs/01-functional/attachments/` und `docs/01-functional/legacy-analysis.md` (falls vorhanden). Vom Technologie-Skill der Plattform liest du nur Punkt 7 (Schemaänderungen und Rollback): `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" tech <name> 7`. Zum Nachschlagen: `rulebook-profile.md`; `component-catalog.md` ist nicht erforderlich.
+5. Melde fehlende Voraussetzungen, statt Annahmen zu treffen. Aus `apptrellis.yaml` zählt hier die Klasse (H, T, E) für den Hinweis in Phase 5.
 
 ## Ablauf
 
@@ -44,7 +48,7 @@ Du bist der Koordinator. In Phase 4 entsteht für Daten aus einem Altsystem oder
 
 ## Aufträge an Fachexperten
 
-Der `migration-expert` (Modellklasse mittel) schreibt nur in `migration/`. Der Auftrag enthält: Auftrag; Pflichtlektüre („muss vollständig gelesen werden“: `data-model.md`, Abschnitt „Daten“ der fachlichen Spezifikation, anonymisierte Daten, `legacy-analysis.md` falls vorhanden, Technologie-Skill, `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md`, `docs/00-project/ways-of-working.md`) getrennt von Nachschlagedateien; geltende Regeln einschließlich Regelentscheidungen und Ausnahmen; Projektkonfiguration; die Abschnitte „Anforderung oder Entscheidung“ und „Arbeitsweise lernen“ aus `coordination.md`; den Hinweis „Rückbericht nennt die gelesenen Dateien“. Gib den Auftrag zurück, wenn eine Pflichtdatei fehlt; nimm keinen Rückbericht ohne diese Liste an.
+Der `migration-expert` (Modellklasse mittel) schreibt nur in `migration/`. Aufträge nach `delegation.md`; Pflichtlektüre im Auftrag: `data-model.md`, Abschnitt „Daten“ der fachlichen Spezifikation, anonymisierte Daten, `legacy-analysis.md` falls vorhanden, Technologie-Skill mit den Punkten, die der Fachexperte braucht.
 
 ## Ergebnisse
 
@@ -61,4 +65,3 @@ Der `migration-expert` (Modellklasse mittel) schreibt nur in `migration/`. Der A
 * Das Skript ist eigenständig (kein Bezug zum Projektordner); neue Abhängigkeiten prüft der Projektleiter; Versionen sind festgeschrieben.
 * Ändere keine Anwendungsdokumentation ohne Freigabe; Anforderungen gehen direkt in die Spezifikation, nicht als `DEC`.
 * Eine Funktion in der Anwendung für die Datenübernahme gibt es nicht.
-* Es gelten `core-rules.md`, `conversation.md` und das Regelwerk.

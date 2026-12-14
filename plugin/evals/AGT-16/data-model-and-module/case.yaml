@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: agt-16-data-model-and-module
-context:
-  scaffold_script: setup.sh

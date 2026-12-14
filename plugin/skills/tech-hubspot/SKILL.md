@@ -1,8 +1,8 @@
 ---
 name: tech-hubspot
-description: "Fachwissen zu HubSpot (CRM-Plattform als Datenquelle oder Zielsystem einer Anwendung: CRM, Kontakte, Unternehmen, Deals, Tickets, Eigenschaften, Pipelines, HubSpot-API mit datumsbasierten Versionen, Webhooks, Entwicklerprojekte, Testkonten, Ratenbegrenzung). Laden bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen oder Rechtemodell, wenn HubSpot als Datenquelle oder Zielsystem infrage kommt oder gewählt ist. Nicht für die aufrufende Sprache (tech-nodejs, tech-typescript, tech-python), nicht für Atlassian-Systeme."
+description: "Fachwissen zu HubSpot als Datenquelle oder Zielsystem: CRM, Kontakte, Unternehmen, Deals, Tickets, Eigenschaften, Pipelines, HubSpot-API, Webhooks, Testkonten. Nicht für die aufrufende Sprache, nicht für Atlassian-Systeme."
 status: draft
-version: 0.1.0
+version: 0.1.1
 date: 2026-12-14
 ---
 <!-- spec: SKL-12 -->
@@ -177,3 +177,4 @@ api_version: "2026-09"
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt |
+| 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |

@@ -1,4 +1,0 @@
-{
-  "name": "apptrellis",
-  "plugins": [{"name": "apptrellis", "source": "./plugin"}]
-}

@@ -1,8 +1,8 @@
 ---
 name: tech-powershell
-description: Fachwissen zu PowerShell (Windows PowerShell 5.1 und PowerShell 7) als Skript- und Automatisierungssprache für Windows-Administration, Microsoft-Dienste, Dateiverarbeitung, Betriebs-, Migrations- und Installationsskripte, Module und Cmdlets. Laden bei Plattformvergleich, Prototyp, Entwicklung, Test oder Rechtefragen für PowerShell-Skripte. Abgrenzung zu tech-python, tech-power-automate und zur Shell des Plugins.
+description: "Fachwissen zu PowerShell (5.1 und 7): Skripte für Windows-Automatisierung und -Administration, Microsoft-Dienste, Betrieb, Migration, Installation; Module, Cmdlets. Abgrenzung zu tech-python und tech-power-automate."
 status: draft
-version: 0.1.0
+version: 0.1.1
 date: 2026-12-14
 ---
 <!-- spec: SKL-02 -->
@@ -156,3 +156,4 @@ Datenhaltung entfällt (kein Schema). Für Skripte gilt:
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) nach SKL-02 |
+| 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |

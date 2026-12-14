@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.2
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -39,19 +39,19 @@ Stufe 1 des Lebenszyklus eines Technologie-Skills: im Projekt einen neuen Skill 
 
 ## Eingaben
 
-* Gemeinsame Startschritte (KI-Umsetzung 3.3, letzter Absatz): Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen, `ways-of-working.md`, Projektkonfiguration lesen; fehlende Voraussetzungen melden, statt Annahmen zu treffen.
-* Pflichtlektüre: `project-profile.md` (Zugänge, Eigentümer, Zulässigkeit), `rulebook-profile.md` (soweit vorhanden; Vorgaben zu Technologie), `rules/core-rules.md`, Vorlage „Technologie-Skill“ aus `templates/`, vorhandene Technologie-Skills als Beispiel (Nachschlagen).
+* Start (KI-Umsetzung 3.3, letzter Absatz): `tools/brief.py start tech-add` (TOL-09) prüft Voraussetzungen (Zeilen `STOP`, `HINWEIS`) und gibt den Stand in Kurzform aus (Konfiguration, Status der Dokumente, offene Fragen, Lücken und Ausnahmen, Regelentscheidungen); fehlende Voraussetzungen werden gemeldet, statt Annahmen zu treffen.
+* Pflichtlektüre: die Leseliste aus der Ausgabe (Lesetabelle `rules/reading.yaml`: `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`), `project-profile.md` (Zugänge, Eigentümer, Zulässigkeit), `rulebook-profile.md` (soweit vorhanden; Vorgaben zu Technologie), Vorlage „Technologie-Skill“ aus `templates/`. Vor dem ersten Auftrag an den `technology-expert`: `rules/delegation.md`; vor dem Prüfauftrag und beim Umgang mit dem Prüfbericht: `rules/findings.md`. Nachschlagen: vorhandene Technologie-Skills als Beispiel (Liste mit Status über `tools/brief.py tech --list`, einzelne Punkte über `tools/brief.py tech <name> <Nr> …`), `rules/security-baseline.md`.
 * Angaben des Projektleiters: Technologie, Einsatzzweck im Projekt, vorhandene Zugänge zu Dokumentation, Lizenz- und Kostenrahmen, Wünsche an Tiefe.
 * Projektkonfiguration: keine Verzweigung; sie wird gelesen und im Auftrag mitgegeben.
 
 ## Ablauf
 
-1. **Startschritte.** Gemeinsame Startschritte ausführen (Annahme A2: keine Eröffnung und kein Sitzungsziel).
-2. **Technologie klären.** Name und Einsatzgebiet erfragen (Rückfrage mit Optionen, auch Vorschläge aus der Liste der Erstausstattung in 3.5.1). Prüfen, ob schon ein Skill existiert.
+1. **Startschritte.** Start über `tools/brief.py` ausführen (Annahme A2: keine Eröffnung und kein Sitzungsziel).
+2. **Technologie klären.** Name und Einsatzgebiet erfragen (Rückfrage mit Optionen, auch Vorschläge aus der Liste der Erstausstattung in 3.5.1). Ob schon ein Skill existiert, prüft `tools/brief.py tech --list` (Plugin und Projekt).
 3. **Punkte abfragen.** Die sieben Inhalte eines Technologie-Skills sind Gliederung der Abfrage, nur was der Projektleiter beitragen kann: Einsatzgebiet, Stärken, Grenzen, Lizenzmodell und Betriebskosten; Verweise auf offizielle Dokumentation und Entwicklerdokumentation (auch Dokumentation hinter Zugangsdaten); Zugangsprüfung (welche Werkzeuge und Zugangsdaten zu Beginn abzufragen sind); Vorgaben für Prototyp, Entwicklung und Test; Bausteine (Umsetzung des Baustein-Katalogs auf der Plattform, Erkennung von Einzelstücken durch den `drift-checker`); Rechtemodell (Zugriffsschicht auf der Plattform, Erkennung von Zugriffen an ihr vorbei); Schemaänderungen und Rollback.
-4. **Recherchieren.** Der Koordinator beauftragt den `technology-expert` mit Auftrag, Pflichtlektüre und den Angaben des Projektleiters: Dokumentation recherchieren und je Inhaltspunkt einen belegten Entwurf liefern (nur Bericht; Fundstellen der Quellen). Zugangsdaten werden nie ausgelesen oder notiert; Zugänge einer Organisation nur, wenn der Projektleiter die Zulässigkeit laut Zugangsprüfung bestätigt hat.
+4. **Recherchieren.** Der Koordinator beauftragt den `technology-expert` nach `rules/delegation.md` mit Auftrag, Pflichtlektüre (nur Projektdateien; die Plugin-Pflichtlektüre steht in der Datei des Fachexperten) und den Angaben des Projektleiters: Dokumentation recherchieren und je Inhaltspunkt einen belegten Entwurf liefern (nur Bericht; Fundstellen der Quellen). Zugangsdaten werden nie ausgelesen oder notiert; Zugänge einer Organisation nur, wenn der Projektleiter die Zulässigkeit laut Zugangsprüfung bestätigt hat.
 5. **Skill anlegen.** Der Koordinator legt den Skill nach Vorlage im Projektordner für Skills an (Claude Code: `.claude/skills/tech-<name>/SKILL.md`; Namensschema `tech-<name>` wie im Plugin, TPL-09). Inhalt: nur Allgemeines zur Technologie. Angaben einer Organisation (Umgebungen, Konventionen, Lizenzen) gehören ins Regelwerk-Profil, projektbezogene Angaben in die Projektdokumentation, nicht in den Skill.
-6. **Prüfen lassen.** Der `independent-reviewer` stellt mit leerem Kontext anhand der Prüfliste „Technologie-Skill“ und `rules/review.md` fest, ob der Skill vollständig, belegt und frei von Projekt-, Organisations- und Personendaten ist (Annahme A3). Wesentliche Befunde werden behoben; höchstens eine Nachprüfung der geänderten Stellen. Befunde mit Wirkung für den Nutzer legt der Koordinator dem Projektleiter vor.
+6. **Prüfen lassen.** Der `independent-reviewer` stellt mit leerem Kontext anhand der Prüfliste „Technologie-Skill“ und `rules/review.md` fest (der Koordinator liest vorher `rules/findings.md`), ob der Skill vollständig, belegt und frei von Projekt-, Organisations- und Personendaten ist (Annahme A3). Wesentliche Befunde werden behoben; höchstens eine Nachprüfung der geänderten Stellen. Befunde mit Wirkung für den Nutzer legt der Koordinator dem Projektleiter vor.
 7. **Übergabe.** Der Skill ist sofort nutzbar; der Koordinator ordnet ihn künftig den Fachexperten zu, die die Technologie betreffen. Er weist darauf hin, dass der Skill am Projekt erprobt wird und mit `/apptrellis:tech-promote` ins Plugin übernommen werden kann.
 8. **Abschluss.** Folge-Befehle je mit Zweck: `/apptrellis:tech-promote`, `/apptrellis:design` bzw. der Befehl der aktuellen Phase, `/apptrellis:status`.
 
@@ -65,7 +65,7 @@ Rückfragen und Freigaben: Technologie und Umfang (Schritt 2), Quellenzugriff (S
 
 ## Regeln und Grenzen
 
-* Geltende Regeln: `rules/core-rules.md`, `rules/security-baseline.md`, `rules/review.md`, `rules/conversation.md`.
+* Geltende Regeln: `rules/core-rules.md`, `rules/security-baseline.md`, `rules/findings.md` (Koordinator), `rules/review.md` (Prüfer), `rules/conversation.md`.
 * Keine Secrets, Zugangsdaten, Personendaten, Projektinhalte oder Organisationsangaben im Skill.
 * Änderungen am Plugin selbst gehen nicht von diesem Befehl aus (Projektkopie ist die einzige Ablage); dafür gilt `tech-promote`.
 * Der Befehl setzt keinen Status `approved` und ändert nichts an der Projektkonfiguration.
@@ -102,3 +102,5 @@ Beauftragte Fachexperten: `technology-expert` (mittel, nur Bericht; bei Bedarf m
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | O1 erledigt: Projekt-Skills heißen `tech-<name>` wie im Plugin |
 | 1.0.2 | 2026-12-14 | 3g: Prüfliste Technologie-Skill |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Vorhandensein eines Skills über `brief.py tech --list`, Auftrag nach `rules/delegation.md` und `rules/agent-contract.md`, Prüfauftrag nach `rules/findings.md` |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |

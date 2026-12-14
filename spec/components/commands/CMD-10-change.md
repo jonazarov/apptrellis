@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -39,14 +39,14 @@ Phase 6 (Betrieb und Wartung): Feedback, Fehler und neue Anforderungen sowie Bet
 
 ## Eingaben
 
-* Gemeinsame Startschritte (KI-Umsetzung 3.3, letzter Absatz): Einordnung (`project-profile.md`), Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen, Erkenntnisse zur Arbeitsweise (`ways-of-working.md`) und die Projektkonfiguration `apptrellis.yaml` lesen (Pflichtlektüre). Fehlende Voraussetzungen melden, statt Annahmen zu treffen.
-* Pflichtlektüre zusätzlich: fachliche Spezifikation (`requirements.md`), technische Dokumente der betroffenen Module, `rules/process-elements.yaml`.
+* Start (KI-Umsetzung 3.3, letzter Absatz): die Leseliste aus `tools/brief.py start change` (TOL-09; Lesetabelle `rules/reading.yaml`): `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`. Der Stand (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen, offene Changes) steht in der Ausgabe von `tools/brief.py start change`; Register und Regeldateien darüber hinaus nur bei Bedarf. Fehlende Voraussetzungen melden, statt Annahmen zu treffen.
+* Pflichtlektüre zusätzlich: `changes.md`, fachliche Spezifikation (`requirements.md`), technische Dokumente der betroffenen Module. Vor dem ersten Auftrag an einen Fachexperten `rules/delegation.md`, vor einem Prüfauftrag und beim Auswerten eines Prüfberichts `rules/findings.md`; `rules/security-baseline.md` zum Nachschlagen. `rules/process-elements.yaml` liest der Koordinator nicht selbst (Varianten: Ausgabe von `brief.py`, PROZESSELEMENTE).
 * Angaben des Projektleiters: Beschreibung des Anliegens (Feedback, Fehler, Wunsch), Quelle, betroffene Stelle, gewünschtes Verhalten, Abnahmekriterien (werden beim Erfassen erfragt, nicht nachträglich).
 * Projektkonfiguration: Element `operations` (Regelweg und Schnellspur nach der Einstufungstabelle, in allen Varianten) sowie Elemente, die die Freigabe betreffen (`independent-review`, `tests`).
 
 ## Ablauf
 
-1. **Startschritte und Eröffnung.** Gemeinsame Startschritte ausführen. Eröffnung in zwei bis drei Sätzen: Phase 6, Ziel des Gesprächs, vorhandener Stand (letzter Release-Tag, offene Changes). Danach Sitzungsziel erfragen, mit Vorschlägen aus dem Stand (z.B. „Change einstufen“, „Change bis zur Freigabevorlage bringen“).
+1. **Startschritte und Eröffnung.** Start ausführen (`python`-Interpreter suchen, `tools/brief.py start change` aufrufen, Leseliste lesen; TOL-09). Eröffnung in zwei bis drei Sätzen: Phase 6, Ziel des Gesprächs, vorhandener Stand (letzter Release-Tag, offene Changes). Danach Sitzungsziel erfragen, mit Vorschlägen aus dem Stand (z.B. „Change einstufen“, „Change bis zur Freigabevorlage bringen“).
 2. **Erfassen.** Das Anliegen wird als Change mit `CHG`-ID in `docs/00-project/changes.md` aufgenommen: Art (Bug, kleine Änderung, neue Anforderung / Umbau, Upgrade, Betrieb, Stilllegung), Beschreibung, Quelle, betroffene Stelle (Modul, `REQ`-IDs), Abnahmekriterien. Fehlende Angaben werden per Rückfrage mit Optionen erfragt. Mehrere Anliegen werden getrennt als eigene Changes geführt (Annahme A2).
 3. **Einstufen.** Der `change-classifier` wird mit Anliegen, betroffenen Dokumenten und den Merkmalen der Tabelle beauftragt und liefert einen Einstufungsvorschlag mit Begründung (nur Bericht). Der Koordinator legt ihn dem Projektleiter zur Bestätigung vor; der Projektleiter entscheidet.
 
@@ -91,11 +91,11 @@ Folge-Befehle am Ende (je mit Zweck): `/apptrellis:approve` (Dokumente freigeben
 
 ## Regeln und Grenzen
 
-* Geltende Regeln: `rules/core-rules.md`, `rules/security-baseline.md`, `rules/conversation.md`, `rules/review.md`, `rules/process-elements.yaml`.
+* Geltende Regeln: `rules/core-rules.md`, `rules/security-baseline.md`, `rules/conversation.md`, `rules/review.md`, `rules/process-elements.yaml` (Inhalt über `tools/brief.py`).
 * Kein Code vor freigegebener Dokumentation. Kein Setzen von `approved` (nur `approve`). Kein Merge, kein Release-Tag (nur `accept` nach ausdrücklicher Bestätigung).
 * Die Projektkonfiguration wird nicht geändert (nur `configure`); wird sie durch den Change berührt, auf `/apptrellis:configure` verweisen.
 * Befunde mit Wirkung für den Nutzer entscheidet der Projektleiter; der Koordinator behebt ohne Rückfrage nur Inkonsistenzen ohne fachliche Wirkung.
-* Fachexperten arbeiten ohne Kenntnis des Verlaufs; der Koordinator übergibt Auftrag, Pflichtlektüre (getrennt von Nachschlagewerk), geltende Regeln, Projektkonfiguration, `ways-of-working.md`. Voneinander unabhängige Aufträge laufen parallel.
+* Fachexperten arbeiten ohne Kenntnis des Verlaufs; der Koordinator beauftragt nach `rules/delegation.md` und übergibt Auftrag, Pflichtlektüre (nur Projektdateien, getrennt von Nachschlagewerk; die Plugin-Pflichtlektüre steht in der Datei des Fachexperten), geltende Regeln, Projektkonfiguration. Voneinander unabhängige Aufträge laufen parallel.
 * Die Schnellspur ersetzt nie Tests und nie die Dokumentation.
 
 ## Modellklasse und Werkzeuge
@@ -134,3 +134,5 @@ Beauftragte Fachexperten (Modellklassen laut KI-Umsetzung 3.4): `change-classifi
 | 0.1.1 | 2026-12-14 | A-02 (Tabelle auch in H, A3 erledigt), A-03 (Koordinator prüft in der Schnellspur), A-09 (Arten Betrieb und Stilllegung, O1 erledigt), B-03 (`changes.md`, O2 erledigt), B-12 (`spec-author`, `developer`, `tester` im Regelweg) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Aufträge nach `rules/delegation.md` und `rules/agent-contract.md` |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |

@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -39,13 +39,13 @@ Reifeentscheidung nach der Umsetzung: Der Befehl bereitet die Entscheidung des P
 
 ## Eingaben
 
-* Pflichtlektüre: Startdateien, `requirements.md` (Nutzen), Kostenrahmen und Einordnung (`project-profile.md`), Testergebnisse, `gaps-and-exceptions.md`, Berichte in `docs/03-review/`, Projektkonfiguration (`maturity-decision`).
+* Pflichtlektüre: die Leseliste aus `tools/brief.py start decide` (TOL-09; Lesetabelle `rules/reading.yaml`): `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`; `requirements.md` (Nutzen), Kostenrahmen (`project-profile.md`), Testergebnisse, Berichte in `docs/03-review/`; `gaps-and-exceptions.md` und die Projektkonfiguration (`maturity-decision`, Variante laut Ausgabe von `brief.py`) stehen in der Ausgabe von `tools/brief.py start decide`. Beim Auswerten der Berichte vorher `rules/findings.md`.
 * Nachschlagen: Vorlage der Reifeentscheidung (Form nach Variante), `access-model.md`, `security.md`, `rulebook-profile.md`.
 * Angaben des Projektleiters: die Entscheidung und bei „weitere Schleife“ die Phase.
 
 ## Ablauf
 
-1. **Gemeinsame Startschritte.** Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen, `ways-of-working.md` lesen; fehlende Voraussetzungen melden, statt Annahmen zu treffen.
+1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start decide` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich liest er die befehlsspezifischen Projektdateien (siehe Eingaben). Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen.
 2. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze: Reifeentscheidung, Ziel, Stand. Rückfrage nach dem Sitzungsziel, z.B. „Vorlage ansehen und entscheiden“, „Vorlage nur vorbereiten“.
 3. **Vorlage erstellen.** Der Koordinator stellt die Vorlage in der Form der Variante von `maturity-decision` zusammen:
 
@@ -129,3 +129,5 @@ Rückbericht im Gespräch: Entscheidung, Folge-Befehl.
 | 0.1.1 | 2026-12-14 | A-05 (Rücksprung zu Phase 3) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Aufträge nach `rules/delegation.md` und `rules/agent-contract.md` |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |

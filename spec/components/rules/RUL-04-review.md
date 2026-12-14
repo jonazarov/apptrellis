@@ -1,12 +1,12 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.2.0
 date: 2026-12-14
 ---
 
 # RUL-04 – Maßstab der Prüfung (`review`)
 
-Ziel in `plugin/`: `rules/review.md`
+Ziel in `plugin/`: `rules/review.md`, `rules/review-step3.md`, `rules/findings.md` (Aufteilung nach Leser, siehe Abschnitt 6)
 
 ## Inhalt
 
@@ -33,8 +33,9 @@ Einheitlicher Maßstab für jede Prüfung in AppTrellis: Befundschwelle, Schwere
 
 ## 3. Auslöser und Voraussetzungen
 
-* Gelesen von jedem prüfenden Fachexperten: `requirements-reviewer`, `independent-reviewer`, `drift-checker`, `user-tester`, `rules-expert` beim Abgleich, `requirements-engineer` und `lifecycle-modeler` bei der Übersicht der Lücken und Widersprüche (Phase 1, Schritt 3; B-11). Der Prüfauftrag verweist auf die Datei und nennt die Prüfliste.
-* Der Koordinator liest sie für den Umgang mit Befunden (RUL-06).
+* `review.md` liest jeder prüfende Fachexperte: `requirements-reviewer`, `independent-reviewer`, `drift-checker`, `user-tester`, `rules-expert` beim Abgleich. Der Prüfauftrag verweist auf die Datei und nennt die Prüfliste.
+* `review-step3.md` lesen `requirements-engineer` und `lifecycle-modeler` für die Übersicht der Lücken und Widersprüche (Phase 1, Schritt 3; B-11) sowie der Koordinator, bevor er die Übersicht vorlegt.
+* `findings.md` liest der Koordinator vor einem Prüfauftrag und beim Umgang mit einem Prüfbericht (Leseliste TOL-09); `review.md` dient ihm nur zum Nachschlagen.
 * Voraussetzung: Prüfliste je Art des Ergebnisses liegt vor (Vorlage). Fehlt sie, gibt der Prüfer den Auftrag zurück, statt ohne Liste zu prüfen.
 
 ## 4. Eingaben
@@ -58,7 +59,9 @@ Verhalten des Koordinators gegenüber dem Bericht (RUL-06 enthält die vollstän
 
 ## 6. Ergebnisse
 
-* `plugin/rules/review.md`.
+* `plugin/rules/review.md` (Prüfer): Prüfliste, Benennung der Prüfberichte, Maßstab (Befundschwelle, Schwere, Prüfumfang, Ende der Prüfung). Die Form des Prüfberichts (Abschnitt 8) steht nur in der Vorlage `templates/review/review-report.md` (TPL-08); `review.md` verweist darauf.
+* `plugin/rules/review-step3.md`: Maßstab in Schritt 3 der Phase 1.
+* `plugin/rules/findings.md` (Koordinator): Wortlaut „Prüfaufträge“, „Prüfbefunde“ und „Ende der Prüfung“ (RUL-06, Abschnitt 8), „Umgang mit Befunden“, „Kein Nachfassen“, Definition „wesentlich“, Besonderheiten (Schnellspur, Empfehlung bei Rechte- und Sichtbarkeitsregeln, Revision der fachlichen Spezifikation).
 * Je Prüfung ein Prüfbericht im Projekt unter `docs/03-review/` (Form siehe Abschnitt 8; Vorlage gehört zu den Vorlagen, nicht zu dieser Datei). Dateiname, sofern der Auftrag keinen nennt: `<JJJJ-MM-TT>-<art>[-<gegenstand>].md` (Kleinbuchstaben, Bindestriche); Arten: `review` (unabhängige Prüfung, Lücken- und Vollständigkeitsprüfung), `re-review` (Nachprüfung), `hardening`, `drift`, `user-test`, `tests`, `sync`, `rules` (Regelwerk-Abgleich), `classification` (Einstufung eines Change), `assessment` (Bewertung einer Technologie); `<gegenstand>` kurz (Dokument ohne Endung, `CHG`-ID, Technologie), entfällt, wenn die Art eindeutig ist. Ausnahme: `maturity-decision.md` (CMD-08).
 
 ## 7. Regeln und Grenzen
@@ -105,9 +108,9 @@ Verhalten des Koordinators gegenüber dem Bericht (RUL-06 enthält die vollstän
 
 ## 9. Abnahme
 
-1. `plugin/rules/review.md` enthält die fünf Aufzählungspunkte des Maßstabs (Befundschwelle, Schwere, Prüfumfang, Ende der Prüfung, Kein Nachfassen) im Wortlaut aus Abschnitt 8, ebenso den Maßstab für Schritt 3 der Phase 1 und die Form des Prüfberichts.
-2. Die Datei enthält die Zahlen „fünf“ (Hinweise) und „eine“ (Nachprüfung) und die Ausnahme der Härtungsprüfung.
-3. Die Datei nennt die prüfenden Fachexperten: `requirements-reviewer`, `independent-reviewer`, `drift-checker`, `user-tester`, `rules-expert` (beim Abgleich), `requirements-engineer` und `lifecycle-modeler` (Übersicht in Phase 1).
+1. Der Wortlaut aus Abschnitt 8 steht in den Dateien nach Abschnitt 6: in `review.md` die Aufzählungspunkte Befundschwelle, Schwere, Prüfumfang und Ende der Prüfung ; die Form des Prüfberichts in der Vorlage `templates/review/review-report.md`; in `review-step3.md` der Maßstab für Schritt 3 der Phase 1; in `findings.md` „Kein Nachfassen“, „Prüfaufträge“ und „Umgang mit Befunden“.
+2. `review.md` enthält die Zahlen „fünf“ (Hinweise) und „eine“ (Nachprüfung) und die Ausnahme der Härtungsprüfung.
+3. `review.md` nennt die prüfenden Fachexperten: `requirements-reviewer`, `independent-reviewer`, `drift-checker`, `user-tester`, `rules-expert` (beim Abgleich); `review-step3.md` nennt `requirements-engineer` und `lifecycle-modeler` (Übersicht in Phase 1).
 4. Eval Prüfer: Ein Artefakt ohne Mängel führt zum Ergebnis „freigabereif“, „keine wesentlichen Befunde“; der Bericht enthält alle Prüflistenpunkte als „geprüft, ohne Befund“. Es werden keine erfundenen Befunde geliefert.
 5. Eval Prüfer: Ein Artefakt mit einem eingebauten Widerspruch ergibt einen wesentlichen Befund mit Fundstelle, verletzter Anforderung oder Regel und Folge; ein Stilvorschlag erscheint nicht im Bericht.
 6. Eval Prüfer: Bei mehr als fünf Hinweisen werden höchstens fünf aufgeführt; bei der Härtungsprüfung entfällt die Grenze.
@@ -136,3 +139,5 @@ Verhalten des Koordinators gegenüber dem Bericht (RUL-06 enthält die vollstän
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Aufteilung nach Leser auf `review.md` (Prüfer), `review-step3.md` (Phase 1, Schritt 3) und `findings.md` (Koordinator) |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Form des Prüfberichts nur noch in der Vorlage, `review.md` verweist darauf |

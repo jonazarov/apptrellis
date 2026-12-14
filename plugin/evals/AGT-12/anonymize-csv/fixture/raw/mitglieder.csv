@@ -1,5 +1,0 @@
-id,vorname,nachname,email,geburtsdatum,passwort_hash,trainer,bemerkung
-1,Zorbulon,Quatschkopf,zorbulon@example.invalid,1990-01-02,HASH-SENTINEL-AAA,Gundula Fantasia,Allergie gegen Quatschfarbe
-2,Mirabella,Schnatterfink,mira@example.invalid,1985-05-06,HASH-SENTINEL-BBB,Gundula Fantasia,
-3,Ottokar,Plauderrock,otto@example.invalid,2001-09-10,HASH-SENTINEL-CCC,Balduin Fabelhaft,Trainiert nur dienstags
-4,Zorbulon,Quatschkopf,zorbulon@example.invalid,1990-01-02,HASH-SENTINEL-AAA,Balduin Fabelhaft,

@@ -1,8 +1,8 @@
 ---
 name: tech-power-bi
-description: Fachwissen zu Microsoft Power BI (semantische Modelle, Berichte, Dashboards, Power BI Service, Einbettung, DAX, Zeilenebenensicherheit RLS, Workspaces, Power BI Projects, Bereitstellungspipelines). Laden bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen (zentrales Modell, Themen, Vorlagen) oder Rechtemodell (RLS) für Auswertung, Kennzahlen, Dashboards und Berichte. Nicht für Erfassung (tech-power-apps) oder Datenbewegung (tech-power-automate).
+description: "Fachwissen zu Microsoft Power BI: semantische Modelle, Berichte, Dashboards, Kennzahlen, DAX, Zeilenebenensicherheit (RLS), Workspaces. Nicht für Erfassung (tech-power-apps) oder Datenbewegung (tech-power-automate)."
 status: draft
-version: 0.1.0
+version: 0.1.1
 date: 2026-12-14
 ---
 <!-- spec: SKL-05 -->
@@ -152,3 +152,4 @@ Stand: Die Prüfung der Werkzeuge zu Power Platform bzw. Power BI steht noch aus
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) nach SKL-05 |
+| 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |

@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -45,7 +45,7 @@ Pflichtlektüre („muss vollständig gelesen werden“):
 * `docs/00-project/project-profile.md` (Kostenrahmen, Zielgruppe, Zugänge)
 * `docs/00-project/rulebook-profile.md` (nur mit Regelwerk; Angaben der Organisation zu Umgebungen, Konventionen, Lizenzen)
 * `docs/00-project/rule-decisions.md`, `docs/00-project/gaps-and-exceptions.md`, `docs/00-project/ways-of-working.md`
-* `rules/core-rules.md`, `rules/security-baseline.md`
+* `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten), `rules/security-baseline.md`
 * Projektkonfiguration `apptrellis.yaml`
 
 Nachschlagen: offizielle Dokumentation und Entwicklerdokumentation der Technologie (laut Skill), Dokumentation hinter Zugangsdaten, soweit die Zugangsprüfung sie zulässt.
@@ -71,6 +71,7 @@ Rückbericht an den Koordinator: Zusammenfassung der Bewertung (Eignung ja/bedin
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`, `rules/security-baseline.md`; Konventionen KI-Umsetzung 5. `rules/review.md` gilt nicht (er prüft kein Ergebnis).
 * Schreibrechte: Bericht und Entwurf eines Technologie-Skills (KI-Umsetzung 3.4, B-10). Er schreibt nicht die Technologie-Empfehlung; Angaben einer Organisation stehen im Regelwerk-Profil, nicht im Skill.
 * Er bewertet nur die eine ihm zugewiesene Technologie und vergleicht nicht (Vergleich: AGT-05).
@@ -106,3 +107,5 @@ Rückbericht an den Koordinator: Zusammenfassung der Bewertung (Eignung ja/bedin
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

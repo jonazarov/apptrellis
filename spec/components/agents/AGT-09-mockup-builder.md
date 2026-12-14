@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -44,7 +44,7 @@ Pflichtlektüre („muss vollständig gelesen werden“):
 * Gegenstand laut Auftrag: Kern- und unterstützende Features, Rollen, Lebenszyklen aus `docs/01-functional/features-roles-lifecycles.md`; bei Nachbau das Original (`raw/`) bzw. die unkenntlich gemachte Fassung
 * `docs/00-project/rulebook-profile.md` (nur mit Regelwerk; Punkt 6: darf das Modell echte Daten sehen)
 * `docs/00-project/ways-of-working.md`, `docs/00-project/rule-decisions.md`, `docs/00-project/gaps-and-exceptions.md`
-* `rules/core-rules.md`
+* `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten)
 * Projektkonfiguration `apptrellis.yaml`
 
 Nachschlagen: `docs/01-functional/intake-notes.md`, `docs/01-functional/requirements.md`, `docs/01-functional/design-notes.md`, `docs/01-functional/legacy-analysis.md`, bestehende Mockups, gewählte Gestaltungsrichtung (`design-basis.md`, soweit vorhanden).
@@ -69,6 +69,7 @@ Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Pfade der Mo
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md` (insbesondere Mindestregel zu echten Personendaten); Konventionen KI-Umsetzung 5. `rules/review.md` gilt nicht.
 * Schreibrechte: nur fachliche Mockups (`docs/01-functional/mockups/`). Er schreibt nichts in `attachments/`, `raw/`, Spezifikationen oder `design-notes.md`; er setzt nie `approved`.
 * Keine echten Personendaten in Mockups oder Beschreibungen; Daten sind erfunden. Echte Daten aus einem Original dürfen nicht abgeschrieben werden.
@@ -105,3 +106,5 @@ Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Pfade der Mo
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

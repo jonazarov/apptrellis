@@ -1,8 +1,8 @@
 ---
 name: tech-python
-description: Fachwissen zu Python als Projekttechnologie (Skripte, Datenverarbeitung, Web-Backend, Werkzeuge, Testen mit Python). Laden bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen oder Rechtemodell oder Schemaänderungen in Python. Nicht für die Python-Werkzeuge und Hook-Skripte des Plugins selbst.
+description: "Fachwissen zu Python als Projekttechnologie: Skripte, Datenverarbeitung, Web-Backend, Werkzeuge, Testen mit Python. Nicht für die Python-Werkzeuge und Hook-Skripte des Plugins."
 status: draft
-version: 0.1.0
+version: 0.1.1
 date: 2026-12-14
 ---
 <!-- spec: SKL-01 -->
@@ -164,3 +164,4 @@ Der Baustein-Katalog wird je nach Oberflächenansatz umgesetzt:
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) nach SKL-01 |
+| 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |

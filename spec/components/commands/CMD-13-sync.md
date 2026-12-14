@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -38,18 +38,18 @@ Abgleich der Grundlagen: prüfen, ob eine neuere Fassung von AppTrellis oder des
 
 ## Eingaben
 
-* Gemeinsame Startschritte (KI-Umsetzung 3.3, letzter Absatz): Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen, `ways-of-working.md`, Projektkonfiguration lesen; fehlende Voraussetzungen melden, statt Annahmen zu treffen.
-* Pflichtlektüre: `apptrellis.yaml`; bei Regelwerk `docs/00-project/rulebook-profile.md` und `docs/00-project/rule-decisions.md`; `plugin/CHANGELOG.md` von AppTrellis ab der vermerkten Fassung (B-04).
-* Nachschlagen: Quelle des Regelwerks laut Profil (Repo, Ordner, Dokumente) und dessen Änderungen seit dem vermerkten Stand; `rules/core-rules.md`, `rules/security-baseline.md`.
+* Start (KI-Umsetzung 3.3, letzter Absatz): `tools/brief.py start sync` (TOL-09) prüft Voraussetzungen (Zeilen `STOP`, `HINWEIS`) und gibt den Stand in Kurzform aus: Konfiguration mit vermerkten Fassungen `synced`, Plugin-Version in der Kopfzeile, Prozesselement `rulebook`, Status der Dokumente, offene Fragen, Lücken und Ausnahmen, Regelentscheidungen; fehlende Voraussetzungen werden gemeldet, statt Annahmen zu treffen.
+* Pflichtlektüre: die Leseliste aus der Ausgabe (Lesetabelle `rules/reading.yaml`: `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`); bei Regelwerk `docs/00-project/rulebook-profile.md`; `plugin/CHANGELOG.md` von AppTrellis ab der vermerkten Fassung (B-04), aber erst nach dem Versionsvergleich und nur, wenn die Fassung neuer ist. Vor dem Auftrag an den `rules-expert`: `rules/delegation.md`; vor dem Umgang mit dessen Bericht: `rules/findings.md`.
+* Nachschlagen: `docs/00-project/rule-decisions.md` (Kurzfassung in der Ausgabe), Quelle des Regelwerks laut Profil (Repo, Ordner, Dokumente) und dessen Änderungen seit dem vermerkten Stand; `rules/security-baseline.md`.
 * Angaben des Projektleiters: Entscheidung je Gegenstand (jetzt, später, bewusst nicht).
 
 ## Ablauf
 
-1. **Startschritte.** Gemeinsame Startschritte ausführen (Annahme A1: keine Eröffnung und kein Sitzungsziel, wenn aus `change` aufgerufen).
-2. **Fassungen bestimmen.** Vermerkte Fassung (`synced.apptrellis`, `synced.rulebook`) und aktuelle Fassung ermitteln. Ohne Regelwerk (`none`) entfällt der Teil Regelwerk.
-3. **Gleiche Fassung.** Liegt keine neuere Fassung vor, Ergebnis „keine neuere Fassung“ melden, Folge-Befehle nennen; nichts ändern.
+1. **Startschritte.** Start über `tools/brief.py` ausführen (Annahme A1: keine Eröffnung und kein Sitzungsziel, wenn aus `change` aufgerufen).
+2. **Fassungen bestimmen.** Vermerkte Fassung (`synced.apptrellis`, `synced.rulebook`) und aktuelle Fassung von AppTrellis (Plugin-Version) stehen in der Ausgabe von `brief.py`; die aktuelle Fassung des Regelwerks wird nach dessen Quelle ermittelt. Ohne Regelwerk (`none`) entfällt der Teil Regelwerk.
+3. **Gleiche Fassung.** Liegt keine neuere Fassung vor, Ergebnis „keine neuere Fassung“ melden, Folge-Befehle nennen; nichts ändern; `plugin/CHANGELOG.md` wird dann nicht gelesen.
 4. **AppTrellis, neuere Fassung.** Aus `plugin/CHANGELOG.md` je Version zwischen vermerktem und aktuellem Stand zusammenstellen: was sich ändert, was bestehende Projekte nachholen müssen. Mit dem Projekt abgleichen: welche Projektergebnisse, Dokumente, Konfigurationen oder Vorlagen betroffen wären.
-5. **Regelwerk, neuere Fassung.** Der `rules-expert` wird mit Auftrag, Profil, bisherigen Regelentscheidungen, Regeln von AppTrellis und den Änderungen seit dem vermerkten Stand beauftragt (nur Bericht und Aktualisierung des Regelwerk-Profils nach Freigabe). Er stellt Regel für Regel gegenüber und ordnet nach der Tabelle: strenger (Vermerk, strengere Regel gilt, ohne Rückfrage), lockerer (Vermerk, Regel von AppTrellis gilt, ohne Rückfrage), echter Widerspruch (Entscheidung des Projektleiters; die betroffene Arbeit ruht bis dahin, alles Übrige läuft weiter). Es gilt der Maßstab der Prüfung (`rules/review.md`).
+5. **Regelwerk, neuere Fassung.** Der `rules-expert` wird mit Auftrag, Profil, bisherigen Regelentscheidungen, Regeln von AppTrellis und den Änderungen seit dem vermerkten Stand beauftragt (nur Bericht und Aktualisierung des Regelwerk-Profils nach Freigabe). Er stellt Regel für Regel gegenüber und ordnet nach der Tabelle: strenger (Vermerk, strengere Regel gilt, ohne Rückfrage), lockerer (Vermerk, Regel von AppTrellis gilt, ohne Rückfrage), echter Widerspruch (Entscheidung des Projektleiters; die betroffene Arbeit ruht bis dahin, alles Übrige läuft weiter). Es gilt der Maßstab der Prüfung (`rules/review.md`). Der Auftrag folgt `rules/delegation.md`; die Pflichtlektüre aus dem Plugin steht in der Datei des Fachexperten.
 6. **Vorlage.** Dem Projektleiter wird in einer Datei (Annahme A2: `docs/03-review/`) vorgelegt: Änderungen, Nachholbedarf (mit betroffenen Dateien), neue Widersprüche (beide Regeln im Wortlaut). Im Gespräch wird darauf verwiesen; Befunde mit Wirkung für den Nutzer entscheidet der Projektleiter.
 7. **Entscheidung.** Rückfrage mit Optionen je Gegenstand (AppTrellis, Regelwerk): jetzt abgleichen, später, bewusst nicht. Widersprüche werden einzeln entschieden.
    * Jetzt: Nachholbedarf wird abgearbeitet oder als Folgearbeit festgehalten; neue Widerspruchsentscheidungen in `rule-decisions.md` (beide Regeln im Wortlaut, Entscheidung, Begründung, Geltungsbereich, Datum); Vermerke strenger/lockerer ebenfalls dort. Danach wird `synced` über `tools/project_config.py mark-synced` aktualisiert (B-01; Annahme A3).
@@ -68,7 +68,7 @@ Verzweigung nach Projektkonfiguration: Element `rulebook` bestimmt, ob ein Regel
 
 ## Regeln und Grenzen
 
-* Geltende Regeln: `rules/core-rules.md`, `rules/review.md`, `rules/conversation.md`.
+* Geltende Regeln: `rules/core-rules.md`, `rules/conversation.md`, `rules/findings.md` (Koordinator), `rules/review.md` (Maßstab der Prüfung).
 * Ein Regelwerk ändert AppTrellis nie; Entscheidungen gelten für das Projekt.
 * Der Befehl schreibt `apptrellis.yaml` nur über `tools/project_config.py mark-synced` (B-01) und ändert andere Teile der Projektkonfiguration nicht (nur `configure`); wirkt eine neue Fassung auf Prozesselemente, wird auf `configure` verwiesen.
 * Keine automatische Entscheidung über „jetzt“: Ohne Antwort des Projektleiters bleibt es bei der Vorlage.
@@ -76,7 +76,7 @@ Verzweigung nach Projektkonfiguration: Element `rulebook` bestimmt, ob ein Regel
 
 ## Modellklasse und Werkzeuge
 
-Beauftragter Fachexperte: `rules-expert` (mittel; Schreibrechte: Regelwerk-Profil, Bericht). Werkzeuge: Datei lesen und schreiben, Rückfrage mit Optionen, Fachexperte beauftragen, Zugriff auf die Quelle des Regelwerks und auf die aktuelle Fassung von AppTrellis (Git bzw. Dateizugriff).
+Beauftragter Fachexperte: `rules-expert` (mittel; Schreibrechte: Regelwerk-Profil, Bericht). Werkzeuge: Datei lesen und schreiben, Befehl ausführen (`brief.py`), Rückfrage mit Optionen, Fachexperte beauftragen, Zugriff auf die Quelle des Regelwerks und auf die aktuelle Fassung von AppTrellis (Git bzw. Dateizugriff).
 
 ## Abnahme
 
@@ -94,7 +94,7 @@ Beauftragter Fachexperte: `rules-expert` (mittel; Schreibrechte: Regelwerk-Profi
 * A2 erledigt (3g): Abgleichsbericht `docs/03-review/<JJJJ-MM-TT>-sync.md` (RUL-04); Ablage in `docs/03-review/` („Prüfberichte, Abnahme, Abgleich“, KI-Umsetzung 4).
 * A3: `synced` wird erst nach „jetzt abgleichen“ und abgeschlossenem Nachholen aktualisiert. Teilweises Nachholen: offen.
 * A4: Bei „bewusst nicht“ bleibt der vermerkte Stand; ob die Fassung als „zur Kenntnis genommen“ zu vermerken ist, damit nicht bei jedem Change erneut gefragt wird, ist nicht festgelegt.
-* O1: Erledigt (B-04): `CHANGELOG.md` liegt in `plugin/` und wird mitinstalliert. Offen bleibt, wie die „aktuelle Fassung“ ermittelt wird (Annahme: Version in `plugin.json`).
+* O1: Erledigt (B-04): `CHANGELOG.md` liegt in `plugin/` und wird mitinstalliert. Offen bleibt, wie die „aktuelle Fassung“ ermittelt wird (Annahme: Version in `plugin.json`, ausgegeben in der Kopfzeile von `brief.py`).
 * O2: Erledigt (B-01): `apptrellis.yaml` wird nur über `tools/project_config.py` geschrieben; `sync` nutzt `mark-synced`.
 
 ## Änderungsprotokoll
@@ -105,3 +105,5 @@ Beauftragter Fachexperte: `rules-expert` (mittel; Schreibrechte: Regelwerk-Profi
 | 0.1.1 | 2026-12-14 | B-01 (`mark-synced`, O2 erledigt), B-04 (`plugin/CHANGELOG.md`, O1 erledigt) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`; Versionsvergleich aus der Ausgabe, `CHANGELOG.md` erst bei neuerer Fassung; Auftrag nach `rules/delegation.md` und `rules/agent-contract.md`, Umgang mit Befunden nach `rules/findings.md` |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |

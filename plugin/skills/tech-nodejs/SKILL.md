@@ -1,8 +1,8 @@
 ---
 name: tech-nodejs
-description: Fachwissen zu Node.js als Laufzeit für serverseitiges JavaScript (Backend, Schnittstelle, Zugriffsschicht, Werkzeuge, Skripte), mit npm, Paketverwaltung, Modulsystemen (ESM, CommonJS), Versionen und Support-Zeiträumen. Laden bei Plattformvergleich, Prototyp, Entwicklung, Test, Entwurf von Bausteinen oder Rechtemodell oder Schemaänderungen auf Node.js. Nicht für Typsystem und Build von TypeScript (tech-typescript), nicht für Browser-Oberflächen (tech-react), nicht für Container (tech-docker).
+description: "Fachwissen zu Node.js: serverseitiges JavaScript für Backend, Schnittstelle, Zugriffsschicht, Skripte; npm, ESM und CommonJS, Versionen. Nicht für TypeScript (tech-typescript), Oberflächen (tech-react), Container (tech-docker)."
 status: draft
-version: 0.1.0
+version: 0.1.1
 date: 2026-12-14
 ---
 <!-- spec: SKL-09 -->
@@ -189,3 +189,4 @@ Zugangs-Token für das Register nie im Skill, im Repo oder in `.npmrc` im Repo; 
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) nach SKL-09 |
+| 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |

@@ -17,6 +17,15 @@ Je Version: was sich ändert, was bestehende Projekte nachholen müssen.
 * `change-classifier` legt genau eine Einstufung fest (im Zweifel die höhere) und nennt eine zweite nur als Zweifel.
 * `drift-checker` prüft alle Punkte der Prüfliste Abgleich (AB-1 bis AB-7).
 * `accept`: Der Abgleich Dokumentation ↔ Code ist zusätzlich Punkt der Go-live-Liste.
+* Weniger Pflichtlektüre je Befehl: Jeder Befehl beginnt mit `tools/brief.py start <befehl>`; die Ausgabe nennt den Stand des Projekts in Kurzform und die Leseliste nach `rules/reading.yaml`. Register unter `docs/00-project/` und `rules/process-elements.yaml` werden nicht mehr vorab gelesen.
+* Regeln nach Leser getrennt: `rules/delegation.md` (Aufträge an Fachexperten), `rules/findings.md` (Prüfaufträge, Umgang mit Befunden), `rules/review-step3.md` (Phase 1, Schritt 3), `rules/agent-contract.md` (Regeln für alle Fachexperten, statt Abschnitten aus `rules/coordination.md`).
+* Kürzere Befehle und Fachexperten: Die Pflichtlektüre aus dem Plugin steht nur in der Datei des Fachexperten, der Auftrag nennt die Dateien des Projekts; Regeln und Verbote, die Regeldateien oder Hooks festlegen, werden nicht wiederholt; kurze Beschreibungen der Fachexperten.
+* Neues Werkzeug `tools/check_docs.py` prüft die Form der Dokumente unter `docs/`; `templates/document-conventions.md` dient nur noch zum Nachschlagen.
+* `setup`: Schritt „Regelwerk zuschalten“ steht in `skills/setup/rulebook.md`; lokale Programme prüft `tools/brief.py doctor`.
+* `learn-consolidate` liest die Spezifikation gezielt über `spec/traceability.md`.
+* Abnahme ohne vollständige Evals (DEC-002): Die vorab erzeugten Prüffälle unter `evals/` sind entfernt; ein Prüffall entsteht nur noch aus einem Fehler in der Nutzung. `learn-promote` meldet auch Fehler im Plugin, `learn-consolidate` korrigiert sie mit Unit-Test oder Prüffall.
+* Schlank bleiben: `scripts/check_budget.py` (Plugin-Repo) prüft Zeichenbudgets und Dopplungen; `tech-promote` und `learn-consolidate` führen es aus; Prüfliste für Technologie-Skills mit Grenzen für Umfang und Beschreibung.
+* Technologie-Skills: Fachexperten lesen nur die im Auftrag genannten Punkte (`tools/brief.py tech`); kürzere Beschreibungen im Kopf; ein Skill im Status `draft` wird je Fassung und Projekt nur einmal geprüft.
 
 ### Nachholen in bestehenden Projekten
 

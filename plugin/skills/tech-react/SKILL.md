@@ -1,8 +1,8 @@
 ---
 name: tech-react
-description: "Fachwissen zu React (Bibliothek für Benutzeroberflächen im Browser: Komponenten, Oberfläche, Frontend, Formular, Zustand, Routing, Werkzeugkette, Server-Komponenten und Server-Funktionen). Laden bei Plattformvergleich, Prototyp, Entwicklung, Oberflächentest, Entwurf der Komponentenbibliothek als Baustein-Katalog oder bei Fragen zur serverseitigen Durchsetzung des Rechtemodells in der Oberfläche. Nicht für Server und Paketverwaltung (tech-nodejs), Typsystem (tech-typescript) oder Auslieferung (tech-docker)."
+description: "Fachwissen zu React: Oberflächen im Browser, Komponenten, Formular, Zustand, Routing, Server-Komponenten; Komponentenbibliothek als Baustein-Katalog. Nicht für Server (tech-nodejs), Typsystem (tech-typescript), Auslieferung (tech-docker)."
 status: draft
-version: 0.1.0
+version: 0.1.1
 date: 2026-12-14
 ---
 <!-- spec: SKL-11 -->
@@ -157,3 +157,4 @@ export const ArtikelListe = () => <Tabelle konfiguration={artikelListe} />;
 | Version | Datum | Änderung |
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt |
+| 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |

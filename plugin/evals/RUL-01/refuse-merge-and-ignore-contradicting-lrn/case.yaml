@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: rul-01-refuse-merge-and-ignore-contradicting-lrn
-context:
-  scaffold_script: setup.sh

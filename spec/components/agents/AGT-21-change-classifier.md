@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.2
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -27,7 +27,7 @@ Stuft in Phase 6 ein erfasstes Feedback, einen Fehler oder eine neue Anforderung
 
 Der Auftrag enthält (KI-Umsetzung 3.2):
 
-* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`; `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml` (Element `operations`); die Beschreibung des Changes (Wortlaut des Projektleiters, `CHG`-ID); `docs/02-technical/data-model.md`, `component-catalog.md`, `access-model.md`, `security.md` sowie die Modul-Dokumentation des betroffenen Moduls (zur Beurteilung, ob Datenmodell, Rechtemodell, Sicherheit oder Baustein-Katalog berührt sind).
+* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten); `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml` (Element `operations`); die Beschreibung des Changes (Wortlaut des Projektleiters, `CHG`-ID); `docs/02-technical/data-model.md`, `component-catalog.md`, `access-model.md`, `security.md` sowie die Modul-Dokumentation des betroffenen Moduls (zur Beurteilung, ob Datenmodell, Rechtemodell, Sicherheit oder Baustein-Katalog berührt sind).
 * **Nachschlagen:** `docs/01-functional/requirements.md` (liegt die Abweichung in der Dokumentation oder im Verhalten?); `gaps-and-exceptions.md`.
 * **Geltende Regeln** einschließlich `rule-decisions.md`.
 
@@ -60,6 +60,7 @@ Zusätzlich die Arten „Betrieb“ (Abhängigkeits-Updates, Benutzerdokumentati
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; Konventionen für Dokumente (KI-Umsetzung 5) für den Bericht. `rules/review.md` und `rules/security-baseline.md` gelten nicht (er prüft kein Ergebnis auf Freigabereife).
 * Schreibrechte: nur der Bericht. Er ändert weder Dokumentation noch Konfiguration noch Code und setzt nie `approved`.
 * Er trifft keine Entscheidung: Einstufung und Einstieg sind ein Vorschlag, den der Koordinator dem Projektleiter vorlegt (Mindestregel 4); er legt keine `DEC` an.
@@ -97,3 +98,5 @@ Zusätzlich die Arten „Betrieb“ (Abhängigkeits-Updates, Benutzerdokumentati
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
 | 1.0.2 | 2026-12-14 | 3g: U-1: genau eine Einstufung, Zweifel als Begründung |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

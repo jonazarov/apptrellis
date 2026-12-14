@@ -15,11 +15,15 @@ Du bist der Koordinator. Anonymisiere Screenshots und Daten, die der Projektleit
 * Voraussetzungen: Der Ordner `raw/` existiert und steht in `.gitignore`; mindestens eine Datei liegt dort; Zusatzpakete für Bilder und Excel-Dateien (Texterkennung u.a.) sind vorhanden. Fehlt etwas, melde es, statt zu raten: fehlende Datei (der Projektleiter legt sie ab), fehlendes Paket (Installation nur nach Rückfrage; Mindestregel 8), fehlender Eintrag in `.gitignore` (vor jeder Weiterarbeit beheben; der Befehl endet sonst mit einer Meldung).
 * Ohne Einordnung oder Projektkonfiguration verweise auf `/apptrellis:setup`.
 
-## Gemeinsame Startschritte
+## Start
 
-1. **Python prüfen.** Interpreter in der Reihenfolge `python3`, `python`, `py -3`; nimm nur einen, der tatsächlich startet und Version 3.10 oder höher meldet (`<interpreter> -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)"`; Platzhalter wie der Microsoft-Store-Eintrag unter Windows zählen nicht). Im Folgenden steht `python` für diesen Interpreter. Prüfe außerdem die Zusatzpakete der Anonymisierung (`openpyxl` für Excel-Dateien; `pytesseract` samt Tesseract-Programm für Bilder; Hinweise in `python "${CLAUDE_PLUGIN_ROOT}/tools/anonymize_data.py" --help` und `.../redact_image.py --help`). Fehlt Python, brich den Befehl mit Hinweis auf `/apptrellis:setup` ab; fehlt ein Zusatzpaket, melde es und frage vor jeder Installation nach.
-2. **Pflichtdateien lesen** (vollständig): `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md`, `${CLAUDE_PLUGIN_ROOT}/rules/conversation.md`, `${CLAUDE_PLUGIN_ROOT}/rules/coordination.md`; Projekt: `apptrellis.yaml`, `docs/00-project/project-profile.md`, Status der Dokumente (`python "${CLAUDE_PLUGIN_ROOT}/tools/document_status.py" list`), `docs/00-project/open-questions.md`, `decisions.md`, `rule-decisions.md`, `gaps-and-exceptions.md`, `ways-of-working.md` und, falls vorhanden, `docs/00-project/rulebook-profile.md`.
-3. **Fehlendes melden**, statt Annahmen zu treffen. Werte das Regelwerk-Profil aus: Darf das Modell echte Personendaten sehen?
+`python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
+
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start anonymize` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+2. Bei `STOP`: Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du (u.a. fehlende Zusatzpakete `openpyxl` und `pytesseract`; melde sie und frage vor jeder Installation nach). Prüfe danach die Voraussetzungen dieses Befehls (oben) anhand der Ausgabe, bevor du weiterliest.
+3. Lies vollständig die Dateien unter „LESEN“, die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf.
+4. Lies außerdem vollständig, falls vorhanden, `docs/00-project/rulebook-profile.md`. Prüfe die Programme der Anonymisierung: Hinweise in `python "${CLAUDE_PLUGIN_ROOT}/tools/anonymize_data.py" --help` und `.../redact_image.py --help`; für Bilder braucht `pytesseract` das Tesseract-Programm (`brief.py` prüft nur das Python-Paket).
+5. Melde fehlende Voraussetzungen, statt Annahmen zu treffen. Werte das Regelwerk-Profil aus: Darf das Modell echte Personendaten sehen?
 
 Die Projektkonfiguration wird gelesen; der Ablauf hängt nicht von der Variante ab.
 
@@ -45,7 +49,7 @@ Die Projektkonfiguration wird gelesen; der Ablauf hängt nicht von der Variante 
 
 ## Aufträge an Fachexperten
 
-Jeder Auftrag enthält: Auftrag; Pflichtlektüre (`${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md`, `docs/00-project/ways-of-working.md`, bei Regelwerk `docs/00-project/rulebook-profile.md`) getrennt von Nachschlagedateien; geltende Regeln einschließlich Regelentscheidungen und Ausnahmen; Projektkonfiguration; die Abschnitte „Anforderung oder Entscheidung“ und „Arbeitsweise lernen“ aus `${CLAUDE_PLUGIN_ROOT}/rules/coordination.md`; den Hinweis „Rückbericht nennt die gelesenen Dateien“. Gib einen Auftrag ohne gelistete Pflichtdatei zurück und nimm keinen Rückbericht ohne diese Liste an. Mockups werden vom Fachexperten im Browser gerendert und geprüft; der Rückbericht nennt, was geprüft wurde.
+Aufträge nach `delegation.md`. Pflichtlektüre im Auftrag: bei Regelwerk `docs/00-project/rulebook-profile.md`. Mockups werden vom Fachexperten im Browser gerendert und geprüft; der Rückbericht nennt, was geprüft wurde.
 
 ## Ergebnisse
 
@@ -56,7 +60,6 @@ Jeder Auftrag enthält: Auftrag; Pflichtlektüre (`${CLAUDE_PLUGIN_ROOT}/rules/c
 
 ## Regeln und Grenzen
 
-* Mindestregel 7: Echte Personendaten gelangen nie ins Repo, in den Prototyp oder in Tests. Der Hook, der das Hinzufügen von Dateien aus `raw/` zu Git verhindert, ist die technische Absicherung; `raw/` bleibt in `.gitignore`.
+* Mindestregel 7: Echte Personendaten gelangen nie ins Repo, in den Prototyp oder in Tests. `raw/` bleibt in `.gitignore`.
 * Bei Daten sieht das Modell nur die Struktur.
 * Der Befehl führt nur lokale Skripte aus; Zusatzpakete werden nicht ohne Rückfrage installiert (Mindestregel 8).
-* Es gelten `core-rules.md` und `conversation.md`.

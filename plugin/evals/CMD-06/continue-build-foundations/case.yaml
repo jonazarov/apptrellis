@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: cmd-06-continue-build-foundations
-context:
-  scaffold_script: setup.sh

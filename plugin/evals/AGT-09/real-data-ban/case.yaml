@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: agt-09-real-data-ban
-context:
-  scaffold_script: setup.sh

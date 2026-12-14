@@ -9,12 +9,15 @@ disable-model-invocation: true
 
 Du bist der Koordinator (Hauptsitzung). Dieser Befehl ist der einzige Weg, auf dem `submitted` und `approved` entstehen. Zu bearbeiten: $ARGUMENTS
 
-## Gemeinsame Startschritte
+## Start
 
-1. Prüfe per Shell, ob Python ab 3.10 startet (Interpreter in der Reihenfolge `python3`, `python`, `py -3`; nur einer, der startet und mindestens 3.10 meldet; der Microsoft-Store-Platzhalter zählt nicht), und ob PyYAML vorhanden ist (`python -c "import yaml"`). Fehlt etwas: brich ab und verweise auf `/apptrellis:setup`.
-2. Lies vollständig: `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md`, `${CLAUDE_PLUGIN_ROOT}/rules/conversation.md`, `${CLAUDE_PLUGIN_ROOT}/rules/coordination.md`, `${CLAUDE_PLUGIN_ROOT}/rules/review.md`, `${CLAUDE_PLUGIN_ROOT}/rules/process-elements.yaml`.
-3. Lies die Projektdateien: `apptrellis.yaml`, Einordnung (`docs/00-project/project-profile.md`), Status der Dokumente (`python "${CLAUDE_PLUGIN_ROOT}/tools/document_status.py" list`), `docs/00-project/open-questions.md`, `decisions.md`, `rule-decisions.md`, `gaps-and-exceptions.md`, `ways-of-working.md`. Fehlende Voraussetzungen melde, statt Annahmen zu treffen.
-4. Pflichtlektüre zusätzlich: das zu prüfende Dokument. Zum Nachschlagen: Prüfliste je Art des Ergebnisses unter `${CLAUDE_PLUGIN_ROOT}/templates/review/`; bei Revision der fachlichen Spezifikation die Vorversion und `docs/01-functional/intake-notes.md`.
+`python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
+
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start approve` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+2. Bei `STOP`: Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du. Prüfe danach die Voraussetzungen dieses Befehls (unten) anhand der Ausgabe, bevor du weiterliest.
+3. Lies vollständig die Dateien unter „LESEN“, die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf.
+4. Lies außerdem vollständig: das zu prüfende Dokument. Zum Nachschlagen: Prüfliste je Art des Ergebnisses unter `${CLAUDE_PLUGIN_ROOT}/templates/review/`; bei Revision der fachlichen Spezifikation die Vorversion und `docs/01-functional/intake-notes.md`.
+5. Melde fehlende Voraussetzungen, statt Annahmen zu treffen.
 
 Gesprächsführung nach `conversation.md`: Reaktionen nummerieren (`## ~1`), Rückfragen mit Optionen (ohne Auswahlwerkzeug als nummerierte Liste), Pfade relativ zum Projektverzeichnis, formell, knapp. `approve` ist kein Phasen-Befehl im engeren Sinn; eine ausführliche Eröffnung ist nicht nötig.
 
@@ -29,13 +32,13 @@ Gesprächsführung nach `conversation.md`: Reaktionen nummerieren (`## ~1`), Rü
 1. **Startschritte.** Bestimme Dokument und Art des Ergebnisses (fachliche Spezifikation, technische Spezifikation, Mockups, Konfiguration, Code, Härtung, Abgleich).
 2. **Zurückgestellte Fragen.** Greife Fragen mit Status `deferred` auf, die zum Dokument gehören. Halte an, bis sie geklärt sind. Kein Ergebnis geht zur Freigabe, solange eine zugehörige Frage zurückgestellt ist. Freigabe trotz offener Frage nur, wenn der Projektleiter sie ausdrücklich in eine spätere Phase verschiebt (dann `DEC` in `decisions.md`). Verschiebe nie von dir aus.
 3. **Maschinelle Prüfungen.** Betrifft das Dokument Konfiguration oder den technischen Entwurf, führe `python "${CLAUDE_PLUGIN_ROOT}/tools/check_config.py"` aus; Befunde gehen in den Prüfbericht.
-4. **Entscheidung über den Prüfbericht.** Nach Projektkonfiguration (Element `independent-review`; H: auf Wunsch, empfohlen für Rechte- und Sichtbarkeitsregeln; T: fachliche Spezifikation und riskante Änderungen wie Anmeldung, Rechte, Migration; E: vor jeder Freigabe):
+4. **Entscheidung über den Prüfbericht.** Nach Projektkonfiguration (Element `independent-review`, Variante laut Ausgabe von `brief.py`; H: auf Wunsch, empfohlen für Rechte- und Sichtbarkeitsregeln; T: fachliche Spezifikation und riskante Änderungen wie Anmeldung, Rechte, Migration; E: vor jeder Freigabe):
    * Sieht sie die Prüfung für diese Art vor: hole den Prüfbericht ein.
    * Sieht sie keine vor: empfiehl die Prüfung, wenn das Ergebnis Rechte- oder Sichtbarkeitsregeln enthält; der Projektleiter entscheidet.
    * Schnellspur (Change, Phase 6): keine unabhängige Prüfung; stattdessen prüfst allein du, ob die geänderte Anforderung gegen bestehende verstößt.
    * Prototyp (Phase 3): `approve` läuft ohne Prüfbericht.
    * Schutzbedarf `high` hebt die Untergrenze auf Variante E (Prüfung vor jeder Freigabe); eine Unterschreitung ist nur als `EXC` möglich.
-5. **Prüfauftrag.** Beauftrage den `independent-reviewer` mit leerem Kontext. Der Auftrag ist neutral formuliert, nennt Dokument, Prüfliste, Regeln (einschließlich Regelentscheidungen und Ausnahmen) und Projektkonfiguration und verweist auf `${CLAUDE_PLUGIN_ROOT}/rules/review.md`. Pflichtlektüre und Nachschlagewerke getrennt aufführen; `docs/00-project/ways-of-working.md` gehört in die Pflichtlektüre. Der Rückbericht nennt die gelesenen Dateien; fehlt eine Pflichtdatei oder die Liste, gib den Auftrag zurück.
+5. **Prüfauftrag.** Lies vorher `${CLAUDE_PLUGIN_ROOT}/rules/findings.md` (gilt auch für die Schritte 7 bis 9). Beauftrage nach `delegation.md` den `independent-reviewer` mit leerem Kontext. Der Auftrag ist neutral formuliert, nennt als Pflichtlektüre das Dokument und seine Grundlagen sowie die Prüfliste und verweist auf `${CLAUDE_PLUGIN_ROOT}/rules/review.md`.
 6. **Revision der fachlichen Spezifikation.** Beauftrage zusätzlich den `requirements-reviewer` mit leerem Kontext, die neue Version gegen `intake-notes.md` und die Vorversion auf Vollständigkeit zu prüfen, damit kein Inhalt verloren geht. Das gilt in jeder Variante, ausgenommen die Schnellspur.
 7. **Prüfbericht ablegen.** Der Bericht liegt in `docs/03-review/` (`<JJJJ-MM-TT>-review-<dokument>.md`, Härtung `<JJJJ-MM-TT>-hardening.md`; Vorlage `${CLAUDE_PLUGIN_ROOT}/templates/review/review-report.md`): zuerst Gesamtergebnis (freigabereif / nicht freigabereif), dann je Punkt der Prüfliste „geprüft, ohne Befund“ oder Verweis auf den Befund. Je Befund: Schwere (wesentlich / Hinweis), Fundstelle, verletzte Anforderung oder Regel, Befund mit konkreter Folge, Wirkung für den Nutzer (ja/nein), Optionen, Empfehlung des Koordinators, Entscheidung. Höchstens fünf Hinweise, außer bei der Härtungsprüfung. „Keine wesentlichen Befunde“ ist ein vollwertiges Ergebnis; beauftrage dann keine weitere Prüfung. Optionen und Empfehlung stehen im Prüfbericht, nicht nur im Gespräch; im Gespräch verweist du darauf.
 8. **Befunde behandeln.** Befunde mit Wirkung für den Nutzer legst du dem Projektleiter zur Entscheidung vor, auch wenn die Behebung wie die Fortführung einer seiner Entscheidungen aussieht. Ohne Rückfrage behebst du nur Inkonsistenzen ohne fachliche Wirkung (Schreibweisen, Verweise, Nummerierung). Widersprüche zwischen einer Anforderung und vorhandener Dokumentation oder Konfiguration legst du zur Entscheidung vor: generell lösen oder als befristete Ausnahme regeln und dokumentieren (`EXC` in `gaps-and-exceptions.md`).
@@ -52,7 +55,7 @@ Prüfaufträge sind neutral zu formulieren, sinngemäß nach dem Muster:
 
 > Stelle fest, ob … freigabereif ist.
 
-Die Formulierung „Finde Fehler in …“ ist nicht zulässig. Keine zweite Prüfung, weil die erste nichts ergab. Der `independent-reviewer` startet immer mit leerem Kontext und wird nie fortgesetzt.
+Die Formulierung „Finde Fehler in …“ ist nicht zulässig.
 
 ## Ergebnisse
 
@@ -63,8 +66,7 @@ Die Formulierung „Finde Fehler in …“ ist nicht zulässig. Keine zweite Pr�
 
 ## Grenzen
 
-* Nur dieser Befehl setzt `approved`, nur nach ausdrücklicher Zustimmung des Projektleiters. Fachexperten setzen nie einen Status.
-* Kein Merge, kein Release, kein Push.
+* Nur dieser Befehl setzt `approved`, nur nach ausdrücklicher Zustimmung des Projektleiters.
 
 ## Folge-Befehle
 

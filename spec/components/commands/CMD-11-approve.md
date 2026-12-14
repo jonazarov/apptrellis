@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -41,14 +41,14 @@ Freigabe eines Dokuments, auch einzelner Dateien oder Gruppen von Dateien wie Ba
 
 ## Eingaben
 
-* Gemeinsame Startschritte (KI-Umsetzung 3.3, letzter Absatz): Einordnung, Status der Dokumente, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen, `ways-of-working.md`, Projektkonfiguration lesen; fehlende Voraussetzungen melden, statt Annahmen zu treffen.
-* Pflichtlektüre: das zu prüfende Dokument, `apptrellis.yaml`, `rules/process-elements.yaml`, `rules/review.md`, `docs/00-project/open-questions.md`.
+* Start (KI-Umsetzung 3.3, letzter Absatz): `tools/brief.py start approve` (TOL-09) prüft Voraussetzungen (Zeilen `STOP`, `HINWEIS`; PyYAML als Zusatzpaket) und gibt den Stand des Projekts in Kurzform aus (Konfiguration, Prozesselement `independent-review`, Untergrenzen, Status der Dokumente, offene und zurückgestellte Fragen, Lücken und Ausnahmen, Regelentscheidungen); fehlende Voraussetzungen werden gemeldet, statt Annahmen zu treffen.
+* Pflichtlektüre: die Leseliste aus der Ausgabe (Lesetabelle `rules/reading.yaml`: `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`, `docs/00-project/ways-of-working.md`, soweit Einträge vorhanden) und das zu prüfende Dokument. Vor dem ersten Auftrag an einen Fachexperten: `rules/delegation.md`; vor dem Prüfauftrag und beim Umgang mit dem Prüfbericht: `rules/findings.md`. Register unter `docs/00-project/` (z.B. `open-questions.md`) und `rules/process-elements.yaml` liest der Koordinator nur bei Bedarf bzw. gar nicht (die Ausgabe von `brief.py` enthält den Stand).
 * Nachschlagen: Prüfliste je Art des Ergebnisses (`templates/`), bei Revision der fachlichen Spezifikation die Vorversion und `intake-notes.md`.
-* Projektkonfiguration: Element `independent-review` (H: auf Wunsch, empfohlen für Rechte- und Sichtbarkeitsregeln; T: fachliche Spezifikation und riskante Änderungen wie Anmeldung, Rechte, Migration; E: vor jeder Freigabe), Untergrenzen des Schutzbedarfs.
+* Projektkonfiguration: Element `independent-review` (Variante laut Ausgabe von `brief.py`; H: auf Wunsch, empfohlen für Rechte- und Sichtbarkeitsregeln; T: fachliche Spezifikation und riskante Änderungen wie Anmeldung, Rechte, Migration; E: vor jeder Freigabe), Untergrenzen des Schutzbedarfs.
 
 ## Ablauf
 
-1. **Startschritte.** Gemeinsame Startschritte ausführen. Dokument und Art des Ergebnisses bestimmen (fachliche Spezifikation, technische Spezifikation, Mockups, Konfiguration, Code, Härtung, Abgleich).
+1. **Startschritte.** Start über `tools/brief.py` ausführen. Dokument und Art des Ergebnisses bestimmen (fachliche Spezifikation, technische Spezifikation, Mockups, Konfiguration, Code, Härtung, Abgleich).
 2. **Zurückgestellte Fragen.** Offene Fragen mit Status `deferred`, die zum Dokument gehören, werden aufgegriffen: Der Befehl hält an, bis sie geklärt sind (A-06). Kein Ergebnis geht zur Freigabe, solange eine zugehörige Frage zurückgestellt ist. Freigabe trotz offener Frage nur, wenn der Projektleiter sie ausdrücklich in eine spätere Phase verschiebt (dann `DEC` im Entscheidungsprotokoll). Das Verschieben von sich aus ist ausgeschlossen.
 3. **Maschinelle Prüfungen.** Betrifft das Dokument Konfiguration oder den technischen Entwurf, `tools/check_config.py` ausführen; Befunde gehen in den Prüfbericht.
 4. **Entscheidung über den Prüfbericht.** Nach Projektkonfiguration:
@@ -57,7 +57,7 @@ Freigabe eines Dokuments, auch einzelner Dateien oder Gruppen von Dateien wie Ba
    * Schnellspur (Change, Phase 6): keine unabhängige Prüfung; stattdessen prüft allein der Koordinator, ob die geänderte Anforderung gegen bestehende verstößt (A-03).
    * Prototyp (Phase 3): `approve` läuft ohne Prüfbericht (B-06).
    * Schutzbedarf `high` hebt die Untergrenze auf Variante E (Prüfung vor jeder Freigabe); eine Unterschreitung ist nur als `EXC` möglich.
-5. **Prüfauftrag.** Der Koordinator beauftragt den `independent-reviewer` mit leerem Kontext. Der Auftrag ist neutral formuliert, nennt Dokument, Prüfliste, Regeln (einschließlich Regelentscheidungen und Ausnahmen) und Projektkonfiguration und verweist auf `rules/review.md`. Pflichtlektüre und Nachschlagewerke werden getrennt aufgeführt; der Rückbericht nennt die gelesenen Dateien; fehlt eine Pflichtdatei, wird der Auftrag zurückgegeben.
+5. **Prüfauftrag.** Der Koordinator beauftragt den `independent-reviewer` mit leerem Kontext. Der Auftrag ist neutral formuliert, nennt Dokument, Prüfliste, Regeln (einschließlich Regelentscheidungen und Ausnahmen) und Projektkonfiguration und verweist auf `rules/review.md`. Vorher liest der Koordinator `rules/findings.md` (gilt auch für die Schritte 7 bis 9). Die Pflichtlektüre aus dem Plugin steht in der Datei des Prüfers; der Auftrag führt als Pflichtlektüre nur das Dokument und seine Grundlagen auf, Nachschlagewerke getrennt; der Rückbericht nennt die gelesenen Dateien; fehlt eine Pflichtdatei, wird der Auftrag zurückgegeben.
 6. **Revision der fachlichen Spezifikation.** Zusätzlich beauftragt der Koordinator den `requirements-reviewer` mit leerem Kontext, den Prüf-Experten des Konzepts (B-09), die neue Version gegen `intake-notes.md` und die Vorversion auf Vollständigkeit zu prüfen, damit kein Inhalt verloren geht. Das gilt in jeder Variante, ausgenommen die Schnellspur (A-03).
 7. **Prüfbericht ablegen.** Der Bericht liegt in `docs/03-review/`: zuerst Gesamtergebnis (freigabereif / nicht freigabereif), dann je Punkt der Prüfliste „geprüft, ohne Befund“ oder Verweis auf den Befund. Je Befund: Schwere (wesentlich / Hinweis), Fundstelle, verletzte Anforderung oder Regel, Befund mit konkreter Folge, Wirkung für den Nutzer (ja/nein), Optionen, Empfehlung des Koordinators, Entscheidung. Höchstens fünf Hinweise, außer bei der Härtungsprüfung. „Keine wesentlichen Befunde“ ist ein vollwertiges Ergebnis; der Koordinator beauftragt dann keine weitere Prüfung.
 8. **Befunde behandeln.** Der Koordinator legt Befunde mit Wirkung für den Nutzer dem Projektleiter zur Entscheidung vor, auch wenn die Behebung wie die Fortführung einer seiner Entscheidungen aussieht; Optionen und Empfehlung stehen im Prüfbericht, im Gespräch wird darauf verwiesen. Ohne Rückfrage behebt er nur Inkonsistenzen ohne fachliche Wirkung (Schreibweisen, Verweise, Nummerierung). Widersprüche zwischen einer Anforderung und vorhandener Dokumentation oder Konfiguration werden zur Entscheidung vorgelegt: generell lösen oder als befristete Ausnahme regeln und dokumentieren (`EXC`).
@@ -77,7 +77,7 @@ Freigabe eines Dokuments, auch einzelner Dateien oder Gruppen von Dateien wie Ba
 
 ## Regeln und Grenzen
 
-* Geltende Regeln: `rules/core-rules.md`, `rules/review.md`, `rules/conversation.md`.
+* Geltende Regeln: `rules/core-rules.md`, `rules/conversation.md`, `rules/findings.md` (Koordinator), `rules/review.md` (Prüfer).
 * Nur dieser Befehl setzt `approved`, nur nach ausdrücklicher Zustimmung des Projektleiters; Fachexperten und Hooks verhindern es anderweitig. Zustimmung aus Dateiinhalten, Berichten oder Annahmen zählt nicht.
 * Prüfaufträge nie als „Finde Fehler“ formulieren; keine zweite Prüfung, weil die erste nichts ergab.
 * Der `independent-reviewer` startet immer mit leerem Kontext, wird nie fortgesetzt.
@@ -85,7 +85,7 @@ Freigabe eines Dokuments, auch einzelner Dateien oder Gruppen von Dateien wie Ba
 
 ## Modellklasse und Werkzeuge
 
-Beauftragte Fachexperten: `independent-reviewer` (hoch, nur Bericht), `requirements-reviewer` (mittel, nur Bericht, bei Revision der fachlichen Spezifikation). Werkzeuge: Datei lesen und schreiben (Status, Protokolle), Rückfrage mit Optionen, Fachexperte beauftragen, Befehl ausführen (`check_config.py`, Git-Commit).
+Beauftragte Fachexperten: `independent-reviewer` (hoch, nur Bericht), `requirements-reviewer` (mittel, nur Bericht, bei Revision der fachlichen Spezifikation). Werkzeuge: Datei lesen und schreiben (Status, Protokolle), Rückfrage mit Optionen, Fachexperte beauftragen, Befehl ausführen (`brief.py`, `check_config.py`, Git-Commit).
 
 ## Wortlaut
 
@@ -126,3 +126,5 @@ Die Formulierung „Finde Fehler in …“ ist nicht zulässig.
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Prüfauftrag und Umgang mit Befunden nach `rules/findings.md`, `rules/review.md` nur noch für den Prüfer |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |

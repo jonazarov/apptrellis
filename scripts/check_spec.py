@@ -61,6 +61,8 @@ EXCLUDE_BASENAMES = (".DS_Store",)
 EXCLUDE_SUFFIXES = (".pyc",)
 
 WARNING_CODES = {"EVAL_MISSING", "EVAL_UNDEFINED"}
+#: Arten, die einen Unit-Test brauchen; alle anderen dürfen in der Spalte „Test bzw. Fall“ leer bleiben.
+TEST_REQUIRED = ("HOK", "TOL", "PKG")
 
 MANIFEST_REL = "plugin/.claude-plugin/plugin.json"
 MARKETPLACE_REL = ".claude-plugin/marketplace.json"
@@ -430,7 +432,9 @@ def check_spec_to_plugin(
             shown = ", ".join(mapping.plugin_patterns + ["../" + p for p in mapping.root_patterns]) or "(kein Muster)"
             report.add("TARGET_MISSING", spec.path, f"{spec_id}: fehlt im Plugin (Muster: {shown}).")
         if not mapping.eval_patterns and not mapping.eval_root_patterns:
-            report.add("EVAL_UNDEFINED", spec.path, f"{spec_id}: kein Eval-Muster in spec/traceability.md.")
+            # Verhalten von Befehlen, Fachexperten, Regeln, Vorlagen und Skills wird in der Nutzung erprobt (DEC-002).
+            if spec_id.split("-")[0] in TEST_REQUIRED:
+                report.add("EVAL_UNDEFINED", spec.path, f"{spec_id}: kein Test in spec/traceability.md.")
         else:
             eval_hits = count_matches(mapping.eval_patterns, evals_rel)
             if mapping.eval_root_patterns:

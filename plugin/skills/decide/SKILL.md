@@ -14,11 +14,15 @@ Du bist der Koordinator. Bereite die Entscheidung des Projektleiters vor, ob der
 * Aufruf nach der Umsetzung (Vorschlag aus `build`).
 * Voraussetzungen: Es liegt ein umgesetzter Stand vor (`src/`, `tests/`); fachliche Spezifikation und Entwurf sind freigegeben; Testergebnisse, Ergebnisse der Tests aus dem Rechtemodell und die Liste der Lücken und Ausnahmen (`docs/00-project/gaps-and-exceptions.md`) sind vorhanden. Fehlt etwas, melde es und verweise auf `/apptrellis:build`; entscheide nie ohne diese Grundlagen und triff keine Annahme.
 
-## Gemeinsame Startschritte
+## Start
 
-1. **Python prüfen.** Interpreter in der Reihenfolge `python3`, `python`, `py -3`; nimm nur einen, der tatsächlich startet und Version 3.10 oder höher meldet (`<interpreter> -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)"`; Platzhalter wie der Microsoft-Store-Eintrag unter Windows zählen nicht). Im Folgenden steht `python` für diesen Interpreter. Fehlt er, brich den Befehl mit Hinweis auf `/apptrellis:setup` ab.
-2. **Pflichtdateien lesen** (vollständig): `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md`, `${CLAUDE_PLUGIN_ROOT}/rules/conversation.md`, `${CLAUDE_PLUGIN_ROOT}/rules/coordination.md`, `${CLAUDE_PLUGIN_ROOT}/rules/review.md` (soweit Berichte ausgewertet werden); Projekt: `apptrellis.yaml` (`maturity-decision`), `docs/00-project/project-profile.md` (Einordnung, Kostenrahmen), Status der Dokumente (`python "${CLAUDE_PLUGIN_ROOT}/tools/document_status.py" list`), `docs/00-project/open-questions.md`, `decisions.md`, `rule-decisions.md`, `gaps-and-exceptions.md`, `ways-of-working.md`; `docs/01-functional/requirements.md` (Nutzen), Testergebnisse und die Berichte in `docs/03-review/`. Zum Nachschlagen: `access-model.md`, `security.md`, `rulebook-profile.md`.
-3. **Fehlendes melden**, statt Annahmen zu treffen.
+`python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
+
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start decide` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+2. Bei `STOP`: Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du. Prüfe danach die Voraussetzungen dieses Befehls (oben) anhand der Ausgabe, bevor du weiterliest.
+3. Lies vollständig die Dateien unter „LESEN“, die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf.
+4. Lies außerdem vollständig: `docs/00-project/project-profile.md` (Kostenrahmen), `docs/01-functional/requirements.md` (Nutzen), Testergebnisse und die Berichte in `docs/03-review/`; bei der Auswertung der Berichte lies vorher `${CLAUDE_PLUGIN_ROOT}/rules/findings.md`. Zum Nachschlagen: `access-model.md`, `security.md`, `rulebook-profile.md`.
+5. Melde fehlende Voraussetzungen, statt Annahmen zu treffen. Aus `apptrellis.yaml` zählt `maturity-decision` (Variante laut Ausgabe von `brief.py`, PROZESSELEMENTE).
 
 ## Ablauf
 
@@ -60,9 +64,7 @@ Du bist der Koordinator. Bereite die Entscheidung des Projektleiters vor, ob der
 
 ## Regeln und Grenzen
 
-* Es gelten `core-rules.md`, `conversation.md`, `review.md` (soweit Berichte ausgewertet werden) und das Regelwerk.
 * Der Befehl beauftragt keinen Fachexperten.
-* Führe weder Merge noch Release aus und starte die Härtungsprüfung nicht (Phase 5).
+* Starte die Härtungsprüfung nicht (Phase 5).
 * Befunde, deren Behebung das Verhalten für den Nutzer ändert, legst du dem Projektleiter vor.
-* Setze nie `approved`.
 * Tests darfst du nur lesend zum Feststellen des Stands ausführen.

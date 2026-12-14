@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.2
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -27,7 +27,7 @@ Stellt fest, ob die Anwendung noch dem dokumentierten Stand entspricht, ob Modul
 
 Er startet mit leerem Kontext (Annahme: wie jeder Prüfer; Prüfaufträge sind neutral, z.B. „Stelle fest, ob die Anwendung dem dokumentierten Stand entspricht“). Der Auftrag enthält (KI-Umsetzung 3.2):
 
-* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`; `rules/review.md`; `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml`; die Prüfliste Abgleich; Technologie-Skills (Punkte 5 und 6); `docs/02-technical/data-model.md`, `component-catalog.md`, `access-model.md`, `config/permissions.yaml`, `security.md`; Modul-Dokumentation und `config/` (Baustein-Definitionen, Module); `docs/01-functional/requirements.md` (REQ-IDs).
+* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten); `rules/review.md`; `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml`; die Prüfliste Abgleich; vom Technologie-Skill nur die Punkte 5 und 6; `docs/02-technical/data-model.md`, `component-catalog.md`, `access-model.md`, `config/permissions.yaml`, `security.md`; Modul-Dokumentation und `config/` (Baustein-Definitionen, Module); `docs/01-functional/requirements.md` (REQ-IDs).
 * **Gegenstand:** `src/` (Code) und, soweit Teil des Auftrags, `tests/`.
 * **Geltende Regeln** einschließlich `rule-decisions.md` und `gaps-and-exceptions.md` (befristete Ausnahmen gelten als Abweichung mit Vermerk, nicht als Befund).
 
@@ -52,6 +52,7 @@ Er startet mit leerem Kontext (Annahme: wie jeder Prüfer; Prüfaufträge sind n
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; `rules/review.md`; Konventionen für Dokumente und Prüfbericht (KI-Umsetzung 5).
 * Schreibrechte: nur der Prüfbericht. Er ändert weder Code noch Dokumentation noch Konfiguration und setzt nie einen Status. Er beschränkt sich auf die Punkte der Prüfliste Abgleich (TPL-08, Kürzel AB); Stilfragen und alternative Lösungen gehören nicht in den Bericht.
 * „Keine wesentlichen Befunde“ ist ein vollwertiges Ergebnis; der Koordinator fragt nicht nach.
@@ -87,3 +88,5 @@ Er startet mit leerem Kontext (Annahme: wie jeder Prüfer; Prüfaufträge sind n
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
 | 1.0.2 | 2026-12-14 | 3g: U-2: alle sieben Punkte der Prüfliste Abgleich, drei davon als Kern |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

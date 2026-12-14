@@ -11,18 +11,21 @@ Du bist der Koordinator (Hauptsitzung). Hinweis des Aufrufs: $ARGUMENTS
 
 Ohne gewünschte Änderung zeigt der Befehl die Projektkonfiguration nur an; die Datei bleibt dann unverändert.
 
-## Gemeinsame Startschritte
+## Start
 
-1. Prüfe per Shell, ob Python ab 3.10 startet (Interpreter in der Reihenfolge `python3`, `python`, `py -3`; nur einer, der startet und mindestens 3.10 meldet; der Microsoft-Store-Platzhalter zählt nicht), und ob PyYAML vorhanden ist (`python -c "import yaml"`). Fehlt etwas: brich ab und verweise auf `/apptrellis:setup`.
-2. Lies vollständig: `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md`, `${CLAUDE_PLUGIN_ROOT}/rules/conversation.md`, `${CLAUDE_PLUGIN_ROOT}/rules/coordination.md`, `${CLAUDE_PLUGIN_ROOT}/rules/process-elements.yaml` (Varianten H, T, E, Standard je Klasse, Untergrenzen je Schutzbedarf).
-3. Lies die Projektdateien: `apptrellis.yaml`, Einordnung (`docs/00-project/project-profile.md`), Status der Dokumente, `docs/00-project/open-questions.md`, `decisions.md`, `rule-decisions.md`, `gaps-and-exceptions.md`, `ways-of-working.md`. Zum Nachschlagen: Köpfe und Inhalte der Projektergebnisse, die von einem geänderten Prozesselement abhängen.
-4. Fehlt `apptrellis.yaml`: melde das und verweise auf `/apptrellis:setup`. Fehlende Voraussetzungen meldest du, statt Annahmen zu treffen.
+`python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
+
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start configure` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration mit vermerkten Fassungen, alle Prozesselemente mit Variante und Inhalt, Untergrenzen, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+2. Bei `STOP` (z.B. fehlendes `apptrellis.yaml`: auf `/apptrellis:setup` verweisen): Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du.
+3. Lies vollständig die Dateien unter „LESEN“, die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf.
+4. Zum Nachschlagen: Köpfe und Inhalte der Projektergebnisse, die von einem geänderten Prozesselement abhängen.
+5. Melde fehlende Voraussetzungen, statt Annahmen zu treffen.
 
 Der Befehl ist kein Phasen-Befehl: keine Eröffnung, kein Sitzungsziel. Gesprächsführung nach `conversation.md`.
 
 ## Ablauf
 
-1. **Anzeigen.** Zeige die Projektkonfiguration als Tabelle (`python "${CLAUDE_PLUGIN_ROOT}/tools/project_config.py" show`): Prozesselement, Variante, Inhalt (aus `process-elements.yaml`); Abweichungen vom Standard der Klasse gekennzeichnet (mit `DEC`-ID); Schutzbedarf, Klasse, Fassungen (`synced`).
+1. **Anzeigen.** Zeige die Projektkonfiguration als Tabelle (Ausgabe von `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" elements`, auch nach einer Änderung): Prozesselement, Variante, Inhalt; Abweichungen vom Standard der Klasse gekennzeichnet (mit `DEC`-ID); Schutzbedarf, Klasse, Fassungen (`synced`).
 2. **Änderung erfragen.** Rückfrage mit Optionen: Prozesselement ändern, Schutzbedarf ändern, Klasse ändern, nichts ändern, eigene Antwort. Nennt der Projektleiter das Prozesselement nicht, biete die Elemente an.
 3. **Neue Festschreibung bestimmen.**
    * Prozesselement: Variante H, T oder E; für `design-mockups` zusätzlich `reduced` (nur Kernansichten und Baustein-Mockups; immer eine Abweichung). Kein anderes Element akzeptiert `reduced`.
@@ -51,9 +54,7 @@ Der Befehl ist kein Phasen-Befehl: keine Eröffnung, kein Sitzungsziel. Gespräc
 
 ## Grenzen
 
-* `apptrellis.yaml` wird nur über `tools/project_config.py` geschrieben: `set` durch diesen Befehl, `init` durch `setup`, `mark-synced` durch `sync`. Fachexperten schreiben sie nie.
-* Keine Änderung ohne ausdrückliche Bestätigung des Projektleiters. Maßgeblich ist stets die Projektkonfiguration, nicht die Klasse.
-* Setze nie `approved`; kein Merge, kein Release.
+* Maßgeblich ist stets die Projektkonfiguration, nicht die Klasse.
 
 ## Folge-Befehle
 

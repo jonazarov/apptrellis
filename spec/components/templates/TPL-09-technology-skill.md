@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.2
+version: 1.1.0
 date: 2026-12-14
 ---
 
@@ -35,7 +35,7 @@ KI-Umsetzung 3.5 (Inhalt, Nutzung, Lebenszyklus), 3.5.1 (Initiale Ausstattung), 
 
 ## 4. Gliederung der Vorlage
 
-Der Skill ist eine `SKILL.md` im Format der Plattform (Frontmatter mit Name und Beschreibung, wann der Skill zu laden ist) mit Kopf nach TPL-02 (Status, Version, Datum, Änderungsprotokoll). Sieben Pflichtabschnitte in dieser Reihenfolge:
+Der Skill ist eine `SKILL.md` im Format der Plattform (Frontmatter mit Name und Beschreibung; die Beschreibung steuert das Laden, steht in jeder Sitzung im Kontext und ist deshalb kurz: höchstens etwa 200 Zeichen mit Technologie, Stichworten und Abgrenzung) mit Kopf nach TPL-02 (Status, Version, Datum, Änderungsprotokoll). Sieben Pflichtabschnitte in dieser Reihenfolge:
 
 | Nr. | Abschnitt | Inhalt |
 |---|---|---|
@@ -109,3 +109,4 @@ Docker ist aufgenommen (A-11; wird in Phase 3/4 für die lokale Zielumgebung geb
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | SKL-01 bis SKL-13 geschrieben; Muster `skills/tech-*/**` an die SKL-Spezifikationen abgegeben |
 | 1.0.2 | 2026-12-14 | 3g: Nummerierung der Kann-Abschnitte; Prüfung bei erster Nutzung |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: kurze Beschreibung im Frontmatter (höchstens etwa 200 Zeichen); Fachexperten lesen nur die benötigten Punkte |

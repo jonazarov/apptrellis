@@ -1,7 +1,0 @@
-# status: draft
-# version: 0.1.0
-# date: {{DATE}}
-#
-# Allgemeine Konfiguration von {{PROJECT_NAME}}.
-# Die Schlüssel legt der technische Entwurf fest (/apptrellis:design); jede Einstellung nennt die zugehörige REQ-ID.
-# Keine Secrets und keine Zugangsdaten in dieser Datei.

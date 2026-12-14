@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: tpl-10-continue-release-log-after-confirmation
-context:
-  scaffold_script: setup.sh

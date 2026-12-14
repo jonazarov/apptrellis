@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -28,8 +28,8 @@ Vergleicht Quell- und Zielstruktur anhand anonymisierter Daten, baut ein eigenst
 
 Der Auftrag enthält (KI-Umsetzung 3.2):
 
-* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`; `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml`; `docs/02-technical/data-model.md`; die anonymisierten Quelldaten unter `docs/01-functional/attachments/`; im Fachlichen der Abschnitt „Daten“ der fachlichen Spezifikation (`requirements.md`) und, falls vorhanden, `legacy-analysis.md`.
-* **Nachschlagen:** Technologie-Skills (Punkt 7: Schemaänderungen und Rollback); vorhandene Dateien in `migration/`; `docs/02-technical/security.md`.
+* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten); `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml`; `docs/02-technical/data-model.md`; die anonymisierten Quelldaten unter `docs/01-functional/attachments/`; im Fachlichen der Abschnitt „Daten“ der fachlichen Spezifikation (`requirements.md`) und, falls vorhanden, `legacy-analysis.md`.
+* **Nachschlagen:** vom Technologie-Skill nur Punkt 7 (Schemaänderungen und Rollback); vorhandene Dateien in `migration/`; `docs/02-technical/security.md`.
 * **Phase 5 zusätzlich:** Probelauf-Bericht des Projektleiters (ohne Personendaten).
 * **Geltende Regeln** einschließlich `rule-decisions.md` und `gaps-and-exceptions.md`.
 
@@ -56,6 +56,7 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md` (Mindestregeln 6, 7, 8); Konventionen für Dokumente (KI-Umsetzung 5) für die Zuordnung. `rules/review.md` gilt nicht; `rules/security-baseline.md` nur, soweit das Skript Zugriffe oder Schutzbedarf betrifft.
 * Schreibrechte: nur `migration/`. Nie Status `approved`.
 * Er sieht und verarbeitet nie echte Daten: kein Lesen von `raw/` und von Originaldaten, kein Ausführen des Skripts mit echten Daten. Berichte enthalten keine Personendaten, auch keine personenbezogenen Schlüssel.
@@ -92,3 +93,5 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |

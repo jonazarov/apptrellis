@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.2.0
 date: 2026-12-14
 ---
 
@@ -27,7 +27,7 @@ Spielt per Browser einen ungeschickten Anwender (Nutzertest, Phase 5, Standard b
 
 Der Auftrag enthält (KI-Umsetzung 3.2):
 
-* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`; `rules/review.md`; `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml`; die Prüfliste Nutzertest; `docs/01-functional/features-roles-lifecycles.md` und `requirements.md` (Kernabläufe, fachliche Rollen, Abnahmekriterien).
+* **Pflichtlektüre (muss vollständig gelesen werden):** `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten); `rules/review.md`; `docs/00-project/ways-of-working.md`; Projektkonfiguration `apptrellis.yaml`; die Prüfliste Nutzertest; `docs/01-functional/features-roles-lifecycles.md` und `requirements.md` (Kernabläufe, fachliche Rollen, Abnahmekriterien).
 * **Nachschlagen:** Mockups unter `docs/02-technical/mockups/`; Modul-Dokumentation; Benutzerhilfe, soweit vorhanden.
 * **Geltende Regeln** einschließlich `rule-decisions.md` und `gaps-and-exceptions.md`.
 * **Angaben:** Adresse des Test-Systems und Testkonten (vom Koordinator, aus der Test-Einrichtung in Phase 4; das Test-System steht in `docs/00-project/project-profile.md`, Abschnitt „Umgebungen", A-07). Der Auftrag ist neutral formuliert („Stelle fest, ob … freigabereif ist“), nie „Finde Fehler in …“.
@@ -53,6 +53,7 @@ Die Felder „Empfehlung des Koordinators“ und „Entscheidung“ füllt der F
 
 ## Regeln und Grenzen
 
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; `rules/review.md` (Befundschwelle, Schwere, Prüfumfang, Ende der Prüfung); Konventionen für Dokumente und Prüfbericht (KI-Umsetzung 5); Sicherheits-Grundanforderungen nur, soweit sich ein Befund darauf bezieht.
 * „Keine wesentlichen Befunde“ ist ein vollwertiges Ergebnis; Geschmacksfragen, alternative Lösungswege und Stil stehen nicht im Bericht.
 * Schreibrechte: nur Prüfbericht unter `docs/03-review/`. Er ändert weder Anwendung noch Dokumente und setzt nie `approved`.
@@ -89,3 +90,5 @@ Die Felder „Empfehlung des Koordinators“ und „Entscheidung“ füllt der F
 | 0.1.1 | 2026-12-14 | A-07 (Test-System aus „Umgebungen“) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
+| 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
+| 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
