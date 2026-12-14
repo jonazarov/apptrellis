@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -95,7 +95,7 @@ Docker ist aufgenommen (A-11; wird in Phase 3/4 für die lokale Zielumgebung geb
 * Annahme: Ordnernamen `tech-<technologie>`.
 * Erledigt (A-11): Der leere Punkt der Liste ist gestrichen, Docker aufgenommen (`tech-docker`).
 * Erledigt (B-17): Tippfehler „Auststattung“ und „Power App“ in KI-Umsetzung 3.5.1 korrigiert.
-* Offen: Die einzelnen Skill-Spezifikationen `SKL-nn` (B-05) sind noch zu schreiben (KI-Umsetzung 9 Nr. 16).
+* Erledigt (2026-12-14): Die Skill-Spezifikationen SKL-01 bis SKL-13 liegen unter `spec/components/skills/`; die Nummern entsprechen der Liste in Abschnitt 5.
 * Offen: Wie ein Skill auf Plattformen ohne Skill-Format (Codex) abgebildet wird, regelt `spec/platforms.md`.
 
 ## 9. Änderungsprotokoll
@@ -105,3 +105,4 @@ Docker ist aufgenommen (A-11; wird in Phase 3/4 für die lokale Zielumgebung geb
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-11 (Docker, leerer Punkt), B-04 (`plugin/CHANGELOG.md`), B-05 (`SKL-nn`, `tech-<name>`), B-17 (Tippfehler) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | SKL-01 bis SKL-13 geschrieben; Muster `skills/tech-*/**` an die SKL-Spezifikationen abgegeben |

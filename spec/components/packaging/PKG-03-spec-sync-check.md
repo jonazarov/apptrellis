@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -110,7 +110,7 @@ Testbasis: ein kleines Beispielrepo mit zwei Spezifikationen und passendem `plug
 * **Annahme (Ort und Aufruf):** `scripts/check_spec.py`, automatisch bei Pull Requests, wenn die Plattform des Repos es erlaubt. Der Ort ist nicht festgelegt.
 * **Annahme:** Version-Erhöhung nur bei Änderungen unter `plugin/` (PKG-04).
 * **Offen:** Prüfung, ob zu jeder Spezifikation auch ein Eval existiert, ist nur Warnung, solange `evals/` fehlt (offener Punkt 15: Evals für dialogische Befehle).
-* **Offen (B-05):** Solange keine `SKL-nn` geschrieben sind (KI-Umsetzung 9 Nr. 16), deckt TPL-09 in `traceability.md` das Muster `skills/tech-*/**` ab; mit den SKL-Spezifikationen ist es auf diese zu verteilen, damit kein `PLUGIN_AMBIGUOUS` entsteht.
+* **Erledigt (2026-12-14):** Die SKL-Spezifikationen sind geschrieben; `traceability.md` ordnet jedem Skill-Ordner seine SKL-ID zu. Ursprünglich: Solange keine `SKL-nn` geschrieben sind, deckte TPL-09 in `traceability.md` das Muster `skills/tech-*/**` ab; mit den SKL-Spezifikationen ist es auf diese zu verteilen, damit kein `PLUGIN_AMBIGUOUS` entsteht.
 * **Offen:** Zuordnung zu Dateien, die für die zweite Plattform entstehen (Codex): Muster in `traceability.md` je Plattform.
 
 ## Änderungsprotokoll
@@ -120,3 +120,4 @@ Testbasis: ein kleines Beispielrepo mit zwei Spezifikationen und passendem `plug
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-04 (`plugin/CHANGELOG.md`), B-05 (ID `SKL`, Ordner `skills/`), A-10 (keine Änderung nötig) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | Offener Punkt zu `skills/tech-*/**` erledigt (SKL-01 bis SKL-13) |

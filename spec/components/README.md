@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -110,6 +110,19 @@ Ziel in `plugin/` je Bestandteil: `../traceability.md`.
 | HOK-06 | dependency-notice | [hooks/HOK-06-dependency-notice.md](hooks/HOK-06-dependency-notice.md) | approved |
 | HOK-07 | block-rules | [hooks/HOK-07-block-rules.md](hooks/HOK-07-block-rules.md) | approved |
 | HOK-08 | python-guard | [hooks/HOK-08-python-guard.md](hooks/HOK-08-python-guard.md) | approved |
+| SKL-01 | tech-python | [skills/SKL-01-python.md](skills/SKL-01-python.md) | draft |
+| SKL-02 | tech-powershell | [skills/SKL-02-powershell.md](skills/SKL-02-powershell.md) | draft |
+| SKL-03 | tech-power-apps | [skills/SKL-03-power-apps.md](skills/SKL-03-power-apps.md) | draft |
+| SKL-04 | tech-power-automate | [skills/SKL-04-power-automate.md](skills/SKL-04-power-automate.md) | draft |
+| SKL-05 | tech-power-bi | [skills/SKL-05-power-bi.md](skills/SKL-05-power-bi.md) | draft |
+| SKL-06 | tech-teams-apps | [skills/SKL-06-teams-apps.md](skills/SKL-06-teams-apps.md) | draft |
+| SKL-07 | tech-atlassian-rest-api | [skills/SKL-07-atlassian-rest-api.md](skills/SKL-07-atlassian-rest-api.md) | draft |
+| SKL-08 | tech-atlassian-automation | [skills/SKL-08-atlassian-automation.md](skills/SKL-08-atlassian-automation.md) | draft |
+| SKL-09 | tech-nodejs | [skills/SKL-09-nodejs.md](skills/SKL-09-nodejs.md) | draft |
+| SKL-10 | tech-typescript | [skills/SKL-10-typescript.md](skills/SKL-10-typescript.md) | draft |
+| SKL-11 | tech-react | [skills/SKL-11-react.md](skills/SKL-11-react.md) | draft |
+| SKL-12 | tech-hubspot | [skills/SKL-12-hubspot.md](skills/SKL-12-hubspot.md) | draft |
+| SKL-13 | tech-docker | [skills/SKL-13-docker.md](skills/SKL-13-docker.md) | draft |
 | PKG-01 | plugin-manifest | [packaging/PKG-01-plugin-manifest.md](packaging/PKG-01-plugin-manifest.md) | approved |
 | PKG-02 | marketplace | [packaging/PKG-02-marketplace.md](packaging/PKG-02-marketplace.md) | approved |
 | PKG-03 | spec-sync-check | [packaging/PKG-03-spec-sync-check.md](packaging/PKG-03-spec-sync-check.md) | approved |
@@ -148,3 +161,4 @@ Ziel in `plugin/` je Bestandteil: `../traceability.md`.
 | 0.1.2 | 2026-12-14 | Regel: Erkenntnisse aus Testdurchläufen sind keine Quelle |
 | 0.1.3 | 2026-12-14 | HOK-08 (Startaufruf der Hooks, Prüfung bei Sitzungsbeginn) im Verzeichnis (75 Bestandteile) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | SKL-01 bis SKL-13 im Verzeichnis (88 Bestandteile) |

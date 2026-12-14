@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -50,7 +50,7 @@ Stufe 1 des Lebenszyklus eines Technologie-Skills: im Projekt einen neuen Skill 
 2. **Technologie klären.** Name und Einsatzgebiet erfragen (Rückfrage mit Optionen, auch Vorschläge aus der Liste der Erstausstattung in 3.5.1). Prüfen, ob schon ein Skill existiert.
 3. **Punkte abfragen.** Die sieben Inhalte eines Technologie-Skills sind Gliederung der Abfrage, nur was der Projektleiter beitragen kann: Einsatzgebiet, Stärken, Grenzen, Lizenzmodell und Betriebskosten; Verweise auf offizielle Dokumentation und Entwicklerdokumentation (auch Dokumentation hinter Zugangsdaten); Zugangsprüfung (welche Werkzeuge und Zugangsdaten zu Beginn abzufragen sind); Vorgaben für Prototyp, Entwicklung und Test; Bausteine (Umsetzung des Baustein-Katalogs auf der Plattform, Erkennung von Einzelstücken durch den `drift-checker`); Rechtemodell (Zugriffsschicht auf der Plattform, Erkennung von Zugriffen an ihr vorbei); Schemaänderungen und Rollback.
 4. **Recherchieren.** Der Koordinator beauftragt den `technology-expert` mit Auftrag, Pflichtlektüre und den Angaben des Projektleiters: Dokumentation recherchieren und je Inhaltspunkt einen belegten Entwurf liefern (nur Bericht; Fundstellen der Quellen). Zugangsdaten werden nie ausgelesen oder notiert; Zugänge einer Organisation nur, wenn der Projektleiter die Zulässigkeit laut Zugangsprüfung bestätigt hat.
-5. **Skill anlegen.** Der Koordinator legt den Skill nach Vorlage im Projektordner für Skills an (Claude Code: `.claude/skills/<technologie>/SKILL.md`; Namensschema: offener Punkt O1). Inhalt: nur Allgemeines zur Technologie. Angaben einer Organisation (Umgebungen, Konventionen, Lizenzen) gehören ins Regelwerk-Profil, projektbezogene Angaben in die Projektdokumentation, nicht in den Skill.
+5. **Skill anlegen.** Der Koordinator legt den Skill nach Vorlage im Projektordner für Skills an (Claude Code: `.claude/skills/tech-<name>/SKILL.md`; Namensschema `tech-<name>` wie im Plugin, TPL-09). Inhalt: nur Allgemeines zur Technologie. Angaben einer Organisation (Umgebungen, Konventionen, Lizenzen) gehören ins Regelwerk-Profil, projektbezogene Angaben in die Projektdokumentation, nicht in den Skill.
 6. **Prüfen lassen.** Der `independent-reviewer` stellt mit leerem Kontext anhand der Prüfliste „Technologie-Skill“ und `rules/review.md` fest, ob der Skill vollständig, belegt und frei von Projekt-, Organisations- und Personendaten ist (Annahme A3). Wesentliche Befunde werden behoben; höchstens eine Nachprüfung der geänderten Stellen. Befunde mit Wirkung für den Nutzer legt der Koordinator dem Projektleiter vor.
 7. **Übergabe.** Der Skill ist sofort nutzbar; der Koordinator ordnet ihn künftig den Fachexperten zu, die die Technologie betreffen. Er weist darauf hin, dass der Skill am Projekt erprobt wird und mit `/apptrellis:tech-promote` ins Plugin übernommen werden kann.
 8. **Abschluss.** Folge-Befehle je mit Zweck: `/apptrellis:tech-promote`, `/apptrellis:design` bzw. der Befehl der aktuellen Phase, `/apptrellis:status`.
@@ -90,7 +90,7 @@ Beauftragte Fachexperten: `technology-expert` (mittel, nur Bericht; bei Bedarf m
 * A2: Kein Phasen-Befehl: keine Eröffnung und kein Sitzungsziel.
 * A3: Die Prüfung erfolgt durch den `independent-reviewer`; KI-Umsetzung 3.5 sagt nur „lässt ihn prüfen“.
 * A4: Ein eigener Freigabeschritt (`approve`) für Skills ist nicht vorgesehen; ob Skills einen Dokumentstatus tragen (Mindestregel 2), ist offen.
-* O1: Namensschema für Technologie-Skills (z.B. Präfix) im Ordner `skills/`, der auch Befehle enthält; Kollisionsvermeidung festzulegen.
+* O1 erledigt (2026-12-14): Präfix `tech-` trennt Technologie-Skills von Befehlen (TPL-09, B-05).
 * O2: Vorlage und Prüfliste für Technologie-Skills sind unter `templates/` noch zu spezifizieren.
 * O3: Schreibrechte: KI-Umsetzung 3.4 nennt für den `technology-expert` „nur Bericht“, 3.5 „Fachwissen je Technologie als Skill“; hier schreibt der Koordinator den Skill.
 
@@ -100,3 +100,4 @@ Beauftragte Fachexperten: `technology-expert` (mittel, nur Bericht; bei Bedarf m
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | O1 erledigt: Projekt-Skills heißen `tech-<name>` wie im Plugin |

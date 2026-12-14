@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -75,7 +75,20 @@ Konzept-Abschnitt → Bestandteil → Datei oder Muster in `plugin/` → Eval. G
 | (nur KI-Umsetzung) | TPL-06 | `templates/technical/**` | `evals/TPL-06/**` |
 | (nur KI-Umsetzung) | TPL-07 | `templates/review/review-report.md` | `evals/TPL-07/**` |
 | (nur KI-Umsetzung) | TPL-08 | `templates/review/checklist-*.md` | `evals/TPL-08/**` |
-| (nur KI-Umsetzung) | TPL-09 | `templates/technology-skill/SKILL.md, skills/tech-*/**` | `evals/TPL-09/**` |
+| (nur KI-Umsetzung) | TPL-09 | `templates/technology-skill/SKILL.md` | `evals/TPL-09/**` |
+| Architektur und Technologie (Technologie-Skills) | SKL-01 | `skills/tech-python/**` | `evals/SKL-01/**` |
+| Architektur und Technologie (Technologie-Skills) | SKL-02 | `skills/tech-powershell/**` | `evals/SKL-02/**` |
+| Architektur und Technologie (Technologie-Skills) | SKL-03 | `skills/tech-power-apps/**` | `evals/SKL-03/**` |
+| Architektur und Technologie (Technologie-Skills) | SKL-04 | `skills/tech-power-automate/**` | `evals/SKL-04/**` |
+| Architektur und Technologie (Technologie-Skills) | SKL-05 | `skills/tech-power-bi/**` | `evals/SKL-05/**` |
+| Architektur und Technologie (Technologie-Skills) | SKL-06 | `skills/tech-teams-apps/**` | `evals/SKL-06/**` |
+| Architektur und Technologie (Technologie-Skills) | SKL-07 | `skills/tech-atlassian-rest-api/**` | `evals/SKL-07/**` |
+| Architektur und Technologie (Technologie-Skills) | SKL-08 | `skills/tech-atlassian-automation/**` | `evals/SKL-08/**` |
+| Architektur und Technologie (Technologie-Skills) | SKL-09 | `skills/tech-nodejs/**` | `evals/SKL-09/**` |
+| Architektur und Technologie (Technologie-Skills) | SKL-10 | `skills/tech-typescript/**` | `evals/SKL-10/**` |
+| Architektur und Technologie (Technologie-Skills) | SKL-11 | `skills/tech-react/**` | `evals/SKL-11/**` |
+| Architektur und Technologie (Technologie-Skills) | SKL-12 | `skills/tech-hubspot/**` | `evals/SKL-12/**` |
+| Architektur und Technologie (Technologie-Skills) | SKL-13 | `skills/tech-docker/**` | `evals/SKL-13/**` |
 | Phase 5 (Abnahme, Go-live-Punkte, Release) | TPL-10 | `templates/release/**` | `evals/TPL-10/**` |
 | Baustein-Katalog: Einheitlichkeit durch Bauweise; Rechtemodell | TOL-01 | `tools/check_config.py` | `evals/TOL-01/**` |
 | Status und Versionierung der Dokumente. | TOL-02 | `tools/document_status.py` | `evals/TOL-02/**` |
@@ -94,3 +107,4 @@ Konzept-Abschnitt → Bestandteil → Datei oder Muster in `plugin/` → Eval. G
 | 0.1.1 | 2026-12-14 | TPL-10 ergänzt (A-07); B-04: `CHANGELOG.md` liegt in `plugin/` |
 | 0.1.2 | 2026-12-14 | HOK-08 ergänzt |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | SKL-01 bis SKL-13 ergänzt; TPL-09 ohne `skills/tech-*/**` |

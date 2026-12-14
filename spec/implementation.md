@@ -457,7 +457,7 @@ Schritte 1 bis 4 gehören zu Phase 4, Schritte 5 und 6 liegen in Phase 5 zwische
 | 13 | Vorlage für Schritt 2 der Phase 1: erledigt, siehe `spec/components/templates/TPL-05-features-roles-lifecycles.md`; die Grenzen (z.B. höchstens ca. 12 Features) sind nur an einem Projekt erprobt. | Erledigt; Grenzen im Durchlauf |
 | 14 | Für Codex sind Pfad des Manifests, Format der Fachexperten (TOML), Hook-Ereignisse und Wahl des Modells je Subagent nur aus Community-Quellen bekannt. | Vor dem Bau des Codex-Adapters an der offiziellen Dokumentation prüfen |
 | 15 | Wie sich dialogische Befehle (Rückfragen, Freigaben) in Evals prüfen lassen, ist offen. | Erstellung der Evals |
-| 16 | Die Spezifikationen der einzelnen Technologie-Skills (`SKL-nn`, Ziel `plugin/skills/tech-<name>/SKILL.md`, Liste siehe 3.5.1) sind noch nicht geschrieben; Ordner und ID sind in `spec/components/README.md` festgelegt. | Vor dem Bau der Skills |
+| 16 | Spezifikationen der Technologie-Skills (`SKL-nn`, Ziel `plugin/skills/tech-<name>/SKILL.md`, Liste siehe 3.5.1). | Erledigt: SKL-01 bis SKL-13 in `spec/components/skills/` |
 
 Weitere Ideen und zurückgestellte Varianten: Dokument „Weiterentwicklung“ (`spec/evolution.md`).
 
