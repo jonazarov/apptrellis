@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -187,6 +187,7 @@ flowchart LR
 * Annahme: Kurz-IDs `K-n`/`U-n`; Mermaid als Diagrammformat.
 * Offen: Ob das Dokument zusätzlich freigegeben wird oder nur bestätigt (Status `submitted`/`approved` über `approve`; `approve` setzt `submitted` beim Zeigen der Freigabevorlage und nimmt auch einzelne Dateien an, B-16, B-02); Annahme: bestätigt = Status `approved` nach `approve`, damit die fachliche Spezifikation auf einem freigegebenen Stand aufsetzt.
 * Offen: Umfang bei Projekten mit mehr als ca. 12 Features (Aufteilung nach Bereichen?); im Durchlauf prüfen.
+* Beim Bau festgelegt (3f): Der Beispielauszug (Abschnitt 7) ist noch nicht im Plugin; sein Ort wird beim Bau der Befehle festgelegt.
 
 ## 10. Änderungsprotokoll
 
@@ -195,3 +196,4 @@ flowchart LR
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-02, B-16 (Statuswechsel über `approve` im offenen Punkt vermerkt) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |

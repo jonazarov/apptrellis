@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -264,6 +264,7 @@ Schutzbedarf-Stufen: `low` = keine Untergrenze; `normal` = Abnahme mindestens T,
 * Offen: Wie die empfohlene Prüfung bei Rechte- und Sichtbarkeitsregeln in H ausgelöst wird, ist nur als Variantentext („empfohlen für …“) und in RUL-04/RUL-06 („empfiehlt der Koordinator sie dennoch“) abgebildet.
 * Offen: Ein Prüfwerkzeug für die Konsistenz von `apptrellis.yaml` gegen diese Datei (Schlüssel, Untergrenzen, `DEC`/`EXC`-Vermerke) ist in den Quellen nicht vorgesehen; nur der Schreib-Hook für `apptrellis.yaml` (KI-Umsetzung 3.6). Anregung für die Spezifikation der Python-Werkzeuge.
 * Erledigt (A-02): Die Einstufungstabelle gilt auch in H (Bug und kleine Änderung: Schnellspur; neue Anforderung und Umbau: Regelweg; Upgrade: Phase 1); die Variante H von `operations` lautet daher wie T und E. Die Arten „Betrieb“ und „Stilllegung“ (A-09) sind Arten des Change und ändern die Varianten nicht.
+* Beim Bau festgelegt (3f): `project_config.py` führt Elemente, Klassen, Schutzstufen und Zusatzwerte als eigene Konstanten (nur Standardbibliothek); `tests/tools/test_process_elements_consistency.py` sichert die Übereinstimmung mit `process-elements.yaml`. Untergrenzen liest bisher kein Werkzeug; sie gelten über die Befehle `setup` und `configure`.
 
 ## Änderungsprotokoll
 
@@ -273,3 +274,4 @@ Schutzbedarf-Stufen: `low` = keine Untergrenze; `normal` = Abnahme mindestens T,
 | 0.1.1 | 2026-12-14 | A-02 (`operations` H), A-04 (Härtungsprüfung zur Abnahme), B-14 (Rechtemodell bei H nur bei mehr als einer fachlichen Rolle) |
 | 0.1.2 | 2026-12-14 | Verweise auf Erkenntnisse aus Testdurchläufen entfernt; Inhalte sind Teil von Konzept und KI-Umsetzung |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |

@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -104,6 +104,7 @@ Pflicht: Kopf, Titel, Überblick, Inhaltsverzeichnis, mindestens ein Inhaltsabsc
 
 * Annahmen siehe 4.1 bis 4.4. Erledigt (B-03): Changes (`CHG`) werden in `docs/00-project/changes.md` geführt (TPL-03).
 * Widerspruch: keiner. Das Konzept nennt Status in Worten, die KI-Umsetzung die Kennungen; hier abgebildet in 4.1 (Erledigt, B-17: englisch im Kopf, deutsch im Text).
+* Beim Bau festgelegt (3f): Das Gerippe eines Dokuments steht als Abschnitt in `templates/document-conventions.md`, nicht als eigene Datei `document-skeleton.md` (Zuordnung in `traceability.md`).
 
 ## 8. Änderungsprotokoll
 
@@ -112,3 +113,4 @@ Pflicht: Kopf, Titel, Überblick, Inhaltsverzeichnis, mindestens ein Inhaltsabsc
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-07 (`docs/04-release/`, TPL-10), B-02 (Teilfreigabe), B-03 (`changes.md`), B-16 (`approve` setzt `submitted`), B-17 (Statuswerte) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |

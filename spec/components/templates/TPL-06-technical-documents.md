@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -116,6 +116,8 @@ Zusammenfassung nach Konzept, Projektklassen, Element „technischer Entwurf“:
 * Offen: Format der Baustein-Definitionen (KI-Umsetzung 9 Nr. 10) und von `permissions.yaml` (9 Nr. 11) sowie Umsetzung der Zugriffsschicht je Technologie.
 * Offen: Ob `data-model.md` maschinenlesbar zu führen ist.
 * Hinweis: Das Konzept führt Sicherheit als Teil der technischen Spezifikation; das Konzept staffelt sie nicht nach Variante.
+* Beim Bau festgelegt (3f): Schema von `config/permissions.yaml` wie `check_config.py` es liest: `roles` und `operations` als Namenslisten, `scopes` als benannte Bereiche (`deny` ist ein Bereich), `rules` als Zuordnung Regel-ID → `{role, operation, scope, object}`; Beschreibungen in `access-model.md`. Beschrieben in `templates/technical/permissions.schema.md`.
+* Beim Bau festgelegt (3f): Für Mockups (HTML) gibt es keine Vorlagendatei; der Kopfkommentar wird im Auftrag der Fachexperten beschrieben.
 
 ## 8. Änderungsprotokoll
 
@@ -124,3 +126,4 @@ Zusammenfassung nach Konzept, Projektklassen, Element „technischer Entwurf“:
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-04 (Härtungsprüfung ab `normal`), B-02 (Teilfreigabe), B-13 (technische Rolle), B-14 (Rechtemodell bedingt) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |

@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.0
+version: 1.0.1
 date: 2026-12-14
 ---
 
@@ -112,6 +112,12 @@ Ein Repo mit der Struktur aus KI-Umsetzung 4, in dem `apptrellis.yaml` ausgefül
 * Offen: Muster der Sperrregeln und ihre Wirkung unter Windows (KI-Umsetzung 9 Nr. 3).
 * Offen: Zusammenspiel mit dem Plugin eines Regelwerks (KI-Umsetzung 9 Nr. 4).
 * Hinweis: Das Konzept nennt die Dateien `ways-of-working.md` und `intake-notes.md` nicht; sie stehen nur in der KI-Umsetzung.
+* Beim Bau festgelegt (3f): `apptrellis.yaml` liegt nicht in der Vorlage; `setup` erzeugt sie mit `project_config.py init` (bricht bei vorhandener Datei ab).
+* Beim Bau festgelegt (3f): `config/permissions.yaml` und `access-model.md` liegen nicht in der Vorlage; sie entstehen nur bei mehr als einer fachlichen Rolle (B-14). `config/app.yaml` ist enthalten.
+* Beim Bau festgelegt (3f): `raw/` liegt nicht in der Vorlage (die Vorlagen-`.gitignore` schließt es auch im Plugin-Repo aus); `setup` legt den Ordner an.
+* Beim Bau festgelegt (3f): Sperrregeln in `.claude/settings.json`: `deny` für Lesen/Schreiben von Secret-Dateien und für `git add` auf `raw/` sowie `git add -f`; `ask` für Tags, Release, Merge auf `main`/`master` und Server-Befehle (`ssh`, `scp`, `rsync`, Remoting u.a.), weil Einstellungen keine Hosts unterscheiden; den Produktionsserver blockiert HOK-07, Test-Systeme bleiben nach A-08 erlaubt.
+* Beim Bau festgelegt (3f): Platzhalter einheitlich `{{NAME}}`, erklärt in `templates/document-conventions.md`.
+* Beim Bau festgelegt (3f): Form von `extraKnownMarketplaces` (`{"apptrellis": {"source": {"source": "github", "repo": "jonazarov/apptrellis"}, "autoUpdate": true}}`) an einer Installation zu bestätigen (3g).
 
 ## 9. Änderungsprotokoll
 
@@ -120,3 +126,4 @@ Ein Repo mit der Struktur aus KI-Umsetzung 4, in dem `apptrellis.yaml` ausgefül
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-07 (`docs/04-release/`, Umgebungen), A-08 (Test-System von Sperrregel ausgenommen), A-10 (Marketplace-Name), B-01 (`project_config.py`), B-03 (`changes.md`), B-14 (`access-model.md` bedingt) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |
