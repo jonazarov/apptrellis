@@ -77,7 +77,7 @@ class Sample:
             row("PKG-04", "`CHANGELOG.md, .claude-plugin/plugin.json (version)`"),
         ]
         for spec_id in ("TOL-01", "CMD-01", "PKG-01", "PKG-04"):
-            self.write(f"evals/{spec_id}/case.md", "Fall\n")
+            self.write(f"plugin/evals/{spec_id}/case.md", "Fall\n")
         self.write("plugin/tools/a.py", "#!/usr/bin/env python3\n# spec: TOL-01\nprint('a')\n")
         self.write("plugin/skills/x/SKILL.md", "---\nname: x\ndescription: x\n---\n<!-- spec: CMD-01 -->\n# x\n")
         self.write("plugin/.claude-plugin/plugin.json", json.dumps({"name": "apptrellis", "version": "0.1.0"}))
@@ -141,7 +141,7 @@ class CheckSpecTest(unittest.TestCase):
     # 2
     def test_02_spec_unmapped(self) -> None:
         self.s.write_spec("tools", "TOL-09", "extra")
-        self.s.write("evals/TOL-09/c.md", "x\n")
+        self.s.write("plugin/evals/TOL-09/c.md", "x\n")
         code, codes, _ = self.s.codes()
         self.assertEqual(code, 1)
         self.assertIn("SPEC_UNMAPPED", codes)
@@ -162,7 +162,7 @@ class CheckSpecTest(unittest.TestCase):
     # 5
     def test_05_plugin_ambiguous(self) -> None:
         self.s.write_spec("tools", "TOL-02", "b")
-        self.s.write("evals/TOL-02/c.md", "x\n")
+        self.s.write("plugin/evals/TOL-02/c.md", "x\n")
         self.s.rows.append(row("TOL-02", "`tools/*.py`"))
         self.s.write_trace()
         _, codes, data = self.s.codes()
@@ -203,7 +203,7 @@ class CheckSpecTest(unittest.TestCase):
 
     def _with_hook(self, hooks: dict | None) -> None:
         self.s.write_spec("hooks", "HOK-03", "config-guard")
-        self.s.write("evals/HOK-03/c.md", "x\n")
+        self.s.write("plugin/evals/HOK-03/c.md", "x\n")
         self.s.rows.append(row("HOK-03", "`tools/hook_config_guard.py, hooks/hooks.json`"))
         self.s.write_trace()
         self.s.write("plugin/tools/hook_config_guard.py", "# spec: HOK-03\n")
@@ -238,7 +238,7 @@ class CheckSpecTest(unittest.TestCase):
     # 11
     def test_11_template_without_backref(self) -> None:
         self.s.write_spec("templates", "TPL-03", "project-documents")
-        self.s.write("evals/TPL-03/c.md", "x\n")
+        self.s.write("plugin/evals/TPL-03/c.md", "x\n")
         self.s.rows.append(row("TPL-03", "`templates/project/*`"))
         self.s.write_trace()
         self.s.write("plugin/templates/project/doc.md", "# Vorlage ohne Rückverweis\n")
@@ -336,11 +336,25 @@ class CheckSpecTest(unittest.TestCase):
         self.assertEqual(code, 1)
 
     def test_18b_eval_missing_is_warning(self) -> None:
-        (self.s.root / "evals" / "TOL-01" / "case.md").unlink()
+        (self.s.root / "plugin" / "evals" / "TOL-01" / "case.md").unlink()
         code, codes, data = self.s.codes()
         self.assertEqual(code, 0)
         self.assertIn("EVAL_MISSING", {w["code"] for w in data["warnings"]})
         self.assertEqual(self.s.run("--strict")[0], 1)
+
+    def test_18c_eval_as_repo_test(self) -> None:
+        self.s.replace_row("TOL-01", row("TOL-01", "`tools/a.py`", evals="`../tests/test_a.py`"))
+        _, _, data = self.s.codes()
+        self.assertIn("EVAL_MISSING", {w["code"] for w in data["warnings"]})
+        self.s.write("tests/test_a.py", "x\n")
+        _, _, data = self.s.codes()
+        self.assertNotIn("EVAL_MISSING", {w["code"] for w in data["warnings"]})
+
+    def test_18d_eval_files_need_no_backref(self) -> None:
+        self.s.write("plugin/evals/TOL-01/extra/prompt.md", "ohne Verweis\n")
+        code, codes, _ = self.s.codes()
+        self.assertEqual(code, 0)
+        self.assertNotIn("BACKREF_MISSING", codes)
 
     # 19
     def test_19_duplicate_id(self) -> None:
@@ -408,7 +422,7 @@ class CheckSpecTest(unittest.TestCase):
 
     def test_root_pattern_with_annotation(self) -> None:
         self.s.write_spec("packaging", "PKG-03", "spec-sync-check")
-        self.s.write("evals/PKG-03/c.md", "x\n")
+        self.s.write("plugin/evals/PKG-03/c.md", "x\n")
         self.s.rows.append(row("PKG-03", "`../scripts/check_spec.py (Repo-Wurzel, nicht in plugin/)`"))
         self.s.write_trace()
         _, codes, _ = self.s.codes()

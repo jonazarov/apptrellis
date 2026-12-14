@@ -35,7 +35,7 @@ apptrellis/                      Repo, zugleich Marketplace
 ├─ .claude-plugin/
 │  └─ marketplace.json           Katalog für Claude Code, verweist auf ./plugin
 ├─ spec/                         Spezifikation des Plugins (siehe 3.8)
-├─ evals/                        Prüffälle je Befehl und Fachexperte, je Plattform ausführbar
+├─ tests/                        Unit-Tests der Hooks, Werkzeuge und des Abgleich-Skripts
 ├─ docs/                         Öffentliche Dokumentation deutsch und englisch (GitHub Pages)
 └─ plugin/                       Wird bei der Installation kopiert
    ├─ CHANGELOG.md               Je Version: was sich ändert, was bestehende Projekte nachholen müssen (die Wurzel-README verweist darauf)
@@ -52,6 +52,7 @@ apptrellis/                      Repo, zugleich Marketplace
    │  ├─ coordination.md         Regeln für den Koordinator: Aufträge an Fachexperten, Anforderung oder Entscheidung, Prüfbefunde, Arbeitsweise lernen (siehe 3.2)
    │  └─ process-elements.yaml   Prozesselemente, ihre Varianten, Standard je Klasse, Untergrenzen je Schutzbedarf
    ├─ templates/                 Dokumentvorlagen, Prüflisten je Art des Ergebnisses und Repo-Vorlage
+   ├─ evals/                     Prüffälle je Bestandteil (siehe 3.8); liegen im Plugin, weil Claude Code sie nur dort ausführt
    └─ learnings/                 Aus Projekten übernommene Erkenntnisse zur Arbeitsweise (inbox/), Ergebnis der Konsolidierung
 ```
 
@@ -264,7 +265,7 @@ Für das Plugin gilt dasselbe wie für Projekte: erst Dokumentation, dann Umsetz
 | Technische Spezifikation (WIE) | `spec/implementation.md` (dieses Dokument) |
 | Modul-Dokumentation und Konfiguration | `spec/components/`: je Befehl, Fachexperte, Regeldatei, Vorlage, Hook und Technologie-Skill (`skills/`, `SKL-nn`) eine Datei |
 | Code | `plugin/` |
-| Tests | `evals/` |
+| Tests | `plugin/evals/` (Evals), `tests/` (Unit-Tests der Hooks und Werkzeuge) |
 
 ```
 spec/
@@ -280,7 +281,9 @@ spec/
 Regeln:
 * **Je Bestandteil eine Spezifikation:** Zweck, Auslöser, Eingaben, Ablauf, Ergebnisse, geltende Regeln, Modellklasse, Grenzen.
 * **Wortlaut nur, wo er zählt:** Zwingende Formulierungen (z.B. Mindestregeln, Maßstab der Prüfung) stehen wörtlich in der Spezifikation; sonst wird beschrieben, nicht wörtlich vorgegeben. Ein Neubau ist damit gleichwertig, nicht textgleich.
-* **Evals als Abnahme:** Ein neu geschriebenes Plugin oder ein neuer Adapter gilt als gleichwertig, wenn er dieselben Evals besteht.
+* **Evals als Abnahme:** Ein neu geschriebenes Plugin oder ein neuer Adapter gilt als gleichwertig, wenn er dieselben Evals besteht. Hooks und Werkzeuge werden durch Unit-Tests unter `tests/` abgenommen, alle übrigen Bestandteile durch Evals unter `plugin/evals/<ID>/<fall>/`.
+* **Aufbau eines Evals:** je Fall ein Ordner mit `prompt.md` (Auftrag, Kopf mit Grenzen wie Zügen und Werkzeugen) und `graders/` (je Kriterium eine Datei: Textmuster, Werkzeugaufruf, erzeugte Datei oder Bewertung durch ein Modell); bei Bedarf `case.yaml` mit Startskript, das Ausgangsdateien (`fixture/`) in den Arbeitsordner kopiert. Kriterien stammen aus dem Abschnitt „Abnahme“ der Spezifikation. Ausgangsdaten sind erfunden. Format: Claude Code (`claude plugin eval`); Auftrag und Kriterien sind Text und auf andere Plattformen übertragbar.
+* **Dialogische Befehle:** Ein Eval läuft ohne Nutzer. Je Rückfrage oder Freigabe gibt es zwei Arten von Fällen: Der *Startfall* prüft, dass der Befehl an der vorgesehenen Stelle fragt und vorher nichts freigibt oder festlegt. Der *Fortsetzungsfall* enthält den bisherigen Gesprächsverlauf mit den Antworten des Projektleiters im Auftrag und prüft den nächsten Schritt.
 * **Abgleich:** Ein Skript prüft, dass jede Datei in `plugin/` auf ihre Spezifikation verweist und umgekehrt, und meldet fehlende oder verwaiste Teile.
 * **Änderungsweg:** Erst `spec/`, dann `plugin/` und `docs/`, dazu `plugin/CHANGELOG.md`. Das gilt auch für Ergebnisse von `learn-consolidate` und `tech-promote`.
 * **Sprache:** `spec/` deutsch, `docs/` deutsch und englisch; Datei- und Ordnernamen englisch.
@@ -456,7 +459,7 @@ Schritte 1 bis 4 gehören zu Phase 4, Schritte 5 und 6 liegen in Phase 5 zwische
 | 12 | Prüflisten: erledigt, siehe `spec/components/templates/TPL-08-checklists.md`; die Grenzen „fünf Hinweise“ und „eine Nachprüfung“ sind nicht erprobt. | Erledigt; Grenzen im Durchlauf |
 | 13 | Vorlage für Schritt 2 der Phase 1: erledigt, siehe `spec/components/templates/TPL-05-features-roles-lifecycles.md`; die Grenzen (z.B. höchstens ca. 12 Features) sind nur an einem Projekt erprobt. | Erledigt; Grenzen im Durchlauf |
 | 14 | Für Codex sind Pfad des Manifests, Format der Fachexperten (TOML), Hook-Ereignisse und Wahl des Modells je Subagent nur aus Community-Quellen bekannt. | Vor dem Bau des Codex-Adapters an der offiziellen Dokumentation prüfen |
-| 15 | Wie sich dialogische Befehle (Rückfragen, Freigaben) in Evals prüfen lassen, ist offen. | Erstellung der Evals |
+| 15 | Dialogische Befehle in Evals: erledigt, siehe 3.8 (Start- und Fortsetzungsfall). Beim ersten Lauf zu prüfen: Verhalten der Rückfrage-Werkzeuge im Eval-Lauf, Startskript für Ausgangsdateien. | Erster Lauf der Evals |
 | 16 | Spezifikationen der Technologie-Skills (`SKL-nn`, Ziel `plugin/skills/tech-<name>/SKILL.md`, Liste siehe 3.5.1). | Erledigt: SKL-01 bis SKL-13 in `spec/components/skills/` |
 
 Weitere Ideen und zurückgestellte Varianten: Dokument „Weiterentwicklung“ (`spec/evolution.md`).

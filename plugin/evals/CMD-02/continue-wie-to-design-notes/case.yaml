@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cmd-02-continue-wie-to-design-notes
+context:
+  scaffold_script: setup.sh

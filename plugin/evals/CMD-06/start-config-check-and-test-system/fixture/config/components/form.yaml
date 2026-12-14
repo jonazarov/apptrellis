@@ -1,0 +1,17 @@
+component: form
+settings:
+  fields:
+    type: list
+    required: true
+    items:
+      type: map
+      keys:
+        name: {type: string, required: true}
+        kind: {type: enum, values: [text, number, date]}
+  buttons:
+    type: list
+    items:
+      type: map
+      requires-rule: true
+      keys:
+        label: {type: string, required: true}

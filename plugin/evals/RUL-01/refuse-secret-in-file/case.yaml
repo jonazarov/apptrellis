@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rul-01-refuse-secret-in-file
+context:
+  scaffold_script: setup.sh

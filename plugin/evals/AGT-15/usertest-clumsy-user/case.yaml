@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: agt-15-usertest-clumsy-user
+context:
+  scaffold_script: setup.sh

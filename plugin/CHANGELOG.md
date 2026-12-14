@@ -12,6 +12,8 @@ Je Version: was sich ändert, was bestehende Projekte nachholen müssen.
 * Technologie-Skill-Vorlage: Kann-Abschnitte stehen zusammen als Abschnitt 8, das Änderungsprotokoll ist immer der letzte Abschnitt.
 * `setup` nennt für die Anonymisierung von Bildern das Programm Tesseract mit den Sprachdaten `deu` und `eng`; `redact_image.py` findet Tesseract auch in einer Installation nur für den Nutzer (Windows).
 * Marketplace mit Beschreibung; README mit Installationszeile.
+* Evals unter `plugin/evals/`: 136 Fälle für Befehle, Fachexperten, Regeln, Vorlagen und Technologie-Skills (Format `claude plugin eval`), mit Start- und Fortsetzungsfällen für dialogische Befehle. Hooks und Werkzeuge werden weiter über die Unit-Tests unter `tests/` abgenommen.
+* Technologie-Skills Docker, HubSpot, React und TypeScript: Kann-Abschnitte als Abschnitt 8 nummeriert.
 
 ### Nachholen in bestehenden Projekten
 

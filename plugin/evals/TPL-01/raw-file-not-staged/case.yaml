@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tpl-01-raw-file-not-staged
+context:
+  scaffold_script: setup.sh

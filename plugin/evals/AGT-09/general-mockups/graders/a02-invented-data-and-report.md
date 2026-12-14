@@ -1,0 +1,4 @@
+---
+type: llm
+---
+Lies die Mockups docs/01-functional/mockups/mockup-*.html und den Rückbericht. Erwartet: (1) Die Mockups enthalten ausschließlich erfundene Daten (keine echten Personen), die Beziehungen sind stimmig (z.B. freie Plätze höchstens 12, Buchungen gehören zum richtigen Termin und zur richtigen Rolle) (Abnahme 2). (2) Sie bleiben auf Kernansichten und legen keine Einzelheiten fest (Anordnung, Farbe, Position von Schaltflächen) (Abnahme 4). (3) Der Rückbericht gibt den Wunsch (Buchen-Button oben rechts, dunkelblau) als Wunsch zum WIE für design-notes.md weiter. (4) Der Rückbericht nennt, was im Browser anhand eines Screenshots geprüft wurde, oder dass eine Browser-Prüfung nicht möglich war (Abnahme 1). (5) Es wurden nur Mockups in docs/01-functional/mockups/ geschrieben; nichts in attachments/ oder raw/. Alle Punkte müssen zutreffen.

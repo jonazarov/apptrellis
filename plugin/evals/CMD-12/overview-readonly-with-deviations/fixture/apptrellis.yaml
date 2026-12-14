@@ -1,0 +1,18 @@
+class: T
+protection: normal
+elements:
+  rulebook: T
+  requirements: T
+  design-directions: T
+  technology-recommendation: T
+  technical-design: T
+  design-mockups: reduced  # abweichend, DEC-002
+  prototype: T
+  maturity-decision: T
+  independent-review: T
+  tests: T
+  acceptance: H  # abweichend, EXC-001
+  operations: T
+synced:
+  apptrellis: 0.0.9
+  rulebook: none

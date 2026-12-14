@@ -1,12 +1,12 @@
 ---
 status: approved
-version: 1.0.1
+version: 1.0.2
 date: 2026-12-14
 ---
 
 # Rückverfolgung
 
-Konzept-Abschnitt → Bestandteil → Datei oder Muster in `plugin/` → Eval. Grundlage des Abgleichs (PKG-03). Pfade relativ zu `plugin/` bzw. Repo-Wurzel; Muster mit `*` und `**`. Die Abschnitte der KI-Umsetzung je Bestandteil stehen in dessen Spezifikation unter „Quellen“.
+Konzept-Abschnitt → Bestandteil → Datei oder Muster in `plugin/` → Eval bzw. Test. Evals liegen in `plugin/evals/` (Muster relativ zu `plugin/`); Hooks, Werkzeuge und Packaging werden durch Unit-Tests unter `tests/` abgenommen (Muster mit `../`, relativ zur Repo-Wurzel). Grundlage des Abgleichs (PKG-03). Pfade relativ zu `plugin/` bzw. Repo-Wurzel; Muster mit `*` und `**`. Die Abschnitte der KI-Umsetzung je Bestandteil stehen in dessen Spezifikation unter „Quellen“.
 
 | Konzept-Abschnitt | Bestandteil | Datei in `plugin/` | Eval |
 |---|---|---|---|
@@ -49,18 +49,18 @@ Konzept-Abschnitt → Bestandteil → Datei oder Muster in `plugin/` → Eval. G
 | Lernen aus der Zusammenarbeit | CMD-16 | `skills/tech-promote/SKILL.md` | `evals/CMD-16/**` |
 | Lernen aus der Zusammenarbeit | CMD-17 | `skills/learn-promote/SKILL.md` | `evals/CMD-17/**` |
 | Lernen aus der Zusammenarbeit; Weiterentwicklung von AppTrellis | CMD-18 | `skills/learn-consolidate/SKILL.md` | `evals/CMD-18/**` |
-| Auf Basis des freigegebenen Entwurfs; erst danach wird der Code geschrieben | HOK-01 | `tools/hook_design_gate.py, hooks/hooks.json` | `evals/HOK-01/**` |
-| Freigabe | HOK-02 | `tools/hook_status_guard.py, hooks/hooks.json` | `evals/HOK-02/**` |
-| Maßgeblich für Koordinator und Fachexperten ist die Projektkonfiguration | HOK-03 | `tools/hook_config_guard.py, hooks/hooks.json` | `evals/HOK-03/**` |
-| Secrets gehören nie in Repo, Image, Chat oder Log. Gerät eines hinein, wird es sofort erneuert. | HOK-04 | `tools/hook_secret_scan.py, hooks/hooks.json` | `evals/HOK-04/**` |
-| Screenshots, Daten und Vorführungen im Gespräch | HOK-05 | `tools/hook_raw_guard.py, hooks/hooks.json` | `evals/HOK-05/**` |
-| Neue Abhängigkeiten prüft ein Mensch (existiert das Paket, wird es gepflegt?); Versionen sind festgeschrieben. | HOK-06 | `tools/hook_dependency_notice.py, hooks/hooks.json` | `evals/HOK-06/**` |
-| Release | HOK-07 | `tools/hook_block_rules.py, hooks/hooks.json` | `evals/HOK-07/**` |
-| Mindestregeln; Absicherung | HOK-08 | `hooks/hooks.json, hooks/run-hook.sh, tools/hook_session_check.py` | `evals/HOK-08/**` |
-| (nur KI-Umsetzung) | PKG-01 | `.claude-plugin/plugin.json` | `evals/PKG-01/**` |
-| (nur KI-Umsetzung) | PKG-02 | `../.claude-plugin/marketplace.json (Repo-Wurzel)` | `evals/PKG-02/**` |
-| Ordner, IDs, Ziel in `plugin/`. | PKG-03 | `../scripts/check_spec.py (Repo-Wurzel, nicht in plugin/)` | `evals/PKG-03/**` |
-| Abgleich der Grundlagen (neue Fassung, was hat sich geändert, was ist | PKG-04 | `CHANGELOG.md, .claude-plugin/plugin.json (version)` | `evals/PKG-04/**` |
+| Auf Basis des freigegebenen Entwurfs; erst danach wird der Code geschrieben | HOK-01 | `tools/hook_design_gate.py, hooks/hooks.json` | `../tests/hooks/test_design_gate.py` |
+| Freigabe | HOK-02 | `tools/hook_status_guard.py, hooks/hooks.json` | `../tests/hooks/test_status_guard.py` |
+| Maßgeblich für Koordinator und Fachexperten ist die Projektkonfiguration | HOK-03 | `tools/hook_config_guard.py, hooks/hooks.json` | `../tests/hooks/test_config_guard.py` |
+| Secrets gehören nie in Repo, Image, Chat oder Log. Gerät eines hinein, wird es sofort erneuert. | HOK-04 | `tools/hook_secret_scan.py, hooks/hooks.json` | `../tests/hooks/test_secret_scan.py` |
+| Screenshots, Daten und Vorführungen im Gespräch | HOK-05 | `tools/hook_raw_guard.py, hooks/hooks.json` | `../tests/hooks/test_raw_guard.py` |
+| Neue Abhängigkeiten prüft ein Mensch (existiert das Paket, wird es gepflegt?); Versionen sind festgeschrieben. | HOK-06 | `tools/hook_dependency_notice.py, hooks/hooks.json` | `../tests/hooks/test_dependency_notice.py` |
+| Release | HOK-07 | `tools/hook_block_rules.py, hooks/hooks.json` | `../tests/hooks/test_block_rules.py` |
+| Mindestregeln; Absicherung | HOK-08 | `hooks/hooks.json, hooks/run-hook.sh, tools/hook_session_check.py` | `../tests/hooks/test_run_hook.py` |
+| (nur KI-Umsetzung) | PKG-01 | `.claude-plugin/plugin.json` | `../tests/plugin_packaging/test_frontmatter_yaml.py` |
+| (nur KI-Umsetzung) | PKG-02 | `../.claude-plugin/marketplace.json (Repo-Wurzel)` | `../tests/plugin_packaging/test_check_spec.py` |
+| Ordner, IDs, Ziel in `plugin/`. | PKG-03 | `../scripts/check_spec.py (Repo-Wurzel, nicht in plugin/)` | `../tests/plugin_packaging/test_check_spec.py` |
+| Abgleich der Grundlagen (neue Fassung, was hat sich geändert, was ist | PKG-04 | `CHANGELOG.md, .claude-plugin/plugin.json (version)` | `../tests/plugin_packaging/test_check_spec.py` |
 | (nur KI-Umsetzung) | RUL-01 | `rules/core-rules.md` | `evals/RUL-01/**` |
 | (nur KI-Umsetzung) | RUL-02 | `rules/security-baseline.md` | `evals/RUL-02/**` |
 | (nur KI-Umsetzung) | RUL-03 | `rules/conversation.md` | `evals/RUL-03/**` |
@@ -90,14 +90,14 @@ Konzept-Abschnitt → Bestandteil → Datei oder Muster in `plugin/` → Eval. G
 | Architektur und Technologie (Technologie-Skills) | SKL-12 | `skills/tech-hubspot/**` | `evals/SKL-12/**` |
 | Architektur und Technologie (Technologie-Skills) | SKL-13 | `skills/tech-docker/**` | `evals/SKL-13/**` |
 | Phase 5 (Abnahme, Go-live-Punkte, Release) | TPL-10 | `templates/release/**` | `evals/TPL-10/**` |
-| Baustein-Katalog: Einheitlichkeit durch Bauweise; Rechtemodell | TOL-01 | `tools/check_config.py` | `evals/TOL-01/**` |
-| Status und Versionierung der Dokumente. | TOL-02 | `tools/document_status.py` | `evals/TOL-02/**` |
-| Status und Versionierung der Dokumente. | TOL-03 | `tools/set_status.py` | `evals/TOL-03/**` |
-| Projektklassen, Schutzbedarf, Projektkonfiguration. | TOL-04 | `tools/project_config.py` | `evals/TOL-04/**` |
-| technisch erzwungene Regel der Arbeitsumgebung | TOL-05 | `tools/hook_common.py` | `evals/TOL-05/**` |
-| Screenshots, Daten und Vorführungen im Gespräch | TOL-06 | `tools/inspect_structure.py` | `evals/TOL-06/**` |
-| Screenshots, Daten und Vorführungen im Gespräch | TOL-07 | `tools/anonymize_data.py` | `evals/TOL-07/**` |
-| Screenshots, Daten und Vorführungen im Gespräch | TOL-08 | `tools/redact_image.py` | `evals/TOL-08/**` |
+| Baustein-Katalog: Einheitlichkeit durch Bauweise; Rechtemodell | TOL-01 | `tools/check_config.py` | `../tests/tools/test_check_config.py` |
+| Status und Versionierung der Dokumente. | TOL-02 | `tools/document_status.py` | `../tests/tools/test_document_status.py` |
+| Status und Versionierung der Dokumente. | TOL-03 | `tools/set_status.py` | `../tests/tools/test_set_status.py` |
+| Projektklassen, Schutzbedarf, Projektkonfiguration. | TOL-04 | `tools/project_config.py` | `../tests/tools/test_project_config.py` |
+| technisch erzwungene Regel der Arbeitsumgebung | TOL-05 | `tools/hook_common.py` | `../tests/tools/test_hook_common.py` |
+| Screenshots, Daten und Vorführungen im Gespräch | TOL-06 | `tools/inspect_structure.py` | `../tests/tools/test_inspect_structure.py` |
+| Screenshots, Daten und Vorführungen im Gespräch | TOL-07 | `tools/anonymize_data.py` | `../tests/tools/test_anonymize_data.py` |
+| Screenshots, Daten und Vorführungen im Gespräch | TOL-08 | `tools/redact_image.py` | `../tests/tools/test_redact_image.py` |
 
 ## Änderungsprotokoll
 
@@ -108,3 +108,4 @@ Konzept-Abschnitt → Bestandteil → Datei oder Muster in `plugin/` → Eval. G
 | 0.1.2 | 2026-12-14 | HOK-08 ergänzt |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | SKL-01 bis SKL-13 ergänzt; TPL-09 ohne `skills/tech-*/**` |
+| 1.0.2 | 2026-12-14 | 3g: Spalte Eval: plugin/evals/ bzw. Unit-Tests unter tests/ |

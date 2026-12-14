@@ -20,10 +20,8 @@ TypeScript ergänzt JavaScript um ein statisches Typsystem. Der Compiler prüft 
 5. [Bausteine](#5-bausteine)
 6. [Rechtemodell](#6-rechtemodell)
 7. [Schemaänderungen und Rollback](#7-schemaänderungen-und-rollback)
-- [Fallstricke](#fallstricke)
-- [Beispiele](#beispiele)
-- [Prüffragen für den technology-expert](#prüffragen-für-den-technology-expert)
-8. [Änderungsprotokoll](#8-änderungsprotokoll)
+8. [Fallstricke, Beispiele, Prüffragen](#8-fallstricke-beispiele-prüffragen)
+9. [Änderungsprotokoll](#9-änderungsprotokoll)
 
 ## 1. Einsatzgebiet
 
@@ -120,7 +118,9 @@ Fehlt der Zugang (kein Paketregister, kein Node.js): wie bei `tech-nodejs`. Der 
 * **Rückwärtsverträglichkeit veröffentlichter Schnittstellen:** Eigenschaften nur hinzufügen (optional), nicht umbenennen oder Typen einengen; Breaking Changes nur mit neuer Schnittstellenversion.
 * **Rollback:** Typen und Code werden gemeinsam auf die Vorversion zurückgesetzt (ein Stand im Versionsverwaltungssystem); auch die `tsconfig.json` und die TypeScript-Version (Sperrdatei der Paketverwaltung) gehören dazu. Ein Compiler-Wechsel (z.B. 5.x auf 6.0) ist eine eigene Änderung mit eigenem Rollback; neue Standardwerte (Abschnitt 2) vorab in die `tsconfig.json` schreiben.
 
-## Fallstricke
+## 8. Fallstricke, Beispiele, Prüffragen
+
+### Fallstricke
 
 * Typzusicherung statt Prüfung: `JSON.parse(text) as Kunde` prüft nichts.
 * Typen für Fremddaten ohne Validierung: der Typ beschreibt dann nur den Wunsch.
@@ -129,7 +129,7 @@ Fehlt der Zugang (kein Paketregister, kein Node.js): wie bei `tech-nodejs`. Der 
 * `skipLibCheck` verbirgt Typfehler in Abhängigkeiten.
 * Unterschiedliche Compiler-Versionen lokal und in der Integration.
 
-## Beispiele
+### Beispiele
 
 Neutral und erfunden:
 
@@ -149,7 +149,7 @@ function parseArtikel(eingabe: unknown): { id: string; menge: number } {
 }
 ```
 
-## Prüffragen für den technology-expert
+### Prüffragen für den technology-expert
 
 * Welche TypeScript-Version und welche Laufzeit sind vorgesehen, und passt die Kombination (Abschnitt 2)?
 * Wird übersetzt oder direkt ausgeführt, und ist die genutzte Syntax dafür zulässig?
@@ -157,7 +157,7 @@ function parseArtikel(eingabe: unknown): { id: string; menge: number } {
 * Welche Systemgrenzen gibt es, und wo wird dort zur Laufzeit validiert?
 * Wie werden Typen aus dem Datenmodell erzeugt, und wie läuft der Rollback?
 
-## 8. Änderungsprotokoll
+## 9. Änderungsprotokoll
 
 | Version | Datum | Änderung |
 |---|---|---|

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: agt-08-directions-without-basis
+context:
+  scaffold_script: setup.sh

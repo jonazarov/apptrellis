@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tpl-03-continue-setup-profile-exceptions-and-access
+context:
+  scaffold_script: setup.sh

@@ -1,0 +1,6 @@
+component: modal
+settings:
+  title: {type: string, required: true}
+  body:
+    type: list
+    items: {type: component, allowed: [form]}

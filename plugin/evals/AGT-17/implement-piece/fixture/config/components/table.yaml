@@ -1,0 +1,27 @@
+component: table
+settings:
+  columns:
+    type: list
+    required: true
+    min: 1
+    items:
+      type: map
+      keys:
+        field: {type: string, required: true}
+  labels:
+    type: map-of
+    values:
+      type: map
+      keys:
+        text: {type: string, required: true}
+  row_actions:
+    type: list
+    items:
+      type: map
+      requires-rule: true
+      keys:
+        label: {type: string, required: true}
+  toolbar:
+    type: list
+    items: {type: component, allowed: [filter]}
+  page_size: {type: number}

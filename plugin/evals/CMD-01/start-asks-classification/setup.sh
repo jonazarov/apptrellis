@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Kopiert die Ausgangsdateien in den Arbeitsordner (Annahme: Arbeitsordner = aktuelles Verzeichnis).
+set -euo pipefail
+cp -R "$(dirname "$0")/fixture/." .
+git init -q . 2>/dev/null || true

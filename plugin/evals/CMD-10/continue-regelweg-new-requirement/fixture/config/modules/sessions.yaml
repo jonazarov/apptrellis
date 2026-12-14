@@ -1,0 +1,20 @@
+# status: approved
+# version: 1.0.0
+# date: 2026-12-05
+module: sessions
+views:
+  - id: session-list
+    use: table
+    rule: session-view-all
+    settings:
+      columns:
+        - field: weekday
+        - field: time
+        - field: free_places
+      labels:
+        weekday: {text: Wochentag}
+        time: {text: Uhrzeit}
+        free_places: {text: Freie Plätze}
+      row_actions:
+        - label: Buchen
+          rule: booking-create-member

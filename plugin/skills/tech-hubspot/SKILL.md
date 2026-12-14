@@ -20,10 +20,8 @@ HubSpot ist eine CRM-Plattform (Kunden- und Vertriebsdaten, Marketing, Service) 
 5. [Bausteine](#5-bausteine)
 6. [Rechtemodell](#6-rechtemodell)
 7. [Schemaänderungen und Rollback](#7-schemaänderungen-und-rollback)
-- [Fallstricke](#fallstricke)
-- [Beispiele](#beispiele)
-- [Prüffragen für den technology-expert](#prüffragen-für-den-technology-expert)
-8. [Änderungsprotokoll](#8-änderungsprotokoll)
+8. [Fallstricke, Beispiele, Prüffragen](#8-fallstricke-beispiele-prüffragen)
+9. [Änderungsprotokoll](#9-änderungsprotokoll)
 
 ## 1. Einsatzgebiet
 
@@ -139,7 +137,9 @@ Bei fehlendem Zugang: Entwicklung gegen synthetische Antworten (aufgezeichnete o
   * Massenänderungen und Importe nur nach Testlauf im Testkonto und nach vorheriger Sicherung (Export, Quelle: Export-API und Anleitung); keine Massenänderung ohne Sicherung des Ausgangszustands.
   * API-Versionswechsel: schrittweise, rückwärtsverträglich: erst Verträge der neuen Version im Testkonto prüfen, dann umschalten; alte Version bleibt bis zu ihrem Ende der Unterstützung nutzbar, Rückschalten durch Konfiguration (Abschnitt 5).
 
-## Fallstricke
+## 8. Fallstricke, Beispiele, Prüffragen
+
+### Fallstricke
 
 * Interne Namen und Kennungen statt Beschriftungen im Code; Phasenkennungen unterscheiden sich je Konto (Testkonto ≠ Produktivkonto): Zuordnung per Konfiguration.
 * Mengenbegrenzungen (Tageskontingent, Webhook-Abonnements, Stapelgrößen) werden in Tests nicht sichtbar und im Betrieb zum Problem.
@@ -149,7 +149,7 @@ Bei fehlendem Zugang: Entwicklung gegen synthetische Antworten (aufgezeichnete o
 * Testkonto läuft nach 90 Tagen ohne API-Aufrufe ab (Quelle 5).
 * Echte Daten in Tests: Datenschutzrisiko.
 
-## Beispiele
+### Beispiele
 
 Neutral und erfunden (Zuordnung als Konfiguration, kein Code):
 
@@ -163,7 +163,7 @@ pipeline: beispiel-pipeline   # Kennung je Konto, aus Konfiguration der Umgebung
 api_version: "2026-09"
 ```
 
-## Prüffragen für den technology-expert
+### Prüffragen für den technology-expert
 
 * Welches Konto, welche Stufe, und ist ein getrenntes Test-/Entwicklerkonto vorhanden?
 * Welche Art von Zugang ist vorgesehen, mit welchen Bereichen, und wie wird er rotiert?
@@ -172,7 +172,7 @@ api_version: "2026-09"
 * Welche API-Version, und wann endet ihre Unterstützung (Quelle nachschlagen)?
 * Werden personenbezogene Daten verarbeitet, und wie ist der Schutzbedarf im Projekt festgelegt?
 
-## 8. Änderungsprotokoll
+## 9. Änderungsprotokoll
 
 | Version | Datum | Änderung |
 |---|---|---|

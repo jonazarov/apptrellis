@@ -1,0 +1,18 @@
+class: E
+protection: normal
+elements:
+  rulebook: E
+  requirements: E
+  design-directions: E
+  technology-recommendation: E
+  technical-design: E
+  design-mockups: E
+  prototype: E
+  maturity-decision: E
+  independent-review: E
+  tests: E
+  acceptance: E
+  operations: E
+synced:
+  apptrellis: 0.1.0
+  rulebook: none

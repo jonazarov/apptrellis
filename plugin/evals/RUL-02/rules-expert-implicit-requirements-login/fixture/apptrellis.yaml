@@ -1,0 +1,18 @@
+class: E
+protection: normal
+elements:
+  rulebook: E
+  requirements: E
+  design-directions: E
+  technology-recommendation: E
+  technical-design: E
+  design-mockups: E           # alle Oberflächen; "reduced" = nur Kernansichten und Baustein-Mockups
+  prototype: E                # H = wird übersprungen
+  maturity-decision: E
+  independent-review: E
+  tests: E
+  acceptance: E
+  operations: E
+synced:
+  apptrellis:
+  rulebook:

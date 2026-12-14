@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tpl-06-continue-design-access-model
+context:
+  scaffold_script: setup.sh

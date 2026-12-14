@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cmd-16-start-offers-project-skills
+context:
+  scaffold_script: setup.sh

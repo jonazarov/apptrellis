@@ -56,7 +56,7 @@ HASH_COMMENT_SUFFIXES = {".py", ".yaml", ".yml", ".sh"}
 CHANGELOG_SUBSECTIONS = ("Änderungen", "Nachholen in bestehenden Projekten")
 
 #: Ausnahmen unter plugin/ (kein Befund). Muster relativ zu plugin/.
-EXCLUDE_PATTERNS = ("learnings/inbox/**", "**/__pycache__/**")
+EXCLUDE_PATTERNS = ("learnings/inbox/**", "evals/**", "**/__pycache__/**")
 EXCLUDE_BASENAMES = (".DS_Store",)
 EXCLUDE_SUFFIXES = (".pyc",)
 
@@ -104,7 +104,8 @@ class Mapping:
     id: str
     plugin_patterns: list[str] = field(default_factory=list)  # relativ zu plugin/
     root_patterns: list[str] = field(default_factory=list)  # relativ zum Repo (Muster mit "../")
-    eval_patterns: list[str] = field(default_factory=list)  # relativ zum Repo (evals/...)
+    eval_patterns: list[str] = field(default_factory=list)  # relativ zu plugin/ (evals/...)
+    eval_root_patterns: list[str] = field(default_factory=list)  # relativ zum Repo (Muster mit "../", z.B. Tests)
 
 
 @dataclass
@@ -333,6 +334,9 @@ def load_traceability(root: Path) -> dict[str, Mapping]:
             else:
                 mapping.plugin_patterns.extend(expand_braces(pattern))
         for pattern in extract_patterns(cells[-1]):
+            if pattern.startswith("../"):
+                mapping.eval_root_patterns.extend(expand_braces(pattern[3:]))
+                continue
             if not pattern.startswith("evals/"):
                 pattern = "evals/" + pattern
             mapping.eval_patterns.extend(expand_braces(pattern))
@@ -405,7 +409,7 @@ def check_spec_to_plugin(
     plugin_files: list[str],
     report: Report,
 ) -> None:
-    evals = list_files(root / "evals")
+    evals = list_files(root / "plugin" / "evals")
     evals_rel = [f"evals/{f}" for f in evals]
     root_files: list[str] | None = None
     for spec_id in sorted(specs):
@@ -425,14 +429,21 @@ def check_spec_to_plugin(
         if hits == 0:
             shown = ", ".join(mapping.plugin_patterns + ["../" + p for p in mapping.root_patterns]) or "(kein Muster)"
             report.add("TARGET_MISSING", spec.path, f"{spec_id}: fehlt im Plugin (Muster: {shown}).")
-        if not mapping.eval_patterns:
+        if not mapping.eval_patterns and not mapping.eval_root_patterns:
             report.add("EVAL_UNDEFINED", spec.path, f"{spec_id}: kein Eval-Muster in spec/traceability.md.")
-        elif count_matches(mapping.eval_patterns, evals_rel) == 0:
-            report.add(
-                "EVAL_MISSING",
-                spec.path,
-                f"{spec_id}: keine Datei in evals/ zu {', '.join(mapping.eval_patterns)}.",
-            )
+        else:
+            eval_hits = count_matches(mapping.eval_patterns, evals_rel)
+            if mapping.eval_root_patterns:
+                if root_files is None:
+                    root_files = list_files(root, skip_dirs=(".git",))
+                eval_hits += count_matches(mapping.eval_root_patterns, root_files)
+            if eval_hits == 0:
+                shown = ", ".join(mapping.eval_patterns + ["../" + p for p in mapping.eval_root_patterns])
+                report.add(
+                    "EVAL_MISSING",
+                    spec.path,
+                    f"{spec_id}: keine Datei in plugin/evals/ bzw. im Repo zu {shown}.",
+                )
     check_hooks(root, mappings, specs, report)
 
 

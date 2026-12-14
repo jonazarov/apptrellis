@@ -1,6 +1,6 @@
 ---
 status: approved
-version: 1.0.2
+version: 1.0.3
 date: 2026-12-14
 ---
 
@@ -25,7 +25,7 @@ Prüft, dass jede Datei in `plugin/` auf ihre Spezifikation verweist und umgekeh
 
 * `spec/components/<Ordner>/<ID>-<name>.md`: alle Bestandteil-Spezifikationen (IDs nach `spec/components/README.md`).
 * `spec/traceability.md`: Tabelle Konzept-Abschnitt → Bestandteil-ID → Datei oder Muster in `plugin/` → Eval (Annahme zur Tabellenform: eine Zeile je Zuordnung; Spalten in dieser Reihenfolge; Pfade relativ zu `plugin/` bzw. `evals/`, Muster mit `*` und `**`).
-* `plugin/` (alle Dateien, darunter `plugin/CHANGELOG.md`, B-04), `evals/`, `plugin/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`.
+* `plugin/` (alle Dateien, darunter `plugin/CHANGELOG.md`, B-04; ohne `plugin/evals/`, das keine Rückverweise trägt), `plugin/evals/`, `tests/`, `plugin/.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`.
 * Optionen.
 
 ## Ablauf
@@ -47,7 +47,7 @@ python scripts/check_spec.py [--root <Repo>] [--base <Git-Verweis>] [--format te
    * ID kommt in der Zuordnung nicht vor: `SPEC_UNMAPPED`.
    * Die Muster einer ID treffen keine Datei in `plugin/`: `TARGET_MISSING` (Plugin-Teil fehlt).
    * Hook-Spezifikationen (`HOK-nn`): `plugin/hooks/hooks.json` enthält einen Eintrag, dessen Befehl das zugeordnete Skript unter `tools/` aufruft: sonst `HOOK_NOT_WIRED`.
-   * Eval-Muster nennt Dateien, die in `evals/` fehlen: `EVAL_MISSING` (Warnung). Eine Spezifikation ohne Eval-Muster: Warnung `EVAL_UNDEFINED`.
+   * Eval-Muster nennt Dateien, die in `plugin/evals/` bzw. (Muster mit `../`) im Repo fehlen: `EVAL_MISSING` (Warnung). Eine Spezifikation ohne Eval-Muster: Warnung `EVAL_UNDEFINED`.
 4. **Plugin → Spezifikation.** Jede Datei unter `plugin/` (rekursiv) außer den Ausnahmen:
    * trifft kein Muster in der Zuordnung: `PLUGIN_ORPHAN` (verwaiste Datei);
    * trifft Muster mehrerer IDs: `PLUGIN_AMBIGUOUS`;
@@ -109,11 +109,11 @@ Testbasis: ein kleines Beispielrepo mit zwei Spezifikationen und passendem `plug
 * **Annahme (Rückverweis):** Form `spec: <ID>` als Kommentar. Die Quelle sagt nur, jede Datei verweise auf ihre Spezifikation. JSON und Vorlagen sind ausgenommen (siehe Ablauf).
 * **Annahme (Ort und Aufruf):** `scripts/check_spec.py`, automatisch bei Pull Requests, wenn die Plattform des Repos es erlaubt. Der Ort ist nicht festgelegt.
 * **Annahme:** Version-Erhöhung nur bei Änderungen unter `plugin/` (PKG-04).
-* **Offen:** Prüfung, ob zu jeder Spezifikation auch ein Eval existiert, ist nur Warnung, solange `evals/` fehlt (offener Punkt 15: Evals für dialogische Befehle).
+* **Erledigt (3g):** Zu jeder Spezifikation existiert ein Eval unter `plugin/evals/` bzw. ein Unit-Test unter `tests/`; die Prüfung bleibt eine Warnung.
 * **Erledigt (2026-12-14):** Die SKL-Spezifikationen sind geschrieben; `traceability.md` ordnet jedem Skill-Ordner seine SKL-ID zu. Ursprünglich: Solange keine `SKL-nn` geschrieben sind, deckte TPL-09 in `traceability.md` das Muster `skills/tech-*/**` ab; mit den SKL-Spezifikationen ist es auf diese zu verteilen, damit kein `PLUGIN_AMBIGUOUS` entsteht.
 * **Offen:** Zuordnung zu Dateien, die für die zweite Plattform entstehen (Codex): Muster in `traceability.md` je Plattform.
 * Beim Bau festgelegt (3f): JSON-Dateien, die mehreren IDs derselben Art zugeordnet sind (`plugin.json`: PKG-01/PKG-04; `hooks.json`: alle HOK), ergeben kein `PLUGIN_AMBIGUOUS`.
-* Beim Bau festgelegt (3f): Muster in `traceability.md`, die mit `evals/` oder `../` beginnen, gelten relativ zur Repo-Wurzel; Anmerkungen in Klammern werden entfernt; `{a,b}` wird ausgeschrieben.
+* Beim Bau festgelegt (3f, geändert 3g): Muster der Spalte Eval beginnen mit `evals/` (relativ zu `plugin/`) oder `../` (relativ zur Repo-Wurzel, z.B. Unit-Tests unter `tests/`); Muster der Spalte Datei mit `../` gelten relativ zur Repo-Wurzel; Anmerkungen in Klammern werden entfernt; `{a,b}` wird ausgeschrieben.
 * Beim Bau festgelegt (3f): `TARGET_MISSING` gilt, wenn kein Muster einer ID eine Datei trifft (nicht je Muster).
 * Beim Bau festgelegt (3f): Rückverweise auch in Shell-Skripten (`.sh`): `# spec: <ID>` in den ersten zehn Zeilen.
 * Beim Bau festgelegt (3f): `HOOK_NOT_WIRED` prüft, ob ein `command` in `hooks.json` den Skriptnamen nennt.
@@ -129,3 +129,4 @@ Testbasis: ein kleines Beispielrepo mit zwei Spezifikationen und passendem `plug
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | Offener Punkt zu `skills/tech-*/**` erledigt (SKL-01 bis SKL-13) |
 | 1.0.2 | 2026-12-14 | Festlegungen beim Bau (3f) |
+| 1.0.3 | 2026-12-14 | 3g: Evals in plugin/evals/, Unit-Tests als Abnahme für Hooks, Werkzeuge und Packaging |

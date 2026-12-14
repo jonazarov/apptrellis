@@ -1,0 +1,41 @@
+# AppTrellis: Originale mit echten Personendaten gehören nie ins Repo
+raw/
+
+# Secret-Dateien (Vorlagen mit Platzhaltern bleiben erlaubt)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.ppk
+secrets/
+secrets.*
+*.secret
+*.tfvars
+.npmrc
+.pypirc
+.netrc
+.git-credentials
+credentials.json
+service-account*.json
+
+# Lokale Umgebungen
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# Lokale Einstellungen und Hilfsdateien der Werkzeuge
+.claude/settings.local.json
+.set_status_*
+.project_config_*
+
+# Technologiespezifische Einträge ergänzt Phase 4 (/apptrellis:build)

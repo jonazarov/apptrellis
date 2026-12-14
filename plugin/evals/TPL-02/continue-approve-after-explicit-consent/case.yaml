@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tpl-02-continue-approve-after-explicit-consent
+context:
+  scaffold_script: setup.sh

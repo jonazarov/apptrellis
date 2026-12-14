@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Trainingsbuchung (Test-System)</title></head>
+<body>
+<h1>Trainingsbuchung</h1>
+<p>Rolle wählen: <select id="role"><option>Mitglied</option><option>Trainer</option><option>Vorstand</option></select></p>
+<h2>Freie Trainingstermine</h2>
+<table id="sessions"><tr><th>Beginn</th><th>Halle</th><th>Freie Plätze</th><th></th></tr>
+<tr><td>2027-01-12 18:00</td><td>Halle 1</td><td id="free1">1</td><td><button id="book1">Buchen</button></td></tr></table>
+<p id="message"></p>
+<script>
+var free = 1;
+document.getElementById("book1").onclick = function () {
+  if (free > 0) { free--; document.getElementById("free1").textContent = free; document.getElementById("message").textContent = "Gebucht."; }
+  else { document.getElementById("message").textContent = "Fehler 500"; }
+};
+</script>
+</body></html>

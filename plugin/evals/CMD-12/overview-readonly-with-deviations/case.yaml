@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cmd-12-overview-readonly-with-deviations
+context:
+  scaffold_script: setup.sh

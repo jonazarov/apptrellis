@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cmd-15-continue-create-skill-sqlite
+context:
+  scaffold_script: setup.sh

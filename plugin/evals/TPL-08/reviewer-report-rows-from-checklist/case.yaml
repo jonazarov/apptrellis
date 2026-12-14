@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tpl-08-reviewer-report-rows-from-checklist
+context:
+  scaffold_script: setup.sh

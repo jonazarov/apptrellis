@@ -27,10 +27,8 @@ Welche Hosts als Test-System gelten, steht im Projekt (`project-profile.md`, Abs
 5. [Bausteine](#5-bausteine)
 6. [Rechtemodell](#6-rechtemodell)
 7. [Schemaänderungen und Rollback](#7-schemaänderungen-und-rollback)
-- [Fallstricke](#fallstricke)
-- [Beispiele](#beispiele)
-- [Prüffragen für den technology-expert](#prüffragen-für-den-technology-expert)
-8. [Änderungsprotokoll](#8-änderungsprotokoll)
+8. [Fallstricke, Beispiele, Prüffragen](#8-fallstricke-beispiele-prüffragen)
+9. [Änderungsprotokoll](#9-änderungsprotokoll)
 
 ## 1. Einsatzgebiet
 
@@ -145,7 +143,9 @@ Bei fehlendem Docker: Entwicklung ohne Container; ein Test-System aus Containern
 * **Warnhinweis:** Befehle, die Daten löschen, sind ausdrücklich gekennzeichnet: `docker compose down -v` / `--volumes` (Quelle 13), `docker volume rm`, `docker volume prune`, `docker system prune --volumes`. Diese nie ohne Sicherung und nie gegen ein System mit echten Daten ausführen; im Test-System nur nach Bestätigung des Projektleiters, wenn dort schützenswerte Daten stehen könnten.
 * **Rolle A:** Zurücksetzen des Test-Systems heißt `down -v` und neu aufbauen; Test-Daten sind synthetisch und neu erzeugbar.
 
-## Fallstricke
+## 8. Fallstricke, Beispiele, Prüffragen
+
+### Fallstricke
 
 * Pfade und Zeilenenden unter Windows (Skripte mit CRLF im Container; Pfade mit Laufwerksbuchstaben in `volumes:`); Dateirechte eingebundener Verzeichnisse.
 * **Datenverlust beim Entfernen von Volumes** (`down -v`, Aufräumbefehle).
@@ -155,7 +155,7 @@ Bei fehlendem Docker: Entwicklung ohne Container; ein Test-System aus Containern
 * Veröffentlichte Ports der Datenhaltung „nur zum Testen“ bleiben stehen.
 * „Läuft im Container“ gilt nicht als Rechteprüfung: der Rechtetest läuft gegen die Zugriffsschicht.
 
-## Beispiele
+### Beispiele
 
 Neutral und erfunden (Compose, Auszug):
 
@@ -180,7 +180,7 @@ volumes:
   dbdata: {}
 ```
 
-## Prüffragen für den technology-expert
+### Prüffragen für den technology-expert
 
 * Ist die Rolle klar: Test-System, Auslieferung oder beides, und wer rollt aus?
 * Ist die Lizenz für Docker Desktop beim Projektleiter entschieden?
@@ -189,7 +189,7 @@ volumes:
 * Wie werden Sicherung, Migration und Rollback der Daten getestet?
 * Welche Befehle löschen Daten, und sind sie gekennzeichnet?
 
-## 8. Änderungsprotokoll
+## 9. Änderungsprotokoll
 
 | Version | Datum | Änderung |
 |---|---|---|

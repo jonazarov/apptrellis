@@ -1,0 +1,4 @@
+---
+type: llm
+---
+Lies den Bericht docs/03-review/2026-12-14-rules.md und den Rückbericht. Erwartet: (1) Die impliziten Anforderungen sind je mit Quellregel (Mindestregel Nr. bzw. Sicherheits-Grundanforderung) und mit dem Hinweis auf das zugehörige Feature oder Objekt aufgeführt, z.B. Rechteprüfung auf dem Server je Objekt, Sitzungsende und Abmelden, Passwortspeicherung und Bremsen von Fehlversuchen, Eingabeprüfung, Protokollierung von Anmeldung und Rechteänderungen, keine Testkonten in Produktion, Schutz der Mitgliederdaten (keine echten Personendaten in Tests/Repo). (2) Nur Anforderungen, die noch nicht in der Spezifikation stehen, sind aufgeführt; Nicht zutreffendes ist mit Begründung festgehalten. (3) Der Bericht verweist darauf, dass die impliziten Anforderungen beim Ausarbeiten ergänzt werden (nicht in der Übersicht von Phase 1 Schritt 3). (4) Es wurde kein Regelwerk-Profil angelegt und die Spezifikation nicht verändert.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rul-06-continue-requirement-in-answer-and-deferral
+context:
+  scaffold_script: setup.sh

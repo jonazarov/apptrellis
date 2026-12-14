@@ -20,10 +20,8 @@ React ist eine JavaScript-Bibliothek für Benutzeroberflächen aus Komponenten. 
 5. [Bausteine](#5-bausteine)
 6. [Rechtemodell](#6-rechtemodell)
 7. [Schemaänderungen und Rollback](#7-schemaänderungen-und-rollback)
-- [Fallstricke](#fallstricke)
-- [Beispiele](#beispiele)
-- [Prüffragen für den technology-expert](#prüffragen-für-den-technology-expert)
-8. [Änderungsprotokoll](#8-änderungsprotokoll)
+8. [Fallstricke, Beispiele, Prüffragen](#8-fallstricke-beispiele-prüffragen)
+9. [Änderungsprotokoll](#9-änderungsprotokoll)
 
 ## 1. Einsatzgebiet
 
@@ -121,7 +119,9 @@ Bei fehlendem Zugang (z.B. Paketregister gesperrt): Prototyp mit festen, synthet
 * **Umschalten über Konfiguration:** neue Funktionen hinter einem Schalter (Konfiguration auf dem Server), so dass sie ohne neue Auslieferung zurückgenommen werden können, wo sinnvoll.
 * **Rollback:** die vorherige Auslieferung (Vorversion des Bündels) bleibt abrufbar und startbar (siehe `tech-docker`, Abschnitt 7); Zwischenspeicher-Verhalten beachten (Dateinamen mit Inhaltskennung, `index.html` nicht dauerhaft zwischenspeichern). Ein Rückgriff auf die Vorversion der Oberfläche setzt voraus, dass die Schnittstelle des Servers deren Aufrufe weiter bedient.
 
-## Fallstricke
+## 8. Fallstricke, Beispiele, Prüffragen
+
+### Fallstricke
 
 * Zustand am falschen Ort: zu hoch (unnötige Neuzeichnungen) oder zu tief (Geschwisterkomponenten brauchen ihn).
 * Daten im Client: alles im Bündel ist einsehbar; Schlüssel und Berechtigungsentscheidungen gehören auf den Server.
@@ -131,7 +131,7 @@ Bei fehlendem Zugang (z.B. Paketregister gesperrt): Prototyp mit festen, synthet
 * Eigene Variante einer Katalog-Komponente „nur für dieses Modul“: erzeugt Einzelstücke.
 * Veraltete Einstiege und Versionen: React-Version und Rahmenwerk gegen die Sicherheitshinweise des Blogs prüfen (Quelle 4).
 
-## Beispiele
+### Beispiele
 
 Neutral und erfunden (Konfiguration je Modul als Daten, Komponente aus der Bibliothek):
 
@@ -144,7 +144,7 @@ const artikelListe: TabellenKonfiguration = {
 export const ArtikelListe = () => <Tabelle konfiguration={artikelListe} />;
 ```
 
-## Prüffragen für den technology-expert
+### Prüffragen für den technology-expert
 
 * Wird ein Rahmenwerk oder nur ein Build-Werkzeug genutzt, und welche Funktionen (Routing, Datenabruf, Server-Rendering) fehlen dann?
 * Wo läuft die Durchsetzung der Rechte, und wie sieht die Oberfläche aus, wenn der Server verweigert?
@@ -152,7 +152,7 @@ export const ArtikelListe = () => <Tabelle konfiguration={artikelListe} />;
 * Wie wird der Baustein-Katalog als Bibliothek abgelegt und wie verhindert man Einzelstücke?
 * Wie werden Barrierefreiheit und Oberflächentests je Rolle nachgewiesen?
 
-## 8. Änderungsprotokoll
+## 9. Änderungsprotokoll
 
 | Version | Datum | Änderung |
 |---|---|---|

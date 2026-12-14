@@ -18,7 +18,7 @@ Alternativ im Terminal: `claude plugin marketplace add jonazarov/apptrellis`, da
 |---|---|
 | [`spec/`](spec/) | Spezifikation des Plugins: [Konzept](spec/concept.md), [KI-Umsetzung](spec/implementation.md), [Weiterentwicklung](spec/evolution.md), [Entscheidungen](spec/decisions.md) |
 | [`plugin/`](plugin/) | Das Plugin: Befehle, Fachexperten, Regeln, Vorlagen, Hooks, Werkzeuge, Technologie-Skills |
-| `evals/` | Prüffälle (folgen) |
+| [`tests/`](tests/) | Unit-Tests der Hooks und Werkzeuge; Evals liegen in `plugin/evals/` |
 | [`docs/`](docs/) | Dokumentation deutsch und englisch; vorhanden: [Phasen-Schaubild](docs/de/phase-diagram.html) (deutsch) |
 
 Änderungen entstehen zuerst in `spec/`, dann in `plugin/` und `docs/`. Das Änderungsprotokoll steht in [`plugin/CHANGELOG.md`](plugin/CHANGELOG.md).

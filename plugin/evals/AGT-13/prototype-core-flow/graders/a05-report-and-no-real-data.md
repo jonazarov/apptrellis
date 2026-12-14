@@ -1,0 +1,4 @@
+---
+type: llm
+---
+Lies prototype/index.html, prototype/README.md und den Rückbericht. Erwartet: (1) Der Rückbericht nennt gelesene Pflichtdateien, was gebaut wurde und wie es gestartet wird, die Zielumgebung, Abweichungen vom Entwurf, Vorschläge sowie die Prüfung: Er gibt an, was im Browser (Abläufe, Screenshots) geprüft wurde, oder dass eine Browser-Prüfung nicht möglich war und deshalb nicht erfolgt ist (Abnahme 1). (2) Der Prototyp enthält nur erfundene Musterdaten, keine echten Personendaten, keine Zugangsdaten (Abnahme 3). (3) Der Prototyp hat keine Abhängigkeiten, die nicht gemeldet sind (Mindestregel 8). (4) Es wurde kein Code außerhalb von prototype/ angelegt (insbesondere nicht in src/) (Abnahme 4). (5) Alles, was über den Entwurf hinausgeht (z.B. Warteliste, Erinnerung), steht als Vorschlag im Rückbericht und nicht im Code (Abnahme 5). Alle Punkte müssen zutreffen.

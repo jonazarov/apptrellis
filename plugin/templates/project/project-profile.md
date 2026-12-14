@@ -46,7 +46,7 @@ date: {{DATE}}
 
 ## 6. Regelwerk
 
-<!-- Nur T und E; bei H entfällt der Abschnitt. -->
+<!-- Nur bei T und E wird nach einem Regelwerk gefragt; bei H steht hier „nur Regeln von AppTrellis“ (CMD-01, Abnahme 3). -->
 
 {{RULEBOOK}} <!-- keines, oder Quelle und Fassung -->
 
