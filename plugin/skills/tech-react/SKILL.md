@@ -2,14 +2,14 @@
 name: tech-react
 description: "Fachwissen zu React: Oberflächen im Browser, Komponenten, Formular, Zustand, Routing, Server-Komponenten; Komponentenbibliothek als Baustein-Katalog. Nicht für Server (tech-nodejs), Typsystem (tech-typescript), Auslieferung (tech-docker)."
 status: draft
-version: 0.1.1
-date: 2026-12-14
+version: 0.2.0
+date: 2026-12-15
 ---
 <!-- spec: SKL-11 -->
 
 # React
 
-React ist eine JavaScript-Bibliothek für Benutzeroberflächen aus Komponenten. Sie ist kein vollständiges Rahmenwerk: Routing, Datenabruf und Build kommen aus der gewählten Werkzeugkette. Dieser Skill behandelt Code, der im Browser läuft, und serverseitiges Rendern nur, soweit er die Oberfläche betrifft. Server, Zugriffsschicht und Paketverwaltung: `tech-nodejs` (SKL-09); Typsystem: `tech-typescript` (SKL-10); Auslieferung: `tech-docker` (SKL-13). Gestaltung (Design-Grundlage, Mockups) ist nicht Gegenstand. Stand aller Fakten: Abruf am 2026-12-14.
+React ist eine JavaScript-Bibliothek für Benutzeroberflächen aus Komponenten. Sie ist kein vollständiges Rahmenwerk: Routing, Datenabruf und Build kommen aus der gewählten Werkzeugkette. Dieser Skill behandelt Code, der im Browser läuft, und serverseitiges Rendern nur, soweit er die Oberfläche betrifft. Server, Zugriffsschicht und Paketverwaltung: `tech-nodejs` (SKL-09); Typsystem: `tech-typescript` (SKL-10); Auslieferung: `tech-docker` (SKL-13). Gestaltung (Design-Grundlage, Mockups) ist nicht Gegenstand.
 
 ## Inhalt
 
@@ -30,31 +30,35 @@ React ist eine JavaScript-Bibliothek für Benutzeroberflächen aus Komponenten. 
 * **Grenzen:**
   * Bibliothek statt Rahmenwerk: Routing, Datenabruf, Code-Aufteilung und Rendering-Strategien (SSR, SSG, Server-Komponenten) liefert die Werkzeugkette. Wer nur ein Build-Werkzeug wählt, erhält zunächst eine reine Browser-Anwendung (SPA) und muss Routing und Datenabruf selbst wählen (Quelle 3).
   * Zustandsverwaltung, Barrierefreiheit (Tastaturbedienung, Beschriftungen, Fokus) und Leistung liegen in der Verantwortung des Teams; die Quick-Start-Seite behandelt Barrierefreiheit nicht (Quelle 1).
-  * Pflege der Abhängigkeiten: viele Pakete, hoher Aktualisierungsdruck; ein Sicherheitshinweis des React-Teams vom 2025-12-03 betraf Server-Komponenten (unauthentifizierte Ausführung von Code, behoben in 19.0.1, 19.1.2, 19.2.1; Folgemeldung 2025-12-11 zu Dienstverweigerung und Quelltext-Offenlegung, Quelle 4). Der Skill leitet daraus ab: React-Version und Rahmenwerk aktuell halten und Hinweise der Hersteller verfolgen.
+  * Pflege der Abhängigkeiten: viele Pakete, hoher Aktualisierungsdruck; Server-Komponenten und Server-Funktionen waren bereits Gegenstand von Sicherheitshinweisen der Hersteller. Der Skill leitet daraus ab: React-Version und Rahmenwerk aktuell halten und Hinweise der Hersteller verfolgen (Quelle 8, Quelle 4).
   * Code im Client ist für Benutzer einsehbar und veränderbar; Geheimnisse und Berechtigungsentscheidungen gehören auf den Server (Abschnitt 6).
-* **Lizenz und Kosten:** React steht unter der MIT-Lizenz (Quelle 5, Abruf 2026-12-14). Keine Lizenzkosten; Betriebskosten entstehen durch Hosting der Auslieferung (statische Dateien: gering; Server-Rendering: Serverbetrieb). Hinweis: Next.js wird laut Dokumentation von Vercel, React Router von Shopify gepflegt (Quelle 3); Lizenz und Kosten der gewählten Werkzeugkette sind **eigens mit Quelle zu belegen**, hier nicht geprüft. Eignung nach Projektklasse: H (Betriebskosten nahe null) mit statischer Auslieferung oder minimalem Server geeignet; E und T geeignet.
+* **Lizenzmodell und Kostentreiber:** quelloffen unter der MIT-Lizenz (Quelle 5). Keine Lizenzkosten; Kostentreiber sind das Hosting der Auslieferung (statische Dateien: gering; Server-Rendering: Serverbetrieb). Lizenz und Kosten der gewählten Werkzeugkette (Rahmenwerk, Build-Werkzeug) sind eigens über deren Quellen zu belegen. Eignung nach Projektklasse: H (Betriebskosten nahe null) mit statischer Auslieferung oder minimalem Server geeignet; E und T geeignet.
 
 ## 2. Dokumentation
 
-| Quelle | Link | Abrufdatum |
-|---|---|---|
-| Quelle 1: React Dokumentation (Einstieg, Quick Start) | https://react.dev/learn | 2026-12-14 |
-| React Referenz (Hooks, Komponenten, APIs, Direktiven, Compiler, Regeln von React) | https://react.dev/reference/react | 2026-12-14 |
-| Quelle 2: Neues React-Projekt beginnen (Werkzeugkette) | https://react.dev/learn/start-a-new-react-project | 2026-12-14 |
-| Quelle 3: React-Anwendung von Grund auf (Vite, Parcel, Rsbuild) | https://react.dev/learn/build-a-react-app-from-scratch | 2026-12-14 |
-| Quelle 4: React Blog (Versionen, Sicherheitshinweise, Compiler) | https://react.dev/blog | 2026-12-14 |
-| Quelle 5: React Repository (Lizenz MIT) | https://github.com/facebook/react | 2026-12-14 |
-| Quelle 6: Server-Funktionen (`use server`, Sicherheitshinweise) | https://react.dev/reference/rsc/use-server | 2026-12-14 |
-| Server-Funktionen (Übersicht) | https://react.dev/reference/rsc/server-functions | 2026-12-14 |
+Quellenverzeichnis; tagesaktuelle Angaben (Preise und Lizenzbedingungen, Versionen und Unterstützung, Sicherheitshinweise) werden bei Bedarf dort abgerufen.
 
-Bezogene Version(en): React 19.3 (angekündigt 2026-09-09), davor 19.2 (2025-10-01) und 19.0 (2024-12-05); React Compiler 1.0 (erste stabile Version 2025-10-07); alles laut Quelle 4. Werkzeugkette laut Quelle 2: empfohlen werden Rahmenwerke, genannt sind Next.js (App Router), React Router (v7) und Expo (für native Apps); als aufstrebend TanStack Start (Beta) und RedwoodSDK; Alternative ohne Rahmenwerk: Vite, Parcel oder Rsbuild. Der Hinweis auf die Einstellung von Create React App ist auf den abgerufenen Seiten **nicht enthalten** (nicht belegt); neue Projekte nicht mit älteren Einstiegen beginnen, sondern nach Quelle 2.
+| Quelle | Beantwortet | Link | Abrufdatum |
+|---|---|---|---|
+| Quelle 1: React Dokumentation (Einstieg, Quick Start) | Grundlagen, Komponenten, Zustand | https://react.dev/learn | 2026-12-14 |
+| React Referenz | Hooks, Komponenten, APIs, Direktiven, Compiler, Regeln von React | https://react.dev/reference/react | 2026-12-14 |
+| Quelle 2: Neues React-Projekt beginnen | welche Werkzeugkette die Dokumentation empfiehlt, aktuelle Einstiege | https://react.dev/learn/start-a-new-react-project | 2026-12-14 |
+| Quelle 3: React-Anwendung von Grund auf (Vite, Parcel, Rsbuild) | was ein Build-Werkzeug ohne Rahmenwerk nicht liefert | https://react.dev/learn/build-a-react-app-from-scratch | 2026-12-14 |
+| Quelle 4: Versionen und Unterstützung (React Blog) | Veröffentlichungen, Ankündigungen, Sicherheitsmeldungen, Compiler | https://react.dev/blog | 2026-12-14 |
+| Quelle 5: Preise und Lizenzbedingungen (React Repository) | Lizenz | https://github.com/facebook/react | 2026-12-14 |
+| Quelle 6: Server-Funktionen (`use server`) | Sicherheitsvorgaben für Server-Funktionen | https://react.dev/reference/rsc/use-server | 2026-12-14 |
+| Server-Funktionen (Übersicht) | Konzept und Einsatz | https://react.dev/reference/rsc/server-functions | 2026-12-14 |
+| Quelle 7: Versionen und Unterstützung (Versionsübersicht) | aktuelle Version, ältere Dokumentationsstände | https://react.dev/versions | 2026-12-15 |
+| Quelle 8: Sicherheitshinweise (Security-Richtlinie und Hinweise im Repository) | veröffentlichte Sicherheitshinweise, Meldeweg | https://github.com/facebook/react/security | 2026-12-15 |
+
+Dauerhafte Vorgabe: Neue Projekte beginnen nach Quelle 2, nicht mit älteren Einstiegen; welche Rahmenwerke und Werkzeuge dort aktuell empfohlen werden, wird dort abgerufen.
 
 ## 3. Zugangsprüfung
 
 Zu Beginn abzufragen (nie Werte im Skill, Repo, Client-Code oder Bericht):
 
 * Node.js-Version und Paketverwaltung (siehe `tech-nodejs`).
-* Gewählte Werkzeugkette: Rahmenwerk oder Build-Werkzeug (Begründung mit Quelle; Empfehlung zum Abrufdatum: Rahmenwerk, wenn Routing, Datenabruf und Server-Rendering gebraucht werden, sonst Vite mit selbst gewählten Bausteinen; Quelle 2 und 3). Wird Server-Rendering oder werden Server-Funktionen gebraucht, ist ein Rahmenwerk Voraussetzung (die Dokumentation nennt Next.js App Router als derzeit vollständigste Umsetzung der Server-Komponenten).
+* Gewählte Werkzeugkette: Rahmenwerk oder Build-Werkzeug (Begründung mit Quelle: Rahmenwerk, wenn Routing, Datenabruf und Server-Rendering gebraucht werden, sonst ein Build-Werkzeug mit selbst gewählten Bausteinen; welche konkret empfohlen sind, in Quelle 2 und 3 abrufen). Wird Server-Rendering oder werden Server-Funktionen gebraucht, ist ein Rahmenwerk Voraussetzung.
 * Browserziele (welche Browser und Versionen, Hilfstechniken).
 * Zugang zum Paketregister (öffentlich oder privat).
 * Eigentümer der Zugänge (privat oder Organisation): im Projekt festzuhalten (`project-profile.md`).
@@ -67,7 +71,7 @@ Bei fehlendem Zugang (z.B. Paketregister gesperrt): Prototyp mit festen, synthet
 
 **Entwicklung:**
 
-* Komponentenaufbau: Funktionskomponenten, Namen beginnen mit Großbuchstaben, Hooks nur auf oberster Ebene von Komponenten oder anderen Hooks (Quelle 1). Die Regeln von React (Reinheit von Komponenten und Hooks) sind in der Referenz beschrieben; das ESLint-Plugin für Hooks prüft sie. Der React Compiler (stabil seit 1.0, Quelle 4) speichert Berechnungen automatisch zwischen; Einsatz ist eine Entscheidung mit Begründung.
+* Komponentenaufbau: Funktionskomponenten, Namen beginnen mit Großbuchstaben, Hooks nur auf oberster Ebene von Komponenten oder anderen Hooks (Quelle 1). Die Regeln von React (Reinheit von Komponenten und Hooks) sind in der Referenz beschrieben; das ESLint-Plugin für Hooks prüft sie. Der React Compiler (Stand in Quelle 4) speichert Berechnungen automatisch zwischen; Einsatz ist eine Entscheidung mit Begründung.
 * Zustand dort halten, wo er gebraucht wird; gemeinsam genutzten Zustand in den nächsten gemeinsamen Elternknoten heben (Quelle 1); Serverdaten vom Oberflächenzustand trennen.
 * Formulare: Eingaben beschriften, Fehler anzeigen, nach dem Absenden Zustand für Laden, Erfolg und Fehler. Die Prüfung im Client dient der Bedienung; maßgeblich ist die Validierung auf dem Server.
 * Fehler- und Ladezustände jeder Komponente, die Daten abruft (Fehlerzustand, Leerzustand, Ladezustand).
@@ -102,7 +106,7 @@ Bei fehlendem Zugang (z.B. Paketregister gesperrt): Prototyp mit festen, synthet
 
 * Die Zugriffsschicht ist serverseitig; sie gehört nicht in den Client. Die Oberfläche blendet Elemente nach Rolle aus oder deaktiviert sie; das dient der Bedienung. Durchgesetzt wird auf dem Server, je Objekt.
 * Daten kommen nur über die Schnittstellen der Zugriffsschicht in die Oberfläche (ein zentraler Datenzugriff, z.B. ein Client für die Schnittstelle der Anwendung), nicht über freie Abrufe aus Komponenten.
-* Server-Komponenten und Server-Funktionen (Direktive `"use server"`) eines Rahmenwerks sind nach der Dokumentation öffentlich aufrufbar: „Argumente sind vollständig vom Client kontrolliert“; in jeder Server-Funktion ist zu prüfen, ob der angemeldete Benutzer die Aktion ausführen darf, und alle Argumente sind als nicht vertrauenswürdig zu validieren (Quelle 6). Das Ausblenden eines Knopfs schützt die Funktion nicht. Rückgaben gelangen zum Client; keine Daten zurückgeben, die der Aufrufer nicht sehen darf. Die Dokumentation nennt experimentelle Schnittstellen gegen versehentliche Weitergabe von Werten an den Client (Taint-Funktionen); Stand experimentell, nicht als Schutz zu verwenden.
+* Server-Komponenten und Server-Funktionen (Direktive `"use server"`) eines Rahmenwerks sind nach der Dokumentation öffentlich aufrufbar: „Argumente sind vollständig vom Client kontrolliert“; in jeder Server-Funktion ist zu prüfen, ob der angemeldete Benutzer die Aktion ausführen darf, und alle Argumente sind als nicht vertrauenswürdig zu validieren (Quelle 6). Das Ausblenden eines Knopfs schützt die Funktion nicht. Rückgaben gelangen zum Client; keine Daten zurückgeben, die der Aufrufer nicht sehen darf. Die Dokumentation nennt experimentelle Schnittstellen gegen versehentliche Weitergabe von Werten an den Client (Taint-Funktionen); nicht als alleiniger Schutz zu verwenden.
 
 **Erkennungsmerkmale für den `drift-checker`:**
 
@@ -129,7 +133,7 @@ Bei fehlendem Zugang (z.B. Paketregister gesperrt): Prototyp mit festen, synthet
 * Abhängigkeitsgröße: viele Pakete verlangsamen Laden und vergrößern die Angriffsfläche.
 * Naive Code-Aufteilung kann Abruf-Kaskaden erzeugen (Quelle 3).
 * Eigene Variante einer Katalog-Komponente „nur für dieses Modul“: erzeugt Einzelstücke.
-* Veraltete Einstiege und Versionen: React-Version und Rahmenwerk gegen die Sicherheitshinweise des Blogs prüfen (Quelle 4).
+* Veraltete Einstiege und Versionen: React-Version und Rahmenwerk gegen die Sicherheitshinweise prüfen (Quelle 8, Quelle 4).
 
 ### Beispiele
 
@@ -158,3 +162,4 @@ export const ArtikelListe = () => <Tabelle konfiguration={artikelListe} />;
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt |
 | 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |
+| 0.2.0 | 2026-12-15 | Angleichung an KI-Umsetzung 3.5: keine tagesaktuellen Angaben, Abschnitt 2 als Quellenverzeichnis |

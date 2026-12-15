@@ -2,8 +2,8 @@
 name: tech-atlassian-rest-api
 description: "Fachwissen zur Anbindung von Jira und Confluence über REST aus eigenem Code: JQL, Webhook, API-Token, OAuth 2.0, Paginierung, Ratenbegrenzung. Nicht für Automatisierungsregeln (tech-atlassian-automation)."
 status: draft
-version: 0.1.1
-date: 2026-12-14
+version: 0.2.0
+date: 2026-12-15
 ---
 <!-- spec: SKL-07 -->
 
@@ -37,44 +37,41 @@ Abgrenzung:
 
 **Grenzen (Cloud):**
 
-* Je Produkt und Variante unterschiedliche Schnittstellen und Versionen (Jira v2/v3, Confluence v1/v2; Data Center eigene Referenz).
-* Auslaufende Schnittstellen: Die Suche `/rest/api/3/search` wurde nach Community-Beiträgen von Atlassian durch `/rest/api/3/search/jql` mit `nextPageToken` ersetzt (ohne `total`); das Token läuft nach 7 Tagen ab (RFC-61, Quelle 8). Der offizielle Änderungsprotokoll-Eintrag CHANGE-2046 wurde nicht gefunden: Datum der Abschaltung nicht verifiziert. Confluence-v1-Endpunkte werden schrittweise zugunsten v2 abgeschaltet, einzelne Fristen wurden verschoben (Quelle 9, nur Community-Beiträge, Daten nicht verifiziert).
-* Neue Grenzen laut Jira-Änderungsprotokoll (Quelle 3): Felder ohne Größenbegrenzung auf 25 MB je Feld begrenzt ab 2026-12-14; JQL auf Feldänderungsverlauf (`WAS`, `CHANGED`, `UPDATEDBY()`) mit Standardfenster von einem Jahr ab 2027-01-11; Massenabruf `POST /rest/api/3/issue/bulkfetch` für reine Unteraufgaben/Kinder auf 100 ab 2027-05-31.
+* Je Produkt und Variante unterschiedliche Schnittstellen und Versionen (Jira v2/v3, Confluence v1/v2; Data Center eigene Referenz). Schnittstellen laufen im Lauf der Zeit aus (z.B. Suche mit `nextPageToken` statt `total`, Confluence v1 zugunsten v2); Fristen nicht annehmen, im Änderungsprotokoll nachschlagen (Quellen 3, 18).
 * Atlassian Document Format (ADF) für Kommentare und mehrzeilige Felder in v3 (Quelle 6); Paginierung; Ratenbegrenzung; Felder und Vorgangstypen unterscheiden sich je Projekt.
-* Anonyme Aufrufe der Jira-Expression-Endpunkte sind veraltet und liefern ab 2027-06-07 den Status 401 (Quelle 3).
 
-**Data Center:** Eigene REST-Referenz mit anderen Versionsständen (Jira Data Center Seite verweist auf v12000, Confluence auf v10223/v1110, Quellen 10, 11; Authentifizierung und Paginierung dort nicht ausgewertet). Atlassian hat laut Suchergebnissen als Ende von Data Center den 2029-03-28 genannt (Quelle 12, nur Suchzusammenfassung, nicht von der Seite abgerufen: nicht verifiziert). Neue Projekte sind danach auf Cloud auszurichten.
+**Data Center:** eigene REST-Referenz (Quellen 10, 11), eigener Lebenszyklus; Ende der Laufzeit über Quelle 12 abrufen. Aussagen dieses Skills gelten für Cloud, wenn nicht anders vermerkt; Data Center ist nicht ausgewertet. Neue Projekte sind auf Cloud auszurichten.
 
-**Lizenzmodell und Betriebskosten (Abruf 2026-12-14):**
+**Lizenzmodell und Kostentreiber:**
 
-* Zugriff setzt eine lizenzierte Instanz voraus. Jira Cloud Free: bis 10 Benutzer; Standard, Premium, Enterprise bis 100.000 Benutzer; Audit-Protokolle in Free nicht enthalten (Quelle 13). Preise je Benutzer: **nicht verifiziert** (die Preisseite lieferte keinen Inhalt); Quelle zum Nachschlagen: https://www.atlassian.com/software/jira/pricing.
-* Die REST-Nutzung selbst ist nicht gesondert bepreist; sie ist begrenzt durch Ratenbegrenzung: Seit 2026-03-02 gilt für Forge-, Connect- und OAuth-2.0-(3LO-)Apps ein punktebasiertes Stundenkontingent (65.000 Punkte je Stunde im globalen Pool, bis 500.000 je Mandant nach Prüfung), Spitzenlimits je Sekunde und Limits je Vorgang für Schreibzugriffe; Verkehr mit API-Token ist davon nicht betroffen (Quelle 4). Das Verhalten für API-Token-Verkehr kann trotzdem durch Spitzenlimits begrenzt werden (Quelle 4 nennt Spitzenlimits allgemein; nicht verifiziert für Token).
-* Klasse H (Betriebskosten nahe null): geeignet, wenn die Instanz im kostenlosen Plan (bis 10 Benutzer) ausreicht und kein Audit-Protokoll nötig ist; sonst offen.
+* Zugriff setzt eine lizenzierte Instanz voraus; Abonnement je Benutzer mit Stufen (kostenloser Plan mit kleiner Benutzerzahl, bezahlte Stufen mit größerem Umfang und zusätzlichen Funktionen wie Audit-Protokollen). Kostentreiber: Benutzerzahl und Stufe. Preise und Planumfang über Quellen 13 und 17.
+* Die REST-Nutzung selbst ist nicht gesondert bepreist, aber durch Ratenbegrenzung gebunden (Abschnitt 4). Kontingente und Limits können je Art des Zugangs (App, API-Token) verschieden sein und ändern sich; aktuell über Quelle 4 abrufen.
+* Eignung: Klasse H (Betriebskosten nahe null) nur, wenn die Instanz im kostenlosen Plan auskommt und die dort fehlenden Funktionen (z.B. Audit-Protokolle) nicht gebraucht werden; sonst offen. Klassen E und T: je nach Bedarf der Organisation.
 
 ## 2. Dokumentation
 
-Alle Quellen abgerufen 2026-12-14.
+Quellenverzeichnis. Preise, Versionen, Abkündigungen und Sicherheitshinweise stehen nicht im Skill; sie werden bei Bedarf über die Pflichtzeilen abgerufen. Bezug der Bauweise: Jira Cloud Platform REST API v3 (Version 2 nur bei Klartext statt ADF) und Confluence Cloud REST API v2.
 
-| Nr. | Quelle | Link | Hinweis |
+| Quelle | Beantwortet | Link | Abrufdatum |
 |---|---|---|---|
-| 1 | Jira Cloud Platform REST API v3, Einstieg | https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/ | Seite im Abruf nicht auswertbar (dynamisch); Inhalt aus Unterseiten |
-| 2 | Confluence Cloud REST API v2, Einstieg | https://developer.atlassian.com/cloud/confluence/rest/v2/intro/ | nur Anfang ausgewertet: Apps mit JWT oder OAuth 2.0, direkter Zugriff mit Basisauthentifizierung |
-| 3 | Jira Cloud Änderungsprotokoll | https://developer.atlassian.com/cloud/jira/platform/changelog/ | Einträge Nov./Dez. 2026 |
-| 4 | Ratenbegrenzung Jira Cloud | https://developer.atlassian.com/cloud/jira/platform/rate-limiting/ | |
-| 5 | Basisauthentifizierung mit API-Token | https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/ | |
-| 6 | Atlassian Document Format | https://developer.atlassian.com/cloud/jira/platform/apis/document/structure/ | |
-| 7 | OAuth 2.0 (3LO) | https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/ | |
-| 8 | RFC-61 neue Suche (Community) | https://community.developer.atlassian.com/t/rfc-61-evolving-search-capabilities-addressing-scalability-with-a-new-enhanced-search-api/83027 | nur über Suchergebnis belegt |
-| 9 | Confluence v1-Abkündigung (Community) | https://community.developer.atlassian.com/t/update-to-confluence-v1-api-deprecation-timeline/79687/1 | nur über Suchergebnis belegt |
-| 10 | Jira Data Center REST | https://developer.atlassian.com/server/jira/platform/rest-apis/ | Seite vorhanden; Inhalt unvollständig ausgewertet |
-| 11 | Confluence Data Center REST | https://developer.atlassian.com/server/confluence/rest/ | Seite vorhanden; Inhalt unvollständig ausgewertet |
-| 12 | Data Center Ende der Laufzeit | https://www.atlassian.com/licensing/data-center-end-of-life | Seite lieferte keinen Inhalt; Datum nur aus Suche, nicht verifiziert |
-| 13 | Jira Cloud Pläne | https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/ | |
-| 14 | API-Tokens verwalten | https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/ | |
-| 15 | Jira Webhooks | https://developer.atlassian.com/cloud/jira/platform/webhooks/ | |
-| 16 | Jira Software (Agile) Cloud REST | https://developer.atlassian.com/cloud/jira/software/rest/intro/ | nicht abgerufen (Annahme aus SKL-07) |
-
-Bezogene Version(en): Jira Cloud Platform REST API v3 (Quelle 1; Version 2 nur bei Klartext statt ADF), Confluence Cloud REST API v2 (Quelle 2), Stand 2026-12-14. Data Center: Jira REST v12000, Confluence v10223/v1110 laut Verweisen der Seiten; nicht geprüft, welche zu welcher Produktversion gehört.
+| Quelle 1: Jira Cloud Platform REST API v3, Einstieg | Aufbau, Authentifizierung, Endpunkte | https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/ | 2026-12-14 (Seite dynamisch, nur teilweise auswertbar) |
+| Quelle 2: Confluence Cloud REST API v2, Einstieg | Aufbau, Authentifizierung, Paginierung | https://developer.atlassian.com/cloud/confluence/rest/v2/intro/ | 2026-12-14 (nur Anfang ausgewertet) |
+| Quelle 3: Versionen und Unterstützung: Jira Cloud Änderungsprotokoll | Änderungen, Abkündigungen, neue Grenzen | https://developer.atlassian.com/cloud/jira/platform/changelog/ | 2026-12-14 |
+| Quelle 18: Versionen und Unterstützung: Confluence Cloud Änderungsprotokoll | Änderungen, Abkündigungen Confluence | https://developer.atlassian.com/cloud/confluence/changelog/ | 2026-12-15 |
+| Quelle 12: Versionen und Unterstützung: Data Center Ende der Laufzeit | Unterstützungszeitraum Data Center | https://www.atlassian.com/licensing/data-center-end-of-life | 2026-12-14 (Seite lieferte keinen Inhalt; nicht geprüft) |
+| Quelle 13: Preise und Lizenzbedingungen: Jira Cloud Pläne | Planumfang, Benutzerzahlen, Funktionen je Plan | https://support.atlassian.com/jira-cloud-administration/docs/explore-jira-cloud-plans/ | 2026-12-14 |
+| Quelle 17: Preise und Lizenzbedingungen: Jira Preisseite | Preise je Benutzer und Stufe | https://www.atlassian.com/software/jira/pricing | 2026-12-15 (Titel abrufbar, Inhalt gekürzt) |
+| Quelle 19: Sicherheitshinweise: Atlassian Security Advisories | offene Sicherheitshinweise | https://www.atlassian.com/trust/security/advisories | 2026-12-15 (abrufbar, Inhalt gekürzt) |
+| Quelle 4: Ratenbegrenzung Jira Cloud | Limits, Kopfzeilen, Wiederholung | https://developer.atlassian.com/cloud/jira/platform/rate-limiting/ | 2026-12-14 |
+| Quelle 5: Basisauthentifizierung mit API-Token | Anmeldung für Skripte | https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/ | 2026-12-14 |
+| Quelle 6: Atlassian Document Format | Aufbau von ADF | https://developer.atlassian.com/cloud/jira/platform/apis/document/structure/ | 2026-12-14 |
+| Quelle 7: OAuth 2.0 (3LO) | Anmeldung im Namen von Benutzern, Bereiche | https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/ | 2026-12-14 |
+| Quelle 8: RFC-61 neue Suche (Community) | Suche mit `nextPageToken` | https://community.developer.atlassian.com/t/rfc-61-evolving-search-capabilities-addressing-scalability-with-a-new-enhanced-search-api/83027 | 2026-12-14 (nur über Suchergebnis belegt) |
+| Quelle 10: Jira Data Center REST | REST-Referenz Data Center | https://developer.atlassian.com/server/jira/platform/rest-apis/ | 2026-12-14 (unvollständig ausgewertet) |
+| Quelle 11: Confluence Data Center REST | REST-Referenz Data Center | https://developer.atlassian.com/server/confluence/rest/ | 2026-12-14 (unvollständig ausgewertet) |
+| Quelle 14: API-Tokens verwalten | Ablauf, Bereiche, Dienstkonten | https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/ | 2026-12-14 |
+| Quelle 15: Jira Webhooks | Registrierung, Signatur, Wiederholung | https://developer.atlassian.com/cloud/jira/platform/webhooks/ | 2026-12-14 |
+| Quelle 16: Jira Software (Agile) Cloud REST | Boards, Sprints | https://developer.atlassian.com/cloud/jira/software/rest/intro/ | nicht geprüft |
 
 ## 3. Zugangsprüfung
 
@@ -82,8 +79,8 @@ Zu Beginn im Projekt abzufragen (keine Werte im Skill oder Repo):
 
 1. Cloud oder Data Center; Adresse der Instanz.
 2. Art der Anmeldung (Cloud):
-   * **API-Token mit Basisauthentifizierung** (`Authorization: Basic base64(E-Mail:Token)`): nach Atlassian nur für einfache Skripte und manuelle Aufrufe; Passwörter sind veraltet (Quelle 5). Token laufen standardmäßig nach einem Jahr ab, einstellbar 1 bis 365 Tage; **Token mit Bereichen (scoped)** werden empfohlen, ihre Aufrufe gehen über `https://api.atlassian.com/ex/jira/{cloudId}` bzw. `…/ex/confluence/{cloudId}` (Quelle 14). Dienstkonten erhalten Token über die Atlassian-Administration.
-   * **OAuth 2.0 (3LO)** für Integrationen im Namen von Benutzern: Autorisierung bei `auth.atlassian.com`, Aufrufe über `https://api.atlassian.com/ex/jira/{cloudId}/…`, Bereich `offline_access` für Aktualisierungs-Token (rotierend, 90 Tage Inaktivität), Bereiche je Operation in der Referenz (Quelle 7). Apps, die Benutzer ihre API-Token abgeben lassen, entsprechen nicht den Sicherheitsanforderungen von Atlassian (Quelle 5).
+   * **API-Token mit Basisauthentifizierung** (`Authorization: Basic base64(E-Mail:Token)`): nach Atlassian nur für einfache Skripte und manuelle Aufrufe; Passwörter sind veraltet (Quelle 5). Token laufen ab (Dauer einstellbar, Quelle 14); **Token mit Bereichen (scoped)** werden empfohlen, ihre Aufrufe gehen über `https://api.atlassian.com/ex/jira/{cloudId}` bzw. `…/ex/confluence/{cloudId}` (Quelle 14). Dienstkonten erhalten Token über die Atlassian-Administration.
+   * **OAuth 2.0 (3LO)** für Integrationen im Namen von Benutzern: Autorisierung bei `auth.atlassian.com`, Aufrufe über `https://api.atlassian.com/ex/jira/{cloudId}/…`, Bereich `offline_access` für Aktualisierungs-Token (rotierend, laufen bei Inaktivität ab), Bereiche je Operation in der Referenz (Quelle 7). Apps, die Benutzer ihre API-Token abgeben lassen, entsprechen nicht den Sicherheitsanforderungen von Atlassian (Quelle 5).
    * Forge (OAuth 2.0) und Connect (JWT) für Apps der Plattform: nicht Gegenstand.
 3. Testinstanz oder Testprojekt getrennt von Produktion.
 4. Verfügbare Werkzeuge: Konnektoren, Kommandozeile, HTTP-Werkzeug. **Die Prüfung der Werkzeuge für Atlassian ist offen** (in KI-Umsetzung 9 Nr. 5 nicht genannt); im Rückbericht als offen kennzeichnen.
@@ -100,10 +97,10 @@ Wem Instanz, Token und Konto gehören (privat oder Organisation), ist im Projekt
 
 * **Paginierung:** Jira-Suche über `/rest/api/3/search/jql` mit `nextPageToken` und `maxResults` (kein `total`, Quelle 8); andere Jira-Listen mit `startAt`/`maxResults`; Confluence v2 mit Cursor über Links in der Antwort (Quelle 2, nicht ausgewertet: Struktur im Dokument nachschlagen). Immer bis zum Ende abrufen, Schleife mit Obergrenze.
 * **Ratenbegrenzung:** Bei Status 429 mindestens `Retry-After` abwarten, sonst exponentielles Warten mit Zufallsanteil, begrenzte Wiederholungen, nur idempotente Anfragen wiederholen; Header `RateLimit-Reason`, `X-RateLimit-*` beachten; Last senken durch Bündeln, gezielte Feldauswahl, Zwischenspeicher mit ETag und Webhooks statt Abfragen (Quelle 4).
-* Schreibzugriffe auf denselben Vorgang: höchstens 20 je 2 Sekunden und 100 je 30 Sekunden (Quelle 4).
+* Für Schreibzugriffe auf denselben Vorgang gelten eigene Limits (Quelle 4): Schreibvorgänge je Vorgang bündeln und drosseln.
 * **Felder gezielt anfordern** (`fields=`), Abfragen begrenzen.
 * **ADF:** In v3 sind Kommentare und mehrzeilige Felder JSON mit `version`, `type: "doc"`, `content` (Quelle 6). Bibliothek oder eigener Baustein für Umwandlung von und nach Text.
-* **Webhooks** (Quelle 15): Registrierung in der Verwaltung oder dynamisch per REST (läuft nach 30 Tagen ab, mit PUT verlängern; bis 5 je Benutzer und Mandant bei OAuth-2.0-Apps, bis 100 bei Connect); Signatur im Header `X-Hub-Signature` (HMAC, SHA-256; Vergleich zeitkonstant, Rohdaten verwenden); Wiederholungen bis fünfmal bei 408, 409, 425, 429, 5xx; Duplikate über `X-Atlassian-Webhook-Identifier` erkennen; schnell antworten, Verarbeitung asynchron; HTTPS mit öffentlich vertrauenswürdigem Zertifikat. Bei OAuth-2.0-Webhooks stattdessen Bearer-Token im Header `Authorization`.
+* **Webhooks** (Quelle 15): Registrierung in der Verwaltung oder dynamisch per REST (läuft nach 30 Tagen ab, mit PUT verlängern; Anzahl je App-Art begrenzt, Quelle 15); Signatur im Header `X-Hub-Signature` (HMAC, SHA-256; Vergleich zeitkonstant, Rohdaten verwenden); Wiederholungen bis fünfmal bei 408, 409, 425, 429, 5xx; Duplikate über `X-Atlassian-Webhook-Identifier` erkennen; schnell antworten, Verarbeitung asynchron; HTTPS mit öffentlich vertrauenswürdigem Zertifikat. Bei OAuth-2.0-Webhooks stattdessen Bearer-Token im Header `Authorization`.
 * **Zeitzonen und Datumsformate** der Instanz beachten (Fallstrick).
 
 **Test:**
@@ -147,22 +144,22 @@ Wem Instanz, Token und Konto gehören (privat oder Organisation), ist im Projekt
 ## 7. Schemaänderungen und Rollback
 
 * **Felder, Workflows, Vorgangstypen der Instanz** ändern sich unabhängig vom Code: erst erweitern (neues Feld, tolerante Auswertung, Standardwert bei fehlendem Feld), später aufräumen; keine festen Feldkennungen annehmen, Zuordnung aus der Konfiguration lesen und beim Start prüfen.
-* **API-Änderungen:** Änderungsprotokoll der API beobachten (Quelle 3); Versionswechsel rückwärtsverträglich (neue und alte Antwortform lesen, bis die alte abgeschaltet ist); Frist nicht annehmen, im Änderungsprotokoll belegen.
+* **API-Änderungen:** Änderungsprotokoll der API beobachten (Quellen 3, 18); Versionswechsel rückwärtsverträglich (neue und alte Antwortform lesen, bis die alte abgeschaltet ist); Frist nicht annehmen, im Änderungsprotokoll belegen.
 * **Rollback:** Code-Stand zurücksetzen (Client und Konfiguration gemeinsam). Änderungen an Daten und Konfiguration der Instanz sind meist nicht rückgängig zu machen; daher vor Massenänderungen Export bzw. Sicherung und Testlauf mit kleiner Menge im Testprojekt. Was die Instanz an Wiederherstellung bietet (z.B. Papierkorb, Sicherung): **nicht verifiziert**; Quelle zu klären, bevor sich ein Projekt darauf verlässt.
 * Verlängerung dynamischer Webhooks (30 Tage) als Betriebsaufgabe: Ausfall = keine Ereignisse.
 
 ## 8. Fallstricke, Beispiel, Prüffragen
 
-**Fallstricke:** Paginierung ohne `total`; Token der Suche läuft ab; Ratenbegrenzung ab 2026-03-02 für Apps; ADF statt Klartext; Zeitzonen; Felder fehlen je Projekt; Hinweise zu „work item“ statt „issue“ in neuer Oberflächensprache; Basic-Auth-Token laufen standardmäßig nach einem Jahr ab; Webhook-Registrierung läuft ab; Free-Plan ohne Audit-Protokoll.
+**Fallstricke:** Paginierung ohne `total`; Token der Suche läuft ab; Ratenbegrenzung für Apps; ADF statt Klartext; Zeitzonen; Felder fehlen je Projekt; Hinweise zu „work item“ statt „issue“ in neuer Oberflächensprache; Token laufen ab; Webhook-Registrierung läuft ab.
 
 **Beispiel (erfunden):** Modul „Störungsliste“ liest Vorgänge des Projekts mit Schlüssel `DEMO`. Die Konfiguration nennt JQL `project = DEMO AND statusCategory != Done`, die Felder `summary`, `status` und das logische Feld „Priorität Kunde“ mit Zuordnung zu einer Feldkennung. Der Client holt Seiten bis das Token leer ist.
 
 **Prüffragen für den `technology-expert`:**
 
-1. Cloud oder Data Center? Welche Frist bis zum Ende von Data Center?
+1. Cloud oder Data Center? Wann endet die Unterstützung (Quelle 12)?
 2. Skript (API-Token) oder Integration (OAuth 2.0)?
 3. Dienstkonto oder Benutzerkontext, und wie ist die Matrix abgebildet?
-4. Wird die Ratenbegrenzung eingehalten (Last je Stunde)?
+4. Wird die Ratenbegrenzung eingehalten (Last je Stunde, Limits aus Quelle 4)?
 5. Welche Felder und Workflows ändern sich voraussichtlich?
 
 ## 9. Änderungsprotokoll
@@ -171,3 +168,4 @@ Wem Instanz, Token und Konto gehören (privat oder Organisation), ist im Projekt
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) nach SKL-07 |
 | 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |
+| 0.2.0 | 2026-12-15 | Angleichung an KI-Umsetzung 3.5: keine tagesaktuellen Angaben, Abschnitt 2 als Quellenverzeichnis |

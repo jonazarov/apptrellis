@@ -2,14 +2,14 @@
 name: tech-typescript
 description: "Fachwissen zu TypeScript: Typsystem, tsconfig, strenger Modus, typisierte Schnittstellen und Zugriffsschicht, Laufzeitvalidierung an Systemgrenzen. Nicht für Laufzeit und Pakete (tech-nodejs) oder React-Komponenten (tech-react)."
 status: draft
-version: 0.1.1
-date: 2026-12-14
+version: 0.2.0
+date: 2026-12-15
 ---
 <!-- spec: SKL-10 -->
 
 # TypeScript
 
-TypeScript ergänzt JavaScript um ein statisches Typsystem. Der Compiler prüft Typen vor der Ausführung; zur Laufzeit existieren sie nicht. Dieser Skill behandelt Sprache, Typsystem und Compiler-Einstellungen. Laufzeit, Module und Paketverwaltung stehen in `tech-nodejs` (SKL-09), Oberflächen in `tech-react` (SKL-11). Stand aller Fakten: Abruf am 2026-12-14, Quellen in Abschnitt 2.
+TypeScript ergänzt JavaScript um ein statisches Typsystem. Der Compiler prüft Typen vor der Ausführung; zur Laufzeit existieren sie nicht. Dieser Skill behandelt Sprache, Typsystem und Compiler-Einstellungen. Laufzeit, Module und Paketverwaltung stehen in `tech-nodejs` (SKL-09), Oberflächen in `tech-react` (SKL-11). Quellen in Abschnitt 2.
 
 ## Inhalt
 
@@ -29,31 +29,33 @@ TypeScript ergänzt JavaScript um ein statisches Typsystem. Der Compiler prüft 
 * **Grenzen:**
   * Typen gelten nur zur Übersetzungszeit. Das Handbuch beschreibt TypeScript als statische Typprüfung für JavaScript, die vor der Ausführung läuft. Daten von außen (Eingaben, Dateien, API-Antworten) sind zur Laufzeit nicht durch Typen geschützt; dafür ist Laufzeitvalidierung nötig (Abschnitt 4).
   * Lernaufwand und Konfigurationsaufwand (`tsconfig.json`); Bibliotheken ohne eigene Typen brauchen Typdefinitionen oder eine eigene Deklaration.
-  * Ausführung: Entweder Übersetzung nach JavaScript (`tsc` oder Bündler) oder Ausführung ohne eigenen Übersetzungsschritt. Node.js kann `.ts`-Dateien direkt ausführen („type stripping“: Typen werden entfernt, es gibt keine Typprüfung und keine Codeerzeugung). Eingeschränkt auf löschbare Syntax (keine `enum`, keine ausführbaren `namespace`, keine Parameter-Eigenschaften), `tsconfig.json` wird zur Laufzeit ignoriert, Dateiendung `.ts` im Import ist Pflicht, `.tsx` und TypeScript in `node_modules` werden nicht unterstützt. Als stabil geführt ab Node.js v24.12.0 und v25.2.0; standardmäßig aktiv ab v22.18.0 und v23.6.0 (Quelle 3). Typprüfung bleibt Aufgabe von `tsc --noEmit` im Test.
-* **Lizenz und Kosten:** TypeScript steht unter Apache-2.0 (Quelle 4, Abruf 2026-12-14). Keine Lizenzkosten; Betriebskosten entstehen nur durch Build- und Prüfschritte in der Entwicklung. Eignung nach Projektklasse: H (Betriebskosten nahe null) geeignet, E und T ebenso; es entsteht keine Laufzeitabhängigkeit, wenn nach JavaScript übersetzt wird.
+  * Ausführung: Entweder Übersetzung nach JavaScript (`tsc` oder Bündler) oder Ausführung ohne eigenen Übersetzungsschritt. Node.js kann `.ts`-Dateien direkt ausführen („type stripping“: Typen werden entfernt, es gibt keine Typprüfung und keine Codeerzeugung). Eingeschränkt auf löschbare Syntax (keine `enum`, keine ausführbaren `namespace`, keine Parameter-Eigenschaften), `tsconfig.json` wird zur Laufzeit ignoriert, Dateiendung `.ts` im Import ist Pflicht, `.tsx` und TypeScript in `node_modules` werden nicht unterstützt. Voraussetzung ist eine Node.js-Version, in der das Entfernen von Typen verfügbar ist (Mindestversion und Stabilität in Quelle 3). Typprüfung bleibt Aufgabe von `tsc --noEmit` im Test.
+* **Lizenzmodell und Kostentreiber:** quelloffen unter Apache-2.0 (Quelle 4). Keine Lizenzkosten; Kostentreiber sind nur Build- und Prüfschritte in der Entwicklung. Eignung nach Projektklasse: H (Betriebskosten nahe null) geeignet, E und T ebenso; es entsteht keine Laufzeitabhängigkeit, wenn nach JavaScript übersetzt wird.
 
 ## 2. Dokumentation
 
-| Quelle | Link | Abrufdatum |
-|---|---|---|
-| TypeScript Dokumentation (Einstieg) | https://www.typescriptlang.org/docs/ | 2026-12-14 |
-| Quelle 1: TSConfig-Referenz | https://www.typescriptlang.org/tsconfig/ | 2026-12-14 |
-| Quelle 2: TypeScript Handbuch (URL bestätigt; Seite „Last updated: Dec 09, 2026“) | https://www.typescriptlang.org/docs/handbook/intro.html | 2026-12-14 |
-| Quelle 3: Node.js: TypeScript ausführen (type stripping) | https://nodejs.org/api/typescript.html | 2026-12-14 |
-| Quelle 4: TypeScript Repository (Lizenz Apache-2.0) | https://github.com/microsoft/TypeScript | 2026-12-14 |
-| Quelle 5: Versionshinweise TypeScript 6.0 | https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html | 2026-12-14 |
-| Quelle 6: Node.js Veröffentlichungsstände | https://nodejs.org/en/about/previous-releases | 2026-12-14 |
+Quellenverzeichnis; tagesaktuelle Angaben (Preise und Lizenzbedingungen, Versionen und Unterstützung, Sicherheitshinweise) werden bei Bedarf dort abgerufen.
 
-Bezogene Version(en): TypeScript 6.0 (laut Dokumentations-Seite „What's New“ der jüngste Eintrag, Abruf 2026-12-14). TypeScript 7.0 ist die native Neuimplementierung des Compilers; laut Versionshinweisen 6.0 werden in 6.0 als veraltet markierte Optionen in 7.0 entfernt. Eine 7.0-Beta wird in Suchergebnissen genannt (nicht geprüft). Mindestversion der Laufzeit: für direkte Ausführung Node.js 22.18 oder neuer (Quelle 3), empfohlen TypeScript 5.8 oder neuer; Node.js-Linien Stand 2026-12-14: v22, v24, v26 als LTS, v27 als Alpha (Quelle 6). Die Mindest-Node-Version für TypeScript 6.0 selbst ist **nicht geprüft**; sie ist in der Installationsprüfung (Abschnitt 3) festzustellen.
+| Quelle | Beantwortet | Link | Abrufdatum |
+|---|---|---|---|
+| TypeScript Dokumentation (Einstieg) | Überblick über Handbuch und Referenzen | https://www.typescriptlang.org/docs/ | 2026-12-14 |
+| Quelle 1: TSConfig-Referenz | Bedeutung und Standardwerte der Compiler-Optionen | https://www.typescriptlang.org/tsconfig/ | 2026-12-14 |
+| Quelle 2: TypeScript Handbuch | Sprache und Typsystem | https://www.typescriptlang.org/docs/handbook/intro.html | 2026-12-14 |
+| Quelle 3: Node.js: TypeScript ausführen (type stripping) | Voraussetzungen und Einschränkungen der Ausführung ohne Build | https://nodejs.org/api/typescript.html | 2026-12-14 |
+| Quelle 4: Preise und Lizenzbedingungen (TypeScript Repository) | Lizenz | https://github.com/microsoft/TypeScript | 2026-12-14 |
+| Quelle 5: Versionen und Unterstützung (Versionshinweise, hier 6.0; neuere über Quelle 7) | geänderte Standardwerte, entfernte Optionen je Hauptversion | https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html | 2026-12-14 |
+| Quelle 6: Versionen und Unterstützung (Node.js Veröffentlichungsstände) | unterstützte Node.js-Linien | https://nodejs.org/en/about/previous-releases | 2026-12-14 |
+| Quelle 7: Versionen und Unterstützung (TypeScript Dev Blog) | aktuelle Version, Vorabversionen, Ankündigungen | https://devblogs.microsoft.com/typescript/ | 2026-12-15 |
+| Quelle 8: Sicherheitshinweise (Security-Richtlinie des Repositorys) | Meldeweg und veröffentlichte Hinweise | https://github.com/microsoft/TypeScript/security | 2026-12-15 |
 
-Wichtige Änderungen in 6.0 (Quelle 5): `strict` ist standardmäßig `true`; `module` standardmäßig `esnext`; `target` standardmäßig `es2025`; `types` standardmäßig `[]` (vorher wurden alle `@types`-Pakete eingebunden; bei Fehlern wie „Cannot find name 'process'“ `"types": ["node"]` setzen); `rootDir` standardmäßig das Verzeichnis der `tsconfig.json`. Veraltet oder entfernt: `moduleResolution node`/`node10` (stattdessen `nodenext` oder `bundler`), `baseUrl`, `target es5`, `outFile`, `module amd|umd|systemjs|none`, `moduleResolution classic`; `esModuleInterop: false` ist nicht mehr zulässig. `"ignoreDeprecations": "6.0"` hält veraltete Optionen vorübergehend am Leben; das ist ein Altlast-Merkmal (Abschnitt 5).
+Dauerhafte Vorgabe: Vor jedem Compiler-Wechsel auf eine neue Hauptversion die Versionshinweise lesen (Quelle 5 bzw. neuere über Quelle 7): Standardwerte ändern sich, veraltete Optionen entfallen.
 
 ## 3. Zugangsprüfung
 
 Zu Beginn abzufragen (nie Werte im Skill, Repo oder Bericht):
 
 * Ist Node.js installiert (Version) und welche Paketverwaltung ist vorgegeben? Wie bei `tech-nodejs`; hier nicht wiederholt.
-* Ist TypeScript installiert (`tsc --version`, als Entwicklungsabhängigkeit im Projekt) und welche Version ist vorgegeben? Wird 6.0 oder älter genutzt (Auswirkung der geänderten Standardwerte)?
+* Ist TypeScript installiert (`tsc --version`, als Entwicklungsabhängigkeit im Projekt) und welche Version ist vorgegeben? Welche Hauptversion (Auswirkung geänderter Standardwerte, Quelle 5)?
 * Zugang zum Paketregister (öffentlich oder privat; Anmeldedaten gehören nicht in den Skill, nicht ins Repo).
 * Eigentümer des Zugangs (privat oder Organisation): im Projekt festzuhalten (`project-profile.md`).
 
@@ -65,9 +67,9 @@ Fehlt der Zugang (kein Paketregister, kein Node.js): wie bei `tech-nodejs`. Der 
 
 **Entwicklung:**
 
-* `strict: true` als Standard; seit 6.0 ist das der Standardwert, wird aber ausdrücklich gesetzt, damit ältere Compiler gleich arbeiten. Begründung: `strict` schaltet die Gruppe `noImplicitAny`, `strictNullChecks`, `strictFunctionTypes`, `strictBindCallApply`, `strictPropertyInitialization`, `noImplicitThis`, `useUnknownInCatchVariables`, `alwaysStrict` ein (Quelle 1).
+* `strict: true` als Standard; neuere Compiler setzen das als Standardwert; es wird trotzdem ausdrücklich gesetzt, damit alle Compiler-Versionen gleich arbeiten. Begründung: `strict` schaltet die Gruppe `noImplicitAny`, `strictNullChecks`, `strictFunctionTypes`, `strictBindCallApply`, `strictPropertyInitialization`, `noImplicitThis`, `useUnknownInCatchVariables`, `alwaysStrict` ein (Quelle 1).
 * Zusätzlich empfehlenswert, nach Projektgröße zu entscheiden: `noUncheckedIndexedAccess` (Lesen über Index liefert `T | undefined`), `exactOptionalPropertyTypes` (unterscheidet „fehlt“ von „undefined“), `noImplicitOverride`, `noImplicitReturns`, `noFallthroughCasesInSwitch`, `noPropertyAccessFromIndexSignature` (Quelle 1).
-* Module: `module`/`moduleResolution` auf `nodenext` für Node.js, `bundler` für Bündler-Code (Quelle 1). Für direkte Ausführung ohne Build (Quelle 3): `noEmit`, `erasableSyntaxOnly`, `verbatimModuleSyntax`, `rewriteRelativeImportExtensions`; Typimporte mit `import type`.
+* Module: `module`/`moduleResolution` auf `nodenext` für Node.js, `bundler` für Bündler-Code (Quelle 1). Für direkte Ausführung ohne Build (Quelle 3): `noEmit`, `erasableSyntaxOnly`, `verbatimModuleSyntax`, `rewriteRelativeImportExtensions` (jeweils nur, wenn die Compiler-Version die Option kennt; Quelle 1); Typimporte mit `import type`.
 * **`any`:** vermeiden; für Unbekanntes `unknown` und danach eingrenzen. **Unterdrückung:** `@ts-expect-error` mit Begründung und nur an einer Stelle statt `@ts-ignore` (`@ts-expect-error` schlägt fehl, sobald der Fehler verschwindet). **Typzusicherung** (`as`) nur, wenn der Wert zuvor geprüft wurde; nie, um einen Fehler loszuwerden.
 * **Typen und Werte trennen:** Typen existieren nicht zur Laufzeit; ein Typ ersetzt keine Prüfung. Wo Laufzeitwerte aus Typen gebraucht werden (Liste erlaubter Werte), den Wert definieren und den Typ ableiten (`as const`, `typeof`).
 * **Laufzeitvalidierung an Systemgrenzen (Pflicht):** Eingaben von Benutzern, Dateien, Umgebungsvariablen, Antworten fremder Schnittstellen und Nachrichten (z.B. Webhooks) sind zur Laufzeit zu prüfen (Form, Typ, Wertebereich) und erst danach als typisierter Wert weiterzugeben. Typprüfung (Compiler) und Validierung (Laufzeit) sind zwei verschiedene Maßnahmen; die Typprüfung ersetzt die Validierung nicht. Umsetzung je Laufzeit (Bibliothek oder eigener Code) gehört zu `tech-nodejs`; eine Bibliothek für Schemas ist eine Technologieentscheidung mit Quelle, hier nicht festgelegt.
@@ -116,7 +118,7 @@ Fehlt der Zugang (kein Paketregister, kein Node.js): wie bei `tech-nodejs`. Der 
 * **Erst erweitern, später aufräumen:** neue Felder zunächst als optional (`feld?: T`; mit `exactOptionalPropertyTypes` bewusst entscheiden, ob `undefined` zulässig ist), Auswertung tolerant gegenüber fehlenden und zusätzlichen Feldern; erst wenn alle Schreiber das Feld setzen, wird es Pflicht. Entfernen erst nach der Umstellung aller Leser.
 * **Übersetzungsfehler als Wegweiser:** Nach der Typänderung zeigen die Fehler der Übersetzung alle betroffenen Stellen; keine Unterdrückung zur Beschleunigung.
 * **Rückwärtsverträglichkeit veröffentlichter Schnittstellen:** Eigenschaften nur hinzufügen (optional), nicht umbenennen oder Typen einengen; Breaking Changes nur mit neuer Schnittstellenversion.
-* **Rollback:** Typen und Code werden gemeinsam auf die Vorversion zurückgesetzt (ein Stand im Versionsverwaltungssystem); auch die `tsconfig.json` und die TypeScript-Version (Sperrdatei der Paketverwaltung) gehören dazu. Ein Compiler-Wechsel (z.B. 5.x auf 6.0) ist eine eigene Änderung mit eigenem Rollback; neue Standardwerte (Abschnitt 2) vorab in die `tsconfig.json` schreiben.
+* **Rollback:** Typen und Code werden gemeinsam auf die Vorversion zurückgesetzt (ein Stand im Versionsverwaltungssystem); auch die `tsconfig.json` und die TypeScript-Version (Sperrdatei der Paketverwaltung) gehören dazu. Ein Compiler-Wechsel (Hauptversion) ist eine eigene Änderung mit eigenem Rollback; neue Standardwerte (Quelle 5) vorab in die `tsconfig.json` schreiben.
 
 ## 8. Fallstricke, Beispiele, Prüffragen
 
@@ -124,7 +126,7 @@ Fehlt der Zugang (kein Paketregister, kein Node.js): wie bei `tech-nodejs`. Der 
 
 * Typzusicherung statt Prüfung: `JSON.parse(text) as Kunde` prüft nichts.
 * Typen für Fremddaten ohne Validierung: der Typ beschreibt dann nur den Wunsch.
-* Seit TypeScript 6.0 `types: []` und geänderte Standardwerte (`module`, `rootDir`): Projekte, die auf Standardwerte bauten, brechen scheinbar ohne Codeänderung.
+* Neue Hauptversionen ändern Standardwerte (z.B. `types`, `module`, `rootDir`) und entfernen Optionen: Projekte, die auf Standardwerte bauten, brechen scheinbar ohne Codeänderung (Fehler wie „Cannot find name 'process'“: `"types": ["node"]` setzen; Quelle 5).
 * Direkte Ausführung ohne Build: `enum`, Parameter-Eigenschaften und ausführbare `namespace` schlagen fehl; Importe ohne `type` für reine Typen führen zur Laufzeit zu Fehlern (Quelle 3).
 * `skipLibCheck` verbirgt Typfehler in Abhängigkeiten.
 * Unterschiedliche Compiler-Versionen lokal und in der Integration.
@@ -151,7 +153,7 @@ function parseArtikel(eingabe: unknown): { id: string; menge: number } {
 
 ### Prüffragen für den technology-expert
 
-* Welche TypeScript-Version und welche Laufzeit sind vorgesehen, und passt die Kombination (Abschnitt 2)?
+* Welche TypeScript-Version und welche Laufzeit sind vorgesehen, und passt die Kombination (Quellen 3 und 5)?
 * Wird übersetzt oder direkt ausgeführt, und ist die genutzte Syntax dafür zulässig?
 * Wo liegen die Typen des Baustein-Katalogs, und wer pflegt sie?
 * Welche Systemgrenzen gibt es, und wo wird dort zur Laufzeit validiert?
@@ -163,3 +165,4 @@ function parseArtikel(eingabe: unknown): { id: string; menge: number } {
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt |
 | 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |
+| 0.2.0 | 2026-12-15 | Angleichung an KI-Umsetzung 3.5: keine tagesaktuellen Angaben, Abschnitt 2 als Quellenverzeichnis |

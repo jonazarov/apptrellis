@@ -2,14 +2,14 @@
 name: tech-docker
 description: "Fachwissen zu Docker (Container, Images, Dockerfile, Compose): lokales Test-System für Prototyp, Entwicklung und Test sowie Auslieferungsform; Lizenz von Docker Desktop. Nicht für Sprache und Inhalt der Anwendung."
 status: draft
-version: 0.1.1
-date: 2026-12-14
+version: 0.2.0
+date: 2026-12-15
 ---
 <!-- spec: SKL-13 -->
 
 # Docker
 
-Docker führt Anwendungen in isolierten Containern aus, die aus Images entstehen; Compose beschreibt mehrere Container, Netzwerke und Volumes in einer Datei. Dieser Skill beschreibt die Hülle, nicht den Inhalt: Laufzeit und Sprache `tech-nodejs`, `tech-typescript`, `tech-python`, Oberfläche `tech-react`. Docker ist keine Laufzeit der Anwendung und kein Ersatz für die Zugriffsschicht. Stand aller Fakten: Abruf am 2026-12-14.
+Docker führt Anwendungen in isolierten Containern aus, die aus Images entstehen; Compose beschreibt mehrere Container, Netzwerke und Volumes in einer Datei. Dieser Skill beschreibt die Hülle, nicht den Inhalt: Laufzeit und Sprache `tech-nodejs`, `tech-typescript`, `tech-python`, Oberfläche `tech-react`. Docker ist keine Laufzeit der Anwendung und kein Ersatz für die Zugriffsschicht.
 
 **Zwei Rollen, getrennt behandelt:**
 
@@ -38,34 +38,37 @@ Welche Hosts als Test-System gelten, steht im Projekt (`project-profile.md`, Abs
   * Container sind **keine Sicherheitsgrenze im Sinne des Rechtemodells**: sie ersetzen keine Zugriffsschicht (Abschnitt 6). Der Docker-Daemon braucht normalerweise Administratorrechte, außer im Rootless-Modus; wer den Daemon steuert, kann Host-Verzeichnisse in Container einbinden (Quelle 7).
   * Unterschiede zwischen Windows, Linux und Mac (Dateisystem, Pfade, Zeilenenden, Leistung der eingebundenen Verzeichnisse), Ressourcenbedarf (Speicher, CPU; per Limits begrenzbar, Quelle 8), Datenhaltung in Volumes, Netzwerke.
   * Daten in Volumes überleben das Entfernen von Containern (Abschnitt 7).
-* **Lizenz und Kosten (Quelle 1, 3, 4, 5, 6; Abruf 2026-12-14; keine Auslegung):**
-  * **Docker Engine:** Lizenz „Apache License, Version 2.0“; Docker leistet laut Dokumentation keinen Support für die Engine (Quelle 3). **Docker Compose:** Apache-2.0 laut Repository (Quelle 4).
-  * **Docker Desktop:** hat eigene Nutzungsbedingungen. Laut Quelle 5 ist die Nutzung kostenfrei u.a. für kleine Unternehmen („fewer than 250 employees AND less than $10 million in annual revenue“), persönliche Nutzung, Bildung und nicht-kommerzielle Open-Source-Projekte; für professionelle Nutzung in größeren Organisationen ist ein bezahltes Abonnement vorgesehen (Pro, Team, Business enthalten Docker Desktop). Das ist **nur ein Verweis; die Einordnung des Einzelfalls ist keine Aufgabe des Skills** und wird vom Projektleiter bzw. der Organisation entschieden (Abschnitt 3). Quelle 3 verweist ebenso auf die Bedingungen bei Nutzung der Engine über Docker Desktop.
-  * Docker Scout (Schwachstellenprüfung): Dokumentation nennt „A Personal subscription includes up to 1 repository“; weitere Kosten **nicht geprüft** (Quelle 9).
-  * Alternativen zu Docker Desktop (andere Container-Werkzeuge, Docker Engine direkt unter Linux): nur genannt, soweit die Lizenzfrage das erfordert; Eignung und Lizenz sind eigens zu belegen, hier nicht geprüft.
-  * Eignung nach Projektklasse: H (Betriebskosten nahe null) mit Docker Engine unter Linux oder nach geklärter Lizenz für Docker Desktop; E und T geeignet.
+* **Lizenzmodell und Kostentreiber** (Quellen 3, 4, 5, 15; keine Auslegung):
+  * **Docker Engine und Docker Compose** sind quelloffen (Apache-Lizenz); für die Engine leistet Docker laut Dokumentation keinen Support.
+  * **Docker Desktop** hat eigene Nutzungsbedingungen: Je nach Art der Nutzung und Größe der Organisation ist die Nutzung kostenfrei oder ein bezahltes Abonnement je Nutzer nötig. Das ist **nur ein Verweis; die Einordnung des Einzelfalls ist keine Aufgabe des Skills** und wird vom Projektleiter bzw. der Organisation entschieden (Abschnitt 3). Aktuelle Bedingungen und Preise über die Quellen 5 und 15 abrufen und in der Projektdokumentation festhalten.
+  * Kostentreiber: Docker Desktop in Organisationen, ergänzende kostenpflichtige Dienste (z.B. Schwachstellenprüfung mit Docker Scout, Quelle 9; Umfang und Kosten nicht geprüft), Hosting und Betrieb der Container.
+  * Alternativen zu Docker Desktop (andere Container-Werkzeuge, Docker Engine direkt unter Linux): nur genannt, soweit die Lizenzfrage das erfordert; Eignung und Lizenz sind eigens zu belegen.
+* **Eignung nach Projektklasse:** H (Betriebskosten nahe null) mit Docker Engine unter Linux oder nach geklärter Lizenz für Docker Desktop; E und T geeignet.
 
 ## 2. Dokumentation
 
-| Quelle | Link | Abrufdatum |
-|---|---|---|
-| Quelle 1: Docker Dokumentation (Einstieg) | https://docs.docker.com/ | 2026-12-14 |
-| Quelle 2: Docker Compose | https://docs.docker.com/compose/ | 2026-12-14 |
-| Quelle 3: Docker Engine installieren (Lizenz, Plattformen) | https://docs.docker.com/engine/install/ | 2026-12-14 |
-| Quelle 4: Docker Compose Repository (Lizenz) | https://github.com/docker/compose | 2026-12-14 |
-| Quelle 5: Docker Desktop Lizenzvereinbarung (Quelle für Lizenz und Kosten) | https://docs.docker.com/subscription/desktop-license/ | 2026-12-14 |
-| Quelle 6: Docker Desktop Versionshinweise | https://docs.docker.com/desktop/release-notes/ | 2026-12-14 |
-| Quelle 7: Sicherheit der Docker Engine | https://docs.docker.com/engine/security/ | 2026-12-14 |
-| Quelle 8: Ressourcenbegrenzung von Containern | https://docs.docker.com/engine/containers/resource_constraints/ | 2026-12-14 |
-| Quelle 9: Docker Scout | https://docs.docker.com/scout/ | 2026-12-14 |
-| Quelle 10: Dockerfile-Referenz | https://docs.docker.com/reference/dockerfile/ | 2026-12-14 (erste 100.000 Zeichen gelesen) |
-| Quelle 11: Bewährte Verfahren für Dockerfiles | https://docs.docker.com/build/building/best-practices/ | 2026-12-14 |
-| Quelle 12: Compose, Startreihenfolge und Gesundheitsprüfung | https://docs.docker.com/compose/how-tos/startup-order/ | 2026-12-14 |
-| Quelle 13: `docker compose down` | https://docs.docker.com/reference/cli/docker/compose/down/ | 2026-12-14 |
-| Quelle 14: Compose `extends` | https://docs.docker.com/compose/how-tos/multiple-compose-files/extends/ | 2026-12-14 |
-| Compose-Datei-Referenz | https://docs.docker.com/reference/compose-file/ | 2026-12-14 (nur verlinkt; `services`-Seite deckte `ports`, `privileged`, `user`, `cap_drop`, `env_file`, `secrets` nicht ab) |
+Quellenverzeichnis. Tagesaktuelle Angaben (Preise, Lizenzbedingungen, Versionen, Unterstützung, Sicherheitshinweise) werden über die Quellen 5, 6, 15, 16 und 17 bei Bedarf abgerufen und in der Projektdokumentation festgehalten; im Projekt die tatsächlich installierte Version feststellen (`docker version`, `docker compose version`).
 
-Bezogene Version(en): Docker Desktop 4.102.0 (Veröffentlichung 2026-12-07, Quelle 6); die jüngste Version mit genannter Bündelung ist 4.101.0 (2026-11-30) mit Docker Engine v29.10.1 und Docker Compose v5.8.1 (Quelle 6). Die Versionsangaben sind Stand des Abrufs und ändern sich schnell; im Projekt die tatsächlich installierte Version feststellen (`docker version`, `docker compose version`).
+| Quelle | Beantwortet | Link | Abrufdatum |
+|---|---|---|---|
+| Quelle 1: Docker Dokumentation (Einstieg) | Überblick, Produkte | https://docs.docker.com/ | 2026-12-14 |
+| Quelle 2: Docker Compose | Compose-Dateien, Befehle | https://docs.docker.com/compose/ | 2026-12-14 |
+| Quelle 3: Docker Engine installieren | Plattformen, Lizenz der Engine | https://docs.docker.com/engine/install/ | 2026-12-14 |
+| Quelle 4: Docker Compose Repository | Lizenz von Compose | https://github.com/docker/compose | 2026-12-14 |
+| Quelle 5: Preise und Lizenzbedingungen (Docker Desktop Lizenzvereinbarung) | Nutzungsbedingungen von Docker Desktop | https://docs.docker.com/subscription/desktop-license/ | 2026-12-14 |
+| Quelle 6: Versionen und Unterstützung (Docker Desktop Versionshinweise) | aktuelle Version von Docker Desktop mit gebündelter Engine und Compose | https://docs.docker.com/desktop/release-notes/ | 2026-12-14 |
+| Quelle 7: Sicherheit der Docker Engine | Angriffsfläche, Rootless, Fähigkeiten | https://docs.docker.com/engine/security/ | 2026-12-14 |
+| Quelle 8: Ressourcenbegrenzung von Containern | Speicher- und CPU-Limits | https://docs.docker.com/engine/containers/resource_constraints/ | 2026-12-14 |
+| Quelle 9: Docker Scout | Prüfung von Images auf Schwachstellen | https://docs.docker.com/scout/ | 2026-12-14 |
+| Quelle 10: Dockerfile-Referenz | Anweisungen des Dockerfile | https://docs.docker.com/reference/dockerfile/ | 2026-12-14 |
+| Quelle 11: Bewährte Verfahren für Dockerfiles | Aufbau kleiner, sicherer Images | https://docs.docker.com/build/building/best-practices/ | 2026-12-14 |
+| Quelle 12: Compose, Startreihenfolge und Gesundheitsprüfung | `depends_on`, Healthcheck | https://docs.docker.com/compose/how-tos/startup-order/ | 2026-12-14 |
+| Quelle 13: `docker compose down` | Wirkung auf Container, Netzwerke, Volumes | https://docs.docker.com/reference/cli/docker/compose/down/ | 2026-12-14 |
+| Quelle 14: Compose `extends` | Wiederverwendung von Dienstbeschreibungen | https://docs.docker.com/compose/how-tos/multiple-compose-files/extends/ | 2026-12-14 |
+| Quelle 15: Preise und Lizenzbedingungen (Preisseite) | aktuelle Abonnements und Preise | https://www.docker.com/pricing/ | 2026-12-15 |
+| Quelle 16: Versionen und Unterstützung (Engine-Versionshinweise) | aktuelle Version der Docker Engine, Änderungen | https://docs.docker.com/engine/release-notes/ | 2026-12-15 |
+| Quelle 17: Sicherheitshinweise (Docker Security Announcements) | offene Schwachstellen und korrigierte Versionen der Docker-Produkte | https://docs.docker.com/security/security-announcements/ | 2026-12-15 |
+| Compose-Datei-Referenz | Optionen in Compose-Dateien | https://docs.docker.com/reference/compose-file/ | 2026-12-14 |
 
 ## 3. Zugangsprüfung
 
@@ -195,3 +198,4 @@ volumes:
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt |
 | 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |
+| 0.2.0 | 2026-12-15 | Angleichung an KI-Umsetzung 3.5: keine tagesaktuellen Angaben, Abschnitt 2 als Quellenverzeichnis |

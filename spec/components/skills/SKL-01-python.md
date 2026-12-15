@@ -1,7 +1,7 @@
 ---
-status: approved
-version: 1.0.0
-date: 2026-12-14
+status: draft
+version: 1.1.0
+date: 2026-12-15
 ---
 
 # SKL-01 Technologie-Skill Python
@@ -32,8 +32,8 @@ Fachwissen zu Python als Sprache für Anwendungen, Skripte und Werkzeuge im Proj
 
 ## Zu behandelnde Themen je Inhaltspunkt (TPL-09 Abschnitte 1 bis 7)
 
-1. **Einsatzgebiet.** Eignung: Skripte, Datenverarbeitung, Web-Backends, Werkzeuge; Grenzen (Oberflächen nur über Web-Framework, Laufzeit und Verteilung, Interpreterversionen und deren Support-Zeitraum). Lizenz der Sprache und der üblichen Bibliotheken (Beispiele nennen, Lizenzprüfung der Abhängigkeiten fordern); Betriebskosten abhängig vom Hosting. Eignung nach Projektklasse (H: lokal, Betriebskosten nahe null).
-2. **Dokumentation.** Referenz, Tutorial, Verpackung/Abhängigkeiten, Teststrategie, Stilrichtlinie; unterstützte Python-Versionen mit Datum.
+1. **Einsatzgebiet.** Eignung: Skripte, Datenverarbeitung, Web-Backends, Werkzeuge; Grenzen (Oberflächen nur über Web-Framework, Laufzeit und Verteilung, begrenzter Unterstützungszeitraum der Interpreterversionen: nur unterstützte Zweige verwenden). Art des Lizenzmodells (quelloffen) und Kostentreiber (Hosting, Datenbank, Betrieb; Lizenzen der üblichen Bibliotheken, Lizenzprüfung der Abhängigkeiten fordern). Eignung nach Projektklasse (H: lokal, Betriebskosten nahe null). Keine Preise, Versionsstände, Release- oder Support-Daten und Sicherheitshinweise.
+2. **Dokumentation.** Quellenverzeichnis als Tabelle (Quelle, Beantwortet, Link, Abrufdatum): Referenz, Tutorial, Verpackung/Abhängigkeiten, Teststrategie, Stilrichtlinie; Pflichtzeilen „Preise und Lizenzbedingungen“ (Lizenzseite der Sprache), „Versionen und Unterstützung“ (unterstützte Python-Zweige) und „Sicherheitshinweise“. Keine Zusammenfassung der Dokumentation (KI-Umsetzung 3.5).
 3. **Zugangsprüfung.** Interpreter und Version, Paketverwaltung, virtuelle Umgebung, Zugriff auf Paketquellen (öffentlich oder interner Spiegel; Zulässigkeit klären), Zugangsdaten für Dienste nur über Umgebungsvariablen oder Secret-Speicher; nichts im Skill gespeichert. Bei fehlendem Zugang: melden, nicht ausweichen.
 4. **Prototyp, Entwicklung, Test.** Projektstruktur, Isolierung der Umgebung, Abhängigkeiten festschreiben (reproduzierbar), Typprüfung und statische Analyse, Formatierung, Tests (Einheits-, Integrationstests), Oberflächentests bei Web-Frontends (Verweis auf Browser-Tests), Prüfung auf bekannte Schwachstellen der Abhängigkeiten, Umgang mit Konfiguration und Secrets (nie im Code). Unterschied Prototyp/Entwicklung (Mindestregeln).
 5. **Bausteine.** Wiederverwendbare Komponenten je nach Oberflächenansatz (Template-Makros/-Partials, Komponentenbibliothek des Frameworks, Konfiguration als Daten je Modul: Spalten, Felder, Filter). Erkennungsmerkmale für den `drift-checker`: Markup, Inline-Styles oder eigene Tabellen-/Formular-Ausgabe in Modulcode außerhalb der Baustein-Module; Modul enthält Oberflächencode statt Konfiguration; Einstellungen, die nicht im Katalog stehen. Entfällt für Projekte ohne Oberfläche (mit Begründung).
@@ -44,12 +44,15 @@ Kann-Abschnitte: Fallstricke (z.B. Interpreter-Versionen, Abhängigkeitskonflikt
 
 ## Offizielle Dokumentation (Einstiegs-URLs)
 
-Geprüft am 2026-12-14 (HTTP-Abruf erfolgreich, Inhalt nicht im Einzelnen geprüft):
+Einstiegsseiten für das Quellenverzeichnis (im Skill mit Abrufdatum, Frage und Pflichtzeilen geführt):
 
 * https://docs.python.org/3/ (Referenz und Tutorial)
 * https://docs.python.org/3/library/venv.html (virtuelle Umgebungen)
 * https://packaging.python.org/ (Verpackung, Abhängigkeiten)
 * https://peps.python.org/pep-0008/ (Stilrichtlinie)
+* https://docs.python.org/3/license.html (Preise und Lizenzbedingungen)
+* https://devguide.python.org/versions/ (Versionen und Unterstützung)
+* https://www.python.org/dev/security/ (Sicherheitshinweise)
 * https://docs.pytest.org/ (Testwerkzeug; Projekt-Dokumentation, kein Hersteller der Sprache; Verwendung als Beispiel Annahme)
 
 ## Ergebnisse
@@ -58,15 +61,16 @@ Geprüft am 2026-12-14 (HTTP-Abruf erfolgreich, Inhalt nicht im Einzelnen geprü
 
 ## Regeln und Grenzen
 
-* Regeln aus TPL-09 Abschnitt 6: keine Zugangsdaten, Secrets, Projekt- oder Organisationsinhalte; Fakten mit Quelle und Abrufdatum.
-* Lizenz- und Kostenangaben nicht in dieser Spezifikation festgeschrieben; der Skill nennt sie mit Datum und Quelle.
+* Regeln aus TPL-09 Abschnitt 6: keine Zugangsdaten, Secrets, Projekt- oder Organisationsinhalte; Aussagen aus der Dokumentation nennen ihre Quelle aus Abschnitt 2.
+* Tagesaktuelle Angaben (Preise, Lizenzbedingungen, Versionsstände, Release-/Support-Daten, Sicherheitshinweise) stehen weder in dieser Spezifikation noch im Skill; der Skill nennt die Art des Lizenzmodells und die Kostentreiber und verweist für das Übrige auf das Quellenverzeichnis (KI-Umsetzung 3.5).
+* Der Skill fasst die öffentliche Dokumentation nicht zusammen; Kern sind die Abschnitte 3 bis 7.
 * Der Skill beschreibt keine Werkzeuge des Plugins.
 
 ## Abnahme
 
 * Alle sieben Abschnitte vorhanden und in TPL-09-Reihenfolge; Abschnitt 7 und 5/6 nur mit „entfällt“, wenn begründet.
 * Abschnitt 5 und 6 nennen je mindestens ein konkretes, prüfbares Erkennungsmerkmal für den `drift-checker` (s.o.).
-* Dokumentationslinks mit Abrufdatum; Python-Versionen mit Datum und Quelle; Lizenz-/Kostenangaben mit Datum und Quelle oder als unsicher gekennzeichnet.
+* Abschnitt 2 ist ein Quellenverzeichnis (Quelle, Beantwortet, Link, Abrufdatum) mit den Pflichtzeilen „Preise und Lizenzbedingungen“, „Versionen und Unterstützung“ und „Sicherheitshinweise“; Abschnitt 1 nennt Art des Lizenzmodells und Kostentreiber. Keine Preise, Versionsstände, Release-/Support-Daten oder Sicherheitshinweise im Skill und keine Zusammenfassung der verlinkten Dokumentation (KI-Umsetzung 3.5).
 * Frontmatter-Beschreibung steuert das Laden und nennt die Abgrenzung zu den Plugin-Werkzeugen.
 * Keine Secrets, keine Organisations- oder Projektdaten (Prüfung durch `independent-reviewer`, CMD-15 Schritt 6).
 
@@ -83,3 +87,4 @@ Geprüft am 2026-12-14 (HTTP-Abruf erfolgreich, Inhalt nicht im Einzelnen geprü
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-15 | Angleichung an KI-Umsetzung 3.5: keine tagesaktuellen Angaben, Abschnitt 2 als Quellenverzeichnis |

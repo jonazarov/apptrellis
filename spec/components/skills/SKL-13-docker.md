@@ -1,7 +1,7 @@
 ---
-status: approved
-version: 1.0.0
-date: 2026-12-14
+status: draft
+version: 1.1.0
+date: 2026-12-15
 ---
 
 # SKL-13 Technologie-Skill Docker
@@ -43,12 +43,16 @@ Pflichtlektüre beim Bau („muss vollständig gelesen werden“): TPL-09 (Vorla
 
 Nachschlagen: Konzept (Baustein-Katalog, Rechtemodell, Projektklassen), `platforms.md`, ein bereits gebauter Technologie-Skill als Beispiel.
 
-Offizielle Einstiegsseiten der Hersteller-Dokumentation (Einstieg für die Recherche; der Skill führt sie mit Abrufdatum auf und vertieft sie durch Unterseiten):
+Offizielle Einstiegsseiten der Hersteller-Dokumentation (Einstieg für die Recherche; der Skill führt sie als Quellenverzeichnis mit Abrufdatum auf und vertieft sie durch Unterseiten):
 
 | Thema | URL | Stand |
 |---|---|---|
 | Docker Dokumentation (Einstieg) | <https://docs.docker.com/> | geprüft 2026-12-14 |
 | Docker Compose | <https://docs.docker.com/compose/> | geprüft 2026-12-14 |
+| Docker Preisseite (Preise und Lizenzbedingungen) | <https://www.docker.com/pricing/> | geprüft 2026-12-15 |
+| Docker Desktop Versionshinweise (Versionen und Unterstützung) | <https://docs.docker.com/desktop/release-notes/> | geprüft 2026-12-15 |
+| Docker Engine Versionshinweise (Versionen und Unterstützung) | <https://docs.docker.com/engine/release-notes/> | geprüft 2026-12-15 |
+| Docker Security Announcements (Sicherheitshinweise) | <https://docs.docker.com/security/security-announcements/> | geprüft 2026-12-15 |
 | Docker Desktop Lizenzvereinbarung (Quelle für Lizenz und Kosten) | <https://docs.docker.com/subscription/desktop-license/> | geprüft 2026-12-14 |
 | Dockerfile-Referenz | <https://docs.docker.com/reference/dockerfile/> | nicht geprüft (Annahme) |
 | Bewährte Verfahren für Dockerfiles | <https://docs.docker.com/build/building/best-practices/> | nicht geprüft (Annahme) |
@@ -68,12 +72,11 @@ Datei `skills/tech-docker/SKILL.md` im Format der Plattform (Frontmatter mit `na
 
 * Einsatzgebiet: reproduzierbare lokale Zielumgebung und Test-System; Paketierung für die Auslieferung; Abbildung von Abhängigkeiten (Datenbank, Dienste) für Prototyp und Test.
 * Stärken und Grenzen: Isolation und Reproduzierbarkeit, aber keine Sicherheitsgrenze im Sinne des Rechtemodells; Unterschiede Windows/Linux/Mac, Ressourcenbedarf, Datenhaltung in Volumes, Netzwerke.
-* Lizenzmodell und Betriebskosten: Docker Engine, Docker Desktop (Bedingungen für den Einsatz in Organisationen), Compose und Alternativen (andere Container-Werkzeuge) mit Datum und Quelle (nicht hier festgeschrieben); Eignung nach Projektklasse (H: Betriebskosten nahe null).
+* Art des Lizenzmodells und Kostentreiber: Docker Engine und Compose (quelloffen), Docker Desktop (eigene Nutzungsbedingungen, je nach Nutzung und Organisation kostenfrei oder Abonnement je Nutzer) und Alternativen (andere Container-Werkzeuge); Eignung nach Projektklasse (H: Betriebskosten nahe null). Keine Preise, Preisstufen in Beträgen, Versionsstände, Release-/Support-Daten und Sicherheitshinweise.
 
 ### 2. Dokumentation
 
-* Einstiegsseiten und Unterseiten (Installation, Compose, Dockerfile, Sicherheit, Lizenz) mit Abrufdatum.
-* Version(en) von Docker Engine, Docker Desktop und Compose, auf die sich der Skill bezieht.
+* Quellenverzeichnis als Tabelle (Quelle, Beantwortet, Link, Abrufdatum): Einstiegsseiten und Unterseiten (Installation, Compose, Dockerfile, Sicherheit, Lizenz); Pflichtzeilen „Preise und Lizenzbedingungen“, „Versionen und Unterstützung“ (Docker Engine, Docker Desktop, Compose) und „Sicherheitshinweise“. Keine Zusammenfassung der Dokumentation (KI-Umsetzung 3.5).
 
 ### 3. Zugangsprüfung
 
@@ -110,9 +113,9 @@ Rückbericht beim Bau an den Koordinator: gelesene Pflichtdateien, Quellen mit A
 
 * Geltende Regeldateien beim Bau: `rules/core-rules.md`, `rules/security-baseline.md`; Konventionen KI-Umsetzung 5.
 * Der Skill enthält keine Zugangsdaten, Secrets, Projektinhalte, Personendaten und keine Angaben einer Organisation (Umgebungen, Konventionen, vorhandene Lizenzen: Regelwerk-Profil; projektbezogene Angaben: Projektdokumentation). Namen von Herstellern und Produkten sind zulässig.
-* Fakten (Preise, Lizenzen, Grenzen, Versionen) schreibt diese Spezifikation nicht fest. Der Skill nennt sie mit Abrufdatum und Quelle; Unsicheres ist gekennzeichnet.
+* Tagesaktuelle Angaben (Preise, Lizenzbedingungen, Versionsstände, Release-/Support-Daten, Sicherheitshinweise) schreibt weder diese Spezifikation noch der Skill fest; der Skill verweist dafür auf sein Quellenverzeichnis (KI-Umsetzung 3.5). Aussagen aus der Dokumentation nennen ihre Quelle; Unsicheres ist gekennzeichnet.
 * Der Skill beschreibt nur diese Technologie; für Angrenzendes verweist er auf den zuständigen Skill (Abschnitt „Abgrenzung“).
-* Die Fachinhalte werden beim Bau aus der offiziellen Dokumentation recherchiert und belegt; diese Spezifikation legt nur fest, welche Themen der Skill behandelt.
+* Die Fachinhalte werden beim Bau aus der offiziellen Dokumentation recherchiert und belegt, aber nicht nacherzählt; diese Spezifikation legt nur fest, welche Themen der Skill behandelt.
 * Erstellt wird der Skill nach TPL-09; Ablage in `plugin/` wie im Kopf angegeben. Er entsteht im Plugin-Repo über `spec/` → `plugin/` → `plugin/CHANGELOG.md` (KI-Umsetzung 3.8), nicht über `tech-add`.
 
 ## Abnahme
@@ -120,11 +123,11 @@ Rückbericht beim Bau an den Koordinator: gelesene Pflichtdateien, Quellen mit A
 * Der Skill enthält die sieben Pflichtabschnitte in der Reihenfolge von TPL-09; ein Abschnitt, der nicht zutrifft, nennt „entfällt“ mit Begründung oder verweist auf den zuständigen Skill.
 * Das Frontmatter enthält `name` und eine Beschreibung, die Technologie und Auslöser nennt; sie unterscheidet den Skill erkennbar von den Nachbar-Skills (Abschnitt „Abgrenzung“).
 * Jedes unter „Ergebnisse“ genannte Thema ist behandelt oder ausdrücklich als nicht zutreffend bzw. offen vermerkt.
-* Die Einstiegsseiten der Dokumentation sind mit Abrufdatum aufgeführt; die Versionen, auf die sich der Skill bezieht, sind genannt.
-* Lizenz-, Preis- und Kostenangaben tragen Datum und Quelle; keine Angabe ohne Quelle.
+* Abschnitt 2 ist ein Quellenverzeichnis (Quelle, Beantwortet, Link, Abrufdatum) mit den Pflichtzeilen „Preise und Lizenzbedingungen“, „Versionen und Unterstützung“ und „Sicherheitshinweise“.
+* Keine Preise, Preisstufen in Beträgen, Versionsstände, Release-/Support-Daten oder Sicherheitshinweise im Skill und keine Zusammenfassung der verlinkten Dokumentation (KI-Umsetzung 3.5); Abschnitt 1 nennt Art des Lizenzmodells und Kostentreiber.
 * Abschnitt 5 enthält mindestens ein konkretes, am Code oder an Konfigurationsdateien prüfbares Erkennungsmerkmal für Einzelstücke, Abschnitt 6 mindestens eines für Zugriffe an der Zugriffsschicht vorbei; der `drift-checker` kann danach suchen, ohne Annahmen zu treffen.
 * Der Skill behandelt die Rollen „Test-System“ und „Auslieferung“ getrennt und nennt den Verzicht auf Zugriff der Agenten auf den Produktionsserver.
-* Die Lizenzbedingungen für Docker Desktop sind nur als Verweis mit Datum und Quelle genannt, nicht als Auslegung.
+* Die Lizenzbedingungen für Docker Desktop sind nur als Verweis auf die Quelle genannt, nicht als Auslegung.
 * Der Skill enthält keine Secrets, Zugangsdaten, Projekt-, Personen- oder Organisationsdaten (Prüfung durch den `independent-reviewer` mit leerem Kontext).
 * Die Zugangsprüfung nennt, wem der Zugang gehört (privat oder Organisation) als im Projekt festzuhaltende Angabe und was bei fehlendem Zugang geschieht.
 
@@ -142,3 +145,4 @@ Rückbericht beim Bau an den Koordinator: gelesene Pflichtdateien, Quellen mit A
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-15 | Angleichung an KI-Umsetzung 3.5: keine tagesaktuellen Angaben, Abschnitt 2 als Quellenverzeichnis |

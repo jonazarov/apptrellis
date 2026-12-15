@@ -2,8 +2,8 @@
 name: tech-power-automate
 description: "Fachwissen zu Microsoft Power Automate: Cloud-Flows, Trigger, Konnektoren, Genehmigungen, Child Flows, Lösungen; Abläufe, Benachrichtigungen, Synchronisation, Integration. Desktop-Flows nur abgegrenzt."
 status: draft
-version: 0.1.1
-date: 2026-12-14
+version: 0.2.0
+date: 2026-12-15
 ---
 <!-- spec: SKL-04 -->
 
@@ -35,46 +35,49 @@ Abgrenzung:
 **Geeignete Aufgaben.** Benachrichtigung, Genehmigung, Synchronisation zwischen Diensten, Integration (HTTP, Konnektoren), zeitgesteuerte Aufräumarbeiten.
 
 **Grenzen.**
-* **Anfrage-Kontingente:** Je Lizenz ein Tageskontingent an Power-Platform-Anfragen (Aktionen). Nach der Dokumentation (Suchtreffer-Zusammenfassung, Abruf 2026-12-14): Premium-Nutzer 40.000 Anfragen je 24 Stunden, Power Automate Free/Microsoft 365 6.000; Flow mit Process-Lizenz 250.000 je 24 Stunden (bis 10 Lizenzen stapelbar) und höchstens 100.000 in fünf Minuten; nicht lizenzierte Nutzung mit gepooltem Sockel von 25.000 je 24 Stunden. Die Tabellen enthalten Übergangswerte: Zahlen vor Verwendung an der Seite prüfen (unsicher). Quellen: https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations und https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/understand-limits.
-* Ausführungszeit, Schleifen- und Aufruflimits, Durchsatz und Datenmengen je Aktion: Limits-Seite https://learn.microsoft.com/en-us/power-automate/limits-and-config (Einzelwerte hier nicht abgerufen: unsicher).
+* **Anfrage-Kontingente:** Je Lizenz gilt ein Tageskontingent an Power-Platform-Anfragen (Aktionen); die Höhe hängt vom Lizenzplan ab und ändert sich. Für den Entwurf zählt: Das Gesamtvolumen (Aktionen je Durchlauf mal Durchläufe) ist hochzurechnen und gegen das aktuelle Kontingent zu prüfen (Quellen „Anfrage-Limits“ und „Plattform-Limits“ in Abschnitt 2).
+* Ausführungszeit, Schleifen- und Aufruflimits, Durchsatz und Datenmengen je Aktion: Seite „Limits und Konfiguration“ (Abschnitt 2), beim Bau aktuell prüfen.
 * Konnektor-Beschränkungen (Standard/Premium, DLP-Richtlinien), Komplexität großer Flows, Fehlerbehandlung muss ausgebaut werden.
 * Keine Eingabeoberfläche; Flows sind kein Ersatz für eine Anwendung.
 
-**Lizenzmodell und Kosten** (USD-Listenpreise, jährliche Zahlung, Änderungen vorbehalten; Suchtreffer-Zusammenfassung der Microsoft-Seiten, Abruf 2026-12-14; Einzelwerte vor Verwendung an der Preisseite prüfen):
-* Power Automate Premium: etwa 15 USD je Nutzer und Monat (unbegrenzte Cloud-Flows, Premium-Konnektoren).
-* Process: etwa 150 USD je Bot und Monat (nach den Preisseiten pro Bot, nicht pro Flow: Abweichung zur gängigen Bezeichnung „je Flow“ beachten).
-* Pro Flow („per flow“): etwa 100 USD je Flow und Monat, Mindestabnahme 5; Child Flows brauchen keine zusätzliche Lizenz.
-* Zusätzlich sind in Microsoft-365- und Power-Apps-Lizenzen eingeschränkte Flow-Rechte enthalten (Standard-Konnektoren, im Kontext der jeweiligen App). Genauer Umfang: Lizenzierungs-FAQ https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq (nicht im Einzelnen geprüft: unsicher).
+**Lizenzmodell und Kostentreiber** (Beträge, Pläne und Kontingente stehen nicht im Skill; aktuell über die Quellen „Preise und Lizenzbedingungen“ in Abschnitt 2 abrufen):
+* Art: Abonnement je Nutzer (Premium-Konnektoren), Abonnement je Bot (Process) oder je Flow; in Microsoft-365- und Power-Apps-Lizenzen sind eingeschränkte Flow-Rechte (Standard-Konnektoren, im Kontext der App) enthalten.
+* Kostentreiber: Premium-Konnektoren, Anzahl der Nutzer bzw. Flows, Anfragevolumen über das Kontingent hinaus, Child-Flow-Aufrufe im selben Lizenzkontext.
 * Eignung nach Projektklasse: Klasse H (Betriebskosten nahe null) nur, wenn vorhandene Lizenzen die benötigten Konnektoren abdecken; Premium-Konnektoren sind kostenpflichtig (Betriebskosten dann nicht nahe null, deutlich benennen).
 
 ## 2. Dokumentation
 
-| Quelle | Link | Abrufdatum |
-|---|---|---|
-| Power Automate (Einstieg) | https://learn.microsoft.com/en-us/power-automate/ | 2026-12-14 |
-| Erste Schritte mit Flows | https://learn.microsoft.com/en-us/power-automate/getting-started | 2026-12-14 |
-| Flows in Lösungen | https://learn.microsoft.com/en-us/power-automate/overview-solution-flows | 2026-12-14 |
-| Limits und Konfiguration | https://learn.microsoft.com/en-us/power-automate/limits-and-config | 2026-12-14 |
-| Plattform-Limits verstehen (Anfragen/Aktionen) | https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/understand-limits | 2026-12-14 |
-| Anfrage-Limits und Zuteilungen | https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations | 2026-12-14 |
-| Entwicklungsrichtlinien | https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/ | 2026-12-14 |
-| Besitz und Zugriff auf Flows | https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/understand-access-to-flows | 2026-12-14 |
-| Cloud-Flow freigeben (Run-only) | https://learn.microsoft.com/en-us/power-automate/create-team-flows | 2026-12-14 |
-| ALM und Lösungen (Power Platform) | https://learn.microsoft.com/en-us/power-platform/alm/ | 2026-12-14 |
-| Umgebungsvariablen (Geheimnisse, Key Vault) | https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables-azure-key-vault-secrets | 2026-12-14 |
-| Lizenzierung (FAQ) | https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq | 2026-12-14 |
+Quellenverzeichnis. Tagesaktuelle Angaben (Preise, Kontingente, Versionen, Sicherheitshinweise) stehen nicht im Skill, sondern werden über die Pflichtzeilen abgerufen und in der Projektdokumentation mit Abrufdatum festgehalten.
+
+| Quelle | Beantwortet | Link | Abrufdatum |
+|---|---|---|---|
+| Preise und Lizenzbedingungen (Lizenzierung FAQ) | Lizenzbedingungen, Planarten, Rechte in M365-/Power-Apps-Lizenzen | https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq | 2026-12-15 |
+| Preise und Lizenzbedingungen (Preisseite) | aktuelle Preise der Power-Automate-Pläne | https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing | 2026-12-15 (automatisierter Abruf: 403, nicht geprüft) |
+| Versionen und Unterstützung (Neuerungen) | Neuerungen, Änderungen, Veralten von Funktionen | https://learn.microsoft.com/en-us/power-automate/whats-new | 2026-12-15 |
+| Versionen und Unterstützung (Release-Pläne) | geplante Änderungen der Power Platform | https://learn.microsoft.com/en-us/power-platform/release-plan/ | 2026-12-15 |
+| Sicherheitshinweise (Security Update Guide) | offene Sicherheitshinweise zu Microsoft-Produkten | https://msrc.microsoft.com/update-guide | 2026-12-15 |
+| Sicherheitshinweise (Power-Platform-Sicherheit) | Sicherheitsüberblick der Plattform | https://learn.microsoft.com/en-us/power-platform/admin/security/ | 2026-12-15 |
+| Power Automate (Einstieg) | Überblick | https://learn.microsoft.com/en-us/power-automate/ | 2026-12-14 |
+| Erste Schritte mit Flows | Flow-Arten, Aufbau | https://learn.microsoft.com/en-us/power-automate/getting-started | 2026-12-14 |
+| Flows in Lösungen | solution-aware Flows | https://learn.microsoft.com/en-us/power-automate/overview-solution-flows | 2026-12-14 |
+| Limits und Konfiguration | Laufzeit-, Schleifen-, Durchsatzlimits | https://learn.microsoft.com/en-us/power-automate/limits-and-config | 2026-12-14 |
+| Plattform-Limits verstehen (Anfragen/Aktionen) | Aktionskontingent, Hochrechnung | https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/understand-limits | 2026-12-14 |
+| Anfrage-Limits und Zuteilungen | Kontingente je Lizenz | https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations | 2026-12-14 |
+| Entwicklungsrichtlinien | Muster, Fehlerbehandlung | https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/ | 2026-12-14 |
+| Besitz und Zugriff auf Flows | Besitzer, Mitbesitzer, Run-only | https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/understand-access-to-flows | 2026-12-14 |
+| Cloud-Flow freigeben (Run-only) | Freigabe, Identität der Verbindung | https://learn.microsoft.com/en-us/power-automate/create-team-flows | 2026-12-14 |
+| ALM und Lösungen (Power Platform) | Lösungen, Umgebungen | https://learn.microsoft.com/en-us/power-platform/alm/ | 2026-12-14 |
+| Umgebungsvariablen (Geheimnisse, Key Vault) | Secrets in Flows | https://learn.microsoft.com/en-us/power-apps/maker/data-platform/environmentvariables-azure-key-vault-secrets | 2026-12-14 |
 
 Hinweis: Die Adressen `…/power-automate/error-handling`, `…/environments-overview` und `…/dlp-policy-intro` lieferten 404 und sind nicht zu verwenden; Seiten zu Fehlerbehandlung, Umgebungen und DLP beim Bau unter der aktuellen Adresse suchen (Ausdrücke der Workflow-Definitionssprache: Referenz in der Dokumentation zu Ausdrücken suchen).
-
-Stand der Plattform: laufend aktualisiert, ohne feste Versionsnummer; maßgeblich ist der Abrufstand 2026-12-14.
 
 ## 3. Zugangsprüfung
 
 Zu Beginn abfragen (nie die Werte festhalten):
-* Umgebung und Lizenz (Abschnitt 1; Grundlagen in `tech-power-apps`).
-* **Besitz und Identität der Verbindungen:** persönliche Konten, Dienstkonto oder Dienstprinzipal? Ein Flow läuft im Kontext von Hauptbesitzer, Run-only-Nutzer oder Process-Lizenz; Verbindungen sind davon unabhängig (Lizenzierungs-FAQ, Suchtreffer, Abruf 2026-12-14).
+* Umgebung und Lizenz (Lizenzquellen in Abschnitt 2; Grundlagen in `tech-power-apps`).
+* **Besitz und Identität der Verbindungen:** persönliche Konten, Dienstkonto oder Dienstprinzipal? Ein Flow läuft im Kontext von Hauptbesitzer, Run-only-Nutzer oder Process-Lizenz; Verbindungen sind davon unabhängig (Lizenzierung FAQ, Abschnitt 2).
 * Rechte für die Konnektoren, DLP-Richtlinien der Umgebung, Zugang zu den Zieldiensten.
-* **Zugangsdaten nie im Flow oder Skill.** Geheimnisse über Umgebungsvariablen vom Typ „Secret“ mit Azure Key Vault als Speicher (einzig unterstützter Geheimnisspeicher; Tresor im selben Mandanten, Anbieter `PowerPlatform` in der Azure-Subscription registriert). Aus Flows wird der Wert über die Dataverse-Aktion `RetrieveEnvironmentVariableSecretValue` gelesen, nicht über den dynamischen Inhalt. Ein Text-Umgebungsvariable ist nicht verschlüsselt. Quelle: Umgebungsvariablen für Key-Vault-Geheimnisse, Abruf 2026-12-14. Zulässigkeit je Organisation klären.
+* **Zugangsdaten nie im Flow oder Skill.** Geheimnisse über Umgebungsvariablen vom Typ „Secret“ mit Azure Key Vault als Speicher (einzig unterstützter Geheimnisspeicher; Tresor im selben Mandanten, Anbieter `PowerPlatform` in der Azure-Subscription registriert). Aus Flows wird der Wert über die Dataverse-Aktion `RetrieveEnvironmentVariableSecretValue` gelesen, nicht über den dynamischen Inhalt. Ein Text-Umgebungsvariable ist nicht verschlüsselt. Quelle: Umgebungsvariablen für Key-Vault-Geheimnisse (Abschnitt 2). Zulässigkeit je Organisation klären.
 * Wem gehört der Zugang (privat oder Organisation)? Im Projekt festhalten (`project-profile.md`).
 
 Stand: Die Prüfung der Werkzeuge zu Power Platform steht noch aus (KI-Umsetzung 9 Nr. 5).
@@ -88,7 +91,7 @@ Stand: Die Prüfung der Werkzeuge zu Power Platform steht noch aus (KI-Umsetzung
 * **Fehlerbehandlung:** Bereiche (Scopes) „Try/Catch/Finally“ mit „Konfigurieren von Ausführen nach“ (Erfolg, Fehler, Zeitüberschreitung, übersprungen); einheitliches Fehlermuster mit Benachrichtigung und Protokolleintrag ohne Secrets.
 * **Protokollierung:** Ausführungsverlauf, ggf. zentrale Protokolltabelle; Eingaben/Ausgaben sensibler Aktionen schützen (sichere Ein-/Ausgaben).
 * **Test:** Testdaten und Testkonten; Ausführungsverlauf prüfen; Fehlerfälle gezielt auslösen (ungültige Eingabe, fehlende Rechte, Ziel nicht erreichbar); Rechte je Rolle testen (Abschnitt 6). Kein Test mit echten Daten im Prototyp.
-* **Prototyp:** nur in der Entwicklungsumgebung, mit Testverbindungen; Dauer- und Mengenlimits (Abschnitt 1) vor Produktion mit realistischem Volumen abschätzen.
+* **Prototyp:** nur in der Entwicklungsumgebung, mit Testverbindungen; Dauer- und Mengenlimits (Limits-Quellen in Abschnitt 2) vor Produktion mit realistischem Volumen abschätzen.
 
 ## 5. Bausteine
 
@@ -108,7 +111,7 @@ Stand: Die Prüfung der Werkzeuge zu Power Platform steht noch aus (KI-Umsetzung
 Flows haben keine eigene Datenhaltung. Die Zugriffsschicht liegt im Zieldienst (z.B. Dataverse-Sicherheitsrollen, siehe `tech-power-apps`); diese Annahme der Spezifikation entspricht TPL-09 (Verweis erlaubt).
 
 **Zu klären und festzuhalten:**
-* **Unter welcher Identität läuft der Flow?** Verbindung des Besitzers, Dienstkonto/Dienstprinzipal, oder „Bereitgestellt vom Run-only-Nutzer“ (nutzt die Verbindung des Aufrufers; eingebettete Verbindung nutzt das hinterlegte Konto und kann Daten erreichen, die der Aufrufer nicht direkt erreicht). Quelle: Run-only-Freigabe/Lizenzierungs-FAQ, Abruf 2026-12-14 (Suchtreffer). Run-only-Freigabe gilt für unterstützte Sofort-Flows; Run-only-Nutzer sehen keinen Ausführungsverlauf.
+* **Unter welcher Identität läuft der Flow?** Verbindung des Besitzers, Dienstkonto/Dienstprinzipal, oder „Bereitgestellt vom Run-only-Nutzer“ (nutzt die Verbindung des Aufrufers; eingebettete Verbindung nutzt das hinterlegte Konto und kann Daten erreichen, die der Aufrufer nicht direkt erreicht). Quelle: Run-only-Freigabe und Lizenzierung FAQ (Abschnitt 2). Run-only-Freigabe gilt für unterstützte Sofort-Flows; Run-only-Nutzer sehen keinen Ausführungsverlauf.
 * **Wer darf starten, ändern, einsehen?** Besitzer, Mitbesitzer, Run-only-Nutzer, Lösungsrollen.
 * **Risiko erweiterter Rechte durch Verbindungen:** Ein Flow mit privilegierter Verbindung kann mehr als jeder Aufrufer.
 
@@ -126,7 +129,7 @@ Flows haben keine eigene Datenhaltung. Die Zugriffsschicht liegt im Zieldienst (
 * **Schnittstellen rückwärtsverträglich:** Trigger-Eingaben und Child-Flow-Parameter nur um optionale Parameter erweitern; alte erst entfernen, wenn alle Aufrufer umgestellt sind.
 * **Bei Dataverse-Schemaänderungen** Reihenfolge nach `tech-power-apps` (Spalten ergänzen, Flows/Apps umstellen, alte Spalten später entfernen).
 * **Rollback:** frühere Lösungsversion einspielen (Upgrade-Verfahren siehe `tech-power-apps`); Flows deaktivieren statt löschen; laufende Instanzen beachten (sie laufen mit der Definition weiter, mit der sie gestartet wurden: Verhalten beim Bau belegen, unsicher).
-* **Möglichkeiten und Grenzen** der Wiederherstellung (Versionsverlauf eines Flows, Umgebungssicherung) mit Datum und Quelle belegen; hier nicht geprüft: unsicher.
+* **Möglichkeiten und Grenzen** der Wiederherstellung (Versionsverlauf eines Flows, Umgebungssicherung) beim Bau über Abschnitt 2 belegen.
 
 ## 8. Fallstricke, Beispiele, Prüffragen
 
@@ -134,7 +137,7 @@ Flows haben keine eigene Datenhaltung. Die Zugriffsschicht liegt im Zieldienst (
 * Schleifen und Limits: „Apply to each“ verbraucht Aktionskontingent je Durchlauf; Gesamtverbrauch hochrechnen.
 * Trigger-Schleifen: Flow ändert den Datensatz, der ihn auslöst; Trigger-Bedingung oder Änderungsfilter.
 * Ablauf von Verbindungen (Kennwortwechsel, Konto gesperrt) und Besitzerwechsel: Flow fällt aus.
-* Parent und Child nutzen dasselbe Lizenzkontext-Limit (Lizenzierungs-FAQ, Suchtreffer).
+* Parent und Child nutzen dasselbe Lizenzkontext-Limit (Lizenzierung FAQ, Abschnitt 2).
 * Umgebungsvariable vom Typ Secret erscheint nicht im dynamischen Inhalt.
 * Ausdrücke der Workflow-Definitionssprache sind typempfindlich (Zeichenfolge/Zahl/Datum).
 
@@ -143,7 +146,7 @@ Flows haben keine eigene Datenhaltung. Die Zugriffsschicht liegt im Zieldienst (
 **Prüffragen für den `technology-expert`.**
 1. Welche Konnektoren sind nötig, und sind sie Standard oder Premium?
 2. Welche Identität nutzen die Verbindungen, und wer besitzt sie?
-3. Reichen die Anfrage-Kontingente für das erwartete Volumen?
+3. Reichen die aktuellen Anfrage-Kontingente (Abschnitt 2) für das erwartete Volumen?
 4. Welche Prüfung der Berechtigung des Auslösers findet statt?
 5. Wie wird zurückgerollt, und was geschieht mit laufenden Instanzen?
 
@@ -153,3 +156,4 @@ Flows haben keine eigene Datenhaltung. Die Zugriffsschicht liegt im Zieldienst (
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) nach SKL-04 |
 | 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |
+| 0.2.0 | 2026-12-15 | Angleichung an KI-Umsetzung 3.5: keine tagesaktuellen Angaben, Abschnitt 2 als Quellenverzeichnis |

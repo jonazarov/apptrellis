@@ -1,7 +1,7 @@
 ---
-status: approved
-version: 1.0.0
-date: 2026-12-14
+status: draft
+version: 1.1.0
+date: 2026-12-15
 ---
 
 # SKL-07 Technologie-Skill Atlassian REST API
@@ -43,7 +43,7 @@ Pflichtlektüre beim Bau („muss vollständig gelesen werden“): TPL-09 (Vorla
 
 Nachschlagen: Konzept (Baustein-Katalog, Rechtemodell, Projektklassen), `platforms.md`, ein bereits gebauter Technologie-Skill als Beispiel.
 
-Offizielle Einstiegsseiten der Hersteller-Dokumentation (Einstieg für die Recherche; der Skill führt sie mit Abrufdatum auf und vertieft sie durch Unterseiten):
+Offizielle Einstiegsseiten der Hersteller-Dokumentation (Einstieg für die Recherche; der Skill führt sie im Quellenverzeichnis mit Frage und Abrufdatum auf und vertieft sie durch Unterseiten):
 
 | Thema | URL | Stand |
 |---|---|---|
@@ -68,13 +68,13 @@ Datei `skills/tech-atlassian-rest-api/SKILL.md` im Format der Plattform (Frontma
 
 * Einsatzgebiet: Lesen und Schreiben von Vorgängen, Projekten, Seiten, Benutzern und Berechtigungen aus eigenem Code; Eignung als Datenquelle oder -senke einer Anwendung.
 * Stärken und Grenzen: unterschiedliche Schnittstellen je Produkt und Variante (Cloud, Data Center), API-Versionen (v2/v3) und Auslaufen von Schnittstellen, Atlassian Document Format, Paginierung, Ratenbegrenzung, Verfügbarkeit von Feldern je Projekt.
-* Lizenzmodell und Betriebskosten: Zugriff setzt eine lizenzierte Instanz voraus; der Skill nennt, was die API-Nutzung kostet bzw. begrenzt, mit Datum und Quelle (nicht hier festgeschrieben).
-* Eignung nach Projektklasse; Klasse H: Betriebskosten nahe null, Aussage, ob ein kostenfreier Plan genügt, mit Quelle.
+* Lizenzmodell und Kostentreiber: Zugriff setzt eine lizenzierte Instanz voraus; der Skill nennt die Art des Lizenzmodells und was die API-Nutzung grundsätzlich begrenzt, ohne Preise und Kontingentzahlen (diese über Abschnitt 2).
+* Eignung nach Projektklasse; Klasse H: Betriebskosten nahe null, grundsätzliche Aussage, ob ein kostenfreier Plan infrage kommt.
 
 ### 2. Dokumentation
 
-* Einstiegsseiten und Unterseiten (Authentifizierung, Paginierung, Ratenbegrenzung, Webhooks, JQL, Änderungsprotokoll der API) mit Abrufdatum.
-* Version(en) der API, auf die sich der Skill bezieht (Cloud v3, Confluence v2; Data Center getrennt ausgewiesen).
+* Quellenverzeichnis: Einstiegsseiten und Unterseiten (Authentifizierung, Paginierung, Ratenbegrenzung, Webhooks, JQL, Änderungsprotokoll der API) mit Frage und Abrufdatum; Pflichtquellen für Preise und Lizenzbedingungen, Versionen und Abkündigungen (Änderungsprotokoll der API), Sicherheitshinweise.
+* API-Version, gegen die die Bauweise beschrieben ist (Cloud v3, Confluence v2; Data Center getrennt ausgewiesen), soweit die Anweisungen davon abhängen.
 
 ### 3. Zugangsprüfung
 
@@ -102,7 +102,7 @@ Datei `skills/tech-atlassian-rest-api/SKILL.md` im Format der Plattform (Frontma
 
 * Auswirkungen von Änderungen an Feldern, Workflows und Vorgangstypen der Instanz auf den Code: erst erweitern (neues Feld, tolerante Auswertung), später aufräumen; keine Annahme fester Feldkennungen.
 * API-Änderungen (Auslaufen von Endpunkten): Änderungsprotokoll der API beobachten; Versionswechsel rückwärtsverträglich.
-* Rollback: Code-Stand zurücksetzen; Änderungen an Daten und Konfiguration der Instanz sind meist nicht rückgängig zu machen, daher Sicherung bzw. Export vorher und Testlauf bei Massenänderungen; was die Instanz an Wiederherstellung bietet, mit Quelle.
+* Rollback: Code-Stand zurücksetzen; Änderungen an Daten und Konfiguration der Instanz sind meist nicht rückgängig zu machen, daher Sicherung bzw. Export vorher und Testlauf bei Massenänderungen; was die Instanz an Wiederherstellung bietet, mit Verweis auf die Quelle in Abschnitt 2.
 
 Kann-Abschnitte (TPL-09): Fallstricke (Paginierung, Ratenbegrenzung, Dokumentformat, Zeitzonen), neutrale Beispiele (erfundene Projekte und Felder), Prüffragen für den `technology-expert`.
 
@@ -112,7 +112,7 @@ Rückbericht beim Bau an den Koordinator: gelesene Pflichtdateien, Quellen mit A
 
 * Geltende Regeldateien beim Bau: `rules/core-rules.md`, `rules/security-baseline.md`; Konventionen KI-Umsetzung 5.
 * Der Skill enthält keine Zugangsdaten, Secrets, Projektinhalte, Personendaten und keine Angaben einer Organisation (Umgebungen, Konventionen, vorhandene Lizenzen: Regelwerk-Profil; projektbezogene Angaben: Projektdokumentation). Namen von Herstellern und Produkten sind zulässig.
-* Fakten (Preise, Lizenzen, Grenzen, Versionen) schreibt diese Spezifikation nicht fest. Der Skill nennt sie mit Abrufdatum und Quelle; Unsicheres ist gekennzeichnet.
+* Der Skill fasst die öffentliche Dokumentation nicht zusammen (KI-Umsetzung 3.5); Kern sind die Abschnitte 3 bis 7. Tagesaktuelle Angaben (Preise, Lizenzbedingungen, Versionsstände, Sicherheitshinweise, Kontingent- und Limitzahlen je Plan) stehen nicht im Skill; er verweist dafür auf die Quellen in Abschnitt 2. Unsicheres ist gekennzeichnet.
 * Der Skill beschreibt nur diese Technologie; für Angrenzendes verweist er auf den zuständigen Skill (Abschnitt „Abgrenzung“).
 * Die Fachinhalte werden beim Bau aus der offiziellen Dokumentation recherchiert und belegt; diese Spezifikation legt nur fest, welche Themen der Skill behandelt.
 * Erstellt wird der Skill nach TPL-09; Ablage in `plugin/` wie im Kopf angegeben. Er entsteht im Plugin-Repo über `spec/` → `plugin/` → `plugin/CHANGELOG.md` (KI-Umsetzung 3.8), nicht über `tech-add`.
@@ -122,8 +122,8 @@ Rückbericht beim Bau an den Koordinator: gelesene Pflichtdateien, Quellen mit A
 * Der Skill enthält die sieben Pflichtabschnitte in der Reihenfolge von TPL-09; ein Abschnitt, der nicht zutrifft, nennt „entfällt“ mit Begründung oder verweist auf den zuständigen Skill.
 * Das Frontmatter enthält `name` und eine Beschreibung, die Technologie und Auslöser nennt; sie unterscheidet den Skill erkennbar von den Nachbar-Skills (Abschnitt „Abgrenzung“).
 * Jedes unter „Ergebnisse“ genannte Thema ist behandelt oder ausdrücklich als nicht zutreffend bzw. offen vermerkt.
-* Die Einstiegsseiten der Dokumentation sind mit Abrufdatum aufgeführt; die Versionen, auf die sich der Skill bezieht, sind genannt.
-* Lizenz-, Preis- und Kostenangaben tragen Datum und Quelle; keine Angabe ohne Quelle.
+* Abschnitt 2 ist ein Quellenverzeichnis mit Frage und Abrufdatum je Quelle und enthält die Pflichtquellen für Preise und Lizenzbedingungen, Versionen und Unterstützung (Änderungsprotokoll, Abkündigungen) und Sicherheitshinweise.
+* Der Skill enthält keine tagesaktuellen Angaben (Preise, Versionsstände, Sicherheitshinweise, Kontingent- und Limitzahlen je Plan); Abschnitt 1 nennt die Art des Lizenzmodells und die Kostentreiber.
 * Abschnitt 5 enthält mindestens ein konkretes, am Code oder an Konfigurationsdateien prüfbares Erkennungsmerkmal für Einzelstücke, Abschnitt 6 mindestens eines für Zugriffe an der Zugriffsschicht vorbei; der `drift-checker` kann danach suchen, ohne Annahmen zu treffen.
 * Der Skill trennt durchgängig Cloud und Data Center und nennt, welche Aussage für welche Variante gilt.
 * Authentifizierungsarten sind mit Eignung je Einsatz (Skript, Integration) und Verweis auf die Dokumentation beschrieben, ohne Beispiel-Zugangsdaten.
@@ -144,3 +144,4 @@ Rückbericht beim Bau an den Koordinator: gelesene Pflichtdateien, Quellen mit A
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-15 | Angleichung an KI-Umsetzung 3.5: keine tagesaktuellen Angaben, Abschnitt 2 als Quellenverzeichnis |

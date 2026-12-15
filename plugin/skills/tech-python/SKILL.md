@@ -2,8 +2,8 @@
 name: tech-python
 description: "Fachwissen zu Python als Projekttechnologie: Skripte, Datenverarbeitung, Web-Backend, Werkzeuge, Testen mit Python. Nicht für die Python-Werkzeuge und Hook-Skripte des Plugins."
 status: draft
-version: 0.1.1
-date: 2026-12-14
+version: 0.2.0
+date: 2026-12-15
 ---
 <!-- spec: SKL-01 -->
 
@@ -12,7 +12,7 @@ date: 2026-12-14
 Python als Technologie des Projekts (Web-Backend, Datenverarbeitung, Automatisierung, Werkzeuge). Dieser Skill beschreibt, was der `technology-expert` und die Entwickler-Fachexperten wissen müssen, um Bausteine, Rechtemodell und Schemaänderungen in Python umzusetzen.
 
 Abgrenzung:
-* Die Python-Werkzeuge und Hook-Skripte des Plugins (TOL-nn, HOK-nn; Interpreter ab 3.10) sind nicht Gegenstand dieses Skills. Die Voraussetzung des Plugins gilt nicht automatisch für das Projekt: Die Python-Version des Projekts wird je Projekt gewählt (Abschnitt 1) und kann von der des Plugins abweichen.
+* Die Python-Werkzeuge und Hook-Skripte des Plugins (TOL-nn, HOK-nn; Interpreter ab 3.10) sind nicht Gegenstand dieses Skills. Die Voraussetzung des Plugins gilt nicht automatisch für das Projekt: Die Python-Version des Projekts wird je Projekt gewählt (Quelle „Versionen und Unterstützung“, Abschnitt 2) und kann von der des Plugins abweichen.
 * `tech-powershell`: Betriebs- und Windows-Administration. `tech-nodejs`/`tech-typescript`: alternative Backend-/Skriptsprache. `tech-docker`: Paketierung und Betrieb. `tech-power-bi`/`tech-react`: Auswertung bzw. Oberfläche, wenn sie nicht in Python gebaut werden.
 
 ## Inhalt
@@ -37,46 +37,33 @@ Abgrenzung:
 * Oberflächen für Endnutzer nur über ein Web-Framework (serverseitige Templates oder getrenntes Frontend, z.B. `tech-react`) oder ein GUI-Toolkit; Python liefert selbst keine Oberfläche.
 * Laufzeit und Verteilung: Der Zielrechner braucht einen Interpreter oder ein Paket/Container (`tech-docker`); Einzeldatei-Programme sind mit Zusatzwerkzeugen möglich, aber aufwendiger.
 * Rechenintensive Schleifen sind langsam gegenüber kompilierten Sprachen (Annahme aus allgemeinem Fachwissen, nicht quellenbelegt).
-* Interpreterversionen haben einen begrenzten Support-Zeitraum (siehe unten); veraltete Versionen erhalten keine Sicherheitskorrekturen.
+* Interpreterversionen haben einen begrenzten Unterstützungszeitraum; nicht mehr unterstützte Versionen erhalten keine Sicherheitskorrekturen. Es wird nur ein unterstützter Zweig verwendet; welcher aktuell gilt, steht über die Quelle „Versionen und Unterstützung“ (Abschnitt 2).
 
-**Unterstützte Python-Versionen** (Quelle: Python Developer's Guide, Abruf 2026-12-14; Termine laut Seite „scheduled“, können sich ändern):
-
-| Zweig | Status | Erstveröffentlichung | Ende (EOL) |
-|---|---|---|---|
-| 3.15 | Bugfix | 2026-10-09 | 2031-10 |
-| 3.14 | Bugfix | 2025-10-07 | 2030-10 |
-| 3.13 | Security | 2024-10-07 | 2029-10 |
-| 3.12 | Security | 2023-10-02 | 2028-10 |
-| 3.11 | Security | 2022-10-24 | 2027-10 |
-
-Zweige älter als 3.11 (z.B. 3.10) stehen nicht mehr in der Liste und gelten damit als nicht mehr unterstützt (Schluss aus der Tabelle; Enddatum von 3.10 nicht gesondert geprüft: unsicher). Empfehlung für neue Projekte: einen Zweig im Bugfix-Status oder den neuesten mit Security-Status wählen, die Wahl und das Enddatum im Projekt festhalten.
-
-**Lizenz.** Python steht unter der Python Software Foundation License Version 2 (GPL-kompatibel, kommerzielle Nutzung erlaubt; Lizenztext und Urheberrechtsvermerk müssen bei Weitergabe erhalten bleiben). Mitgelieferte Drittkomponenten haben eigene Lizenzen (z.B. Apache 2.0 für OpenSSL 3.0+). Quelle: https://docs.python.org/3/license.html (Abruf 2026-12-14; keine Rechtsberatung). Übliche Bibliotheken haben verschiedene Lizenzen (z.B. MIT, BSD, Apache 2.0, aber auch GPL/LGPL): Lizenzprüfung aller Abhängigkeiten ist vor der Aufnahme zu fordern, besonders bei Weitergabe der Anwendung.
-
-**Betriebskosten.** Python selbst kostet nichts; Kosten entstehen durch Hosting, Datenbank und Betrieb. Lokal ausgeführt nahe null.
+**Lizenzmodell und Kostentreiber.** Quelloffen unter einer freizügigen, GPL-kompatiblen Lizenz der Python Software Foundation; kommerzielle Nutzung ist erlaubt (Quelle „Preise und Lizenzbedingungen“; keine Rechtsberatung). Mitgelieferte Drittkomponenten und übliche Bibliotheken haben eigene Lizenzen (freizügig, aber auch GPL/LGPL): Die Lizenzprüfung aller Abhängigkeiten ist vor der Aufnahme zu fordern, besonders bei Weitergabe der Anwendung. Python selbst kostet nichts; Kosten entstehen durch Hosting, Datenbank und Betrieb.
 
 **Eignung nach Projektklasse.** H (Hobby/privat): gut geeignet, lokal und ohne Hosting, Betriebskosten nahe null. Höhere Klassen: geeignet bei Wahl eines gepflegten Frameworks, Abhängigkeitspflege und Betriebskonzept.
 
 ## 2. Dokumentation
 
-| Quelle | Link | Abrufdatum |
-|---|---|---|
-| Python-Dokumentation (Referenz, Tutorial) | https://docs.python.org/3/ | 2026-12-14 |
-| Virtuelle Umgebungen (`venv`) | https://docs.python.org/3/library/venv.html | 2026-12-14 |
-| Verpackung und Abhängigkeiten (Python Packaging User Guide) | https://packaging.python.org/ | 2026-12-14 |
-| `pyproject.toml` schreiben | https://packaging.python.org/en/latest/guides/writing-pyproject-toml/ | 2026-12-14 |
-| Stilrichtlinie PEP 8 | https://peps.python.org/pep-0008/ | 2026-12-14 |
-| Unterstützte Versionen (Developer's Guide) | https://devguide.python.org/versions/ | 2026-12-14 |
-| Lizenz | https://docs.python.org/3/license.html | 2026-12-14 |
-| pytest (Projekt-Dokumentation, nicht Hersteller der Sprache; als Beispiel gewählt) | https://docs.pytest.org/ | 2026-12-14 (Einstiegsseite laut Spezifikation geprüft, Inhalt hier nicht im Einzelnen) |
-| pip-audit (PyPA-Werkzeug, Prüfung auf bekannte Schwachstellen; als Beispiel) | https://pypi.org/project/pip-audit | 2026-12-14 |
+Quellenverzeichnis. Tagesaktuelle Angaben (Preise, Lizenzbedingungen, Versionen, Unterstützungszeiträume, Sicherheitshinweise) werden über die Pflichtzeilen bei Bedarf abgerufen und in der Projektdokumentation festgehalten. Frameworks, ORM und Testwerkzeuge werden je Projekt gewählt; Namen im Skill sind Beispiele, keine Vorgabe.
 
-Bezogene Version(en): Python 3.11 bis 3.15 (Stand der Liste 2026-12-14, Quelle oben). Frameworks, ORM und Testwerkzeuge werden je Projekt gewählt; Namen im Skill sind Beispiele, keine Vorgabe.
+| Quelle | Beantwortet | Link | Abrufdatum |
+|---|---|---|---|
+| Python-Dokumentation (Referenz, Tutorial) | Sprache und Standardbibliothek | https://docs.python.org/3/ | 2026-12-14 |
+| Virtuelle Umgebungen (`venv`) | Anlegen und Nutzen von Umgebungen | https://docs.python.org/3/library/venv.html | 2026-12-14 |
+| Verpackung und Abhängigkeiten (Python Packaging User Guide) | Paketieren, Abhängigkeiten, Sperrdateien | https://packaging.python.org/ | 2026-12-14 |
+| `pyproject.toml` schreiben | Projektmetadaten und Abhängigkeitsgruppen | https://packaging.python.org/en/latest/guides/writing-pyproject-toml/ | 2026-12-14 |
+| Stilrichtlinie PEP 8 | Stil und Formatierung | https://peps.python.org/pep-0008/ | 2026-12-14 |
+| Preise und Lizenzbedingungen | Lizenz der Sprache und mitgelieferter Komponenten | https://docs.python.org/3/license.html | 2026-12-14 |
+| Versionen und Unterstützung | aktuelle Zweige, Veröffentlichungs- und Enddaten | https://devguide.python.org/versions/ | 2026-12-14 |
+| Sicherheitshinweise | Meldeweg und Hinweise der Python Software Foundation zu Schwachstellen | https://www.python.org/dev/security/ | 2026-12-15 |
+| pytest (Projekt-Dokumentation, nicht Hersteller der Sprache; als Beispiel gewählt) | Testwerkzeug | https://docs.pytest.org/ | 2026-12-14 |
+| pip-audit (PyPA-Werkzeug; als Beispiel) | Prüfung der Abhängigkeiten auf bekannte Schwachstellen | https://pypi.org/project/pip-audit | 2026-12-14 |
 
 ## 3. Zugangsprüfung
 
 Zu Beginn abfragen (nie die Werte selbst festhalten):
-* Interpreter vorhanden und Version (`python --version`; unter Windows ggf. `py -0`); passt sie zum gewählten Zweig aus Abschnitt 1?
+* Interpreter vorhanden und Version (`python --version`; unter Windows ggf. `py -0`); passt sie zum im Projekt gewählten, unterstützten Zweig (Abschnitt 1, 2)?
 * Paketverwaltung (`python -m pip --version`) und virtuelle Umgebung (`python -m venv` verfügbar).
 * Zugriff auf Paketquellen: öffentlicher Index (PyPI) oder interner Spiegel? Ist der öffentliche Bezug in der Zielumgebung zulässig? Klären, bevor Abhängigkeiten gewählt werden.
 * Dienste mit Zugangsdaten (Datenbank, APIs): Zugangsdaten nur über Umgebungsvariablen oder einen Secret-Speicher, nie im Code, nie in diesem Skill oder im Repo. Wem gehört der Zugang (privat oder Organisation)? Im Projekt festhalten (`project-profile.md`).
@@ -87,15 +74,15 @@ Stand: Die Zugangsprüfung für Paketquellen hinter Zugangsdaten steht noch aus 
 ## 4. Prototyp, Entwicklung, Test
 
 **Umgebung und Struktur.**
-* Je Projekt eine eigene virtuelle Umgebung (`python -m venv .venv`; Windows-Aktivierung `.venv\Scripts\Activate.ps1`, POSIX `source .venv/bin/activate`; Aktivierung ist optional, der Interpreter der Umgebung kann direkt aufgerufen werden). Die Umgebung ist nicht verschiebbar und wird nicht eingecheckt (`.venv` in `.gitignore`). Quelle: venv-Dokumentation, Abruf 2026-12-14.
-* Projektmetadaten und Abhängigkeiten in `pyproject.toml` (Tabellen `[project]`, `dependencies`, `optional-dependencies`, `[dependency-groups]` für Entwicklungsabhängigkeiten, `[build-system]`). Quelle: Packaging User Guide, Abruf 2026-12-14.
+* Je Projekt eine eigene virtuelle Umgebung (`python -m venv .venv`; Windows-Aktivierung `.venv\Scripts\Activate.ps1`, POSIX `source .venv/bin/activate`; Aktivierung ist optional, der Interpreter der Umgebung kann direkt aufgerufen werden). Die Umgebung ist nicht verschiebbar und wird nicht eingecheckt (`.venv` in `.gitignore`). Quelle: venv-Dokumentation (Abschnitt 2).
+* Projektmetadaten und Abhängigkeiten in `pyproject.toml` (Tabellen `[project]`, `dependencies`, `optional-dependencies`, `[dependency-groups]` für Entwicklungsabhängigkeiten, `[build-system]`). Quelle: Packaging User Guide (Abschnitt 2).
 * Reproduzierbarkeit: Abhängigkeiten festschreiben (exakte Versionen in einer Sperrdatei, z.B. `requirements.txt` mit Pins oder die Sperrdatei eines Werkzeugs nach Wahl). Der Packaging Guide behandelt Sperrdateien auf der geprüften Seite nicht: Werkzeugwahl ist unsicher und beim Bau des Projekts zu entscheiden.
 * Quellcode in einem Paketordner (z.B. `src/<paket>/`), Tests getrennt (`tests/`), Konfiguration getrennt vom Code.
 
 **Qualität.**
 * Formatierung und Stil nach PEP 8; einen Formatierer und einen Linter nach Wahl festlegen und in der Pipeline ausführen.
 * Typhinweise und statische Typprüfung für Schnittstellen der Zugriffsschicht und der Bausteine.
-* Prüfung der Abhängigkeiten auf bekannte Schwachstellen, z.B. mit `pip-audit` (nutzt die Datenbank der Python Packaging Advisory; findet keine noch nicht gemeldeten bösartigen Pakete und nicht in jedem Fall transitive Schwachstellen; Abruf 2026-12-14).
+* Prüfung der Abhängigkeiten auf bekannte Schwachstellen, z.B. mit `pip-audit` (nutzt die Datenbank der Python Packaging Advisory; findet keine noch nicht gemeldeten bösartigen Pakete und nicht in jedem Fall transitive Schwachstellen).
 * Konfiguration und Secrets aus Umgebungsvariablen oder Secret-Speicher; nie im Code oder in Testdaten; `.env`-Dateien nicht einchecken.
 
 **Tests.**
@@ -143,7 +130,7 @@ Der Baustein-Katalog wird je nach Oberflächenansatz umgesetzt:
 ## 8. Fallstricke, Beispiele, Prüffragen
 
 **Fallstricke.**
-* Interpreter-Versionen: Plugin-Python (ab 3.10) und Projekt-Python sind getrennt zu betrachten; Versionen laufen aus dem Support (Abschnitt 1).
+* Interpreter-Versionen: Plugin-Python (ab 3.10) und Projekt-Python sind getrennt zu betrachten; Versionen laufen aus dem Support: nur unterstützte Zweige verwenden (Abschnitt 1, 2).
 * Abhängigkeitskonflikte und fehlende Sperrdatei: „funktioniert bei mir“ ohne Pins.
 * Virtuelle Umgebung verschoben oder eingecheckt: Skripte enthalten absolute Pfade, Umgebung neu anlegen (venv-Dokumentation).
 * Zeitzonen: Zeiten intern in UTC speichern, nur zur Anzeige umrechnen (allgemeines Fachwissen).
@@ -153,7 +140,7 @@ Der Baustein-Katalog wird je nach Oberflächenansatz umgesetzt:
 **Beispiel (neutral, erfunden).** Eine Liste „Aufgaben“ wird als Modul mit Konfiguration `{"spalten": ["titel", "status"], "filter": ["status"]}` definiert; der Baustein „Tabelle“ gibt sie aus. Die Route trägt `@requires("aufgabe.lesen")`; der Dienst `AccessService` prüft Rolle, Operation und Bereich, bevor das Repository die Zeilen liefert.
 
 **Prüffragen für den `technology-expert`.**
-1. Welcher Python-Zweig wird gewählt, und wann endet sein Support?
+1. Welcher unterstützte Python-Zweig wird gewählt, und wie lange wird er laut Quelle „Versionen und Unterstützung“ unterstützt?
 2. Woher kommen Pakete (öffentlich/intern), und ist das zulässig?
 3. Welches Framework und welcher Datenzugriff passen zu Rechtemodell und Migrationen?
 4. Wie werden Abhängigkeiten festgeschrieben und auf Schwachstellen und Lizenzen geprüft?
@@ -165,3 +152,4 @@ Der Baustein-Katalog wird je nach Oberflächenansatz umgesetzt:
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) nach SKL-01 |
 | 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |
+| 0.2.0 | 2026-12-15 | Angleichung an KI-Umsetzung 3.5: keine tagesaktuellen Angaben, Abschnitt 2 als Quellenverzeichnis |

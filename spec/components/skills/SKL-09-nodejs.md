@@ -1,7 +1,7 @@
 ---
-status: approved
-version: 1.0.0
-date: 2026-12-14
+status: draft
+version: 1.1.0
+date: 2026-12-15
 ---
 
 # SKL-09 Technologie-Skill Node.js
@@ -67,13 +67,12 @@ Datei `skills/tech-nodejs/SKILL.md` im Format der Plattform (Frontmatter mit `na
 ### 1. Einsatzgebiet
 
 * Einsatzgebiet: Server und Zugriffsschicht, Schnittstellen, Werkzeuge, Skripte, Build-Werkzeuge der Oberfläche; Eignung im Vergleich zu Python (neutral, ohne Empfehlung).
-* Stärken und Grenzen: Ereignisschleife und rechenintensive Aufgaben, Laufzeitversionen und Support-Zeiträume (LTS-Linien), Modulsysteme (ESM, CommonJS), Abhängigkeitsmenge und Lieferkettenrisiko.
-* Lizenzmodell und Betriebskosten (Laufzeit, Pakete, Hosting) mit Datum und Quelle (nicht hier festgeschrieben); Eignung nach Projektklasse (H: Betriebskosten nahe null).
+* Stärken und Grenzen: Ereignisschleife und rechenintensive Aufgaben, Versionslinien mit begrenztem Support (Stand über die Quelle abrufen), Modulsysteme (ESM, CommonJS), Abhängigkeitsmenge und Lieferkettenrisiko.
+* Art des Lizenzmodells und Kostentreiber (Laufzeit, Pakete, Hosting; keine Preise, keine Versionsstände); Eignung nach Projektklasse (H: Betriebskosten nahe null).
 
 ### 2. Dokumentation
 
-* Einstiegsseiten und Unterseiten (API, Veröffentlichungsplan, Sicherheitsempfehlungen, Paketverwaltung) mit Abrufdatum.
-* Version(en), auf die sich der Skill bezieht (Linie und Support-Zeitraum zum Abrufdatum).
+* Quellenverzeichnis: Einstiegsseiten und Unterseiten (API, Sicherheitsempfehlungen, Paketverwaltung), je Quelle die Frage, die sie beantwortet, mit Abrufdatum; Pflichtquellen für Preise und Lizenzbedingungen, Versionen und Unterstützungszeiträume (Veröffentlichungsplan), Sicherheitshinweise.
 
 ### 3. Zugangsprüfung
 
@@ -110,7 +109,7 @@ Rückbericht beim Bau an den Koordinator: gelesene Pflichtdateien, Quellen mit A
 
 * Geltende Regeldateien beim Bau: `rules/core-rules.md`, `rules/security-baseline.md`; Konventionen KI-Umsetzung 5.
 * Der Skill enthält keine Zugangsdaten, Secrets, Projektinhalte, Personendaten und keine Angaben einer Organisation (Umgebungen, Konventionen, vorhandene Lizenzen: Regelwerk-Profil; projektbezogene Angaben: Projektdokumentation). Namen von Herstellern und Produkten sind zulässig.
-* Fakten (Preise, Lizenzen, Grenzen, Versionen) schreibt diese Spezifikation nicht fest. Der Skill nennt sie mit Abrufdatum und Quelle; Unsicheres ist gekennzeichnet.
+* Der Skill fasst die öffentliche Dokumentation nicht zusammen (KI-Umsetzung 3.5): Kern sind die Abschnitte 3 bis 7. Tagesaktuelle Angaben (Preise und Lizenzbedingungen, Versionsstände und Unterstützungszeiträume, Sicherheitshinweise) stehen weder in dieser Spezifikation noch im Skill; sie werden bei Bedarf über die Quellen aus Abschnitt 2 abgerufen. Aussagen aus der Dokumentation nennen ihre Quelle; Unsicheres ist gekennzeichnet.
 * Der Skill beschreibt nur diese Technologie; für Angrenzendes verweist er auf den zuständigen Skill (Abschnitt „Abgrenzung“).
 * Die Fachinhalte werden beim Bau aus der offiziellen Dokumentation recherchiert und belegt; diese Spezifikation legt nur fest, welche Themen der Skill behandelt.
 * Erstellt wird der Skill nach TPL-09; Ablage in `plugin/` wie im Kopf angegeben. Er entsteht im Plugin-Repo über `spec/` → `plugin/` → `plugin/CHANGELOG.md` (KI-Umsetzung 3.8), nicht über `tech-add`.
@@ -120,11 +119,11 @@ Rückbericht beim Bau an den Koordinator: gelesene Pflichtdateien, Quellen mit A
 * Der Skill enthält die sieben Pflichtabschnitte in der Reihenfolge von TPL-09; ein Abschnitt, der nicht zutrifft, nennt „entfällt“ mit Begründung oder verweist auf den zuständigen Skill.
 * Das Frontmatter enthält `name` und eine Beschreibung, die Technologie und Auslöser nennt; sie unterscheidet den Skill erkennbar von den Nachbar-Skills (Abschnitt „Abgrenzung“).
 * Jedes unter „Ergebnisse“ genannte Thema ist behandelt oder ausdrücklich als nicht zutreffend bzw. offen vermerkt.
-* Die Einstiegsseiten der Dokumentation sind mit Abrufdatum aufgeführt; die Versionen, auf die sich der Skill bezieht, sind genannt.
-* Lizenz-, Preis- und Kostenangaben tragen Datum und Quelle; keine Angabe ohne Quelle.
+* Abschnitt 2 ist ein Quellenverzeichnis (Tabelle Quelle, Beantwortet, Link, Abrufdatum) mit den Pflichtquellen für Preise und Lizenzbedingungen, Versionen und Unterstützung sowie Sicherheitshinweise.
+* Abschnitt 1 nennt die Art des Lizenzmodells (mit Quelle) und die Kostentreiber; der Skill enthält keine Preise, keine Versionsstände oder Support-Termine und keine einzelnen datierten Sicherheitshinweise (KI-Umsetzung 3.5).
 * Abschnitt 5 enthält mindestens ein konkretes, am Code oder an Konfigurationsdateien prüfbares Erkennungsmerkmal für Einzelstücke, Abschnitt 6 mindestens eines für Zugriffe an der Zugriffsschicht vorbei; der `drift-checker` kann danach suchen, ohne Annahmen zu treffen.
 * Die Abgrenzung zu TypeScript und React ist im Skill an konkreten Aufgaben ablesbar (was gehört wohin).
-* Die Aussagen zu Laufzeitversionen tragen Abrufdatum und Quelle.
+* Aussagen zu Laufzeitversionen nennen nur dauerhafte Vorgaben (z.B. nur unterstützte Linien) und verweisen für den Stand auf die Quelle aus Abschnitt 2.
 * Der Skill enthält keine Secrets, Zugangsdaten, Projekt-, Personen- oder Organisationsdaten (Prüfung durch den `independent-reviewer` mit leerem Kontext).
 * Die Zugangsprüfung nennt, wem der Zugang gehört (privat oder Organisation) als im Projekt festzuhaltende Angabe und was bei fehlendem Zugang geschieht.
 
@@ -141,3 +140,4 @@ Rückbericht beim Bau an den Koordinator: gelesene Pflichtdateien, Quellen mit A
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-15 | Angleichung an KI-Umsetzung 3.5: keine tagesaktuellen Angaben, Abschnitt 2 als Quellenverzeichnis |

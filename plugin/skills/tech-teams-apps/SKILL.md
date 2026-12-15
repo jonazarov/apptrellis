@@ -2,8 +2,8 @@
 name: tech-teams-apps
 description: "Fachwissen zu Apps für Microsoft Teams: Tab, Bot, Nachrichtenerweiterung, Besprechungs-App, App-Manifest, Teams-Single-Sign-On, Veröffentlichung. Nicht für Power Apps (tech-power-apps) oder Hosting- und Oberflächencode."
 status: draft
-version: 0.1.1
-date: 2026-12-14
+version: 0.2.0
+date: 2026-12-15
 ---
 <!-- spec: SKL-06 -->
 
@@ -16,8 +16,6 @@ Abgrenzung:
 * Hosting und Backend: `tech-nodejs`, `tech-python`; Oberfläche: `tech-react`, `tech-typescript`. Auslieferung in Containern: `tech-docker`.
 * Power Apps: `tech-power-apps`. Power Apps in Teams nur als Verweis dorthin; Plattformthemen der Power Platform stehen dort.
 * Agenten, die nur Microsoft 365 Copilot betreffen (deklarative Agenten), sind nicht Gegenstand; der Skill nennt nur, wo das Manifest sie mit aufnimmt.
-
-<!-- Namensstand Werkzeuge (Abruf 2026-12-14): Das Werkzeug „Teams Toolkit“ heißt „Microsoft 365 Agents Toolkit“ und ist laut Microsoft für die Entwicklung von Teams-Agenten und -Apps veraltet (deprecated); das TeamsFx SDK ist für alle Szenarien veraltet. Für neue Teams-Entwicklung nennt Microsoft das „Teams SDK“ und die „Teams Developer CLI“. Diese Namen ändern sich häufig; beim Einsatz erneut prüfen. -->
 
 ## Inhalt
 
@@ -49,50 +47,45 @@ Abgrenzung:
 
 * Abhängig von Richtlinien des Mandanten: Hochladen eigener Apps und Installation steuern Administratoren (Quellen 4, 10).
 * Freigabe durch Administratoren für Veröffentlichung in der Organisation; Microsoft-Prüfung für den Teams Store (Quelle 4).
-* Plattform und Werkzeuge ändern sich und werden umbenannt (siehe Namensstand in Abschnitt 2).
+* Plattform und Werkzeuge ändern sich und werden umbenannt (Quellen 13 bis 15; aktuellen Namen vor Verwendung prüfen).
 * Oberflächenvorgaben: Tabs laufen im iframe; Teams-Thema (hell, dunkel, Kontrast) ist zu beachten (Quelle 8).
-* Eigene Apps lassen sich in GCC hochladen, nicht in GCC High, DoD und bei Teams von 21Vianet (Quelle 9; Stand der Seite 2026-11-03).
+* In einzelnen Regierungs- und regionalen Clouds ist das Hochladen eigener Apps eingeschränkt (Quelle 9, aktuell prüfen).
 
-**Lizenzmodell und Betriebskosten** (alle Angaben mit Abrufdatum 2026-12-14; Preise hier nicht festgeschrieben):
+**Lizenzmodell und Kostentreiber** (Beträge und Pläne stehen nicht im Skill; aktuell über die Quellen „Preise und Lizenzbedingungen“ in Abschnitt 2 abrufen):
 
-* Nutzer brauchen einen Mandanten mit Teams-fähigem Microsoft-365-Plan (Basic, Standard, E1, E3, E5, Developer, Education; Quelle 10, Seitenstand 2026-10-23). Für das Hosten der App fallen eigene Kosten an (z.B. Azure oder anderer Hoster); diese hängen vom Hoster ab und sind beim Hoster zu belegen. Preise: nicht verifiziert.
-* Entwicklung: Das Microsoft 365 Developer Program bietet ein kostenloses, erneuerbares Microsoft-365-E5-Entwicklerabonnement für Visual-Studio-Abonnenten (Professional/Enterprise) und Mitglieder qualifizierender Programme (Quelle 11); die Teilnahmebedingungen sind im FAQ der Seite zu prüfen, nicht verifiziert für den Einzelfall.
-* Das Teams-Developer-CLI nutzt npm und braucht ein Microsoft-365-Arbeits- oder Schulkonto; für Azure-Vorgänge die Azure CLI (Quelle 13).
+* Art: Die Nutzer brauchen einen Mandanten mit Teams-fähigem Microsoft-365-Plan (Quelle 10), die Teams-App selbst ist kein eigenes Abonnement. Für das Hosten der App fallen eigene Kosten an (z.B. Azure oder anderer Hoster, Verbrauch oder Abonnement je Hoster).
+* Kostentreiber: Hosting und Azure-Dienste des Backends, Microsoft-365-Plan der Nutzer, Aufwand für Freigabe und Richtlinien im Mandanten.
+* Entwicklung: Das Microsoft 365 Developer Program bietet einen Entwicklermandanten für qualifizierende Teilnehmer (Quelle 11); die Teilnahmebedingungen sind dort zu prüfen. Das Teams-Developer-CLI nutzt npm und braucht ein Microsoft-365-Arbeits- oder Schulkonto; für Azure-Vorgänge die Azure CLI (Quelle 13).
 
 **Eignung nach Projektklasse:** H (Betriebskosten nahe null): geeignet nur, wenn der Mandant samt Lizenzen ohnehin vorhanden ist und das Backend auf kostenlosem Hosting läuft; Hosting-Kosten sind einzeln zu belegen, Eignung offen. T und E: geeignet, wenn Mandanten-Richtlinien und Freigaben geklärt sind.
 
 ## 2. Dokumentation
 
-Alle Quellen abgerufen 2026-12-14.
+Quellenverzeichnis (zitiert als „Quelle n“). Tagesaktuelle Angaben (Preise, Versionen, Schema-Stand, Sicherheitshinweise, Werkzeugnamen) stehen nicht im Skill, sondern kommen aus den Pflichtzeilen 19 bis 21 und den Quellen 13 bis 16.
 
-| Nr. | Quelle | Link | Abrufdatum |
+| Quelle | Beantwortet | Link | Abrufdatum |
 |---|---|---|---|
-| 1 | Teams-Plattform, Einstieg | https://learn.microsoft.com/en-us/microsoftteams/platform/ | 2026-12-14 |
-| 2 | Teams-Plattform, Überblick | https://learn.microsoft.com/en-us/microsoftteams/platform/overview | 2026-12-14 |
-| 3 | Single Sign-On im Tab | https://learn.microsoft.com/en-us/microsoftteams/platform/tabs/how-to/authentication/tab-sso-overview | 2026-12-14 |
-| 4 | Veröffentlichung (Überblick) | https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-publish-overview | 2026-12-14 |
-| 5 | App-Paket | https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/apps-package | 2026-12-14 |
-| 6 | Bots (Überblick) | https://learn.microsoft.com/en-us/microsoftteams/platform/bots/what-are-bots | 2026-12-14 |
-| 7 | Nachrichtenerweiterungen | https://learn.microsoft.com/en-us/microsoftteams/platform/messaging-extensions/what-are-messaging-extensions | 2026-12-14 |
-| 8 | Tabs, Entwurf | https://learn.microsoft.com/en-us/microsoftteams/platform/tabs/design/tabs | 2026-12-14 |
-| 9 | Eigene App hochladen | https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-upload | 2026-12-14 |
-| 10 | Mandant vorbereiten (eigene Apps zulassen) | https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/prepare-your-o365-tenant | 2026-12-14 |
-| 11 | Microsoft 365 Developer Program | https://developer.microsoft.com/en-us/microsoft-365/dev-program | 2026-12-14 |
-| 12 | Resource-specific Consent | https://learn.microsoft.com/en-us/microsoftteams/platform/graph-api/rsc/resource-specific-consent | 2026-12-14 |
-| 13 | Teams Developer CLI | https://learn.microsoft.com/en-us/microsoftteams/platform/teams-developer-cli-overview | 2026-12-14 |
-| 14 | Teams SDK, Überblick | https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk-overview | 2026-12-14 |
-| 15 | Microsoft 365 Agents Toolkit (Hinweis auf Veralten) | https://learn.microsoft.com/en-us/previous-versions/microsoftteams/platform/toolkit/overview-agents-toolkit | 2026-12-14 |
-| 16 | Manifest-Schema (Versionsverlauf) | https://learn.microsoft.com/en-us/microsoftteams/platform/resources/schema/manifest-schema | 2026-12-14 |
-| 17 | Entwicklerportal | https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/teams-developer-portal | 2026-12-14 (Seite nur als Einstieg genannt, nicht ausgewertet) |
-| 18 | Designrichtlinien | https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/design/design-teams-app-overview | 2026-12-14 (nicht ausgewertet) |
-
-**Namensstand der Werkzeuge (Quelle 15, Seitenstand 2026-11-24, Quelle 14 und 13):**
-
-* „Teams Toolkit“ wurde zu „Microsoft 365 Agents Toolkit“ (VS Code, Visual Studio, CLI). Nach Microsoft ist das Agents Toolkit für Teams-Agenten und -Apps veraltet, das TeamsFx SDK für alle Szenarien; für neue Entwicklung gelten Teams SDK (TypeScript, C#, Python) und Teams Developer CLI (`teams`, npm-Paket `@microsoft/teams.cli`). Das Entwicklerportal bleibt dritter Teil des Ablaufs.
-* „Teams AI library“ heißt jetzt „Teams SDK“ (Quelle 6, Seitenstand 2026-07-27).
-* Weil sich Namen wiederholt geändert haben: vor Verwendung den aktuellen Namen über Quelle 1 prüfen. Die Adresse `…/build-and-test/debug-local` lieferte 404 und wird nicht verwendet.
-
-Bezogene Version(en): Manifest-Schema 1.31 (November 2026) als neueste im Versionsverlauf, 1.30 (August 2026) als neueste allgemein verfügbare laut Quelle 16 (Abruf nur teilweise ausgewertet; der Verlauf nennt 1.31 mit `nestedAppAuthInfo`); Teams SDK und Developer CLI nach Stand 2026-12-14. Genaue Pflichtfelder und Größenbegrenzungen des Pakets sind nicht verifiziert; im Schema nachschlagen.
+| 1 Teams-Plattform, Einstieg | Einstieg, Namen | https://learn.microsoft.com/en-us/microsoftteams/platform/ | 2026-12-14 |
+| 2 Teams-Plattform, Überblick | App-Arten | https://learn.microsoft.com/en-us/microsoftteams/platform/overview | 2026-12-14 |
+| 3 Single Sign-On im Tab | Anmeldung, Token, Grenzen | https://learn.microsoft.com/en-us/microsoftteams/platform/tabs/how-to/authentication/tab-sso-overview | 2026-12-14 |
+| 4 Veröffentlichung (Überblick) | Freigabe, Store, Organisation | https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-publish-overview | 2026-12-14 |
+| 5 App-Paket | Inhalt des Pakets | https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/apps-package | 2026-12-14 |
+| 6 Bots (Überblick) | Bot-Arten | https://learn.microsoft.com/en-us/microsoftteams/platform/bots/what-are-bots | 2026-12-14 |
+| 7 Nachrichtenerweiterungen | Dialogaktionen, Suche | https://learn.microsoft.com/en-us/microsoftteams/platform/messaging-extensions/what-are-messaging-extensions | 2026-12-14 |
+| 8 Tabs, Entwurf | Oberflächenvorgaben, Theme | https://learn.microsoft.com/en-us/microsoftteams/platform/tabs/design/tabs | 2026-12-14 |
+| 9 Eigene App hochladen | Sideloading, Updates | https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/apps-upload | 2026-12-14 |
+| 10 Mandant vorbereiten (eigene Apps zulassen) | Richtlinien, Pläne | https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/prepare-your-o365-tenant | 2026-12-14 |
+| 11 Microsoft 365 Developer Program | Entwicklermandant | https://developer.microsoft.com/en-us/microsoft-365/dev-program | 2026-12-14 |
+| 12 Resource-specific Consent | Berechtigungen je Kontext | https://learn.microsoft.com/en-us/microsoftteams/platform/graph-api/rsc/resource-specific-consent | 2026-12-14 |
+| 13 Teams Developer CLI | Befehle, Voraussetzungen | https://learn.microsoft.com/en-us/microsoftteams/platform/teams-developer-cli-overview | 2026-12-14 |
+| 14 Teams SDK, Überblick | SDK, Sprachen, frühere Namen | https://learn.microsoft.com/en-us/microsoftteams/platform/teams-sdk-overview | 2026-12-14 |
+| 15 Microsoft 365 Agents Toolkit (Hinweis auf Veralten) | Status des früheren Teams Toolkit | https://learn.microsoft.com/en-us/previous-versions/microsoftteams/platform/toolkit/overview-agents-toolkit | 2026-12-14 |
+| 16 Manifest-Schema (Versionsverlauf) | Schema-Versionen, Pflichtfelder | https://learn.microsoft.com/en-us/microsoftteams/platform/resources/schema/manifest-schema | 2026-12-15 |
+| 17 Entwicklerportal | Validierung, Registrierung | https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/teams-developer-portal | 2026-12-14 (nicht ausgewertet) |
+| 18 Designrichtlinien | Gestaltung | https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/design/design-teams-app-overview | 2026-12-14 (nicht ausgewertet) |
+| 19 Preise und Lizenzbedingungen | Preise, Pläne | https://www.microsoft.com/en-us/microsoft-teams/compare-microsoft-teams-options | 2026-12-15 (403, nicht geprüft) |
+| 20 Versionen und Unterstützung (Neuerungen der Plattform) | Neuerungen, Veralten | https://learn.microsoft.com/en-us/microsoftteams/platform/whats-new | 2026-12-15 |
+| 21 Sicherheitshinweise (Security Update Guide) | offene Sicherheitshinweise | https://msrc.microsoft.com/update-guide | 2026-12-15 |
 
 ## 3. Zugangsprüfung
 
@@ -113,11 +106,13 @@ Wem Mandant, Registrierung und Hosting gehören (privat oder Organisation), ist 
 
 ## 4. Prototyp, Entwicklung, Test
 
+**Werkzeuge:** Microsoft nennt für neue Teams-Entwicklung das Teams SDK und die Teams Developer CLI; das frühere Teams Toolkit (heute Microsoft 365 Agents Toolkit) und das TeamsFx SDK gelten laut Microsoft als veraltet (Quellen 13 bis 15). Die Namen ändern sich häufig: vor Verwendung über Quelle 1 und 20 prüfen.
+
 **Prototyp:** im Entwicklermandanten, nur mit Testdaten, mit einem Tab oder einem Bot nach Teams-Vorlage. Das Teams-Werkzeug bringt Gerüst, Test und Bereitstellung mit; Microsoft nennt den „Agents Playground“ als lokales Testwerkzeug ohne Entwicklermandant und Tunnel (Quelle 15; für Teams-spezifische Funktionen nicht ausreichend, nicht verifiziert für Tabs).
 
-**Lokale Entwicklung:** Teams lädt die App über HTTPS; ein lokales Backend braucht einen Tunnel (z.B. ngrok, Dev Tunnels). Microsoft beschreibt Tunnel in einer Seite zum älteren v3-Bot-Framework (Quelle: https://learn.microsoft.com/en-us/previous-versions/microsoftteams/platform/resources/bot-v3/bots-test, Abruf 2026-12-14); die Tunnel-Adresse ändert sich beim Neustart und muss im Manifest/Bot-Endpunkt nachgezogen werden.
+**Lokale Entwicklung:** Teams lädt die App über HTTPS; ein lokales Backend braucht einen Tunnel (z.B. ngrok, Dev Tunnels). Microsoft beschreibt Tunnel in einer Seite zum älteren v3-Bot-Framework (Quelle: https://learn.microsoft.com/en-us/previous-versions/microsoftteams/platform/resources/bot-v3/bots-test); die Tunnel-Adresse ändert sich beim Neustart und muss im Manifest/Bot-Endpunkt nachgezogen werden.
 
-**Manifest:** Datei `manifest.json` im Paket, Schema mit Version nach Quelle 16; Prüfung im Entwicklerportal („App validation“, Link in Quelle 9) und gegen das veröffentlichte Schema; zum Teams Store muss das Manifest dem neuesten Schema folgen (Quelle 5).
+**Manifest:** Datei `manifest.json` im Paket, Schema mit Version nach Quelle 16 (aktuelle Version dort abrufen); Prüfung im Entwicklerportal („App validation“, Link in Quelle 9) und gegen das veröffentlichte Schema; zum Teams Store muss das Manifest dem neuesten Schema folgen (Quelle 5).
 
 **Test:**
 
@@ -152,7 +147,7 @@ Wem Mandant, Registrierung und Hosting gehören (privat oder Organisation), ist 
 * Zugriffsschicht ist das Backend: Dort wird das Token geprüft (Signatur, Aussteller, Zielgruppe (`aud`) = App-ID-URI, Gültigkeit, Mandant, Bereich) und die Rolle des Benutzers serverseitig ermittelt. Rechte je Objekt werden dort durchgesetzt, Standard verboten (Konzept, Rechtemodell). Teams-Kontextdaten (Benutzername, Team, Kanal, Besprechung) liefert der Client und sind keine Berechtigung.
 * `getAuthToken()` deckt nur grundlegende Benutzerbereiche (z.B. E-Mail, Profil, offline_access, OpenID) ab; andere Graph-Bereiche brauchen einen Austausch (On-Behalf-Of) im Backend. Das OBO-Token gehört nie zum Client; Graph-Aufrufe nur serverseitig (Quelle 3, Empfehlungen).
 * Das Token nicht im Client speichern (Quelle 3).
-* Berechtigungen der App im Manifest nur so weit wie nötig. Resource-specific Consent (RSC) begrenzt Berechtigungen auf Team, Chat, Besprechung oder Benutzer, wo die App installiert ist; nur Besitzer oder Administratoren gewähren Anwendungsberechtigungen (app-only), Mitglieder delegierte (Quelle 12, Seitenstand 2026-12-08). RSC-Berechtigungen werden im Entra-Admin-Center nicht angezeigt, sondern im Teams-Installationsdialog.
+* Berechtigungen der App im Manifest nur so weit wie nötig. Resource-specific Consent (RSC) begrenzt Berechtigungen auf Team, Chat, Besprechung oder Benutzer, wo die App installiert ist; nur Besitzer oder Administratoren gewähren Anwendungsberechtigungen (app-only), Mitglieder delegierte (Quelle 12). RSC-Berechtigungen werden im Entra-Admin-Center nicht angezeigt, sondern im Teams-Installationsdialog.
 * Delegierte Rechte vor Anwendungsrechten: Anwendungsrechte nur mit Begründung im Projekt.
 * Grenzen: SSO unterstützt OAuth-2.0-Token, kein SAML; keine Anmeldung für anonyme Benutzer; mehrere Domänen je App nicht unterstützt; Weiterleitungen in iframes nicht unterstützt (Quelle 3). Nach Microsofts Seite zum Zustimmen kann eine Mandanten-Richtlinie die Benutzerzustimmung auch bei sonst zustimmbaren Rechten sperren.
 
@@ -191,7 +186,7 @@ Wem Mandant, Registrierung und Hosting gehören (privat oder Organisation), ist 
 
 1. Ist Teams als Auslieferung wirklich nötig, oder genügt eine Webanwendung?
 2. Erlaubt der Mandant eigene Apps und wer gibt frei?
-3. Welche Werkzeuge (Teams SDK, Developer CLI) sind zum Stand heute aktuell?
+3. Welche Werkzeuge (Teams SDK, Developer CLI) sind aktuell (Quellen 13 bis 15 und 20)?
 4. Wo liegt die Zugriffsschicht, und wie prüft sie das Token?
 5. Welche Berechtigungen stehen im Manifest und warum?
 6. Wie wird ein Rollback von Paket und Backend gemeinsam gemacht?
@@ -202,3 +197,4 @@ Wem Mandant, Registrierung und Hosting gehören (privat oder Organisation), ist 
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) nach SKL-06 |
 | 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |
+| 0.2.0 | 2026-12-15 | Angleichung an KI-Umsetzung 3.5: keine tagesaktuellen Angaben, Abschnitt 2 als Quellenverzeichnis |

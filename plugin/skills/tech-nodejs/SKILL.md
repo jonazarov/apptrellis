@@ -2,8 +2,8 @@
 name: tech-nodejs
 description: "Fachwissen zu Node.js: serverseitiges JavaScript für Backend, Schnittstelle, Zugriffsschicht, Skripte; npm, ESM und CommonJS, Versionen. Nicht für TypeScript (tech-typescript), Oberflächen (tech-react), Container (tech-docker)."
 status: draft
-version: 0.1.1
-date: 2026-12-14
+version: 0.2.0
+date: 2026-12-15
 ---
 <!-- spec: SKL-09 -->
 
@@ -38,54 +38,40 @@ Abgrenzung an konkreten Aufgaben (was gehört wohin):
 
 **Einsatz:** Server und Zugriffsschicht (HTTP-Schnittstellen), Werkzeuge der Kommandozeile, Skripte, Build-Werkzeuge der Oberfläche. Gegenüber Python (`tech-python`) ohne Empfehlung: Node.js bietet eine Sprache für Server und Browser und ein sehr großes Paketangebot (npm); Python bietet für Datenverarbeitung und Skripte ein breiteres Standardwerkzeug. Die Wahl hängt vom vorhandenen Wissen, Typisierung (`tech-typescript`) und Hosting ab.
 
-**Stärken:** ereignisgesteuert, gut für viele gleichzeitige Ein-/Ausgabe-Vorgänge; eingebauter Testläufer (`node:test`, stabil seit v20.0.0, Quelle 5) und Umgebungsdateien (`--env-file`, stabil seit v24.10.0 und v22.21.0, Quelle 6); Berechtigungsmodell (`--permission`, stabil, Quelle 7).
+**Stärken:** ereignisgesteuert, gut für viele gleichzeitige Ein-/Ausgabe-Vorgänge; eingebauter Testläufer (`node:test`, Quelle 5), Umgebungsdateien (`--env-file`, Quelle 6) und Berechtigungsmodell (`--permission`, Quelle 7); ob eine Funktion stabil ist, steht in der jeweiligen Quelle.
 
 **Grenzen:**
 
 * **Ereignisschleife:** rechenintensive oder blockierende Arbeit hält alle Anfragen an; auslagern (Worker, eigener Prozess). Der Artikel „Don't Block the Event Loop“ ist nicht ausgewertet (Annahme: auf nodejs.org vorhanden).
-* **Versionen:** Linien enden planmäßig (Abschnitt 2); jede Linie nur im Support nutzen.
+* **Versionen:** Linien enden planmäßig; nur eine unterstützte Linie nutzen (Stand über Quelle 2, 3 und 10 abrufen, Abschnitt 2).
 * **Modulsysteme:** ESM und CommonJS nebeneinander (Abschnitt 4).
 * **Lieferkettenrisiko:** große Abhängigkeitsmenge; Installationsskripte können Code ausführen (Quelle 4).
 
-**Lizenzmodell und Betriebskosten (Abruf 2026-12-14):** Node.js steht unter MIT-ähnlichen Bedingungen (Quelle 8, erste Zeilen der Lizenzdatei; die Datei nennt „MIT“ nicht ausdrücklich). Laufzeit und öffentliche Pakete kosten keine Lizenz; private npm-Pakete und Hosting: Preise nicht verifiziert, beim Anbieter zu belegen. **Klasse H (Betriebskosten nahe null):** geeignet, wenn kostenloses Hosting oder ein vorhandener Rechner genügt; Hosting-Kosten sind getrennt zu belegen.
+**Lizenzmodell und Kostentreiber:** quelloffen unter MIT-ähnlichen Bedingungen (Quelle 8; die Lizenzdatei nennt „MIT“ nicht ausdrücklich). Laufzeit und öffentliche Pakete kosten keine Lizenz. Kostentreiber sind Hosting und Betrieb sowie private Paketregister; Preise werden über Quelle 8 und beim Anbieter abgerufen, nicht hier festgehalten. **Klasse H (Betriebskosten nahe null):** geeignet, wenn kostenloses Hosting oder ein vorhandener Rechner genügt.
 
 ## 2. Dokumentation
 
-Alle Quellen abgerufen 2026-12-14.
+Quellenverzeichnis; tagesaktuelle Angaben (Preise und Lizenzbedingungen, Versionen und Support-Zeiträume, Sicherheitshinweise) werden bei Bedarf dort abgerufen.
 
-| Nr. | Quelle | Link |
-|---|---|---|
-| 1 | Node.js API-Dokumentation | https://nodejs.org/docs/latest/api/ |
-| 2 | Veröffentlichungen und Support-Zeiträume | https://nodejs.org/en/about/previous-releases |
-| 3 | Planung der Linien (Zeitplan, Rohdaten) | https://raw.githubusercontent.com/nodejs/Release/main/schedule.json |
-| 4 | Sicherheitsempfehlungen | https://nodejs.org/en/learn/getting-started/security-best-practices |
-| 5 | Testläufer `node:test` | https://nodejs.org/docs/latest/api/test.html |
-| 6 | Kommandozeilenoptionen | https://nodejs.org/docs/latest/api/cli.html |
-| 7 | Berechtigungsmodell | https://nodejs.org/docs/latest/api/permissions.html |
-| 8 | Lizenz | https://github.com/nodejs/node/blob/main/LICENSE |
-| 9 | Module (ESM) | https://nodejs.org/docs/latest/api/esm.html |
-| 10 | Ende der Laufzeit (EOL) | https://nodejs.org/en/about/eol |
-| 11 | npm ci | https://docs.npmjs.com/cli/v11/commands/npm-ci |
-| 12 | npm audit | https://docs.npmjs.com/cli/v11/commands/npm-audit |
-| 13 | Node.js Learn (Einstieg) | https://nodejs.org/en/learn/getting-started/introduction-to-nodejs (aus SKL-09, nicht geprüft) |
-| 14 | npm Dokumentation (Einstieg) | https://docs.npmjs.com/ (aus SKL-09, Unterseiten 11 und 12 abgerufen) |
+| Quelle | Beantwortet | Link | Abrufdatum |
+|---|---|---|---|
+| Quelle 1: Node.js API-Dokumentation | Verhalten und Schnittstellen der Laufzeit | https://nodejs.org/docs/latest/api/ | 2026-12-14 |
+| Quelle 2: Versionen und Unterstützung (Veröffentlichungen, Support-Zeiträume) | welche Linie aktuell, in Support, in Wartung | https://nodejs.org/en/about/previous-releases | 2026-12-14 |
+| Quelle 3: Versionen und Unterstützung (Planung der Linien, Rohdaten) | Termine der Linien | https://raw.githubusercontent.com/nodejs/Release/main/schedule.json | 2026-12-14 |
+| Quelle 4: Sicherheitsempfehlungen | Härtung von Server und Abhängigkeiten | https://nodejs.org/en/learn/getting-started/security-best-practices | 2026-12-14 |
+| Quelle 5: Testläufer `node:test` | Test ohne Fremdwerkzeug | https://nodejs.org/docs/latest/api/test.html | 2026-12-14 |
+| Quelle 6: Kommandozeilenoptionen | Optionen wie `--env-file` | https://nodejs.org/docs/latest/api/cli.html | 2026-12-14 |
+| Quelle 7: Berechtigungsmodell | Grenzen und Optionen von `--permission` | https://nodejs.org/docs/latest/api/permissions.html | 2026-12-14 |
+| Quelle 8: Preise und Lizenzbedingungen (Lizenzdatei im Repository) | Lizenz der Laufzeit | https://github.com/nodejs/node/blob/main/LICENSE | 2026-12-14 |
+| Quelle 9: Module (ESM) | ESM und CommonJS | https://nodejs.org/docs/latest/api/esm.html | 2026-12-14 |
+| Quelle 10: Versionen und Unterstützung (Ende der Laufzeit, EOL) | welche Linien keine Korrekturen mehr erhalten | https://nodejs.org/en/about/eol | 2026-12-14 |
+| Quelle 11: npm ci | Installation aus der Sperrdatei | https://docs.npmjs.com/cli/v11/commands/npm-ci | 2026-12-14 |
+| Quelle 12: npm audit | Prüfung auf Schwachstellen und Signaturen | https://docs.npmjs.com/cli/v11/commands/npm-audit | 2026-12-14 |
+| Quelle 13: Node.js Learn (Einstieg) | Einführung und Anleitungen | https://nodejs.org/en/learn/getting-started/introduction-to-nodejs | nicht geprüft |
+| Quelle 14: npm Dokumentation (Einstieg) | Paketverwaltung allgemein | https://docs.npmjs.com/ | 2026-12-14 (Unterseiten 11 und 12) |
+| Quelle 15: Sicherheitshinweise (Security-Blog, Kategorie Vulnerabilities) | offene Sicherheitshinweise und Sicherheitsversionen | https://nodejs.org/en/blog/vulnerability | 2026-12-15 |
 
-**Linien zum Abrufdatum 2026-12-14** (Quelle 2 für Stand und neueste Version, Quelle 3 für Termine):
-
-| Linie | Status laut Quelle 2 | Neueste Version laut Quelle 2 | Beginn | LTS ab | Wartung ab | Ende (EOL) |
-|---|---|---|---|---|---|---|
-| 20 (Iron) | EOL | 20.20.2 | 2023-04-18 | 2023-10-24 | 2024-10-22 | 2026-04-30 |
-| 22 (Jod) | LTS | 22.24.0 | 2024-04-24 | 2024-10-29 | 2025-10-21 | 2027-04-30 |
-| 24 (Krypton) | LTS | 24.24.0 | 2025-05-06 | 2025-10-28 | 2026-10-20 | 2028-04-30 |
-| 25 | EOL | 25.9.0 | 2025-10-15 | keine | 2026-04-01 | 2026-06-01 |
-| 26 (Lithium) | LTS (neueste LTS) | 26.15.0 | 2026-05-05 | 2026-10-28 | 2027-10-20 | 2029-04-30 |
-| 27 | Alpha | 27.0.0-alpha.0.3.0 | 2027-04-22 | 2027-10-20 | nicht genannt | 2030-04-30 |
-
-* Quelle 2 unterscheidet in der Tabelle nicht zwischen aktiver LTS und Wartungs-LTS; die Termine stammen aus Quelle 3. Daraus abgeleitet (nicht ausdrücklich als Status genannt): zum Abrufdatum sind Linie 22 und 24 in Wartung, Linie 26 ist aktive LTS.
-* Produktive Anwendungen nutzen nur aktive oder Wartungs-LTS-Linien (Quelle 2). EOL-Linien erhalten keine Sicherheitskorrekturen (Quelle 10).
-* Ab Node.js 27 ändert sich der Rhythmus auf einjährige Veröffentlichung, jede Hauptversion wird nach sechs Monaten „Current“ zur LTS (Quelle 2).
-
-Bezogene Version(en): Linie 24 und 26 (LTS) sowie Linie 22 in Wartung, Stand 2026-12-14; npm 11 (Dokumentation „v11“). Welche npm-Version mit welcher Node-Version ausgeliefert wird: nicht geprüft.
+Dauerhafte Vorgaben: Produktive Anwendungen nutzen nur eine unterstützte LTS-Linie (Quelle 2); EOL-Linien erhalten keine Sicherheitskorrekturen (Quelle 10). Welche npm-Version mit welcher Node-Version ausgeliefert wird, ist bei Bedarf zu prüfen.
 
 ## 3. Zugangsprüfung
 
@@ -104,8 +90,8 @@ Zugangs-Token für das Register nie im Skill, im Repo oder in `.npmrc` im Repo; 
 
 **Entwicklung:**
 
-* **Version festlegen:** eine LTS-Linie wählen (Abschnitt 2), im Projekt festhalten (`engines` in `package.json`, Versionsdatei des Werkzeugs); Aktualisierung vor dem Ende der Linie planen.
-* **Module:** `.mjs` oder `"type": "module"` in `package.json` für ESM, `.cjs` oder `"type": "commonjs"` für CommonJS; ohne Markierung erkennt Node.js ESM-Syntax selbst (Quelle 9). `require()` lädt nur ESM ohne Top-Level-`await`. `import.meta.dirname` ersetzt `__dirname` in ESM (stabil seit v24.0.0 und v22.16.0). Empfehlung für Neues: ESM mit ausdrücklichem `"type"`.
+* **Version festlegen:** eine unterstützte LTS-Linie wählen (Stand über Quelle 2 abrufen), im Projekt festhalten (`engines` in `package.json`, Versionsdatei des Werkzeugs); Aktualisierung vor dem Ende der Linie planen.
+* **Module:** `.mjs` oder `"type": "module"` in `package.json` für ESM, `.cjs` oder `"type": "commonjs"` für CommonJS; ohne Markierung erkennt Node.js ESM-Syntax selbst (Quelle 9). `require()` lädt nur ESM ohne Top-Level-`await`. `import.meta.dirname` ersetzt `__dirname` in ESM (Verfügbarkeit je Linie in Quelle 9 prüfen). Empfehlung für Neues: ESM mit ausdrücklichem `"type"`.
 * **Sperrdatei:** `package-lock.json` im Repo; Installation in CI und beim Ausliefern mit `npm ci` (bricht bei Abweichung ab, löscht `node_modules`, ändert keine Dateien; Quelle 11).
 * **Konfiguration** über Umgebung oder Dateien ohne Secrets: `--env-file=.env` (Umgebungswerte haben Vorrang, fehlende Datei ist ein Fehler; `--env-file-if-exists` ohne Fehler; Quelle 6); `.env` nicht ins Repo, nur eine Beispieldatei mit leeren Werten.
 * **Protokollierung** ohne personenbezogene Daten und Secrets; **Fehlerbehandlung:** Rückgaben von Zusagen (`Promise`) behandeln, nie verwerfen; zentrale Fehlerbehandlung; **Prozessende und Signale:** auf `SIGTERM`/`SIGINT` Verbindungen ordnungsgemäß beenden.
@@ -117,7 +103,7 @@ Zugangs-Token für das Register nie im Skill, im Repo oder in `.npmrc` im Repo; 
 
 **Test:**
 
-* **Testwerkzeug:** eingebauter Testläufer `node --test` (`node:test`, stabil; Abdeckung `--experimental-test-coverage` experimentell, Quelle 5) oder Fremdwerkzeug. Wahl mit Begründung im Projekt; Annahme: eingebauter Läufer, solange er genügt (weniger Abhängigkeiten).
+* **Testwerkzeug:** eingebauter Testläufer `node --test` (`node:test`, Quelle 5; Status der Abdeckungsfunktion dort prüfen) oder Fremdwerkzeug. Wahl mit Begründung im Projekt; Annahme: eingebauter Läufer, solange er genügt (weniger Abhängigkeiten).
 * **Schnittstellentests:** Server auf freiem Port starten, Anfragen senden, Antworten und Statuscodes prüfen, einschließlich Fehlerfälle.
 * **Tests der Zugriffsschicht je Rolle und je Objekt:** Matrix als Testdaten; für jede Rolle erlaubte und verbotene Zugriffe; Standard verboten; fehlende Sitzung.
 * Oberflächentests: `tech-react`. Schwachstellenprüfung (`npm audit`) in der Test-Pipeline.
@@ -168,7 +154,7 @@ Zugangs-Token für das Register nie im Skill, im Repo oder in `.npmrc` im Repo; 
 
 * Rückkehr zur Vorversion der Anwendung samt `package-lock.json` (`npm ci`) und Konfiguration.
 * Rückwärtsmigration oder Sicherung der Daten vor der Migration; was **nicht** rückgängig zu machen ist (gelöschte Spalten, Datenumwandlung), wird vor der Migration benannt.
-* Laufzeitwechsel (Node-Version): Rückkehr auf die vorherige Linie, solange sie im Support ist (Abschnitt 2).
+* Laufzeitwechsel (Node-Version): Rückkehr auf die vorherige Linie, solange sie im Support ist (Quelle 2).
 
 ## 8. Fallstricke, Beispiel, Prüffragen
 
@@ -190,3 +176,4 @@ Zugangs-Token für das Register nie im Skill, im Repo oder in `.npmrc` im Repo; 
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) nach SKL-09 |
 | 0.1.1 | 2026-12-14 | Beschreibung im Kopf gekürzt (steht in jeder Sitzung im Kontext) |
+| 0.2.0 | 2026-12-15 | Angleichung an KI-Umsetzung 3.5: keine tagesaktuellen Angaben, Abschnitt 2 als Quellenverzeichnis |
