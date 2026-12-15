@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AppTrellis – Phase Diagram</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #1c2430; --muted: #5d6877; --line: #c9d0da;
+    --p0: #6b7685; --p1: #2f6fb3; --p2: #2e8a6e; --gate: #b08a1e; --p3: #4f8f3a; --p4: #8a5a2e;
+    --p5: #7a3f8f; --p6: #a24a4a; --p7: #6b7685; --band: #e9edf2; --sel: #1c2430;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181e; --panel: #1d232c; --ink: #e8ecf1; --muted: #9aa5b3; --line: #3a4350;
+      --p0: #9aa5b3; --p1: #5a9ee0; --p2: #55b898; --gate: #d9b64a; --p3: #8fc978; --p4: #cf9a63;
+      --p5: #b57fcb; --p6: #d98080; --p7: #9aa5b3; --band: #262d38; --sel: #ffffff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
+  h1 { font-size: 22px; margin: 0 0 2px; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .diagram { padding: 8px; overflow-x: auto; }
+  svg { display: block; width: 100%; min-width: 960px; height: auto; }
+  svg text { fill: var(--ink); font-family: inherit; }
+  .node { cursor: pointer; outline: none; }
+  .node .box { fill: var(--panel); stroke-width: 2; }
+  .node:hover .box, .node:focus-visible .box { stroke-width: 3.5; }
+  .node.active .box { stroke-width: 4.5; }
+  .node.active rect.mark { opacity: 1; }
+  rect.mark { opacity: 0; fill: var(--sel); }
+  .title { font-weight: 600; font-size: 15px; }
+  .small { font-size: 11.5px; fill: var(--muted) !important; }
+  .lbl { font-size: 11.5px; font-weight: 600; }
+  .band .box { fill: var(--band); stroke: var(--line); stroke-width: 1.5; }
+  .arrow { stroke: var(--muted); stroke-width: 1.8; fill: none; }
+  .arrow.dash { stroke-dasharray: 5 4; }
+  .head { fill: var(--muted); }
+  #detail { margin-top: 16px; padding: 18px 22px; }
+  #detail h2 { margin: 0 0 4px; font-size: 18px; }
+  #detail .lead { color: var(--muted); margin: 0 0 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px 28px; }
+  .grid h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 4px; }
+  .grid ul { margin: 0; padding-left: 18px; }
+  .grid li { margin: 2px 0; }
+  .hint { color: var(--muted); font-size: 13px; margin: 10px 2px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AppTrellis – Phase Model</h1>
+  <p class="sub">The scope of the process follows the project configuration; its default comes from the project class (H, T, E). Click an element for details.</p>
+
+  <div class="card diagram">
+    <svg viewBox="0 0 1240 520" role="img" aria-label="Diagram of phases 0 to 7 with maturity decision, loop, steps back and cross-cutting topics">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path class="head" d="M0 0 L10 5 L0 10 z"/>
+        </marker>
+      </defs>
+
+      <!-- Mensch -->
+      <g class="node band" data-id="mensch" tabindex="0" role="button">
+        <rect class="box" x="30" y="12" width="1180" height="44" rx="8"/>
+        <rect class="mark" x="30" y="12" width="6" height="44"/>
+        <text class="title" x="620" y="32" text-anchor="middle">Human: customer / project lead</text>
+        <text class="small" x="620" y="48" text-anchor="middle">Requirements · objections · decisions · approvals · confirmation of merge and release</text>
+      </g>
+
+      <!-- Phase 0 -->
+      <g class="node" data-id="p0" tabindex="0" role="button">
+        <rect class="box" x="30" y="130" width="105" height="110" rx="8" style="stroke:var(--p0)"/>
+        <rect class="mark" x="30" y="130" width="105" height="6"/>
+        <text class="small" x="42" y="158">PHASE 0</text>
+        <text class="title" x="42" y="180">Setup</text>
+        <text class="small" x="42" y="202">Class, cost,</text>
+        <text class="small" x="42" y="217">rulebook</text>
+      </g>
+
+      <!-- Phase 1 -->
+      <g class="node" data-id="p1" tabindex="0" role="button">
+        <rect class="box" x="160" y="130" width="150" height="110" rx="8" style="stroke:var(--p1)"/>
+        <rect class="mark" x="160" y="130" width="150" height="6"/>
+        <text class="small" x="172" y="158">PHASE 1 · WHAT</text>
+        <text class="title" x="172" y="180">Functional idea</text>
+        <text class="small" x="172" y="202">Features, roles, life-</text>
+        <text class="small" x="172" y="217">cycles → specification</text>
+      </g>
+
+      <!-- Phase 2 -->
+      <g class="node" data-id="p2" tabindex="0" role="button">
+        <rect class="box" x="335" y="130" width="180" height="110" rx="8" style="stroke:var(--p2)"/>
+        <rect class="mark" x="335" y="130" width="180" height="6"/>
+        <text class="small" x="347" y="158">PHASE 2 · HOW</text>
+        <text class="title" x="347" y="180">Technical design</text>
+        <text class="small" x="347" y="202">Technology, specification,</text>
+        <text class="small" x="347" y="217">mockups of all screens</text>
+      </g>
+
+      <!-- Phase 3 -->
+      <g class="node" data-id="p3" tabindex="0" role="button">
+        <rect class="box" x="540" y="130" width="120" height="110" rx="8" style="stroke:var(--p3)" stroke-dasharray="6 4"/>
+        <rect class="mark" x="540" y="130" width="120" height="6"/>
+        <text class="small" x="552" y="158">PHASE 3</text>
+        <text class="title" x="552" y="180">Prototype</text>
+        <text class="small" x="552" y="202">Core flows,</text>
+        <text class="small" x="552" y="217">sample data</text>
+      </g>
+
+      <!-- Phase 4 -->
+      <g class="node" data-id="p4" tabindex="0" role="button">
+        <rect class="box" x="685" y="130" width="165" height="110" rx="8" style="stroke:var(--p4)"/>
+        <rect class="mark" x="685" y="130" width="165" height="6"/>
+        <text class="small" x="697" y="158">PHASE 4</text>
+        <text class="title" x="697" y="180">Implementation</text>
+        <text class="small" x="697" y="202">Code and tests from</text>
+        <text class="small" x="697" y="217">the approved design</text>
+      </g>
+
+      <!-- Reifeentscheidung -->
+      <g class="node" data-id="gate" tabindex="0" role="button">
+        <path class="box" d="M875 185 L930 133 L985 185 L930 237 Z" style="stroke:var(--gate)"/>
+        <text class="lbl" x="930" y="182" text-anchor="middle">Maturity</text>
+        <text class="lbl" x="930" y="196" text-anchor="middle">decision</text>
+      </g>
+
+      <!-- Phase 5 -->
+      <g class="node" data-id="p5" tabindex="0" role="button">
+        <rect class="box" x="1020" y="130" width="190" height="110" rx="8" style="stroke:var(--p5)"/>
+        <rect class="mark" x="1020" y="130" width="190" height="6"/>
+        <text class="small" x="1032" y="158">PHASE 5</text>
+        <text class="title" x="1032" y="180">Acceptance and release</text>
+        <text class="small" x="1032" y="202">Checks, data migration,</text>
+        <text class="small" x="1032" y="217">release on confirmation</text>
+      </g>
+
+      <!-- Phase 6 -->
+      <g class="node" data-id="p6" tabindex="0" role="button">
+        <rect class="box" x="685" y="300" width="395" height="70" rx="8" style="stroke:var(--p6)"/>
+        <rect class="mark" x="685" y="300" width="395" height="6"/>
+        <text class="small" x="699" y="323">PHASE 6</text>
+        <text class="title" x="699" y="342">Operation and maintenance</text>
+        <text class="small" x="699" y="359">Capture · classification · standard track / fast track</text>
+      </g>
+
+      <!-- Phase 7 -->
+      <g class="node" data-id="p7" tabindex="0" role="button">
+        <rect class="box" x="1120" y="300" width="90" height="70" rx="8" style="stroke:var(--p7)" stroke-dasharray="6 4"/>
+        <rect class="mark" x="1120" y="300" width="90" height="6"/>
+        <text class="small" x="1132" y="323">PHASE 7</text>
+        <text class="title" x="1132" y="342" style="font-size:13px">Retirement</text>
+        <text class="small" x="1132" y="359">optional</text>
+      </g>
+
+      <!-- Querschnittsthemen -->
+      <g class="node band" data-id="quer" tabindex="0" role="button">
+        <rect class="box" x="30" y="406" width="1180" height="44" rx="8"/>
+        <rect class="mark" x="30" y="406" width="6" height="44"/>
+        <text class="title" x="620" y="426" text-anchor="middle">Cross-cutting topics</text>
+        <text class="small" x="620" y="442" text-anchor="middle">Core rules · rulebook · decision log · traceability · document status · independent review · conversation rules</text>
+      </g>
+
+      <!-- Git / Artefakte -->
+      <g class="node band" data-id="repo" tabindex="0" role="button">
+        <rect class="box" x="30" y="460" width="1180" height="44" rx="8"/>
+        <rect class="mark" x="30" y="460" width="6" height="44"/>
+        <text class="title" x="620" y="480" text-anchor="middle">Git repository · documented artifacts as a shared working basis</text>
+        <text class="small" x="620" y="496" text-anchor="middle">Classification · functional specification · technical specification with component catalog and access model · mockups · configuration · code · tests</text>
+      </g>
+
+      <!-- Hauptfluss -->
+      <path class="arrow" d="M135 185 H158" marker-end="url(#ah)"/>
+      <path class="arrow" d="M310 185 H333" marker-end="url(#ah)"/>
+      <path class="arrow" d="M515 185 H538" marker-end="url(#ah)"/>
+      <path class="arrow" d="M660 185 H683" marker-end="url(#ah)"/>
+      <path class="arrow" d="M850 185 H873" marker-end="url(#ah)"/>
+      <path class="arrow" d="M985 185 H1018" marker-end="url(#ah)"/>
+      <text class="lbl" x="1001" y="176" text-anchor="middle">mature</text>
+
+      <!-- Rücksprünge innerhalb der Phasen 1 bis 4 -->
+      <path class="arrow dash" d="M333 212 H312" marker-end="url(#ah)"/>
+      <path class="arrow dash" d="M538 212 H517" marker-end="url(#ah)"/>
+      <path class="arrow dash" d="M683 212 H662" marker-end="url(#ah)"/>
+      <text class="small" x="470" y="258" text-anchor="middle">Phases 1–4: step back to an earlier phase at any time</text>
+
+      <!-- Prototyp überspringen -->
+      <path class="arrow dash" d="M425 130 V106 H767 V128" marker-end="url(#ah)"/>
+      <text class="small" x="596" y="121" text-anchor="middle">without prototype: H default, T optional</text>
+
+      <!-- Schleife -->
+      <path class="arrow dash" d="M930 133 V80 H235 V128" marker-end="url(#ah)"/>
+      <text class="lbl" x="582" y="73" text-anchor="middle">another loop: back to Phase 1, 2 or 4</text>
+
+      <!-- Abbruch -->
+      <path class="arrow dash" d="M930 237 V262" marker-end="url(#ah)"/>
+      <text class="small" x="930" y="278" text-anchor="middle">Stop: end</text>
+
+      <!-- Betriebsschleifen -->
+      <path class="arrow" d="M1050 240 V298" marker-end="url(#ah)"/>
+      <text class="small" x="1058" y="274">Usage</text>
+      <path class="arrow" d="M720 300 V242" marker-end="url(#ah)"/>
+      <text class="lbl" x="712" y="276" text-anchor="end">Bug · change · new requirement</text>
+      <path class="arrow dash" d="M685 335 H235 V242" marker-end="url(#ah)"/>
+      <text class="lbl" x="460" y="327" text-anchor="middle">Upgrade: back to Phase 1</text>
+      <path class="arrow dash" d="M1080 335 H1118" marker-end="url(#ah)"/>
+    </svg>
+  </div>
+  <p class="hint">Solid: main flow · Dashed: step back or optional path · The three bands apply to all phases</p>
+
+  <section id="detail" class="card" aria-live="polite"></section>
+</main>
+
+<script>
+const DATA = {
+  mensch: {
+    title: "Human: customer / project lead",
+    lead: "Acts towards the AI alternately as customer or project lead; implementation is carried out by a virtual team of advisors and experts.",
+    cols: {
+      "Tasks": ["Contribute ideas and requirements", "Raise objections, approve proposals", "Decide contradictions, including between AppTrellis and the rulebook", "State the session goal, determine phase changes and the maturity decision", "Explicitly confirm merge and release", "Run the data migration with real data personally"],
+      "Other participants": ["Business departments: the project lead conducts the discussions, the AI follows along", "Business department: acceptance in Phase 5 (default for class E)", "Other human team members: join on the basis of the documented state"],
+      "Technical mapping": ["Document “AI implementation”: plugin apptrellis, coordinator and experts"]
+    }
+  },
+  p0: {
+    title: "Phase 0: Classification and setup",
+    lead: "A brief classification in conversation with the project lead instead of a project profile; it determines the rulebook and the scope of the process.",
+    cols: {
+      "Classification": ["Purpose in two sentences", "Target group: private or company; who, how many, how often", "Cost frame for operation, derived in dialogue where needed", "Predecessor: legacy system or previous solution? Existing data?", "For T and E: rulebook (none or which) and “Does this already exist?”"],
+      "Project class": ["H – Hobby", "T – Tool", "E – Enterprise", "Sets the default per process element", "Protection level (low, normal, high) sets lower bounds", "A level below the one indicated by the data: only as a documented exception with a review trigger"],
+      "Project configuration": ["Variants of the process elements are fixed in the repo and displayed", "A different variant can be chosen per process element", "Can be changed later; then decide whether earlier results are brought up to date"],
+      "Setup": ["Documentation structure in the Git repo", "Enable the rulebook, note its version, run a foundation sync once", "Check access and tools: who owns them, may they be used for this project?"]
+    }
+  },
+  p1: {
+    title: "Phase 1: Functional idea",
+    lead: "Functional specification: WHAT should the application deliver, under which functional constraints? The result is the approved functional specification.",
+    cols: {
+      "Procedure": ["1. Listen: clarifying questions, repeatedly ask about completeness, suggest nothing", "2. Crystallize at a high level: core and supporting features, functional roles, functional lifecycles; confirm or change each", "3. Check completeness and consistency, at the same level", "4. Continue or return to step 1; step 3 is not repeated automatically", "5. Elaborate, where useful as a user story", "6. Approval of the functional specification"],
+      "Completeness and consistency": ["Condensed overview of the features, roles and functional lifecycles with issues", "Gap: requirement cannot be formulated, or lifecycle does not run from creation through to deletion; contradiction: two statements cannot both hold", "The obvious is closed as a marked assumption; “no issues” is a full result", "Block diagrams of the functional lifecycles with notes on gaps", "Choice: a complete proposal or go through issues one by one (proposal, assumption, change, deferral)", "For large scope: event storming", "Deferred items are taken up again before approval"],
+      "Boundary to HOW": ["Mockups show only the general direction", "Requirements concerning HOW (position, arrangement, colors) are recorded as design notes for Phase 2; note on first occurrence", "Detailed technical questions: note “decided in design”", "Technology recommendation belongs to Phase 2"],
+      "Input channels": ["Conversation, including with business departments", "Screenshots and data, anonymized; originals stay outside Git", "Demonstration of a legacy system in the browser; only structure and rebuilt mockups are recorded"],
+      "Result": ["Functional specification, from the general to the specific: starting point and goal, core and supporting features, terms, functional roles, functional lifecycles, requirements by feature with acceptance criteria, permissions, non-functional requirements, data", "Mockups of the general direction", "Design notes for Phase 2", "Optional: legacy analysis of a predecessor"]
+    }
+  },
+  p2: {
+    title: "Phase 2: Technical design",
+    lead: "Technical specification: HOW is the application implemented? Documentation First, Configuration Second, Code Third.",
+    cols: {
+      "Procedure": ["1. Technology recommendation and decision", "2. Take up design notes from Phase 1 and decide them", "3. Foundations: data model, component catalog with design basis, access model; mockups of basic components for approval", "4. Per module: documentation and configuration", "5. Mockups of all screens per functional lifecycle for approval", "6. Approval of the design"],
+      "Component catalog": ["Every recurring element is built once", "Rules apply to all components, one component type, one variant or one module; the narrower level takes precedence", "Modules only configure", "If something is missing: extend the component or submit an exception", "Configuration is checked automatically against the catalog"],
+      "Access model": ["Permission matrix: role, operation, object", "Named visibility scopes, defined once", "One access layer enforces everything; what is not allowed is forbidden", "Modules only refer to rules", "List, detail, search, export and buttons use the same source", "Tests are derived from the matrix"],
+      "Result": ["Technology recommendation", "Technical specification: data model, component catalog, access model, modules, security", "Configuration per component and per module", "Approved mockups of all screens (reducible via the project configuration)"]
+    }
+  },
+  p3: {
+    title: "Phase 3: Prototype",
+    lead: "A demonstrable state of the core flows with sample data. Skipped in variant H, skipped on request in T, intended in E.",
+    cols: {
+      "Activities": ["Target environment: local Docker (if a prod server follows later), otherwise ask", "Build the prototype from the approved design", "Check the basic functions (unit tests, UI tests)"],
+      "Rules": ["Core rules apply", "Basic security requirements and access model may be simplified; tests cover basic functions only", "The prototype state never goes into production"],
+      "Additions": ["First propose them in the functional specification or the design, until approved", "Small additions within the phase", "Beyond that: propose returning to Phase 1 or 2"],
+      "Result": ["Checked prototype", "Where applicable, supplemented functional specification and design"]
+    }
+  },
+  p4: {
+    title: "Phase 4: Implementation",
+    lead: "The application is implemented in code according to the approved design. All rules apply in full; work is done with sample data.",
+    cols: {
+      "At the start": ["Ask for the test system and set it up if needed", "Handling of the prototype: rebuild or adopt the code", "Adopted code is checked against the design and all rules and corrected"],
+      "Implementation": ["Work through the requirements piece by piece", "If the design is not sufficient: first adjust documentation and configuration and have them approved, then code", "UI tests against documentation and configuration", "Tests from the access model", "Schema changes backward compatible", "Agents work locally or on the test system"],
+      "Preparing the data migration": ["Compare source and target structure using anonymized data", "Build and test a standalone migration script", "The dry run outputs only a report without personal data"],
+      "Step back": ["Phases 1 to 4 form a loop", "Small additions within the phase", "Beyond that: propose returning to Phase 1, 2 or 3", "Afterwards the following phases are run through again, as far as affected"]
+    }
+  },
+  gate: {
+    title: "Maturity decision",
+    lead: "After implementation: can the development state be passed on towards production? Phases 1 to 4 can be run through several times.",
+    cols: {
+      "Questions": ["Benefit: does the state deliver the desired benefit, measured against the functional specification and cost frame?", "Security: is it secure enough for acceptance, considering tests, permission tests, gaps and exceptions?", "Fitness: is anything material missing?"],
+      "Result": ["Mature: continue with Phase 5", "Another loop: back to Phase 1, 2 or 4", "Stop: project ends, state is marked"],
+      "Form": ["Variant H: informal", "Variant T: brief template", "Variant E: formal template with benefit, cost, security, open items"]
+    }
+  },
+  p5: {
+    title: "Phase 5: Acceptance and release",
+    lead: "Merge and release tag happen only after explicit confirmation by a human; no agent accesses the production server. Scope follows the project configuration.",
+    cols: {
+      "Checks in this order": ["1. Automated tests", "2. User test via browser (default for class E)", "3. Hardening review against basic security requirements, access model and rulebook"],
+      "Acceptance": ["Based on the acceptance criteria of the functional specification", "For class E by the business department"],
+      "Data migration (between acceptance and release)": ["Dry run with real data, report without personal data", "The human runs the script with the real data, outside the agents", "The result is checked using the report"],
+      "Go-live items and release": ["Backup is running, restore tested", "No test accounts, separate production secrets", "Release log and help for users", "Data protection checked, rollback plan", "Documentation ↔ code check", "The release tag triggers delivery; hard safeguard on the GitHub side"]
+    }
+  },
+  p6: {
+    title: "Phase 6: Operation and maintenance",
+    lead: "Feedback, defects and new requirements are captured in one place and classified; the classification determines the entry point.",
+    cols: {
+      "Classification": ["Bug (deviation from the documentation): fast track", "Small change (one module; no impact on data model, access model, security, component catalog): fast track", "New requirement / rework: standard track", "Upgrade: back to Phase 1", "The classification applies in all variants, including H"],
+      "Standard track": ["At the start: foundation sync (new version of AppTrellis or rulebook?)", "1. Amend / change the functional specification", "2. Adjust the technical design, configuration and affected mockups", "3. Implementation in code and tests"],
+      "Fast track": ["Still: documentation and configuration before code", "Functional specification only if functionally relevant", "One brief approval template", "No independent review; the coordinator checks the changed requirement against existing ones", "Bug with correct documentation: code and test only"],
+      "Operation": ["Monitoring", "Dependency updates", "Up-to-date user documentation"]
+    }
+  },
+  p7: {
+    title: "Phase 7: Retirement (optional)",
+    lead: "Orderly retirement of an application.",
+    cols: {
+      "Activities": ["Plan the retirement", "Archive or migrate data", "Mark the final state of the repo"]
+    }
+  },
+  quer: {
+    title: "Cross-cutting topics",
+    lead: "Rules that apply in all phases, to the extent of the project configuration.",
+    cols: {
+      "Core rules": ["Ten rules, independent of class and rulebook", "Among others: documentation before code, confirmation before merge and release, no secrets and no real personal data in the repo, new dependencies are reviewed by a human", "On a rule violation the agent stops"],
+      "Rulebook of an organization": ["Optional, asked for in T and E", "Stricter: it applies; looser: AppTrellis applies; each with a note", "Genuine contradiction: the project lead decides, documentation mandatory", "Foundation sync on every change above the fast track"],
+      "Decision log and open questions": ["Decisions with date, rationale, rejected alternatives", "Requirements and their changes go directly into the functional or technical specification, not into the log", "Decisions on functions or data model: present individually", "List of open questions with addressee and status (open, postponed, resolved)"],
+      "Traceability": ["Unique ID per requirement", "Design, configuration, mockups, code and tests refer to it"],
+      "Document status": ["Draft · submitted for approval · approved", "Experts build only on approved states", "Change to an approved document: new version for approval"],
+      "Independent review": ["Reviewer without knowledge of how the work came about; when, is determined by the project configuration", "Recommended also in variant H for access and visibility rules", "Standard: the task is to determine readiness for approval, not to hunt for errors; “no material findings” is a full result", "Finding only with issue, violated rule and consequence; material or note; fixed checklist; at most one re-check", "Findings affecting the user are decided by the project lead; decision templates are in the review report", "Revision of the functional specification: check completeness against intake notes", "Documentation ↔ code check before every release: modules bypassing the component catalog or the access layer?"],
+      "Conversation rules": ["Opening at the start of each phase: where are we, what is the goal?", "Ask for the session goal, suggest answers; briefly congratulate on reaching it", "At the end: suggest suitable follow-up commands", "Numbered responses (## ~1), follow-up questions with options, formal and concise"],
+      "Learning from collaboration": ["Change requests from the project lead become working-style learnings", "Once confirmed, they apply to subsequent work", "General learnings go into the plugin (learn-promote)", "Consolidated in the plugin; a human decides (learn-consolidate)"]
+    }
+  },
+  repo: {
+    title: "Git repository and artifacts",
+    lead: "Documentation-based approach: results are not tied to a chat history.",
+    cols: {
+      "Principle": ["The development of all phases is maintained in one Git repo", "Results of the discussions are documented as artifacts", "Every new expert or team member builds on the documented state"],
+      "Artifacts": ["Classification with project class", "Phase 1: intake notes, functional specification, features, roles and lifecycles with block diagrams, mockups of the direction, design notes, anonymized attachments, optional legacy analysis", "Phase 2: technology recommendation, data model, component catalog, access model, module documentation, configuration, mockups of all screens", "Prototype", "Code, tests, migration script", "Decision log, open questions, rule decisions, gaps and exceptions"],
+      "Not in the repo": ["Originals with real data (raw-data folder, excluded from Git)", "Secrets"]
+    }
+  }
+};
+
+const detail = document.getElementById("detail");
+const nodes = document.querySelectorAll(".node");
+
+function show(id) {
+  const d = DATA[id];
+  nodes.forEach(n => n.classList.toggle("active", n.dataset.id === id));
+  const cols = Object.entries(d.cols).map(([h, items]) =>
+    `<div><h3>${h}</h3><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("");
+  detail.innerHTML = `<h2>${d.title}</h2><p class="lead">${d.lead}</p><div class="grid">${cols}</div>`;
+}
+
+nodes.forEach(n => {
+  n.addEventListener("click", () => show(n.dataset.id));
+  n.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(n.dataset.id); }
+  });
+});
+show("p0");
+</script>
+</body>
+</html>
