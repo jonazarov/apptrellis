@@ -318,6 +318,30 @@ class CheckSpecTest(unittest.TestCase):
         code, _ = self.s.run("--base", "gibt-es-nicht")
         self.assertEqual(code, 2)
 
+    @unittest.skipUnless(GIT, "git nicht verfügbar")
+    def test_16c_latest_tag_is_default_base(self) -> None:
+        self.s.git("init", "-q")
+        self.s.git("add", "-A")
+        self.s.git("commit", "-q", "-m", "base")
+        self.s.git("tag", "v0.1.0")
+        self.s.write("plugin/tools/a.py", "# spec: TOL-01\nprint('geändert')\n")
+        code, codes, _ = self.s.codes()
+        self.assertEqual(code, 1)
+        self.assertIn("VERSION_NOT_RAISED", codes)
+        # --no-base schaltet die Prüfung ab
+        code, codes, _ = self.s.codes("--no-base")
+        self.assertEqual((code, codes), (0, set()))
+
+    @unittest.skipUnless(GIT, "git nicht verfügbar")
+    def test_16d_no_release_tag_warns(self) -> None:
+        self.s.git("init", "-q")
+        self.s.git("add", "-A")
+        self.s.git("commit", "-q", "-m", "base")
+        code, codes, _ = self.s.codes()
+        self.assertEqual((code, codes), (0, {"NO_RELEASE_TAG"}))
+        code, _ = self.s.run("--strict")
+        self.assertEqual(code, 1)
+
     # 17
     def test_17_changelog_format(self) -> None:
         self.s.write("plugin/CHANGELOG.md", CHANGELOG.replace("### Nachholen in bestehenden Projekten\n\n* Nichts.\n", ""))

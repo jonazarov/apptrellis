@@ -1,7 +1,7 @@
 ---
-status: approved
-version: 1.1.0
-date: 2026-12-14
+status: draft
+version: 1.2.0
+date: 2026-12-15
 ---
 
 # PKG-03 – Abgleich Spezifikation ↔ Plugin (`scripts/check_spec.py`)
@@ -33,10 +33,11 @@ Prüft, dass jede Datei in `plugin/` auf ihre Spezifikation verweist und umgekeh
 **Aufruf**
 
 ```
-python scripts/check_spec.py [--root <Repo>] [--base <Git-Verweis>] [--format text|json] [--strict]
+python scripts/check_spec.py [--root <Repo>] [--base <Git-Verweis> | --no-base] [--format text|json] [--strict]
 ```
 
-* `--base`: Git-Verweis (z.B. der letzte Release-Tag), gegen den die Versionserhöhung geprüft wird.
+* `--base`: Git-Verweis, gegen den die Versionserhöhung geprüft wird. Ohne Angabe gilt der neueste erreichbare Release-Tag `v<x.y.z>` (`git describe --tags --abbrev=0 --match "v[0-9]*"`), damit die Prüfung bei jedem Lauf greift und nicht vergessen werden kann. Gibt es im Git-Repo keinen solchen Tag: Warnung `NO_RELEASE_TAG`. Außerhalb eines Git-Repos oder ohne Git entfällt die Prüfung ohne Meldung.
+* `--no-base`: Versionserhöhung nicht prüfen.
 * `--strict`: Warnungen wie Befunde behandeln.
 
 **Schritte**
@@ -57,7 +58,7 @@ python scripts/check_spec.py [--root <Repo>] [--base <Git-Verweis>] [--format te
 6. **Versionsstände.**
    * `plugin/.claude-plugin/plugin.json`: `version` hat die Form `x.y.z`; sie gleicht dem obersten Versionsabschnitt in `plugin/CHANGELOG.md` (nicht „Unveröffentlicht“): sonst `VERSION_MISMATCH`.
    * `.claude-plugin/marketplace.json`: Eintrag ohne `version` oder mit gleicher; `source` löst auf einen Ordner mit Manifest auf: sonst `MARKETPLACE_MISMATCH`.
-   * Mit `--base`: Gibt es Änderungen unter `plugin/` seit dem Verweis (`git diff --name-only <base> -- plugin/`), muss `version` größer sein als die Version im Verweis (Vergleich numerisch nach `x.y.z`): sonst `VERSION_NOT_RAISED`.
+   * Gegen den Verweis (`--base` oder neuester Release-Tag): Gibt es Änderungen unter `plugin/` seit dem Verweis, auch noch nicht übernommene, (`git diff --name-only <base> -- plugin/`), muss `version` größer sein als die Version im Verweis (Vergleich numerisch nach `x.y.z`): sonst `VERSION_NOT_RAISED`.
    * `plugin/CHANGELOG.md`: jeder Versionsabschnitt hat die Unterabschnitte „Änderungen“ und „Nachholen in bestehenden Projekten“ (PKG-04): sonst `CHANGELOG_FORMAT`.
 7. **Ausgabe** nach Format: je Befund Code, Datei, Meldung; am Ende Zusammenfassung: geprüfte Spezifikationen, Plugin-Dateien, Befunde, Warnungen.
 
@@ -131,3 +132,4 @@ Testbasis: ein kleines Beispielrepo mit zwei Spezifikationen und passendem `plug
 | 1.0.2 | 2026-12-14 | Festlegungen beim Bau (3f) |
 | 1.0.3 | 2026-12-14 | 3g: Evals in plugin/evals/, Unit-Tests als Abnahme für Hooks, Werkzeuge und Packaging |
 | 1.1.0 | 2026-12-14 | DEC-002: Prüffall nur noch für Hooks, Werkzeuge und Packaging erwartet |
+| 1.2.0 | 2026-12-15 | Versionserhöhung ohne `--base` gegen den neuesten Release-Tag geprüft; Warnung `NO_RELEASE_TAG`; Option `--no-base` |

@@ -12,6 +12,10 @@ Aufruf::
     python scripts/check_spec.py [--root <Repo>] [--base <Git-Verweis>]
                                  [--format text|json] [--strict]
 
+Ohne ``--base`` wird die Versionserhoehung gegen den neuesten erreichbaren
+Release-Tag (``v<x.y.z>``) geprueft; gibt es im Git-Repo keinen, meldet das
+Skript die Warnung ``NO_RELEASE_TAG``. ``--no-base`` schaltet die Pruefung ab.
+
 Exitcodes: 0 keine Befunde, 1 Befunde, 2 Aufruf- oder Lesefehler.
 """
 
@@ -60,7 +64,9 @@ EXCLUDE_PATTERNS = ("learnings/inbox/**", "evals/**", "**/__pycache__/**")
 EXCLUDE_BASENAMES = (".DS_Store",)
 EXCLUDE_SUFFIXES = (".pyc",)
 
-WARNING_CODES = {"EVAL_MISSING", "EVAL_UNDEFINED"}
+WARNING_CODES = {"EVAL_MISSING", "EVAL_UNDEFINED", "NO_RELEASE_TAG"}
+#: Muster der Release-Tags (PKG-04); der neueste erreichbare dient ohne --base als Vergleichsstand.
+RELEASE_TAG_GLOB = "v[0-9]*"
 #: Arten, die einen Unit-Test brauchen; alle anderen dürfen in der Spalte „Test bzw. Fall“ leer bleiben.
 TEST_REQUIRED = ("HOK", "TOL", "PKG")
 
@@ -676,7 +682,26 @@ def check_version_raised(root: Path, base: str, current: str | None, report: Rep
 # --------------------------------------------------------------------------
 
 
-def run_check(root: Path, base: str | None = None) -> Report:
+def latest_release_tag(root: Path, report: Report) -> str | None:
+    """Neuester erreichbarer Release-Tag; None ausserhalb eines Git-Repos oder ohne Tag (dann Warnung)."""
+    try:
+        inside = run_git(root, ["rev-parse", "--is-inside-work-tree"])
+    except CheckError:
+        return None  # Git nicht aufrufbar: Pruefung entfaellt ohne Meldung
+    if inside.returncode != 0 or inside.stdout.strip() != "true":
+        return None
+    tag = run_git(root, ["describe", "--tags", "--abbrev=0", "--match", RELEASE_TAG_GLOB])
+    if tag.returncode != 0 or not tag.stdout.strip():
+        report.add(
+            "NO_RELEASE_TAG",
+            MANIFEST_REL,
+            "kein Release-Tag v<x.y.z> erreichbar; die Versionserhöhung wird nicht geprüft (PKG-04: Tag nach jeder Veröffentlichung).",
+        )
+        return None
+    return tag.stdout.strip()
+
+
+def run_check(root: Path, base: str | None = None, auto_base: bool = True) -> Report:
     """Fuehrt alle Pruefungen aus. Wirft CheckError bei Aufruf- oder Lesefehlern."""
     if not root.is_dir():
         raise CheckError(f"Wurzelordner nicht gefunden: {root}")
@@ -691,6 +716,8 @@ def run_check(root: Path, base: str | None = None) -> Report:
     check_spec_to_plugin(root, specs, mappings, plugin_files, report)
     check_plugin_to_spec(root, specs, mappings, plugin_files, report)
     check_trace_dangling(root, specs, mappings, plugin_files, report)
+    if base is None and auto_base:
+        base = latest_release_tag(root, report)
     check_versions(root, base, report)
     return report
 
@@ -730,7 +757,8 @@ def build_parser() -> argparse.ArgumentParser:
         description="Abgleich Spezifikation <-> Plugin (PKG-03). Exitcodes: 0 ohne Befunde, 1 Befunde, 2 Aufruf- oder Lesefehler.",
     )
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent, help="Wurzelordner des Repos")
-    parser.add_argument("--base", help="Git-Verweis (z.B. letzter Release-Tag) für die Prüfung der Versionserhöhung")
+    parser.add_argument("--base", help="Git-Verweis für die Prüfung der Versionserhöhung (Standard: neuester Release-Tag v<x.y.z>)")
+    parser.add_argument("--no-base", action="store_true", help="Versionserhöhung nicht prüfen")
     parser.add_argument("--format", choices=("text", "json"), default="text", help="Ausgabeformat")
     parser.add_argument("--strict", action="store_true", help="Warnungen wie Befunde behandeln")
     return parser
@@ -744,7 +772,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             pass
     args = build_parser().parse_args(argv)  # Aufrufefehler: argparse beendet mit Exitcode 2
     try:
-        report = run_check(args.root, args.base)
+        report = run_check(args.root, args.base, auto_base=not args.no_base)
     except CheckError as exc:
         print(f"Fehler: {exc}", file=sys.stderr)
         return 2

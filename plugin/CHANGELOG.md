@@ -5,6 +5,8 @@ Je Version: was sich ändert, was bestehende Projekte nachholen müssen.
 
 ## Unveröffentlicht
 
+## 0.2.0 – 2026-12-15
+
 ### Änderungen
 
 * Einheitliche Benennung der Prüfberichte: `docs/03-review/<JJJJ-MM-TT>-<art>[-<gegenstand>].md` (`rules/review.md`).
@@ -27,6 +29,7 @@ Je Version: was sich ändert, was bestehende Projekte nachholen müssen.
 * Schlank bleiben: `scripts/check_budget.py` (Plugin-Repo) prüft Zeichenbudgets und Dopplungen; `tech-promote` und `learn-consolidate` führen es aus; Prüfliste für Technologie-Skills mit Grenzen für Umfang und Beschreibung.
 * Technologie-Skills: Fachexperten lesen nur die im Auftrag genannten Punkte (`tools/brief.py tech`); kürzere Beschreibungen im Kopf; ein Skill im Status `draft` wird je Fassung und Projekt nur einmal geprüft.
 * Technologie-Skills ohne Zusammenfassung der öffentlichen Dokumentation und ohne tagesaktuelle Angaben: Abschnitt 1 nennt Art des Lizenzmodells und Kostentreiber statt Preisen, Abschnitt 2 ist ein Quellenverzeichnis mit den Quellen für Preise, Versionen und Sicherheitshinweise (Vorlage, Prüfliste TK-2, `tech-add`). Preise, Lizenzbedingungen und Versionen ruft der `technology-expert` bzw. `solution-architect` bei der Technologie-Empfehlung tagesaktuell ab; `build` prüft vor dem ersten Code einer Technologie und vor neuen Abhängigkeiten Version und Sicherheitshinweise und hält sie in der technischen Spezifikation fest.
+* Plugin-Repo: `scripts/check_spec.py` prüft die Versionserhöhung ohne `--base` gegen den neuesten Release-Tag `v<x.y.z>` (PKG-03); nach jeder Freigabe wird die Versionserhöhung geprüft (PKG-04, `CLAUDE.md`). Erste Release-Tags `v0.1.0` und `v0.2.0`.
 * Die 13 mitgelieferten Technologie-Skills sind angeglichen (Version 0.2.0): Preise, Kontingente, Versionsstände und datierte Sicherheitshinweise entfernt, Abschnitt 2 als Quellenverzeichnis mit Pflichtquellen.
 
 ### Nachholen in bestehenden Projekten

@@ -1,7 +1,7 @@
 ---
-status: approved
-version: 1.1.0
-date: 2026-12-14
+status: draft
+version: 1.2.0
+date: 2026-12-15
 ---
 
 # PKG-04 – Versionierung und `plugin/CHANGELOG.md`
@@ -45,6 +45,7 @@ Bis zur ersten Fassung, mit der ein Projekt die Phasen 0 bis 5 durchlaufen hat, 
 1. Jede Änderung unter `plugin/` erhöht die Version (sonst erreicht sie die Projekte nicht, KI-Umsetzung 8). Der Abgleich (PKG-03, Option `--base`) meldet es.
 2. Eine Änderung nur in `spec/` oder `docs/` erhöht die Version nicht; sie wird unter „Unveröffentlicht“ festgehalten und gilt mit der nächsten Erhöhung (Annahme; die Quelle sagt „eine Version für alles“, verlangt die Erhöhung aber nur für `plugin.json`).
 3. Die Erhöhung erfolgt im selben Pull Request wie die Änderung in `spec/`, `plugin/` und `docs/` (KI-Umsetzung 3.1, 3.8).
+4. Nach jeder Freigabe von Änderungen (Status `approved`) wird geprüft, ob die Version zu erhöhen ist: `scripts/check_spec.py` vergleicht ohne weitere Angabe mit dem neuesten Release-Tag und meldet `VERSION_NOT_RAISED` (PKG-03). Die Anweisung dazu steht für Sitzungen im Plugin-Repo in `CLAUDE.md` an der Repo-Wurzel; sie gehört nicht zum Plugin.
 
 **Aufbau von `plugin/CHANGELOG.md`**
 
@@ -59,7 +60,7 @@ Bis zur ersten Fassung, mit der ein Projekt die Phasen 0 bis 5 durchlaufen hat, 
 
 1. Änderung erst in `spec/`, dann in `plugin/` und `docs/` (KI-Umsetzung 3.8).
 2. Version in `plugin.json` erhöhen; Abschnitt „Unveröffentlicht“ in einen Versionsabschnitt mit Datum überführen und neu leeren.
-3. `scripts/check_spec.py --base <letzter Release-Tag>` ausführen (PKG-03): ohne Befund.
+3. `scripts/check_spec.py` ausführen (PKG-03; prüft gegen den letzten Release-Tag): ohne Befund.
 4. Pull Request; ein Mensch bestätigt den Merge (KI-Umsetzung 3.5: „Den Merge bestätigt ein Mensch“).
 5. Nach dem Merge Tag `v<x.y.z>` auf dem Stand von `main` (Annahme; die Quelle nennt für das Plugin keinen Tag, für Anwendungen den Release-Tag `vX.Y.Z`). Die Tag-Setzung folgt der Regel für Merge und Release (Mindestregel 5): durch einen Menschen.
 6. Projekte erhalten die neue Fassung über die Aktualisierung der Plattform (PKG-01, PKG-02); `/apptrellis:sync` vergleicht `synced.apptrellis` in `apptrellis.yaml` mit der aktuellen Version, liest die Abschnitte seit dem vermerkten Stand und legt dem Projektleiter vor: Änderungen, Nachholbedarf, neue Widersprüche.
@@ -109,3 +110,4 @@ Bis zur ersten Fassung, mit der ein Projekt die Phasen 0 bis 5 durchlaufen hat, 
 | 0.1.1 | 2026-12-14 | B-04 (`CHANGELOG.md` liegt in `plugin/`), A-10 (Marketplace-Name) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-14 | DEC-002: `1.0.0` nach dem ersten vollständigen Durchlauf statt nach bestandenen Evals |
+| 1.2.0 | 2026-12-15 | Prüfung der Versionserhöhung nach jeder Freigabe (Regel 4, `CLAUDE.md` im Plugin-Repo); `check_spec.py` prüft ohne `--base` gegen den letzten Release-Tag |
