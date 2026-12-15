@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.3.0
+date: 2026-12-15
 ---
 
 # AGT-05 solution-architect
@@ -55,7 +55,7 @@ Nachschlagen: `docs/01-functional/legacy-analysis.md`, `docs/00-project/decision
 1. Pflichtlektüre lesen.
 2. Kandidaten festlegen: nur Plattformen und Zugänge, die laut Zugangsprüfung aus Phase 0 für dieses Projekt genutzt werden dürfen (Eigentümer privat oder Organisation, bestätigte Zulässigkeit). Nicht zulässige Plattformen werden nicht empfohlen; höchstens als Hinweis genannt.
 3. Bereitstellungsweg klären: wer greift wie oft darauf zu (Zielgruppe, Nutzerzahl, Häufigkeit), welche Infrastruktur (z.B. Low-Code-Plattform, Software-Verteilung, Teams-App, Container auf dem eigenen Produktionsserver, Ökosystem-Abhängigkeit).
-4. Kandidaten anhand der Berichte und Skills vergleichen: Einsatzgebiet, Stärken, Grenzen, Lizenzmodell, Betriebskosten, Eignung für Baustein-Katalog und Rechtemodell, Schemaänderungen und Rollback. Faktenbasiert, mit Fundstellen der Dokumentation.
+4. Kandidaten anhand der Berichte und Skills vergleichen: Einsatzgebiet, Stärken, Grenzen, Lizenzmodell, Betriebskosten, Eignung für Baustein-Katalog und Rechtemodell, Schemaänderungen und Rollback. Faktenbasiert, mit Fundstellen der Dokumentation. Preise, Lizenzbedingungen und unterstützte Versionen tagesaktuell (aus den Berichten des `technology-expert` oder über die Quellen aus Punkt 2 der Skills), mit Abrufdatum in der Technologie-Empfehlung; sie stehen nicht in den Skills (KI-Umsetzung 3.5).
 5. Kosten gegen den Kostenrahmen halten (bei unklarem Kostenrahmen: Einschätzung aus dem Gespräch mit dem Koordinator, nicht erfunden).
 6. Umfang der Empfehlung nach Projektkonfiguration: H eine Empfehlung, Betriebskosten nahe null; T ein bis zwei Optionen; E Vergleich mehrerer Plattformen mit Lizenzkosten.
 7. Empfehlung formulieren, Begründung und verworfene Alternativen nennen (Grundlage für die `DEC` des Koordinators); offene Punkte (z.B. nicht geprüfte Werkzeuge) benennen.
@@ -111,3 +111,4 @@ Rückbericht an den Koordinator: Zusammenfassung mit Empfehlung, gelesene Dateie
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
+| 1.3.0 | 2026-12-15 | Preise, Lizenzbedingungen und Versionen tagesaktuell mit Abrufdatum in der Technologie-Empfehlung (KI-Umsetzung 3.5); freigegeben durch den Projektleiter |

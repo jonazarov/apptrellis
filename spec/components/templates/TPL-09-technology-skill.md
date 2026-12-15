@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.1.0
-date: 2026-12-14
+version: 1.2.0
+date: 2026-12-15
 ---
 
 # TPL-09 Technologie-Skill: Vorlage und initiale Skills
@@ -35,12 +35,14 @@ KI-Umsetzung 3.5 (Inhalt, Nutzung, Lebenszyklus), 3.5.1 (Initiale Ausstattung), 
 
 ## 4. Gliederung der Vorlage
 
+Ein Skill fasst die öffentliche Dokumentation nicht zusammen (KI-Umsetzung 3.5): Kern sind die Abschnitte 3 bis 7, die festhalten, wie die Methode auf der Plattform umgesetzt wird. Was die offizielle Dokumentation erklärt, wird in Abschnitt 2 verlinkt statt nacherzählt; aufgenommen wird es nur als Grenze oder Fallstrick für die Abschnitte 3 bis 7.
+
 Der Skill ist eine `SKILL.md` im Format der Plattform (Frontmatter mit Name und Beschreibung; die Beschreibung steuert das Laden, steht in jeder Sitzung im Kontext und ist deshalb kurz: höchstens etwa 200 Zeichen mit Technologie, Stichworten und Abgrenzung) mit Kopf nach TPL-02 (Status, Version, Datum, Änderungsprotokoll). Sieben Pflichtabschnitte in dieser Reihenfolge:
 
 | Nr. | Abschnitt | Inhalt |
 |---|---|---|
-| 1 | Einsatzgebiet | Einsatzgebiet, Stärken, Grenzen, Lizenzmodell und Betriebskosten; Eignung nach Projektklasse (H: Betriebskosten nahe null) |
-| 2 | Dokumentation | Verweise auf die offizielle Dokumentation und Entwicklerdokumentation (Links mit Abrufdatum), Version(en) der Technologie, auf die sich der Skill bezieht |
+| 1 | Einsatzgebiet | Einsatzgebiet, grundsätzliche Stärken und Grenzen, Art des Lizenzmodells (z.B. quelloffen, Abonnement je Nutzer, nach Verbrauch) und Kostentreiber; Eignung nach Projektklasse (H: Betriebskosten nahe null). Keine Preise, Versionsstände oder Sicherheitshinweise |
+| 2 | Dokumentation | Quellenverzeichnis: Verweise auf die offizielle Dokumentation und Entwicklerdokumentation mit Abrufdatum, je Verweis die Frage, die er beantwortet; ausdrücklich die Quellen für Preise und Lizenzbedingungen, Versionen und Unterstützungszeiträume sowie Sicherheitshinweise (dort werden tagesaktuelle Angaben bei Bedarf abgerufen, KI-Umsetzung 3.5) |
 | 3 | Zugangsprüfung | welche Werkzeuge und Zugangsdaten zu Beginn abzufragen sind; was bei fehlendem Zugang geschieht; Hinweis, wem der Zugang gehört (privat/Organisation) ist im Projekt festzuhalten |
 | 4 | Prototyp, Entwicklung, Test | Vorgaben für Prototyp, Entwicklung und Test auf dieser Plattform (Umgebung, Werkzeuge, Teststrategie, Oberflächentests) |
 | 5 | Bausteine | wie der Baustein-Katalog umgesetzt wird (wiederverwendbare Komponenten, Konfiguration je Modul) und woran der `drift-checker` Einzelstücke erkennt |
@@ -80,14 +82,16 @@ Docker ist aufgenommen (A-11; wird in Phase 3/4 für die lokale Zielumgebung geb
 ## 6. Regeln und Grenzen
 
 * Ein Skill enthält keine Zugangsdaten, keine Secrets, keine Projektinhalte und keine Inhalte einer Organisation.
-* Fakten (Preise, Lizenzen, Grenzen) tragen eine Quelle mit Abrufdatum; Unsicheres ist gekennzeichnet.
+* Tagesaktuelle Angaben (Preise und Lizenzbedingungen, Versionen und Unterstützungszeiträume, Sicherheitshinweise) stehen nicht im Skill, sondern werden bei Bedarf über die Quellen aus Abschnitt 2 abgerufen und in der Projektdokumentation festgehalten (KI-Umsetzung 3.5).
+* Aussagen, die sich auf die Dokumentation stützen (z.B. Grenzen, Art des Lizenzmodells), nennen die Quelle aus Abschnitt 2; Unsicheres ist gekennzeichnet.
 * Für Werkzeuge zu Power Platform, HubSpot und Produktionsserver steht die Prüfung noch aus (KI-Umsetzung 9 Nr. 5); die Zugangsprüfung (Abschnitt 3) nennt das ausdrücklich.
 * Ein im Projekt angelegter Skill wird nach der Übernahme ins Plugin-Repo aus dem Projekt entfernt; Änderungen am Plugin gehen nur über `spec/` → `plugin/` → `plugin/CHANGELOG.md` (KI-Umsetzung 3.8).
 
 ## 7. Abnahme
 
 * Die Vorlage enthält genau die sieben Pflichtabschnitte in der genannten Reihenfolge.
-* Jeder initiale Skill (Abschnitt 5) hat alle sieben Abschnitte (oder „entfällt“ mit Grund), Links zur offiziellen Dokumentation, und eine Beschreibung im Frontmatter, die das Laden steuert.
+* Jeder initiale Skill (Abschnitt 5) hat alle sieben Abschnitte (oder „entfällt“ mit Grund), ein Quellenverzeichnis zur offiziellen Dokumentation mit den Quellen für Preise, Versionen und Sicherheitshinweise, und eine Beschreibung im Frontmatter, die das Laden steuert.
+* Kein Skill enthält Preise, Versionsstände oder Sicherheitshinweise und keine Zusammenfassung dessen, was die verlinkte Dokumentation erklärt.
 * Abschnitt 5 und 6 eines jeden Skills sind so konkret, dass der `drift-checker` danach Einzelstücke und Zugriffe an der Zugriffsschicht vorbei erkennen kann (mindestens ein Erkennungsmerkmal je Punkt).
 * Kein Skill enthält Secrets oder Organisationsdaten.
 * Ein mit `tech-add` angelegter Skill besteht die Prüfung nach dieser Vorlage, bevor er als nutzbar gilt.
@@ -110,3 +114,4 @@ Docker ist aufgenommen (A-11; wird in Phase 3/4 für die lokale Zielumgebung geb
 | 1.0.1 | 2026-12-14 | SKL-01 bis SKL-13 geschrieben; Muster `skills/tech-*/**` an die SKL-Spezifikationen abgegeben |
 | 1.0.2 | 2026-12-14 | 3g: Nummerierung der Kann-Abschnitte; Prüfung bei erster Nutzung |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: kurze Beschreibung im Frontmatter (höchstens etwa 200 Zeichen); Fachexperten lesen nur die benötigten Punkte |
+| 1.2.0 | 2026-12-15 | Keine Zusammenfassung der öffentlichen Dokumentation: Abschnitt 1 ohne tagesaktuelle Angaben, Abschnitt 2 als Quellenverzeichnis mit Quellen für Preise, Versionen und Sicherheitshinweise; Abnahme ergänzt (KI-Umsetzung 3.5); freigegeben durch den Projektleiter |

@@ -1,7 +1,7 @@
 ---
 status: draft
-version: 0.1.1
-date: 2026-12-14
+version: 0.2.0
+date: 2026-12-15
 ---
 
 # Prüfliste Technologie-Skill
@@ -27,7 +27,7 @@ Prüft `independent-reviewer` mit leerem Kontext: bei `tech-add`, vor `tech-prom
 | Nr. | Prüfpunkt | Maßstab / Quelle | Geltung |
 |---|---|---|---|
 | TK-1 | Die sieben Pflichtabschnitte sind vorhanden und in der Reihenfolge der Vorlage; Abschnitte 5 bis 7 nennen bei Bedarf „entfällt“ mit Begründung oder verweisen auf die zuständige Technologie | Vorlage, Abschnitte 1 bis 7 | alle |
-| TK-2 | Fakten (Preise, Lizenzen, Grenzen, Versionen) tragen Quelle und Abrufdatum; nicht Belegtes ist als unsicher gekennzeichnet | Vorlage, Kopfkommentar | alle |
+| TK-2 | Keine tagesaktuellen Angaben (Preise, Lizenzbedingungen, Versionsstände, Sicherheitshinweise) und keine Zusammenfassung der verlinkten Dokumentation; Abschnitt 2 nennt je Quelle Frage und Abrufdatum und enthält die Quellen für Preise, Versionen und Sicherheitshinweise; Aussagen aus der Dokumentation nennen ihre Quelle, nicht Belegtes ist als unsicher gekennzeichnet | Vorlage, Kopfkommentar, Abschnitte 1 und 2; KI-Umsetzung 3.5 | alle |
 | TK-3 | Abschnitte 5 und 6 nennen konkrete, prüfbare Erkennungsmerkmale für den `drift-checker` (Einzelstücke am Baustein-Katalog vorbei, Zugriffe an der Zugriffsschicht vorbei) | Vorlage, Abschnitte 5 und 6 | alle mit Datenhaltung oder Oberfläche |
 | TK-4 | Keine Projekt-, Organisations- oder Personendaten, keine Zugangsdaten oder Secrets | Mindestregeln 6, 7; Vorlage | alle |
 | TK-5 | `description` nennt Technologie, Stichworte und Abgrenzung in höchstens 240 Zeichen | Vorlage, Kopf | alle |
@@ -48,3 +48,4 @@ Prüft `independent-reviewer` mit leerem Kontext: bei `tech-add`, vor `tech-prom
 |---|---|---|
 | 0.1.0 | 2026-12-14 | Angelegt (3g) |
 | 0.1.1 | 2026-12-14 | TK-5 mit Grenze, TK-7 (Umfang und Dopplungen) |
+| 0.2.0 | 2026-12-15 | TK-2: keine tagesaktuellen Angaben, Quellenverzeichnis mit Pflichtquellen |

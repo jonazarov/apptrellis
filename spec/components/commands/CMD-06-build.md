@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.3.0
+date: 2026-12-15
 ---
 
 # CMD-06 build
@@ -38,7 +38,7 @@ Phase 4: Die Anwendung wird nach dem freigegebenen Entwurf in Code umgesetzt, ei
 
 ## Eingaben
 
-* Pflichtlektüre des Koordinators: die Leseliste aus `tools/brief.py start build` (TOL-09; Lesetabelle `rules/reading.yaml`): `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`; freigegebene fachliche Spezifikation, freigegebener Entwurf (Datenmodell, Baustein-Katalog, Rechtemodell, Sicherheitsanforderungen, Modul-Dokumentation, `config/`), `rulebook-profile.md` (falls vorhanden); von den Technologie-Skills nur die Punkte 3 und 4 (`tools/brief.py tech <name> 3 4`); `rules/security-baseline.md` zum Nachschlagen. Vor dem ersten Auftrag an einen Fachexperten `rules/delegation.md`. Pflichtlektüre der Aufträge: Spezifikation, Entwurf mit `config/`, die nötigen Punkte der Technologie-Skills, `rules/core-rules.md`, `rules/agent-contract.md`, `rules/security-baseline.md`, `rulebook-profile.md` (falls vorhanden), `ways-of-working.md`.
+* Pflichtlektüre des Koordinators: die Leseliste aus `tools/brief.py start build` (TOL-09; Lesetabelle `rules/reading.yaml`): `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`; freigegebene fachliche Spezifikation, freigegebener Entwurf (Datenmodell, Baustein-Katalog, Rechtemodell, Sicherheitsanforderungen, Modul-Dokumentation, `config/`), `rulebook-profile.md` (falls vorhanden); von den Technologie-Skills nur die Punkte 2, 3 und 4 (`tools/brief.py tech <name> 2 3 4`); `rules/security-baseline.md` zum Nachschlagen. Vor dem ersten Auftrag an einen Fachexperten `rules/delegation.md`. Pflichtlektüre der Aufträge: Spezifikation, Entwurf mit `config/`, die nötigen Punkte der Technologie-Skills, `rules/core-rules.md`, `rules/agent-contract.md`, `rules/security-baseline.md`, `rulebook-profile.md` (falls vorhanden), `ways-of-working.md`.
 * Nachschlagen: Mockups, `prototype/` (falls vorhanden), `design-notes.md`.
 * Angaben des Projektleiters: Test-System, Umgang mit dem Prototyp, Freigaben bei Änderungen am Entwurf, Prüfung neuer Abhängigkeiten, Entscheidungen beim Rücksprung.
 * Projektkonfiguration: `tests`, `prototype`, `independent-review`, `technical-design`; die Tests richten sich nach der Variante (H Grundfunktionen; T zusätzlich Oberflächentests der Kernabläufe; E zusätzlich Nutzertest; die Härtungsprüfung gehört zur Abnahme in Phase 5, A-04).
@@ -56,7 +56,7 @@ Phase 4: Die Anwendung wird nach dem freigegebenen Entwurf in Code umgesetzt, ei
 5. **Tests.** `tester` beauftragen: Unit-Tests und, nach Variante, Oberflächentests der Kernabläufe gegen die vorgegebene Dokumentation und Konfiguration; Tests aus dem Rechtemodell (je Rolle, Objekt und Operation ein erlaubter oder verbotener Zugriff, je Sichtbarkeitsbereich ein Fall diesseits und jenseits der Grenze); nur Musterdaten. Der Koordinator führt die Tests aus und meldet das Ergebnis. Fehlgeschlagene Tests werden vor Abschluss behoben.
 6. **Ergibt sich, dass der Entwurf nicht ausreicht oder sich widerspricht,** werden zuerst Dokumentation und Konfiguration angepasst und dem Projektleiter zur Freigabe vorgelegt (neue Version, `approve`); erst danach wird der Code geschrieben. Eine Anforderung oder deren Änderung geht direkt in die Spezifikation, nicht als `DEC`.
 7. **Schemaänderungen** erfolgen als rückwärtsverträgliche Migration (erst erweitern, später aufräumen), damit ein Rollback möglich bleibt.
-8. **Neue Abhängigkeiten:** Der Hook meldet Änderungen an Abhängigkeitsdateien; der Koordinator legt sie dem Projektleiter zur Prüfung vor (existiert das Paket, wird es gepflegt?); Versionen werden festgeschrieben.
+8. **Neue Abhängigkeiten:** Vor dem ersten Code einer Technologie im Projekt und vor jeder neuen Abhängigkeit ruft der Koordinator über die Quellen aus Punkt 2 des Technologie-Skills die aktuelle unterstützte Version und offene Sicherheitshinweise ab und hält sie mit Abrufdatum in der technischen Spezifikation fest; sie stehen nicht im Skill (KI-Umsetzung 3.5). Der Hook meldet Änderungen an Abhängigkeitsdateien; der Koordinator legt sie dem Projektleiter zur Prüfung vor (existiert das Paket, wird es gepflegt?); Versionen werden festgeschrieben.
 9. **Datenübernahme:** Sind Daten aus einem Altsystem oder anderen Systemen zu übernehmen, schlägt der Koordinator `/apptrellis:migrate` vor; die Vorbereitung gehört in diese Phase. `build` selbst baut kein Migrationsskript.
 10. **Rücksprung.** Kleine Ergänzungen lassen sich innerhalb der Phase einarbeiten. Überschreiten sie das, schlägt der Koordinator die Rückkehr vor; der Projektleiter entscheidet: Phase 1 (fachliche Änderung), Phase 2 (Entwurf grundlegend nachzubessern: Technologie, Datenmodell, Baustein-Katalog, Rechtemodell), Phase 3 (Lösungsweg zuerst am Prototyp erproben). Danach werden die folgenden Phasen erneut durchlaufen, soweit sie betroffen sind.
 11. **Abgleich auf Wunsch.** Der Koordinator bietet den `drift-checker` an (Module am Baustein-Katalog vorbei, Datenzugriffe an der Zugriffsschicht vorbei); er ist vor jedem Release Pflicht und wird in `accept` ausgeführt.
@@ -123,3 +123,4 @@ Rückbericht im Gespräch: umgesetzte Anforderungen, Testergebnis, offene Lücke
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Aufträge nach `rules/delegation.md` und `rules/agent-contract.md` |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |
+| 1.3.0 | 2026-12-15 | Aktuelle Version und Sicherheitshinweise vor dem ersten Code einer Technologie und vor neuen Abhängigkeiten über Punkt 2 des Skills abrufen (KI-Umsetzung 3.5); freigegeben durch den Projektleiter |

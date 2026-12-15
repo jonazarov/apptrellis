@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.3.0
+date: 2026-12-15
 ---
 
 # AGT-06 technology-expert
@@ -48,13 +48,13 @@ Pflichtlektüre („muss vollständig gelesen werden“):
 * `rules/core-rules.md`, `rules/agent-contract.md` (RUL-06: allgemeine Regeln für Fachexperten), `rules/security-baseline.md`
 * Projektkonfiguration `apptrellis.yaml`
 
-Nachschlagen: offizielle Dokumentation und Entwicklerdokumentation der Technologie (laut Skill), Dokumentation hinter Zugangsdaten, soweit die Zugangsprüfung sie zulässt.
+Nachschlagen: offizielle Dokumentation und Entwicklerdokumentation der Technologie (Quellen aus Punkt 2 des Skills; freie Websuche nur, wenn dort keine passende Quelle steht), Dokumentation hinter Zugangsdaten, soweit die Zugangsprüfung sie zulässt.
 
 ## Ablauf
 
 1. Pflichtlektüre und Skill lesen.
 2. Anforderungen an die Technologie aus der fachlichen Spezifikation ableiten (Rollen, Berechtigungen, Datenmengen, Oberflächen, Schnittstellen, nicht-funktionale Anforderungen).
-3. Die Technologie bewerten: Einsatzgebiet, Stärken, Grenzen, Lizenzmodell und Betriebskosten, Bausteine (wiederverwendbare Komponenten, Konfiguration je Modul), Rechtemodell (zentrale Zugriffsschicht), Schemaänderungen und Rollback, Vorgaben für Prototyp, Entwicklung und Test; Eignung für den Kostenrahmen.
+3. Die Technologie bewerten: Einsatzgebiet, Stärken, Grenzen, Lizenzmodell und Betriebskosten (Preise, Lizenzbedingungen und unterstützte Versionen tagesaktuell über die Quellen aus Punkt 2 des Skills, mit Abrufdatum; KI-Umsetzung 3.5), Bausteine (wiederverwendbare Komponenten, Konfiguration je Modul), Rechtemodell (zentrale Zugriffsschicht), Schemaänderungen und Rollback, Vorgaben für Prototyp, Entwicklung und Test; Eignung für den Kostenrahmen.
 4. Aussagen an der offiziellen Dokumentation belegen (Fundstelle); Veraltetes oder Unsicheres kennzeichnen.
 5. Zugangsprüfung zur Technologie aus dem Skill durchführen bzw. Ergebnis benennen (welche Werkzeuge und Zugangsdaten nötig sind); Zugangsdaten gibt er nicht ein.
 6. Lücken im Skill melden (Hinweis für `tech-add` bzw. `tech-promote`).
@@ -109,3 +109,4 @@ Rückbericht an den Koordinator: Zusammenfassung der Bewertung (Eignung ja/bedin
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
+| 1.3.0 | 2026-12-15 | Tagesaktuelle Angaben (Preise, Lizenzbedingungen, Versionen) über die Quellen aus Punkt 2 des Skills abrufen; freie Websuche nur ohne passende Quelle (KI-Umsetzung 3.5); freigegeben durch den Projektleiter |

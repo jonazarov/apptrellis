@@ -2,15 +2,15 @@
 name: {{SKILL_NAME}}
 description: {{DESCRIPTION}}
 status: draft
-version: 0.1.1
-date: 2026-12-14
+version: 0.2.0
+date: 2026-12-15
 ---
 
 # {{TECHNOLOGY}}
 
 {{OVERVIEW}}
 
-<!-- Vorlage eines Technologie-Skills (Fachwissen je Technologie). Name: tech-<technologie> (Kleinbuchstaben, Bindestriche). `description` im Kopf steuert das Laden und steht in jeder Sitzung im Kontext; sie ist kurz (höchstens etwa 200 Zeichen): Technologie, Stichworte, Abgrenzung zu Nachbar-Skills. Ein im Projekt angelegter Skill liegt unter .claude/skills/<name>/SKILL.md (/apptrellis:tech-add); er wird nach der Übernahme ins Plugin-Repo (/apptrellis:tech-promote) aus dem Projekt entfernt. Nicht hineingehören: Zugangsdaten, Secrets, Projektinhalte, Angaben einer Organisation (Umgebungen, Konventionen, vorhandene Lizenzen; sie stehen im Regelwerk-Profil). Fakten (Preise, Lizenzen, Grenzen) tragen eine Quelle mit Abrufdatum; Unsicheres ist gekennzeichnet. Bei Technologien ohne Datenhaltung oder ohne Oberfläche nennen die Abschnitte 5 bis 7 „entfällt“ mit Begründung oder verweisen auf die Technologie, die die Aufgabe übernimmt. Kann-Abschnitte (zusammen als Abschnitt 8 nach Abschnitt 7; das Änderungsprotokoll ist immer der letzte Abschnitt, also 8 ohne und 9 mit Kann-Abschnitten): Fallstricke, Beispiele (neutral, erfunden), Prüffragen für den technology-expert. -->
+<!-- Vorlage eines Technologie-Skills (Fachwissen je Technologie). Name: tech-<technologie> (Kleinbuchstaben, Bindestriche). `description` im Kopf steuert das Laden und steht in jeder Sitzung im Kontext; sie ist kurz (höchstens etwa 200 Zeichen): Technologie, Stichworte, Abgrenzung zu Nachbar-Skills. Ein im Projekt angelegter Skill liegt unter .claude/skills/<name>/SKILL.md (/apptrellis:tech-add); er wird nach der Übernahme ins Plugin-Repo (/apptrellis:tech-promote) aus dem Projekt entfernt. Nicht hineingehören: Zugangsdaten, Secrets, Projektinhalte, Angaben einer Organisation (Umgebungen, Konventionen, vorhandene Lizenzen; sie stehen im Regelwerk-Profil). Der Skill fasst die öffentliche Dokumentation nicht zusammen: Kern sind die Abschnitte 3 bis 7 (wie die Methode auf der Plattform umgesetzt wird); was die Dokumentation erklärt, wird in Abschnitt 2 verlinkt und nur als Grenze oder Fallstrick für 3 bis 7 aufgenommen. Keine tagesaktuellen Angaben (Preise, Lizenzbedingungen, Versionsstände, Sicherheitshinweise): Sie werden bei Bedarf über die Quellen aus Abschnitt 2 abgerufen und in der Projektdokumentation festgehalten. Aussagen aus der Dokumentation nennen die Quelle aus Abschnitt 2; Unsicheres ist gekennzeichnet. Bei Technologien ohne Datenhaltung oder ohne Oberfläche nennen die Abschnitte 5 bis 7 „entfällt“ mit Begründung oder verweisen auf die Technologie, die die Aufgabe übernimmt. Kann-Abschnitte (zusammen als Abschnitt 8 nach Abschnitt 7; das Änderungsprotokoll ist immer der letzte Abschnitt, also 8 ohne und 9 mit Kann-Abschnitten): Fallstricke, Beispiele (neutral, erfunden), Prüffragen für den technology-expert. -->
 
 ## Inhalt
 
@@ -25,19 +25,20 @@ date: 2026-12-14
 
 ## 1. Einsatzgebiet
 
-<!-- Einsatzgebiet, Stärken, Grenzen, Lizenzmodell und Betriebskosten; Eignung nach Projektklasse (H: Betriebskosten nahe null). -->
+<!-- Einsatzgebiet, grundsätzliche Stärken und Grenzen, Art des Lizenzmodells (z.B. quelloffen, Abonnement je Nutzer, nach Verbrauch) und Kostentreiber; Eignung nach Projektklasse (H: Betriebskosten nahe null). Keine Preise, Versionsstände oder Sicherheitshinweise. -->
 
 {{USE_CASES}}
 
 ## 2. Dokumentation
 
-<!-- Verweise auf die offizielle Dokumentation und Entwicklerdokumentation (Links mit Abrufdatum); Version(en) der Technologie, auf die sich der Skill bezieht. -->
+<!-- Quellenverzeichnis: offizielle Dokumentation und Entwicklerdokumentation, je Verweis die Frage, die er beantwortet. Pflicht sind die Zeilen für Preise und Lizenzbedingungen, Versionen und Unterstützungszeiträume sowie Sicherheitshinweise; dort rufen Fachexperten tagesaktuelle Angaben ab. -->
 
-| Quelle | Link | Abrufdatum |
-|---|---|---|
-| {{DOC_TITLE}} | {{DOC_URL}} | {{DATE}} |
-
-Bezogene Version(en): {{TECHNOLOGY_VERSIONS}}
+| Quelle | Beantwortet | Link | Abrufdatum |
+|---|---|---|---|
+| {{DOC_TITLE}} | {{DOC_QUESTION}} | {{DOC_URL}} | {{DATE}} |
+| Preise und Lizenzbedingungen | aktuelle Preise, Lizenzbedingungen | {{PRICING_URL}} | {{DATE}} |
+| Versionen und Unterstützung | aktuelle Version, Unterstützungszeiträume, Änderungen | {{RELEASES_URL}} | {{DATE}} |
+| Sicherheitshinweise | offene Sicherheitshinweise | {{SECURITY_URL}} | {{DATE}} |
 
 ## 3. Zugangsprüfung
 
@@ -75,3 +76,4 @@ Bezogene Version(en): {{TECHNOLOGY_VERSIONS}}
 |---|---|---|
 | 0.1.0 | {{DATE}} | Angelegt |
 | 0.1.1 | 2026-12-14 | 3g: Nummerierung |
+| 0.2.0 | 2026-12-15 | Keine Zusammenfassung der Dokumentation; Abschnitt 1 ohne tagesaktuelle Angaben; Abschnitt 2 als Quellenverzeichnis mit Pflichtzeilen für Preise, Versionen, Sicherheitshinweise |

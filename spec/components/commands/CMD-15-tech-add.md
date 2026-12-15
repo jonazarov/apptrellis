@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.3.0
+date: 2026-12-15
 ---
 
 # CMD-15 `/apptrellis:tech-add`
@@ -48,9 +48,9 @@ Stufe 1 des Lebenszyklus eines Technologie-Skills: im Projekt einen neuen Skill 
 
 1. **Startschritte.** Start über `tools/brief.py` ausführen (Annahme A2: keine Eröffnung und kein Sitzungsziel).
 2. **Technologie klären.** Name und Einsatzgebiet erfragen (Rückfrage mit Optionen, auch Vorschläge aus der Liste der Erstausstattung in 3.5.1). Ob schon ein Skill existiert, prüft `tools/brief.py tech --list` (Plugin und Projekt).
-3. **Punkte abfragen.** Die sieben Inhalte eines Technologie-Skills sind Gliederung der Abfrage, nur was der Projektleiter beitragen kann: Einsatzgebiet, Stärken, Grenzen, Lizenzmodell und Betriebskosten; Verweise auf offizielle Dokumentation und Entwicklerdokumentation (auch Dokumentation hinter Zugangsdaten); Zugangsprüfung (welche Werkzeuge und Zugangsdaten zu Beginn abzufragen sind); Vorgaben für Prototyp, Entwicklung und Test; Bausteine (Umsetzung des Baustein-Katalogs auf der Plattform, Erkennung von Einzelstücken durch den `drift-checker`); Rechtemodell (Zugriffsschicht auf der Plattform, Erkennung von Zugriffen an ihr vorbei); Schemaänderungen und Rollback.
-4. **Recherchieren.** Der Koordinator beauftragt den `technology-expert` nach `rules/delegation.md` mit Auftrag, Pflichtlektüre (nur Projektdateien; die Plugin-Pflichtlektüre steht in der Datei des Fachexperten) und den Angaben des Projektleiters: Dokumentation recherchieren und je Inhaltspunkt einen belegten Entwurf liefern (nur Bericht; Fundstellen der Quellen). Zugangsdaten werden nie ausgelesen oder notiert; Zugänge einer Organisation nur, wenn der Projektleiter die Zulässigkeit laut Zugangsprüfung bestätigt hat.
-5. **Skill anlegen.** Der Koordinator legt den Skill nach Vorlage im Projektordner für Skills an (Claude Code: `.claude/skills/tech-<name>/SKILL.md`; Namensschema `tech-<name>` wie im Plugin, TPL-09). Inhalt: nur Allgemeines zur Technologie. Angaben einer Organisation (Umgebungen, Konventionen, Lizenzen) gehören ins Regelwerk-Profil, projektbezogene Angaben in die Projektdokumentation, nicht in den Skill.
+3. **Punkte abfragen.** Die sieben Inhalte eines Technologie-Skills sind Gliederung der Abfrage, nur was der Projektleiter beitragen kann: Einsatzgebiet, grundsätzliche Stärken und Grenzen, Art des Lizenzmodells und Kostentreiber; Quellen der offiziellen Dokumentation und Entwicklerdokumentation (auch Dokumentation hinter Zugangsdaten); Zugangsprüfung (welche Werkzeuge und Zugangsdaten zu Beginn abzufragen sind); Vorgaben für Prototyp, Entwicklung und Test; Bausteine (Umsetzung des Baustein-Katalogs auf der Plattform, Erkennung von Einzelstücken durch den `drift-checker`); Rechtemodell (Zugriffsschicht auf der Plattform, Erkennung von Zugriffen an ihr vorbei); Schemaänderungen und Rollback.
+4. **Recherchieren.** Der Koordinator beauftragt den `technology-expert` nach `rules/delegation.md` mit Auftrag, Pflichtlektüre (nur Projektdateien; die Plugin-Pflichtlektüre steht in der Datei des Fachexperten) und den Angaben des Projektleiters: je Inhaltspunkt einen belegten Entwurf liefern (nur Bericht; Fundstellen der Quellen). Schwerpunkt der Recherche sind die Punkte 3 bis 7 (Umsetzung der Methode auf der Plattform); für Punkt 2 werden die maßgeblichen Quellen ausgewählt, einschließlich derer für Preise, Versionen und Sicherheitshinweise. Die Dokumentation wird nicht zusammengefasst, tagesaktuelle Angaben werden nicht übernommen (KI-Umsetzung 3.5). Zugangsdaten werden nie ausgelesen oder notiert; Zugänge einer Organisation nur, wenn der Projektleiter die Zulässigkeit laut Zugangsprüfung bestätigt hat.
+5. **Skill anlegen.** Der Koordinator legt den Skill nach Vorlage im Projektordner für Skills an (Claude Code: `.claude/skills/tech-<name>/SKILL.md`; Namensschema `tech-<name>` wie im Plugin, TPL-09). Inhalt: nur Allgemeines zur Technologie, ohne Zusammenfassung der Dokumentation und ohne tagesaktuelle Angaben (Preise, Versionsstände, Sicherheitshinweise). Angaben einer Organisation (Umgebungen, Konventionen, Lizenzen) gehören ins Regelwerk-Profil, projektbezogene Angaben in die Projektdokumentation, nicht in den Skill.
 6. **Prüfen lassen.** Der `independent-reviewer` stellt mit leerem Kontext anhand der Prüfliste „Technologie-Skill“ und `rules/review.md` fest (der Koordinator liest vorher `rules/findings.md`), ob der Skill vollständig, belegt und frei von Projekt-, Organisations- und Personendaten ist (Annahme A3). Wesentliche Befunde werden behoben; höchstens eine Nachprüfung der geänderten Stellen. Befunde mit Wirkung für den Nutzer legt der Koordinator dem Projektleiter vor.
 7. **Übergabe.** Der Skill ist sofort nutzbar; der Koordinator ordnet ihn künftig den Fachexperten zu, die die Technologie betreffen. Er weist darauf hin, dass der Skill am Projekt erprobt wird und mit `/apptrellis:tech-promote` ins Plugin übernommen werden kann.
 8. **Abschluss.** Folge-Befehle je mit Zweck: `/apptrellis:tech-promote`, `/apptrellis:design` bzw. der Befehl der aktuellen Phase, `/apptrellis:status`.
@@ -77,7 +77,8 @@ Beauftragte Fachexperten: `technology-expert` (mittel, nur Bericht; bei Bedarf m
 
 ## Abnahme
 
-* Der angelegte Skill enthält alle sieben Inhaltspunkte aus KI-Umsetzung 3.5, jeweils mit Verweis auf Quellen, wo zutreffend.
+* Der angelegte Skill enthält alle sieben Inhaltspunkte aus KI-Umsetzung 3.5, jeweils mit Verweis auf Quellen, wo zutreffend; Punkt 2 nennt die Quellen für Preise, Versionen und Sicherheitshinweise.
+* Er enthält keine tagesaktuellen Angaben und fasst die verlinkte Dokumentation nicht zusammen.
 * Er enthält keine Angaben einer Organisation, des Projekts oder von Personen und keine Zugangsdaten.
 * Er liegt im Projekt, nicht im Plugin, und ist ohne weiteren Schritt nutzbar.
 * Der Skill wurde vor Übergabe von einem Fachexperten mit leerem Kontext geprüft; höchstens eine Nachprüfung.
@@ -104,3 +105,4 @@ Beauftragte Fachexperten: `technology-expert` (mittel, nur Bericht; bei Bedarf m
 | 1.0.2 | 2026-12-14 | 3g: Prüfliste Technologie-Skill |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Vorhandensein eines Skills über `brief.py tech --list`, Auftrag nach `rules/delegation.md` und `rules/agent-contract.md`, Prüfauftrag nach `rules/findings.md` |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |
+| 1.3.0 | 2026-12-15 | Recherche mit Schwerpunkt Punkte 3 bis 7; Punkt 2 als Quellenverzeichnis; keine Zusammenfassung der Dokumentation, keine tagesaktuellen Angaben (KI-Umsetzung 3.5); freigegeben durch den Projektleiter |

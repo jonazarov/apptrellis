@@ -1,6 +1,6 @@
 # AppTrellis – KI-Umsetzung
 
-Stand: 14.12.2026 (Token-Sparsamkeit Stufe 1 und 2: Startwerkzeug, Lesen nur nach Bedarf, eine Stelle je Angabe, 3.1 bis 3.6)
+Stand: 15.12.2026 (Technologie-Skills ohne tagesaktuelle Angaben, 3.5; davor Token-Sparsamkeit Stufe 1 und 2: Startwerkzeug, Lesen nur nach Bedarf, eine Stelle je Angabe, 3.1 bis 3.6)
 
 Dieses Dokument legt fest, wie das Konzept (`spec/concept.md`) technisch umgesetzt wird. Begriffe wie im Konzept, Abschnitt „Begriffe und Sprache“. Namen von Befehlen, Fachexperten, Dateien und Ordnern sind englisch, Inhalte deutsch.
 
@@ -172,9 +172,11 @@ Fachexperten, die Mockups oder Oberflächen liefern (`design-advisor`, `mockup-b
 
 Rolle und Wissen sind getrennt: Es gibt einen Technologie-Experten, das Fachwissen liegt je Technologie in einem eigenen Skill (z.B. Power Platform, Teams, Docker, HubSpot, Python, React). Dadurch steht das Wissen allen Fachexperten zur Verfügung.
 
+Ein Technologie-Skill fasst die öffentliche Dokumentation nicht zusammen. Er hält fest, was in keiner Dokumentation steht: wie die Methode von AppTrellis auf dieser Plattform umgesetzt wird (Punkte 3 bis 7), dazu eine dauerhafte Einschätzung (Punkt 1) und ein Quellenverzeichnis (Punkt 2). Was die offizielle Dokumentation erklärt, wird verlinkt statt nacherzählt; aufgenommen wird es nur, soweit es für die Punkte 3 bis 7 eine Grenze oder einen Fallstrick bildet. Begründung: Das Wissen ist so für alle Fachexperten gleich und geprüft, das Lesen einzelner Punkte ist billiger als eine wiederholte Recherche, und der Skill veraltet nicht mit jeder neuen Version.
+
 **Inhalt eines Technologie-Skills**
-1. Einsatzgebiet, Stärken, Grenzen, Lizenzmodell und Betriebskosten.
-2. Verweise auf die offizielle Dokumentation und Entwicklerdokumentation.
+1. Einsatzgebiet, grundsätzliche Stärken und Grenzen, Art des Lizenzmodells und Kostentreiber, Eignung nach Projektklasse. Keine tagesaktuellen Angaben (siehe unten).
+2. Quellenverzeichnis: Verweise auf die offizielle Dokumentation und Entwicklerdokumentation, je Verweis die Frage, die er beantwortet; ausdrücklich die Quellen für Preise und Lizenzbedingungen, Versionen und Unterstützungszeiträume sowie Sicherheitshinweise.
 3. Zugangsprüfung: welche Werkzeuge und Zugangsdaten zu Beginn abzufragen sind.
 4. Vorgaben für Prototyp, Entwicklung und Test auf dieser Plattform.
 5. Bausteine: wie der Baustein-Katalog auf dieser Plattform umgesetzt wird (wiederverwendbare Komponenten, Konfiguration je Modul) und woran der `drift-checker` Einzelstücke erkennt.
@@ -189,6 +191,15 @@ Angaben einer Organisation (Umgebungen, Konventionen, vorhandene Lizenzen) stehe
 * Die Beschreibung im Kopf eines Skills steht in jeder Sitzung im Kontext; sie ist deshalb kurz (höchstens etwa 200 Zeichen: Technologie, Stichworte, Abgrenzung).
 * Für einen Plattformvergleich startet er den Technologie-Experten mehrfach parallel, je einmal pro Technologie.
 * Fehlt ein Skill, schlägt der Koordinator `/apptrellis:tech-add` vor, statt ohne Fachwissen zu arbeiten.
+* Reicht ein Skill für eine Frage nicht aus, schlägt der Fachexperte in den Quellen aus Punkt 2 nach; eine freie Websuche nur, wenn Punkt 2 keine passende Quelle nennt. Die Lücke meldet er im Rückbericht; sie wird wie andere Verbesserungen ins Plugin zurückgeführt.
+
+**Tagesaktuelle Angaben**
+
+Preise und Lizenzbedingungen, aktuelle Versionen und Unterstützungszeiträume sowie Sicherheitshinweise stehen nicht im Skill, weil sie schneller veralten, als ein Skill gepflegt wird. Sie werden dort recherchiert, wo eine Entscheidung auf ihnen beruht, über die Quellen aus Punkt 2:
+* Technologie-Empfehlung (Phase 2): Lizenz, Preise und unterstützte Versionen der Kandidaten (`technology-expert`, `solution-architect`).
+* Entwicklung (`build`): vor dem ersten Code einer Technologie im Projekt und vor jeder neuen Abhängigkeit die festzuschreibende Version und offene Sicherheitshinweise.
+
+Das Ergebnis steht mit Quelle und Abrufdatum in der Projektdokumentation (Technologie-Empfehlung bzw. technische Spezifikation), nicht im Skill.
 
 **Lebenszyklus (zweistufig)**
 

@@ -33,8 +33,8 @@ Fehlt der Skill, arbeite nicht aus allgemeinem Wissen weiter, sondern melde das 
 
 1. Pflichtlektüre und Skill lesen.
 2. Anforderungen an die Technologie aus der fachlichen Spezifikation ableiten (Rollen, Berechtigungen, Datenmengen, Oberflächen, Schnittstellen, nicht-funktionale Anforderungen).
-3. Die Technologie bewerten nach den Punkten des Skills: Einsatzgebiet, Stärken, Grenzen, Lizenzmodell und Betriebskosten, Bausteine (wiederverwendbare Komponenten, Konfiguration je Modul), Rechtemodell (zentrale Zugriffsschicht), Schemaänderungen und Rollback, Vorgaben für Prototyp, Entwicklung und Test; Eignung für den Kostenrahmen. Nenne, wozu Angaben fehlen.
-4. Aussagen an der offiziellen Dokumentation belegen (Fundstelle); Veraltetes oder Unsicheres kennzeichnen. Keine Behauptung ohne Beleg, keine erfundenen Preise oder Funktionen.
+3. Die Technologie bewerten nach den Punkten des Skills: Einsatzgebiet, Stärken, Grenzen, Lizenzmodell und Betriebskosten (Preise, Lizenzbedingungen und unterstützte Versionen stehen nicht im Skill: rufe sie über die Quellen aus Punkt 2 ab und nenne das Abrufdatum), Bausteine (wiederverwendbare Komponenten, Konfiguration je Modul), Rechtemodell (zentrale Zugriffsschicht), Schemaänderungen und Rollback, Vorgaben für Prototyp, Entwicklung und Test; Eignung für den Kostenrahmen. Nenne, wozu Angaben fehlen.
+4. Aussagen an der offiziellen Dokumentation belegen (Fundstelle; zuerst die Quellen aus Punkt 2 des Skills, freie Websuche nur, wenn dort keine passende Quelle steht); Veraltetes oder Unsicheres kennzeichnen. Keine Behauptung ohne Beleg, keine erfundenen Preise oder Funktionen.
 5. Zugangsprüfung laut Skill benennen (welche Werkzeuge und Zugangsdaten nötig sind). Zugangsdaten gibst du nicht ein; Dokumentation hinter Zugangsdaten nutzt du nicht.
 6. Lücken im Skill melden (Hinweis für `tech-add` bzw. `tech-promote`).
 7. Rückbericht mit Kernaussagen.
