@@ -36,6 +36,8 @@
   .title { font-weight: 600; font-size: 15px; }
   .small { font-size: 11.5px; fill: var(--muted) !important; }
   .lbl { font-size: 11.5px; font-weight: 600; }
+  .cmd { font-size: 11px; font-weight: 600; font-family: Consolas, "Cascadia Mono", Menlo, monospace; }
+  code { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: .92em; }
   .band .box { fill: var(--band); stroke: var(--line); stroke-width: 1.5; }
   .arrow { stroke: var(--muted); stroke-width: 1.8; fill: none; }
   .arrow.dash { stroke-dasharray: 5 4; }
@@ -79,6 +81,7 @@
         <text class="title" x="42" y="180">Einordnung</text>
         <text class="small" x="42" y="202">Klasse, Kosten,</text>
         <text class="small" x="42" y="217">Regelwerk</text>
+        <text class="cmd" x="42" y="232">:setup</text>
       </g>
 
       <!-- Phase 1 -->
@@ -89,6 +92,7 @@
         <text class="title" x="172" y="180">Fachliche Idee</text>
         <text class="small" x="172" y="202">Features, Rollen, Lebens-</text>
         <text class="small" x="172" y="217">zyklen → Spezifikation</text>
+        <text class="cmd" x="172" y="232">:idea</text>
       </g>
 
       <!-- Phase 2 -->
@@ -99,6 +103,7 @@
         <text class="title" x="347" y="180">Technischer Entwurf</text>
         <text class="small" x="347" y="202">Technologie, Spezifikation,</text>
         <text class="small" x="347" y="217">Mockups aller Oberflächen</text>
+        <text class="cmd" x="347" y="232">:design</text>
       </g>
 
       <!-- Phase 3 -->
@@ -109,6 +114,7 @@
         <text class="title" x="552" y="180">Prototyp</text>
         <text class="small" x="552" y="202">Kernabläufe,</text>
         <text class="small" x="552" y="217">Musterdaten</text>
+        <text class="cmd" x="552" y="232">:prototype</text>
       </g>
 
       <!-- Phase 4 -->
@@ -119,6 +125,7 @@
         <text class="title" x="697" y="180">Umsetzung</text>
         <text class="small" x="697" y="202">Code und Tests nach</text>
         <text class="small" x="697" y="217">freigegebenem Entwurf</text>
+        <text class="cmd" x="697" y="232">:build</text>
       </g>
 
       <!-- Reifeentscheidung -->
@@ -126,6 +133,7 @@
         <path class="box" d="M875 185 L930 133 L985 185 L930 237 Z" style="stroke:var(--gate)"/>
         <text class="lbl" x="930" y="182" text-anchor="middle">Reife-</text>
         <text class="lbl" x="930" y="196" text-anchor="middle">entscheidung</text>
+        <text class="cmd" x="930" y="212" text-anchor="middle">:decide</text>
       </g>
 
       <!-- Phase 5 -->
@@ -136,6 +144,7 @@
         <text class="title" x="1032" y="180">Abnahme und Release</text>
         <text class="small" x="1032" y="202">Prüfungen, Datenübernahme,</text>
         <text class="small" x="1032" y="217">Release nach Bestätigung</text>
+        <text class="cmd" x="1032" y="232">:accept</text>
       </g>
 
       <!-- Phase 6 -->
@@ -145,6 +154,7 @@
         <text class="small" x="699" y="323">PHASE 6</text>
         <text class="title" x="699" y="342">Betrieb und Wartung</text>
         <text class="small" x="699" y="359">Erfassung · Einstufung · Regelweg / Schnellspur</text>
+        <text class="cmd" x="1068" y="323" text-anchor="end">:change</text>
       </g>
 
       <!-- Phase 7 -->
@@ -154,6 +164,7 @@
         <text class="small" x="1132" y="323">PHASE 7</text>
         <text class="title" x="1132" y="342" style="font-size:13px">Stilllegung</text>
         <text class="small" x="1132" y="359">optional</text>
+        <text class="cmd" x="1165" y="386" text-anchor="middle">:change</text>
       </g>
 
       <!-- Querschnittsthemen -->
@@ -171,6 +182,9 @@
         <text class="title" x="620" y="480" text-anchor="middle">Git-Repository · dokumentierte Artefakte als gemeinsame Arbeitsbasis</text>
         <text class="small" x="620" y="496" text-anchor="middle">Einordnung · fachliche Spezifikation · technische Spezifikation mit Baustein-Katalog und Rechtemodell · Mockups · Konfiguration · Code · Tests</text>
       </g>
+
+      <text class="lbl" x="30" y="374">In jeder Phase: <tspan class="cmd">:approve · :status · :configure · :sync · :anonymize</tspan></text>
+      <text class="small" x="30" y="391">:name steht für den Befehl /apptrellis:name</text>
 
       <!-- Hauptfluss -->
       <path class="arrow" d="M135 185 H158" marker-end="url(#ah)"/>
@@ -209,7 +223,7 @@
       <path class="arrow dash" d="M1080 335 H1118" marker-end="url(#ah)"/>
     </svg>
   </div>
-  <p class="hint">Durchgezogen: Hauptfluss · Gestrichelt: Rücksprung bzw. optionaler Weg · Die drei Bänder gelten für alle Phasen</p>
+  <p class="hint">Durchgezogen: Hauptfluss · Gestrichelt: Rücksprung bzw. optionaler Weg · Die drei Bänder gelten für alle Phasen · <code>:name</code> steht für den Befehl <code>/apptrellis:name</code></p>
 
   <section id="detail" class="card" aria-live="polite"></section>
 </main>
@@ -229,6 +243,7 @@ const DATA = {
     title: "Phase 0: Einordnung und Setup",
     lead: "Kurze Einordnung im Gespräch mit dem Projektleiter statt eines Projektsteckbriefs; sie bestimmt Regelwerk und Prozessumfang.",
     cols: {
+      "Befehle": ["<code>/apptrellis:setup</code>: Einordnung im Dialog, Projektkonfiguration festschreiben, Repo einrichten", "<code>/apptrellis:configure</code>: Projektkonfiguration anzeigen und ändern", "<code>/apptrellis:status</code>: Stand abrufen: Phase, Konfiguration, offene Fragen, Dokumente je Status"],
       "Einordnung": ["Zweck in zwei Sätzen", "Zielgruppe: privat oder Unternehmen; wer, wie viele, wie häufig", "Kostenrahmen für den Betrieb, bei Bedarf im Dialog hergeleitet", "Vorgänger: Altsystem oder bisherige Lösung? Bestandsdaten?", "Bei T und E: Regelwerk (keines oder welches) und „Gibt es das schon?“"],
       "Projektklasse": ["H – Hobby", "T – Tool", "E – Enterprise", "Legt den Standard je Prozesselement fest", "Schutzbedarf (niedrig, normal, hoch) setzt Untergrenzen", "Stufe unterhalb des Merkmals der Daten: nur als dokumentierte Ausnahme mit Überprüfungsanlass"],
       "Projektkonfiguration": ["Varianten der Prozesselemente werden im Repo festgeschrieben und angezeigt", "Je Prozesselement abweichende Variante wählbar", "Später änderbar; dann Entscheidung, ob bisherige Ergebnisse nachgezogen werden"],
@@ -239,6 +254,7 @@ const DATA = {
     title: "Phase 1: Fachliche Idee",
     lead: "Fachliche Spezifikation: WAS soll die Anwendung leisten, unter welchen fachlichen Rahmenbedingungen? Ergebnis ist die freigegebene fachliche Spezifikation.",
     cols: {
+      "Befehle": ["<code>/apptrellis:idea</code>: Fachliche Idee aufnehmen und zur fachlichen Spezifikation ausarbeiten", "<code>/apptrellis:anonymize</code>: Screenshots und Daten aus raw/ anonymisieren", "<code>/apptrellis:approve</code>: Prüfbericht und Freigabevorlage ansehen, Einwände äußern oder freigeben"],
       "Ablauf": ["1. Zuhören: Verständnisfragen, wiederholt nach Vollständigkeit fragen, nichts vorschlagen", "2. Herauskristallisieren auf hoher Ebene: Kern- und unterstützende Features, fachliche Rollen, fachliche Lebenszyklen; jeweils bestätigen oder ändern", "3. Vollständigkeit und Konsistenz prüfen, auf derselben Ebene", "4. Weiter oder zurück zu Schritt 1; Schritt 3 wird nicht von selbst wiederholt", "5. Ausarbeiten, wo sinnvoll als User Story", "6. Freigabe der fachlichen Spezifikation"],
       "Vollständigkeit und Konsistenz": ["Komprimierte Übersicht der Features, Rollen und fachlichen Lebenszyklen mit Fundstellen", "Lücke: Anforderung nicht formulierbar oder Lebenszyklus läuft nicht von Anlage bis Löschung durch; Widerspruch: zwei Aussagen gelten nicht zugleich", "Naheliegendes wird als gekennzeichnete Annahme geschlossen; „keine Fundstellen“ ist ein vollwertiges Ergebnis", "Blockdiagramme der fachlichen Lebenszyklen mit Hinweisen auf Lücken", "Wahl: fertiger Gesamtvorschlag oder einzeln durchgehen (Vorschlag, Annahme, Änderung, Vertagung)", "Bei großem Umfang: Event Storming", "Vertagtes wird vor der Freigabe wieder aufgegriffen"],
       "Abgrenzung zum WIE": ["Mockups zeigen nur die allgemeine Richtung", "Anforderungen an das WIE (Position, Anordnung, Farben) werden als Vormerkung für Phase 2 festgehalten; Hinweis beim ersten Vorkommen", "Technische Detailfragen: Vermerk „Entscheidung im Entwurf“", "Technologie-Empfehlung gehört zu Phase 2"],
@@ -250,6 +266,7 @@ const DATA = {
     title: "Phase 2: Technischer Entwurf",
     lead: "Technische Spezifikation: WIE wird die Anwendung umgesetzt? Documentation First, Configuration Second, Code Third.",
     cols: {
+      "Befehle": ["<code>/apptrellis:design</code>: Technologie-Empfehlung, technische Spezifikation, Konfiguration, Mockups", "<code>/apptrellis:tech-add</code>: Fehlenden Technologie-Skill im Projekt anlegen", "<code>/apptrellis:approve</code>: Prüfbericht und Freigabevorlage ansehen, Einwände äußern oder freigeben"],
       "Ablauf": ["1. Technologie-Empfehlung und Entscheidung", "2. Vormerkungen aus Phase 1 aufgreifen und entscheiden", "3. Grundlagen: Datenmodell, Baustein-Katalog mit Design-Grundlage, Rechtemodell; Mockups grundlegender Bausteine zur Freigabe", "4. Je Modul: Dokumentation und Konfiguration", "5. Mockups aller Oberflächen je fachlichem Lebenszyklus zur Freigabe", "6. Freigabe des Entwurfs"],
       "Baustein-Katalog": ["Jedes wiederkehrende Element wird einmal gebaut", "Regeln gelten für alle Bausteine, einen Bausteintyp, eine Variante oder ein Modul; die engere Ebene geht vor", "Module konfigurieren nur", "Fehlt etwas: Baustein erweitern oder Ausnahme vorlegen", "Konfiguration wird maschinell gegen den Katalog geprüft"],
       "Rechtemodell": ["Berechtigungsmatrix: Rolle, Operation, Objekt", "Benannte Sichtbarkeitsbereiche, einmal definiert", "Eine Zugriffsschicht setzt alles durch; was nicht erlaubt ist, ist verboten", "Module verweisen nur auf Regeln", "Liste, Detail, Suche, Export und Schaltflächen nutzen dieselbe Quelle", "Tests entstehen aus der Matrix"],
@@ -260,6 +277,7 @@ const DATA = {
     title: "Phase 3: Prototyp",
     lead: "Vorführbarer Stand der Kernabläufe mit Musterdaten. In Variante H übersprungen, in T auf Wunsch übersprungen, in E vorgesehen.",
     cols: {
+      "Befehle": ["<code>/apptrellis:prototype</code>: Zielumgebung klären, Prototyp der Kernabläufe bauen und prüfen", "<code>/apptrellis:approve</code>: Ergänzungen an Spezifikation und Entwurf freigeben (in Phase 3 ohne Prüfbericht)"],
       "Tätigkeiten": ["Zielumgebung: lokaler Docker (bei späterem Prod-Server), sonst Abfrage", "Prototyp nach freigegebenem Entwurf bauen", "Prüfung der Grundfunktionen (Unit-Tests, Oberflächentests)"],
       "Regeln": ["Mindestregeln gelten", "Sicherheits-Grundanforderungen und Rechtemodell dürfen vereinfacht sein; Tests nur Grundfunktionen", "Der Prototyp-Stand kommt nie in Produktion"],
       "Ergänzungen": ["Zuerst in der fachlichen Spezifikation bzw. im Entwurf vorschlagen, bis zur Freigabe", "Kleine Ergänzungen innerhalb der Phase", "Darüber hinaus: Rückkehr zu Phase 1 oder 2 vorschlagen"],
@@ -270,6 +288,7 @@ const DATA = {
     title: "Phase 4: Umsetzung",
     lead: "Die Anwendung wird nach dem freigegebenen Entwurf in Code umgesetzt. Alle Regeln gelten in vollem Umfang; gearbeitet wird mit Musterdaten.",
     cols: {
+      "Befehle": ["<code>/apptrellis:build</code>: Code und Tests nach freigegebenem Entwurf", "<code>/apptrellis:migrate</code>: Migrationsskript für Bestandsdaten bauen und testen", "<code>/apptrellis:approve</code>: Prüfbericht und Freigabevorlage ansehen, Einwände äußern oder freigeben"],
       "Zu Beginn": ["Test-System erfragen und ggf. einrichten", "Umgang mit dem Prototyp: neu aufbauen oder Code übernehmen", "Übernommener Code wird gegen Entwurf und alle Regeln geprüft und korrigiert"],
       "Umsetzung": ["Anforderungen Stück für Stück abarbeiten", "Reicht der Entwurf nicht: erst Dokumentation und Konfiguration anpassen und freigeben lassen, dann Code", "Oberflächentests gegen Dokumentation und Konfiguration", "Tests aus dem Rechtemodell", "Schemaänderungen rückwärtsverträglich", "Agenten arbeiten lokal oder auf dem Test-System"],
       "Vorbereitung der Datenübernahme": ["Quell- und Zielstruktur anhand anonymisierter Daten vergleichen", "Eigenständiges Migrationsskript bauen und testen", "Probelauf gibt nur einen Bericht ohne Personendaten aus"],
@@ -280,6 +299,7 @@ const DATA = {
     title: "Reifeentscheidung",
     lead: "Nach der Umsetzung: Kann der Entwicklungsstand Richtung Produktion weitergegeben werden? Die Phasen 1 bis 4 können mehrfach durchlaufen werden.",
     cols: {
+      "Befehle": ["<code>/apptrellis:decide</code>: Vorlage zu Nutzen, Sicherheit und Tauglichkeit; Ergebnis: reif, weitere Schleife oder Abbruch"],
       "Fragen": ["Nutzen: Bringt der Stand den erwünschten Nutzen, gemessen an fachlicher Spezifikation und Kostenrahmen?", "Sicherheit: Ist er nach Tests, Rechte-Tests sowie Lücken und Ausnahmen sicher genug für die Abnahme?", "Tauglichkeit: Fehlt Wesentliches?"],
       "Ergebnis": ["Reif: weiter mit Phase 5", "Weitere Schleife: zurück zu Phase 1, 2 oder 4", "Abbruch: Projekt endet, Stand wird gekennzeichnet"],
       "Form": ["Variante H: formlos", "Variante T: knappe Vorlage", "Variante E: förmliche Vorlage mit Nutzen, Kosten, Sicherheit, offenen Punkten"]
@@ -289,6 +309,7 @@ const DATA = {
     title: "Phase 5: Abnahme und Release",
     lead: "Merge und Release-Tag erfolgen nur nach ausdrücklicher Bestätigung eines Menschen; auf den Produktionsserver greift kein Agent zu. Umfang nach Projektkonfiguration.",
     cols: {
+      "Befehle": ["<code>/apptrellis:accept</code>: Prüfungen, Abnahme, Datenübernahme, Go-live-Punkte; Merge und Release-Tag nur nach Bestätigung", "<code>/apptrellis:migrate</code>: Migrationsskript bereitstellen, Probelauf-Bericht auswerten"],
       "Prüfungen in dieser Reihenfolge": ["1. Automatische Tests", "2. Nutzertest per Browser (Standard bei Klasse E)", "3. Härtungsprüfung gegen Sicherheits-Grundanforderungen, Rechtemodell und Regelwerk"],
       "Abnahme": ["Anhand der Abnahmekriterien der fachlichen Spezifikation", "Bei Klasse E durch den Fachbereich"],
       "Datenübernahme (zwischen Abnahme und Release)": ["Probelauf mit echten Daten, Bericht ohne Personendaten", "Der Mensch führt das Skript mit den echten Daten aus, außerhalb der Agenten", "Ergebnis wird anhand des Berichts geprüft"],
@@ -299,6 +320,7 @@ const DATA = {
     title: "Phase 6: Betrieb und Wartung",
     lead: "Feedback, Fehler und neue Anforderungen werden an einer Stelle erfasst und eingestuft; die Einstufung bestimmt den Einstiegspunkt.",
     cols: {
+      "Befehle": ["<code>/apptrellis:change</code>: Change erfassen und einstufen; Einstieg in Schnellspur, Regelweg oder Phase 1", "<code>/apptrellis:sync</code>: Abgleich der Grundlagen: neue Fassung von AppTrellis oder Regelwerk?", "<code>/apptrellis:learn-promote</code>: Allgemeine Erkenntnisse zur Arbeitsweise ins Plugin übernehmen", "<code>/apptrellis:tech-promote</code>: Erprobten Technologie-Skill ins Plugin übernehmen"],
       "Einstufung": ["Bug (Abweichung von der Dokumentation): Schnellspur", "Kleine Änderung (ein Modul; kein Eingriff in Datenmodell, Rechtemodell, Sicherheit, Baustein-Katalog): Schnellspur", "Neue Anforderung / Umbau: Regelweg", "Upgrade: zurück zu Phase 1", "Die Einstufung gilt in allen Varianten, auch in H"],
       "Regelweg": ["Zu Beginn: Abgleich der Grundlagen (neue Fassung von AppTrellis oder Regelwerk?)", "1. Fachliche Spezifikation ergänzen / ändern", "2. Technischen Entwurf, Konfiguration und betroffene Mockups anpassen", "3. Umsetzung in Code und Test"],
       "Schnellspur": ["Weiterhin: Dokumentation und Konfiguration vor Code", "Fachliche Spezifikation nur bei fachlicher Relevanz", "Eine knappe Freigabevorlage", "Keine unabhängige Prüfung; der Koordinator prüft die geänderte Anforderung gegen bestehende", "Bug bei korrekter Dokumentation: nur Code und Test"],
@@ -309,6 +331,7 @@ const DATA = {
     title: "Phase 7: Stilllegung (optional)",
     lead: "Geordnete Ablösung einer Anwendung.",
     cols: {
+      "Befehle": ["<code>/apptrellis:change</code>: Stilllegung als Change der Art „Stilllegung“ führen"],
       "Tätigkeiten": ["Ablösung planen", "Daten archivieren oder migrieren", "Letzten Stand des Repos kennzeichnen"]
     }
   },
@@ -316,6 +339,7 @@ const DATA = {
     title: "Querschnittsthemen",
     lead: "Regeln, die in allen Phasen gelten, im Umfang der Projektkonfiguration.",
     cols: {
+      "Befehle": ["<code>/apptrellis:approve</code>: Prüfbericht und Freigabevorlage ansehen, Einwände äußern oder freigeben", "<code>/apptrellis:status</code>: Stand abrufen: Phase, Konfiguration, offene Fragen, Dokumente je Status", "<code>/apptrellis:configure</code>: Projektkonfiguration anzeigen und ändern", "<code>/apptrellis:sync</code>: Abgleich der Grundlagen: neue Fassung von AppTrellis oder Regelwerk?", "<code>/apptrellis:anonymize</code>: Screenshots und Daten aus raw/ anonymisieren"],
       "Mindestregeln": ["Zehn Regeln, unabhängig von Klasse und Regelwerk", "u. a. Dokumentation vor Code, Bestätigung vor Merge und Release, keine Secrets und keine echten Personendaten im Repo, neue Abhängigkeiten prüft ein Mensch", "Bei Regelverletzung hält der Agent an"],
       "Regelwerk einer Organisation": ["Optional, bei T und E erfragt", "Strenger: gilt; lockerer: AppTrellis gilt; jeweils mit Vermerk", "Echter Widerspruch: der Projektleiter entscheidet, zwingend dokumentiert", "Abgleich der Grundlagen bei jedem Change oberhalb der Schnellspur"],
       "Entscheidungsprotokoll und offene Fragen": ["Entscheidungen mit Datum, Begründung, verworfenen Alternativen", "Anforderungen und ihre Änderungen gehen direkt in die fachliche bzw. technische Spezifikation, nicht ins Protokoll", "Entscheidungen über Funktionen oder Datenmodell: einzeln vorlegen", "Liste offener Fragen mit Adressat und Status (offen, zurückgestellt, geklärt)"],

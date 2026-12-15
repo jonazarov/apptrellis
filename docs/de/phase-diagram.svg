@@ -15,6 +15,7 @@
     .title { font-weight: 600; font-size: 15px; }
     .small { font-size: 11.5px; fill: var(--muted); }
     .lbl { font-size: 11.5px; font-weight: 600; }
+    .cmd { font-size: 11px; font-weight: 600; font-family: Consolas, "Cascadia Mono", Menlo, monospace; }
     .band .box { fill: var(--band); stroke: var(--line); stroke-width: 1.5; }
     .arrow { stroke: var(--muted); stroke-width: 1.8; fill: none; }
     .arrow.dash { stroke-dasharray: 5 4; }
@@ -39,6 +40,7 @@
     <text class="title" x="42" y="180">Einordnung</text>
     <text class="small" x="42" y="202">Klasse, Kosten,</text>
     <text class="small" x="42" y="217">Regelwerk</text>
+    <text class="cmd" x="42" y="232">:setup</text>
   </g>
   <g class="node" data-id="p1">
     <rect class="box" x="160" y="130" width="150" height="110" rx="8" style="stroke:var(--p1)"/>
@@ -47,6 +49,7 @@
     <text class="title" x="172" y="180">Fachliche Idee</text>
     <text class="small" x="172" y="202">Features, Rollen, Lebens-</text>
     <text class="small" x="172" y="217">zyklen → Spezifikation</text>
+    <text class="cmd" x="172" y="232">:idea</text>
   </g>
   <g class="node" data-id="p2">
     <rect class="box" x="335" y="130" width="180" height="110" rx="8" style="stroke:var(--p2)"/>
@@ -55,6 +58,7 @@
     <text class="title" x="347" y="180">Technischer Entwurf</text>
     <text class="small" x="347" y="202">Technologie, Spezifikation,</text>
     <text class="small" x="347" y="217">Mockups aller Oberflächen</text>
+    <text class="cmd" x="347" y="232">:design</text>
   </g>
   <g class="node" data-id="p3">
     <rect class="box" x="540" y="130" width="120" height="110" rx="8" style="stroke:var(--p3)" stroke-dasharray="6 4"/>
@@ -63,6 +67,7 @@
     <text class="title" x="552" y="180">Prototyp</text>
     <text class="small" x="552" y="202">Kernabläufe,</text>
     <text class="small" x="552" y="217">Musterdaten</text>
+    <text class="cmd" x="552" y="232">:prototype</text>
   </g>
   <g class="node" data-id="p4">
     <rect class="box" x="685" y="130" width="165" height="110" rx="8" style="stroke:var(--p4)"/>
@@ -71,11 +76,13 @@
     <text class="title" x="697" y="180">Umsetzung</text>
     <text class="small" x="697" y="202">Code und Tests nach</text>
     <text class="small" x="697" y="217">freigegebenem Entwurf</text>
+    <text class="cmd" x="697" y="232">:build</text>
   </g>
   <g class="node" data-id="gate">
     <path class="box" d="M875 185 L930 133 L985 185 L930 237 Z" style="stroke:var(--gate)"/>
     <text class="lbl" x="930" y="182" text-anchor="middle">Reife-</text>
     <text class="lbl" x="930" y="196" text-anchor="middle">entscheidung</text>
+    <text class="cmd" x="930" y="212" text-anchor="middle">:decide</text>
   </g>
   <g class="node" data-id="p5">
     <rect class="box" x="1020" y="130" width="190" height="110" rx="8" style="stroke:var(--p5)"/>
@@ -84,6 +91,7 @@
     <text class="title" x="1032" y="180">Abnahme und Release</text>
     <text class="small" x="1032" y="202">Prüfungen, Datenübernahme,</text>
     <text class="small" x="1032" y="217">Release nach Bestätigung</text>
+    <text class="cmd" x="1032" y="232">:accept</text>
   </g>
   <g class="node" data-id="p6">
     <rect class="box" x="685" y="300" width="395" height="70" rx="8" style="stroke:var(--p6)"/>
@@ -91,6 +99,7 @@
     <text class="small" x="699" y="323">PHASE 6</text>
     <text class="title" x="699" y="342">Betrieb und Wartung</text>
     <text class="small" x="699" y="359">Erfassung · Einstufung · Regelweg / Schnellspur</text>
+    <text class="cmd" x="1068" y="323" text-anchor="end">:change</text>
   </g>
   <g class="node" data-id="p7">
     <rect class="box" x="1120" y="300" width="90" height="70" rx="8" style="stroke:var(--p7)" stroke-dasharray="6 4"/>
@@ -98,6 +107,7 @@
     <text class="small" x="1132" y="323">PHASE 7</text>
     <text class="title" x="1132" y="342" style="font-size:13px">Stilllegung</text>
     <text class="small" x="1132" y="359">optional</text>
+    <text class="cmd" x="1165" y="386" text-anchor="middle">:change</text>
   </g>
   <g class="node band" data-id="quer">
     <rect class="box" x="30" y="406" width="1180" height="44" rx="8"/>
@@ -111,6 +121,9 @@
     <text class="title" x="620" y="480" text-anchor="middle">Git-Repository · dokumentierte Artefakte als gemeinsame Arbeitsbasis</text>
     <text class="small" x="620" y="496" text-anchor="middle">Einordnung · fachliche Spezifikation · technische Spezifikation mit Baustein-Katalog und Rechtemodell · Mockups · Konfiguration · Code · Tests</text>
   </g>
+
+  <text class="lbl" x="30" y="374">In jeder Phase: <tspan class="cmd">:approve · :status · :configure · :sync · :anonymize</tspan></text>
+  <text class="small" x="30" y="391">:name steht für den Befehl /apptrellis:name</text>
   <path class="arrow" d="M135 185 H158" marker-end="url(#ah)"/>
   <path class="arrow" d="M310 185 H333" marker-end="url(#ah)"/>
   <path class="arrow" d="M515 185 H538" marker-end="url(#ah)"/>
