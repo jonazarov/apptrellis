@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 version: 1.1.0
 date: 2026-12-15
 ---
@@ -90,4 +90,4 @@ Hinweis zum Toolkit: Die frühere Adresse `…/microsoftteams/platform/toolkit/t
 | 0.1.0 | 2026-12-14 | Angelegt (Entwurf) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: Teams SDK |
-| 1.1.0 | 2026-12-15 | Angleichung an KI-Umsetzung 3.5: keine tagesaktuellen Angaben, Abschnitt 2 als Quellenverzeichnis |
+| 1.1.0 | 2026-12-15 | Angleichung an KI-Umsetzung 3.5: keine tagesaktuellen Angaben, Abschnitt 2 als Quellenverzeichnis; freigegeben durch den Projektleiter |
