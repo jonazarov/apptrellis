@@ -5,6 +5,16 @@ Je Version: was sich ändert, was bestehende Projekte nachholen müssen.
 
 ## Unveröffentlicht
 
+## 0.3.0 – 2026-12-15
+
+### Änderungen
+
+* `sync` prüft zuerst, ob in der Quelle des Marketplaces eine neuere Fassung des Plugins vorliegt (`tools/brief.py update`, Release-Tags), und führt die Befehle zur Aktualisierung nach Rückfrage aus oder nennt sie zur Ausführung im Terminal (CMD-13, TOL-09).
+
+### Nachholen in bestehenden Projekten
+
+* Nichts.
+
 ## 0.2.0 – 2026-12-15
 
 ### Änderungen

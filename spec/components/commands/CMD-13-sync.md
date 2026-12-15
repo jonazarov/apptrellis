@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.3.0
+date: 2026-12-15
 ---
 
 # CMD-13 `/apptrellis:sync`
@@ -46,17 +46,18 @@ Abgleich der Grundlagen: prüfen, ob eine neuere Fassung von AppTrellis oder des
 ## Ablauf
 
 1. **Startschritte.** Start über `tools/brief.py` ausführen (Annahme A1: keine Eröffnung und kein Sitzungsziel, wenn aus `change` aufgerufen).
-2. **Fassungen bestimmen.** Vermerkte Fassung (`synced.apptrellis`, `synced.rulebook`) und aktuelle Fassung von AppTrellis (Plugin-Version) stehen in der Ausgabe von `brief.py`; die aktuelle Fassung des Regelwerks wird nach dessen Quelle ermittelt. Ohne Regelwerk (`none`) entfällt der Teil Regelwerk.
-3. **Gleiche Fassung.** Liegt keine neuere Fassung vor, Ergebnis „keine neuere Fassung“ melden, Folge-Befehle nennen; nichts ändern; `plugin/CHANGELOG.md` wird dann nicht gelesen.
-4. **AppTrellis, neuere Fassung.** Aus `plugin/CHANGELOG.md` je Version zwischen vermerktem und aktuellem Stand zusammenstellen: was sich ändert, was bestehende Projekte nachholen müssen. Mit dem Projekt abgleichen: welche Projektergebnisse, Dokumente, Konfigurationen oder Vorlagen betroffen wären.
-5. **Regelwerk, neuere Fassung.** Der `rules-expert` wird mit Auftrag, Profil, bisherigen Regelentscheidungen, Regeln von AppTrellis und den Änderungen seit dem vermerkten Stand beauftragt (nur Bericht und Aktualisierung des Regelwerk-Profils nach Freigabe). Er stellt Regel für Regel gegenüber und ordnet nach der Tabelle: strenger (Vermerk, strengere Regel gilt, ohne Rückfrage), lockerer (Vermerk, Regel von AppTrellis gilt, ohne Rückfrage), echter Widerspruch (Entscheidung des Projektleiters; die betroffene Arbeit ruht bis dahin, alles Übrige läuft weiter). Es gilt der Maßstab der Prüfung (`rules/review.md`). Der Auftrag folgt `rules/delegation.md`; die Pflichtlektüre aus dem Plugin steht in der Datei des Fachexperten.
-6. **Vorlage.** Dem Projektleiter wird in einer Datei (Annahme A2: `docs/03-review/`) vorgelegt: Änderungen, Nachholbedarf (mit betroffenen Dateien), neue Widersprüche (beide Regeln im Wortlaut). Im Gespräch wird darauf verwiesen; Befunde mit Wirkung für den Nutzer entscheidet der Projektleiter.
-7. **Entscheidung.** Rückfrage mit Optionen je Gegenstand (AppTrellis, Regelwerk): jetzt abgleichen, später, bewusst nicht. Widersprüche werden einzeln entschieden.
+2. **Plugin aktualisieren.** `tools/brief.py update` (TOL-09) vergleicht die installierte Fassung des Plugins mit dem neuesten Release-Tag `v<x.y.z>` der Quelle des Marketplaces (nur lesend) und nennt bei neuerer Fassung die Befehle zur Aktualisierung (`claude plugin marketplace update <marketplace>`, `claude plugin update <plugin>@<marketplace> --scope <bereich>`). Rückfrage mit Optionen: jetzt aktualisieren (der Koordinator führt die Befehle im Projektordner aus; schlägt das fehl, nennt er sie zur Ausführung im Terminal), Befehle nur anzeigen, mit der installierten Fassung fortfahren. Nach einer Aktualisierung endet der Befehl: Die neue Fassung gilt erst nach `/reload-plugins` oder in einer neuen Sitzung (Eingabe durch den Projektleiter); danach wird `sync` erneut aufgerufen. Ist die automatische Aktualisierung des Marketplaces aus, weist der Koordinator darauf hin. Ohne Git, Netz oder Release-Tag geht es mit der installierten Fassung weiter (Annahme A5).
+3. **Fassungen bestimmen.** Vermerkte Fassung (`synced.apptrellis`, `synced.rulebook`) und aktuelle Fassung von AppTrellis (Plugin-Version) stehen in der Ausgabe von `brief.py`; die aktuelle Fassung des Regelwerks wird nach dessen Quelle ermittelt. Ohne Regelwerk (`none`) entfällt der Teil Regelwerk.
+4. **Gleiche Fassung.** Liegt keine neuere Fassung vor, Ergebnis „keine neuere Fassung“ melden, Folge-Befehle nennen; nichts ändern; `plugin/CHANGELOG.md` wird dann nicht gelesen.
+5. **AppTrellis, neuere Fassung.** Aus `plugin/CHANGELOG.md` je Version zwischen vermerktem und aktuellem Stand zusammenstellen: was sich ändert, was bestehende Projekte nachholen müssen. Mit dem Projekt abgleichen: welche Projektergebnisse, Dokumente, Konfigurationen oder Vorlagen betroffen wären.
+6. **Regelwerk, neuere Fassung.** Der `rules-expert` wird mit Auftrag, Profil, bisherigen Regelentscheidungen, Regeln von AppTrellis und den Änderungen seit dem vermerkten Stand beauftragt (nur Bericht und Aktualisierung des Regelwerk-Profils nach Freigabe). Er stellt Regel für Regel gegenüber und ordnet nach der Tabelle: strenger (Vermerk, strengere Regel gilt, ohne Rückfrage), lockerer (Vermerk, Regel von AppTrellis gilt, ohne Rückfrage), echter Widerspruch (Entscheidung des Projektleiters; die betroffene Arbeit ruht bis dahin, alles Übrige läuft weiter). Es gilt der Maßstab der Prüfung (`rules/review.md`). Der Auftrag folgt `rules/delegation.md`; die Pflichtlektüre aus dem Plugin steht in der Datei des Fachexperten.
+7. **Vorlage.** Dem Projektleiter wird in einer Datei (Annahme A2: `docs/03-review/`) vorgelegt: Änderungen, Nachholbedarf (mit betroffenen Dateien), neue Widersprüche (beide Regeln im Wortlaut). Im Gespräch wird darauf verwiesen; Befunde mit Wirkung für den Nutzer entscheidet der Projektleiter.
+8. **Entscheidung.** Rückfrage mit Optionen je Gegenstand (AppTrellis, Regelwerk): jetzt abgleichen, später, bewusst nicht. Widersprüche werden einzeln entschieden.
    * Jetzt: Nachholbedarf wird abgearbeitet oder als Folgearbeit festgehalten; neue Widerspruchsentscheidungen in `rule-decisions.md` (beide Regeln im Wortlaut, Entscheidung, Begründung, Geltungsbereich, Datum); Vermerke strenger/lockerer ebenfalls dort. Danach wird `synced` über `tools/project_config.py mark-synced` aktualisiert (B-01; Annahme A3).
    * Später: Eintrag in `gaps-and-exceptions.md` (was, warum, wer, bis wann); `synced` bleibt.
    * Bewusst nicht: Begründung in `decisions.md`; `synced` bleibt (Annahme A4).
-8. **Protokoll.** Jede Entscheidung wird in `decisions.md` (mit `DEC`-ID) protokolliert.
-9. **Abschluss.** Folge-Befehle je mit Zweck nennen (z.B. `configure`, `approve`, `change`, `status`).
+9. **Protokoll.** Jede Entscheidung wird in `decisions.md` (mit `DEC`-ID) protokolliert.
+10. **Abschluss.** Folge-Befehle je mit Zweck nennen (z.B. `configure`, `approve`, `change`, `status`).
 
 Verzweigung nach Projektkonfiguration: Element `rulebook` bestimmt, ob ein Regelwerk zu betrachten ist (H: nur Regeln von AppTrellis; T, E: wird erfragt, daher meist vorhanden).
 
@@ -80,6 +81,7 @@ Beauftragter Fachexperte: `rules-expert` (mittel; Schreibrechte: Regelwerk-Profi
 
 ## Abnahme
 
+* Liegt in der Quelle des Marketplaces eine neuere Fassung des Plugins als die installierte vor, nennt der Befehl beide Fassungen und die Befehle zur Aktualisierung, führt sie nur nach Rückfrage aus und endet danach mit dem Hinweis auf `/reload-plugins` und erneuten Aufruf.
 * Ist die vermerkte Fassung gleich der aktuellen, wird nichts verändert und „keine neuere Fassung“ gemeldet.
 * Bei neuerer Fassung nennt die Vorlage: Änderungen, Nachholbedarf, neue Widersprüche, je mit Fundstelle.
 * Strengere und lockerere Regelwerk-Regeln werden ohne Rückfrage vermerkt; echte Widersprüche werden dem Projektleiter vorgelegt, die betroffene Arbeit ruht.
@@ -96,6 +98,7 @@ Beauftragter Fachexperte: `rules-expert` (mittel; Schreibrechte: Regelwerk-Profi
 * A4: Bei „bewusst nicht“ bleibt der vermerkte Stand; ob die Fassung als „zur Kenntnis genommen“ zu vermerken ist, damit nicht bei jedem Change erneut gefragt wird, ist nicht festgelegt.
 * O1: Erledigt (B-04): `CHANGELOG.md` liegt in `plugin/` und wird mitinstalliert. Offen bleibt, wie die „aktuelle Fassung“ ermittelt wird (Annahme: Version in `plugin.json`, ausgegeben in der Kopfzeile von `brief.py`).
 * O2: Erledigt (B-01): `apptrellis.yaml` wird nur über `tools/project_config.py` geschrieben; `sync` nutzt `mark-synced`.
+* A5: Die verfügbare Fassung ist der neueste Release-Tag der Quelle (PKG-04: Tag nach jeder Veröffentlichung). Die Befehle `claude plugin …` sind laut Dokumentation von Claude Code für Shell und Skripte gedacht; dass sie aus der Sitzung heraus laufen, ist unter Windows erprobt, sonst nicht zugesichert; deshalb die Ausweichlösung „im Terminal ausführen“.
 
 ## Änderungsprotokoll
 
@@ -107,3 +110,4 @@ Beauftragter Fachexperte: `rules-expert` (mittel; Schreibrechte: Regelwerk-Profi
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`; Versionsvergleich aus der Ausgabe, `CHANGELOG.md` erst bei neuerer Fassung; Auftrag nach `rules/delegation.md` und `rules/agent-contract.md`, Umgang mit Befunden nach `rules/findings.md` |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |
+| 1.3.0 | 2026-12-15 | Neuer Schritt 1: installierte gegen verfügbare Fassung des Plugins prüfen (`brief.py update`), Befehle zur Aktualisierung ausführen oder anbieten (A5); freigegeben durch den Projektleiter |

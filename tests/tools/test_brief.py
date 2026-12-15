@@ -3,7 +3,11 @@ from __future__ import annotations
 
 import unittest
 
-from apptrellis_testlib import PLUGIN, TempCase, doc_text, run_tool, write
+import contextlib
+import io
+import json
+
+from apptrellis_testlib import PLUGIN, TempCase, doc_text, git, git_available, run_tool, write
 
 import brief
 
@@ -236,6 +240,58 @@ class Doctor(TempCase):
     def test_missing_program_has_install_hint(self) -> None:
         self.assertIsNone(brief._probe(["apptrellis-gibt-es-nicht", "--version"]))
         self.assertTrue(brief._install_hint("git"))
+
+
+
+@unittest.skipUnless(git_available(), "git nicht verfügbar")
+class Update(TempCase):
+    """Fälle 21 bis 23: ``update`` vergleicht installierte und verfügbare Fassung."""
+
+    def _setup(self, installed: str, tags: list[str], auto: bool = False) -> Path:
+        remote = self.tmp / "remote"
+        remote.mkdir()
+        git(remote, "init", "-q")
+        write(remote / "README.md", "x")
+        git(remote, "add", "-A")
+        git(remote, "commit", "-q", "-m", "x")
+        for tag in tags:
+            git(remote, "tag", tag)
+        plugins = self.tmp / "plugins"
+        root = plugins / "cache" / "mp" / "apptrellis" / installed
+        write(root / ".claude-plugin" / "plugin.json", json.dumps({"name": "apptrellis", "version": installed}))
+        write(plugins / "known_marketplaces.json", json.dumps(
+            {"mp": {"source": {"source": "git", "url": str(remote)}, "autoUpdate": auto}}))
+        write(plugins / "installed_plugins.json", json.dumps({"plugins": {"apptrellis@mp": [
+            {"scope": "project", "projectPath": str(self.tmp / "proj"), "installPath": str(root), "version": installed}]}}))
+        (self.tmp / "proj").mkdir()
+        write(self.tmp / "proj" / "apptrellis.yaml", CONFIG)
+        return root
+
+    def _run(self, root: Path) -> str:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(brief.update(str(self.tmp / "proj"), plugin_root=root), 0)
+        return out.getvalue()
+
+    def test_21_newer_release_lists_commands(self) -> None:
+        text = self._run(self._setup("0.1.0", ["v0.1.0", "v0.2.0", "v0.10.0"]))
+        self.assertIn("PLUGIN verfügbar: 0.10.0", text)
+        self.assertIn("STAND neuer", text)
+        self.assertIn("BEFEHL claude plugin marketplace update mp", text)
+        self.assertIn("BEFEHL claude plugin update apptrellis@mp --scope project", text)
+        self.assertIn("AUTOUPDATE aus", text)
+
+    def test_22_current_release(self) -> None:
+        text = self._run(self._setup("0.2.0", ["v0.1.0", "v0.2.0"], auto=True))
+        self.assertIn("STAND aktuell", text)
+        self.assertNotIn("BEFEHL", text)
+        self.assertIn("AUTOUPDATE an", text)
+
+    def test_23_no_tag_or_no_marketplace(self) -> None:
+        self.assertIn("STAND unbekannt", self._run(self._setup("0.1.0", [])))
+        loose = self.tmp / "loose"
+        write(loose / ".claude-plugin" / "plugin.json", json.dumps({"version": "0.1.0"}))
+        self.assertIn("nicht aus einem Marketplace", self._run(loose))
 
 
 if __name__ == "__main__":

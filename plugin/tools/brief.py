@@ -7,12 +7,16 @@ Aufruf:
     python brief.py elements [--root <Projektordner>]
     python brief.py tech  <name> [<Nr> ...] [--root <Projektordner>]
     python brief.py tech  --list [--root <Projektordner>]
+    python brief.py doctor
+    python brief.py update [--root <Projektordner>]
 
 ``start`` ersetzt die gemeinsamen Startschritte der Befehle: Es prüft die Voraussetzungen, gibt den Stand
 des Projekts in Kurzform aus und nennt die Regeldateien, die der Befehl liest (rules/reading.yaml).
 ``elements`` gibt Klassen, Schutzbedarfsstufen und, wenn konfiguriert, alle Prozesselemente mit Variante
 und Inhalt aus (ersetzt das Lesen von rules/process-elements.yaml).
 ``tech`` gibt von einem Technologie-Skill nur die genannten Punkte aus.
+``update`` vergleicht die installierte Fassung des Plugins mit dem neuesten Release-Tag der Quelle des
+Marketplaces und nennt die Befehle zur Aktualisierung (führt sie nicht aus).
 
 Exitcodes: 0 Ausgabe erstellt (auch mit Zeile ``STOP``); 2 Aufruf- oder Lesefehler; 3 Skill nicht gefunden.
 Das Werkzeug schreibt nie. Nur Standardbibliothek.
@@ -503,6 +507,102 @@ def doctor() -> int:
     return 0
 
 
+# ---------------------------------------------------------------------------
+# update
+# ---------------------------------------------------------------------------
+
+SEMVER = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)$")
+
+
+def _semver(text: str) -> tuple[int, int, int] | None:
+    match = SEMVER.match(text.strip())
+    return tuple(int(x) for x in match.groups()) if match else None  # type: ignore[return-value]
+
+
+def _read_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError):
+        return None
+
+
+def _source_url(source: dict) -> str | None:
+    """Git-Adresse der Quelle eines Marketplaces (git, github, Ordner)."""
+    if not isinstance(source, dict):
+        return None
+    if source.get("url"):
+        return str(source["url"])
+    if source.get("repo"):
+        return f"https://github.com/{source['repo']}.git"
+    if source.get("path"):
+        return str(source["path"])
+    return None
+
+
+def remote_release(url: str) -> tuple[str | None, str]:
+    """Neuester Release-Tag v<x.y.z> der Quelle (``git ls-remote``, nur lesend) und ggf. Fehlertext."""
+    if shutil.which("git") is None:
+        return None, "Git nicht gefunden"
+    try:
+        done = subprocess.run(["git", "ls-remote", "--tags", "--refs", url, "v*"], capture_output=True, text=True,
+                              timeout=30, errors="replace")
+    except (OSError, subprocess.SubprocessError) as exc:
+        return None, f"git ls-remote fehlgeschlagen: {exc}"
+    if done.returncode != 0:
+        return None, _short((done.stderr or "").strip() or f"git ls-remote Exitcode {done.returncode}", 120)
+    tags = [line.rsplit("refs/tags/", 1)[-1] for line in done.stdout.splitlines() if "refs/tags/" in line]
+    versions = sorted((v, t) for t in tags if (v := _semver(t)))
+    if not versions:
+        return None, "kein Release-Tag v<x.y.z> in der Quelle"
+    return versions[-1][1].lstrip("v"), ""
+
+
+def update(root_arg: str | None, plugin_root: Path = PLUGIN) -> int:
+    """Installierte gegen verfügbare Fassung; nennt die Befehle zur Aktualisierung."""
+    installed = json.loads((plugin_root / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")).get("version", "?")
+    # Installiert aus einem Marketplace: <plugins>/cache/<marketplace>/<plugin>/<version>
+    parts = plugin_root.resolve().parts
+    if len(parts) < 4 or parts[-4].lower() != "cache":
+        print(f"PLUGIN installiert: {installed} (nicht aus einem Marketplace geladen, z.B. --plugin-dir)")
+        print("STAND unbekannt: kein Marketplace, nichts zu aktualisieren")
+        return 0
+    plugins_dir = plugin_root.resolve().parents[3]
+    marketplace, plugin = parts[-3], parts[-2]
+    key = f"{plugin}@{marketplace}"
+    entry = (_read_json(plugins_dir / "known_marketplaces.json") or {}).get(marketplace) or {}
+    url = _source_url(entry.get("source") or {})
+    project = find_project_root(Path(root_arg) if root_arg else Path.cwd())
+    scope = None
+    installs = (_read_json(plugins_dir / "installed_plugins.json") or {}).get("plugins", {}).get(key, [])
+    installs = [i for i in installs if isinstance(i, dict)] if isinstance(installs, list) else []
+    here = Path(project).resolve() if project else None
+    # Vorrang: Eintrag dieses Projekts, sonst Eintrag dieses Installationsordners, sonst Benutzer
+    for test in (lambda i: here is not None and i.get("projectPath") and Path(i["projectPath"]).resolve() == here,
+                 lambda i: i.get("installPath") and Path(i["installPath"]).resolve() == plugin_root.resolve(),
+                 lambda i: i.get("scope") == "user"):
+        found = next((i for i in installs if test(i)), None)
+        if found:
+            scope = found.get("scope")
+            break
+    scope = scope or "user"
+    print(f"PLUGIN {key} installiert: {installed} (Geltungsbereich {scope})")
+    available, error = remote_release(url) if url else (None, "Quelle des Marketplaces nicht gefunden")
+    if available is None:
+        print(f"PLUGIN verfügbar: nicht ermittelbar ({error})")
+        print("STAND unbekannt")
+    else:
+        print(f"PLUGIN verfügbar: {available} (Release-Tag v{available}, {url})")
+        newer = (_semver(available) or (0, 0, 0)) > (_semver(installed) or (0, 0, 0))
+        print("STAND neuer" if newer else "STAND aktuell")
+        if newer:
+            print(f"BEFEHL claude plugin marketplace update {marketplace}")
+            print(f"BEFEHL claude plugin update {key} --scope {scope}")
+            print("DANACH /reload-plugins oder neue Sitzung (Eingabe durch den Projektleiter), dann den Befehl erneut aufrufen")
+    print(f"AUTOUPDATE {'an' if entry.get('autoUpdate') else 'aus'}" +
+          ("" if entry.get("autoUpdate") else " (einschalten: /plugin, Reiter Marketplaces)"))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="brief.py", description="Startwerkzeug der Befehle")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -512,6 +612,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("elements")
     p.add_argument("--root")
     sub.add_parser("doctor")
+    p = sub.add_parser("update")
+    p.add_argument("--root")
     p = sub.add_parser("tech")
     p.add_argument("name", nargs="?")
     p.add_argument("numbers", nargs="*")
@@ -528,6 +630,8 @@ def main(argv: list[str] | None = None) -> int:
             return elements(args.root)
         if args.cmd == "doctor":
             return doctor()
+        if args.cmd == "update":
+            return update(args.root)
         return tech(args.name, args.numbers, args.list_only, args.root)
     except OSError as exc:
         print(f"Fehler beim Lesen: {exc}", file=sys.stderr)

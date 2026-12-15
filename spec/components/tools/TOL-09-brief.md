@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.0.0
-date: 2026-12-14
+version: 1.1.0
+date: 2026-12-15
 ---
 
 # TOL-09 – `brief.py`: Startwerkzeug der Befehle
@@ -38,6 +38,7 @@ python brief.py elements [--root <Projektordner>]
 python brief.py tech <name> [<Nr> ...] [--root <Projektordner>]
 python brief.py tech --list [--root <Projektordner>]
 python brief.py doctor
+python brief.py update [--root <Projektordner>]
 ```
 
 **Lesetabelle `rules/reading.yaml`.** Je Befehl: `config` (`required`: ohne `apptrellis.yaml` anhalten; `optional`: Stand nur, wenn vorhanden; `none`: kein Projektstand), `read` (zu Beginn vollständig lesen), `delegate` (vor dem ersten Auftrag an einen Fachexperten), `review` (vor einem Prüfauftrag und bei einem Prüfbericht), `lookup` (nur bei Bedarf), `elements` (Prozesselemente, deren Variante der Befehl braucht; `all` für alle), `packages` (Zusatzpakete). Jeder Befehl des Plugins hat genau einen Eintrag. Die Datei ist die einzige Stelle, die festlegt, welche Regeldatei welcher Befehl liest.
@@ -60,6 +61,12 @@ Register werden aus der ersten Tabelle gelesen, deren Kopf mit `ID` beginnt; Zei
 **`tech`.** Gibt die genannten Punkte (`## <Nr>. …`) des Skills aus, ohne Nummern alle nummerierten Punkte; erste Zeile: Name, Status, Version, Pfad. Ein Skill des Projekts geht dem gleichnamigen des Plugins vor. `--list`: alle Technologie-Skills mit Status, Version und Pfad (ohne die Befehle `tech-add` und `tech-promote`).
 
 **`doctor`.** Lokale Programme und Zusatzpakete für `setup`: je Zeile `OK` oder `FEHLT`, Name, bei `OK` die Version, bei `FEHLT` Zweck und Installationsweg für das Betriebssystem. Geprüft: Python ab 3.10, Git, unter Windows die Git Bash neben Git for Windows (ein `bash` im Suchpfad kann die WSL sein und zählt nicht), GitHub CLI, Docker, Tesseract mit den Sprachdaten `deu` und `eng`, die Pakete `pyyaml`, `openpyxl`, `pillow`, `pytesseract`. Installiert nichts; Exitcode 0.
+
+**`update`.** Für `sync`: vergleicht die installierte Fassung des Plugins mit der verfügbaren und nennt die Befehle zur Aktualisierung; führt nichts aus und schreibt nichts.
+* Installiert ist das Plugin aus einem Marketplace, wenn es unter `<plugins>/cache/<marketplace>/<plugin>/<version>/` liegt (Ablage von Claude Code). Sonst (z.B. `--plugin-dir`): Zeile „nicht aus einem Marketplace geladen“, `STAND unbekannt`.
+* Quelle des Marketplaces und Schalter `autoUpdate` aus `<plugins>/known_marketplaces.json`; Geltungsbereich der Installation aus `<plugins>/installed_plugins.json` (Vorrang: Eintrag des Projekts, Eintrag des Installationsordners, Benutzer). Beide Dateien sind Ablagen von Claude Code, keine zugesicherte Schnittstelle; fehlen Angaben, wird `STAND unbekannt` gemeldet.
+* Verfügbare Fassung: neuester Release-Tag `v<x.y.z>` der Quelle über `git ls-remote --tags` (nur lesend; PKG-04).
+* Ausgabe: `PLUGIN … installiert`, `PLUGIN verfügbar`, `STAND neuer|aktuell|unbekannt`; bei `neuer` die Zeilen `BEFEHL claude plugin marketplace update <marketplace>`, `BEFEHL claude plugin update <plugin>@<marketplace> --scope <bereich>` und `DANACH /reload-plugins …`; `AUTOUPDATE an|aus`. Exitcode 0, auch ohne Netz oder Git.
 
 ## Ergebnisse
 
@@ -98,6 +105,9 @@ Unit-Tests `tests/tools/test_brief.py`:
 | 18 | `elements` ohne Konfiguration | Klassen, Schutzbedarf mit Untergrenzen, Inhalt je Variante |
 | 19 | `elements` mit Konfiguration | zwölf Elemente mit Variante, Abweichung, Vermerk |
 | 20 | `doctor` | Zeile je Programm und Paket mit `OK` oder `FEHLT`; fehlendes Programm mit Installationsweg; Exitcode 0 |
+| 21 | `update`, Quelle mit neuerem Release-Tag | `STAND neuer`, höchster Tag numerisch (0.10.0 vor 0.2.0), beide `BEFEHL`-Zeilen mit Geltungsbereich, `AUTOUPDATE` |
+| 22 | `update`, gleiche Fassung | `STAND aktuell`, keine `BEFEHL`-Zeile |
+| 23 | `update` ohne Release-Tag oder ohne Marketplace | `STAND unbekannt`, Exitcode 0 |
 
 ## Annahmen und offene Punkte
 
@@ -113,3 +123,4 @@ Unit-Tests `tests/tools/test_brief.py`:
 | 0.1.0 | 2026-12-14 | Angelegt (Token-Sparsamkeit Stufe 1) |
 | 0.2.0 | 2026-12-14 | Stufe 2: Unterbefehl `doctor` |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-15 | Unterbefehl `update` für `sync` (Fälle 21 bis 23); freigegeben durch den Projektleiter |
