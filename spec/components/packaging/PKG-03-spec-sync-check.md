@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 version: 1.2.0
 date: 2026-12-15
 ---
@@ -132,4 +132,4 @@ Testbasis: ein kleines Beispielrepo mit zwei Spezifikationen und passendem `plug
 | 1.0.2 | 2026-12-14 | Festlegungen beim Bau (3f) |
 | 1.0.3 | 2026-12-14 | 3g: Evals in plugin/evals/, Unit-Tests als Abnahme für Hooks, Werkzeuge und Packaging |
 | 1.1.0 | 2026-12-14 | DEC-002: Prüffall nur noch für Hooks, Werkzeuge und Packaging erwartet |
-| 1.2.0 | 2026-12-15 | Versionserhöhung ohne `--base` gegen den neuesten Release-Tag geprüft; Warnung `NO_RELEASE_TAG`; Option `--no-base` |
+| 1.2.0 | 2026-12-15 | Versionserhöhung ohne `--base` gegen den neuesten Release-Tag geprüft; Warnung `NO_RELEASE_TAG`; Option `--no-base`; freigegeben durch den Projektleiter |

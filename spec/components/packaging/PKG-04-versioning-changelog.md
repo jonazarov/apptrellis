@@ -1,5 +1,5 @@
 ---
-status: draft
+status: approved
 version: 1.2.0
 date: 2026-12-15
 ---
@@ -110,4 +110,4 @@ Bis zur ersten Fassung, mit der ein Projekt die Phasen 0 bis 5 durchlaufen hat, 
 | 0.1.1 | 2026-12-14 | B-04 (`CHANGELOG.md` liegt in `plugin/`), A-10 (Marketplace-Name) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-14 | DEC-002: `1.0.0` nach dem ersten vollständigen Durchlauf statt nach bestandenen Evals |
-| 1.2.0 | 2026-12-15 | Prüfung der Versionserhöhung nach jeder Freigabe (Regel 4, `CLAUDE.md` im Plugin-Repo); `check_spec.py` prüft ohne `--base` gegen den letzten Release-Tag |
+| 1.2.0 | 2026-12-15 | Prüfung der Versionserhöhung nach jeder Freigabe (Regel 4, `CLAUDE.md` im Plugin-Repo); `check_spec.py` prüft ohne `--base` gegen den letzten Release-Tag; freigegeben durch den Projektleiter |
