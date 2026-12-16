@@ -4,7 +4,7 @@
 
 AppTrellis ist ein Plugin für KI-Coding-Agenten (zunächst Claude Code), das die Entwicklung einer Anwendung von der ersten Idee bis zum Betrieb begleitet. Der Mensch führt als Projektleiter; ein Koordinator und spezialisierte Fachexperten arbeiten zu. Grundsatz: erst Dokumentation, dann Konfiguration, dann Code.
 
-> **Stand:** Version 0.1 für Claude Code, in Erprobung.
+> **Stand:** Version 0.4 für Claude Code, in Erprobung.
 
 **Inhalt:** [Die Idee](#die-idee) · [Die Vision](#die-vision) · [Phasenmodell](#phasenmodell) · [Installation und erste Schritte](#installation-und-erste-schritte) · [Aufbau dieses Repos](#aufbau-dieses-repos)
 
@@ -128,19 +128,30 @@ In jeder Phase verfügbar:
 
 | Befehl | Wirkung |
 |---|---|
-| `/apptrellis:approve` | Prüfbericht und Freigabevorlage zu einem Dokument ansehen, Einwände äußern oder freigeben. Fachexperten setzen nur auf freigegebenen Ständen auf. |
-| `/apptrellis:status` | Stand abrufen: Phase, Projektkonfiguration, offene Fragen, Dokumente je Status. Damit setzt auch eine neue Sitzung oder eine andere Person auf. |
+| `/apptrellis:approve` | Prüfbericht und Freigabevorlage zu einem Phasenschritt ansehen, Einwände äußern oder freigeben. Fachexperten setzen nur auf freigegebenen Ständen auf. |
+| `/apptrellis:status` | Stand abrufen: Phase, Projektkonfiguration, offene Fragen, Freigabestand je Phasenschritt. Damit setzt auch eine neue Sitzung oder eine andere Person auf. |
 | `/apptrellis:configure` | Projektkonfiguration anzeigen und ändern. |
 | `/apptrellis:anonymize` | Screenshots und Daten aus `raw/` anonymisieren, bevor sie ins Repo gelangen. |
-| `/apptrellis:sync` | Projekt mit einer neueren Fassung von AppTrellis oder eines Regelwerks abgleichen. |
+| `/apptrellis:sync` | Projekt mit einer neueren Fassung von AppTrellis oder eines Regelwerks abgleichen; holt nach, was eine neue Fassung von bestehenden Projekten verlangt. |
 
 Alle Befehle mit ihrer Wirkung: [KI-Umsetzung, Abschnitt 3.3](spec/implementation.md#33-befehle-skills).
+
+**Freigaben**
+
+Freigegeben wird je Phasenschritt, nicht je Datei: zum Beispiel die fachliche Spezifikation, die Grundlagen des Entwurfs, die Baustein-Mockups, die Module, die Oberflächen-Mockups und zuletzt der Entwurf als Ganzes. Der Stand steht in `docs/00-project/approvals.yaml`.
+
+* Rückfragen und Prüfbefunde werden zuerst geklärt und eingearbeitet; danach geben Sie den Schritt einmal frei.
+* Ändert sich nach der Freigabe eine Datei des Schritts, gilt er als geändert. Die nächste Freigabevorlage zeigt dann nur, was sich geändert hat.
+* Code entsteht erst, wenn fachliche Spezifikation und Entwurf freigegeben und seitdem unverändert sind.
+* Die Mockups aller Oberflächen erhalten Sie zuerst als Übersicht (`docs/02-technical/mockups/index.html`). Danach entscheiden Sie, ob Sie selbst prüfen oder ein Fachexperte.
 
 **Gut zu wissen**
 
 * Sie können eine Sitzung jederzeit beenden. Der Stand steht in den Dateien, nicht im Chat.
 * Echte Personendaten gehören nur in den Ordner `raw/`, der von Git ausgeschlossen ist.
 * Merge und Release-Tag erfolgen nur nach Ihrer ausdrücklichen Bestätigung.
+* Nach dem ersten Release entsteht jede Änderung auf einem eigenen Zweig `change/<CHG-ID>`, den `/apptrellis:change` anlegt; `main` zeigt den veröffentlichten Stand.
+* Die Datenübernahme mit echten Daten führen Sie selbst aus, außerhalb der Agenten. `/apptrellis:migrate` nennt dafür die Umgebung, die Ihre Organisation für echte Daten freigegeben hat, oder fragt danach.
 * Plugins werden in lokalen Sitzungen unterstützt, nicht in WSL-Sitzungen; in SSH-Sitzungen laufen die Hooks des Plugins unter Umständen nicht.
 * Aktualisieren: `claude plugin marketplace update apptrellis`, dann `claude plugin update apptrellis@apptrellis`. Was bestehende Projekte nach einer neuen Version nachholen müssen, steht in [`plugin/CHANGELOG.md`](plugin/CHANGELOG.md); `/apptrellis:sync` wertet es aus.
 

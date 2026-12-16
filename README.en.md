@@ -4,7 +4,7 @@
 
 AppTrellis is a plugin for AI coding agents (Claude Code first) that guides the development of an application from the first idea to operation. A human leads as project lead; a coordinator and specialised experts do the work. Principle: documentation first, configuration second, code third.
 
-> **Status:** version 0.1 for Claude Code, in trial.
+> **Status:** version 0.4 for Claude Code, in trial.
 >
 > **Language:** the plugin currently talks to you in German, and the documents it produces are German. Commands, expert names, file names and folder names are English.
 
@@ -130,19 +130,30 @@ Available in every phase:
 
 | Command | Effect |
 |---|---|
-| `/apptrellis:approve` | View the review report and approval summary for a document, raise objections or approve. Experts only build on approved states. |
-| `/apptrellis:status` | Show the current state: phase, project configuration, open questions, documents by status. This is also how a new session or another person picks up the work. |
+| `/apptrellis:approve` | View the review report and approval summary for a phase step, raise objections or approve. Experts only build on approved states. |
+| `/apptrellis:status` | Show the current state: phase, project configuration, open questions, approval state per phase step. This is also how a new session or another person picks up the work. |
 | `/apptrellis:configure` | Show and change the project configuration. |
 | `/apptrellis:anonymize` | Anonymise screenshots and data from `raw/` before they enter the repo. |
-| `/apptrellis:sync` | Align the project with a newer version of AppTrellis or of a rulebook. |
+| `/apptrellis:sync` | Align the project with a newer version of AppTrellis or of a rulebook; catches up on what a new version requires of existing projects. |
 
 All commands and what they do: [AI implementation, section 3.3](spec/implementation.md#33-befehle-skills) (German).
+
+**Approvals**
+
+Approval is given per phase step, not per file: for example the functional specification, the foundations of the design, the component mockups, the modules, the screen mockups and finally the design as a whole. The state is kept in `docs/00-project/approvals.yaml`.
+
+* Questions and review findings are settled and worked in first; after that you approve the step once.
+* If a file of the step changes after approval, the step counts as changed. The next approval summary then shows only what changed.
+* Code is written only once the functional specification and the design are approved and unchanged since.
+* You receive the mockups of all screens as an overview first (`docs/02-technical/mockups/index.html`). You then decide whether you review them yourself or an expert does.
 
 **Good to know**
 
 * You can end a session at any time. The state lives in the files, not in the chat.
 * Real personal data belongs only in the `raw/` folder, which is excluded from Git.
 * Merge and release tag happen only after your explicit confirmation.
+* After the first release, every change is made on its own branch `change/<CHG-ID>`, created by `/apptrellis:change`; `main` shows the released state.
+* You run the data migration with real data yourself, outside the agents. `/apptrellis:migrate` names the environment your organisation has approved for real data, or asks for it.
 * Plugins are supported in local sessions, not in WSL sessions; in SSH sessions the plugin's hooks may not run.
 * Updating: `claude plugin marketplace update apptrellis`, then `claude plugin update apptrellis@apptrellis`. What existing projects need to catch up on after a new version is listed in [`plugin/CHANGELOG.md`](plugin/CHANGELOG.md); `/apptrellis:sync` evaluates it.
 
