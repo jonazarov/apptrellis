@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.3.0
-date: 2026-12-14
+version: 1.3.1
+date: 2026-12-16
 ---
 
 # CMD-17 `/apptrellis:learn-promote`
@@ -39,7 +39,7 @@ Das „Zurückführen“ des Lernens aus der Zusammenarbeit: Erkenntnisse zur Ar
 
 ## Eingaben
 
-* Start (KI-Umsetzung 3.3, letzter Absatz): `tools/brief.py start learn-promote` (TOL-09) prüft Voraussetzungen (Zeilen `STOP`, `HINWEIS`) und gibt den Stand des Projekts in Kurzform aus (Konfiguration, Status der Dokumente, offene Fragen, Lücken und Ausnahmen); fehlende Voraussetzungen werden gemeldet, statt Annahmen zu treffen.
+* Start (KI-Umsetzung 3.3, letzter Absatz): `tools/brief.py start learn-promote` (TOL-09) prüft Voraussetzungen (Zeilen `STOP`, `HINWEIS`) und gibt den Stand des Projekts in Kurzform aus (Konfiguration, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen); fehlende Voraussetzungen werden gemeldet, statt Annahmen zu treffen.
 * Pflichtlektüre: die Leseliste aus der Ausgabe (Lesetabelle `rules/reading.yaml`: `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`), `ways-of-working.md` (immer vollständig). Weitere Register unter `docs/00-project/` nur bei Bedarf.
 * Nachschlagen: Dokumente im Projekt, soweit zur Prüfung auf Projektbezug nötig (nur zum Erkennen, nicht zum Übernehmen); Eingang `learnings/inbox/` des Plugin-Repos zur Vermeidung von Dubletten.
 * Angaben des Projektleiters: Auswahl der zu übernehmenden Erkenntnisse, Bestätigung der verallgemeinerten Fassung, Bestätigung zum Anlegen des Pull Requests.
@@ -103,3 +103,4 @@ Keine Fachexperten beauftragt (Verallgemeinern und Prüfen durch den Koordinator
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`; `ways-of-working.md` weiterhin vollständig |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |
 | 1.3.0 | 2026-12-14 | DEC-002: überträgt auch Fehler im Plugin (Bestandteil, erwartetes und tatsächliches Verhalten, Fassung, Plattform) in den Eingang |
+| 1.3.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

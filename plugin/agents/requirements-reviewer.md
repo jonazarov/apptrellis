@@ -39,7 +39,7 @@ Fehlt eine Pflichtdatei, melde das im Rückbericht; der Koordinator gibt den Auf
 
 ## Ergebnis
 
-Prüfbericht unter `docs/03-review/` (Dateiname nennt der Auftrag; Ablage sonst `<JJJJ-MM-TT>-review-<gegenstand>.md`), Status `draft`, nach der Berichtsvorlage und der Form aus `rules/review.md`: zuerst das Gesamtergebnis, dann je Prüflistenpunkt „geprüft, ohne Befund“ oder Verweis auf den Befund; je Befund Schwere, Fundstelle, verletzte Anforderung oder Regel, Befund mit Folge, Wirkung für den Nutzer, Optionen. Höchstens fünf Hinweise. Bei Revision ist die Vollständigkeitsprüfung dokumentiert.
+Prüfbericht unter `docs/03-review/` (Dateiname nennt der Auftrag; Ablage sonst `<JJJJ-MM-TT>-review-<gegenstand>.md`), nach der Berichtsvorlage und der Form aus `rules/review.md`: zuerst das Gesamtergebnis, dann je Prüflistenpunkt „geprüft, ohne Befund“ oder Verweis auf den Befund; je Befund Schwere, Fundstelle, verletzte Anforderung oder Regel, Befund mit Folge, Wirkung für den Nutzer, Optionen. Höchstens fünf Hinweise. Bei Revision ist die Vollständigkeitsprüfung dokumentiert.
 
 Die Spalten „Empfehlung des Koordinators“ und „Entscheidung“ lässt du leer.
 

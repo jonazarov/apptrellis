@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # CMD-01 setup
@@ -48,7 +48,7 @@ Phase 0: Der Befehl ordnet das Projekt im Dialog ein (Zweck, Zielgruppe, Kostenr
 
 ## Ablauf
 
-1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, nennt er den Installationsweg für das Betriebssystem, installiert nur nach Rückfrage und beendet `setup`) und führt `tools/brief.py start setup` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (soweit vorhanden: Konfiguration, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML entfällt; `brief.py` meldet fehlende Zusatzpakete als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen. Bei einem Erstlauf ist der Stand leer; das ist kein Fehler.
+1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, nennt er den Installationsweg für das Betriebssystem, installiert nur nach Rückfrage und beendet `setup`) und führt `tools/brief.py start setup` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (soweit vorhanden: Konfiguration, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML entfällt; `brief.py` meldet fehlende Zusatzpakete als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen. Bei einem Erstlauf ist der Stand leer; das ist kein Fehler.
 2. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze: Phase 0, Ziel (Einordnung und Setup), vorhandener Stand. Danach Rückfrage mit Optionen nach dem Sitzungsziel, z.B. „Einordnung abschließen“, „Setup vollständig durchführen“, „nur Projektkonfiguration festlegen“.
 3. **Einordnung im Dialog.** Klassen, Schutzbedarfsstufen und Inhalt der Varianten nennt `tools/brief.py elements`. Der Koordinator erfragt die Angaben einzeln und mit Antwortoptionen (Konzept, Phase 0, Tabelle) und hält sie in `project-profile.md` fest:
    * *Zweck* in zwei Sätzen.
@@ -67,7 +67,7 @@ Phase 0: Der Befehl ordnet das Projekt im Dialog ein (Zweck, Zielgruppe, Kostenr
    4. Jede Abweichung vom Standard der Klasse erhält einen Vermerk mit `DEC`-ID; `design-mockups: reduced` ist immer eine Abweichung mit `DEC`. Eine Variante unterhalb der Untergrenze des Schutzbedarfs erhält eine `EXC`-ID und einen Eintrag in `gaps-and-exceptions.md`.
    5. Fassungen unter `synced` eintragen: Version von AppTrellis; Regelwerk „none“ oder dessen Fassung.
    6. Schreibzugriff auf `apptrellis.yaml`: Die Datei wird nur über `tools/project_config.py` geschrieben (`init` durch diesen Befehl, `set` durch `configure`, `mark-synced` durch `sync`); der Hook auf Schreibzugriff lässt diese Aufrufe zu (B-01).
-5. **Dokumentationsstruktur einrichten.** Alle Ordner und Dateien der Repo-Vorlage (KI-Umsetzung 4) vorhanden und mit Kopf (`status: draft`, Version, Datum) versehen; `.gitignore` schließt `raw/` aus; `.claude/settings.json` enthält den Plugin-Eintrag (Marketplace `apptrellis`, A-10); `project-profile.md` erhält den Abschnitt „Umgebungen“ (Test-System, Zielumgebung des Prototyps, Hosts; A-07), den `prototype` und `build` ergänzen; `docs/00-project/changes.md` und `docs/04-release/` sind angelegt; fehlende Teile werden angelegt. `rulebook-profile.md` entsteht nur mit Regelwerk. Bringt ein Regelwerk eigene Fassungen von `CLAUDE.md` und `.claude/settings.json` mit, gehen diese vor; AppTrellis ergänzt sie nur.
+5. **Dokumentationsstruktur einrichten.** Alle Ordner und Dateien der Repo-Vorlage (KI-Umsetzung 4) vorhanden und mit Kopf (Version, Datum) versehen; `.gitignore` schließt `raw/` aus; `.claude/settings.json` enthält den Plugin-Eintrag (Marketplace `apptrellis`, A-10); `project-profile.md` erhält den Abschnitt „Umgebungen“ (Test-System, Zielumgebung des Prototyps, Hosts; A-07), den `prototype` und `build` ergänzen; `docs/00-project/changes.md` und `docs/04-release/` sind angelegt; fehlende Teile werden angelegt. `rulebook-profile.md` entsteht nur mit Regelwerk. Bringt ein Regelwerk eigene Fassungen von `CLAUDE.md` und `.claude/settings.json` mit, gehen diese vor; AppTrellis ergänzt sie nur.
 6. **Regelwerk zuschalten** (nur T und E, nur wenn eines angegeben wurde).
    1. Quelle erfragen (Repo, Ordner oder Dokumente).
    2. `rules-expert` beauftragen: Regelwerk-Profil `docs/00-project/rulebook-profile.md` mit den sechs Punkten (Quelle und Fassung; Fundort der verbindlichen Regeln und der Angebote; mitgebrachte Vorlagen; ergänzte oder ersetzte Skills und Prüf-Agenten; Vorgaben zu Design, Technologie und Kennzeichnungen; ob das Modell echte Personendaten sehen darf).
@@ -89,14 +89,14 @@ Phase 0: Der Befehl ordnet das Projekt im Dialog ein (Zweck, Zielgruppe, Kostenr
 | Datei | Status |
 |---|---|
 | `apptrellis.yaml` | angelegt (Klasse, Schutzbedarf, Varianten, `synced`) |
-| `docs/00-project/project-profile.md` | `draft`: Einordnung, Zugänge, Umgebungen |
+| `docs/00-project/project-profile.md` | Einordnung, Zugänge, Umgebungen |
 | `docs/00-project/decisions.md` | `DEC` zu Klasse, Schutzbedarf, Abweichungen, Widersprüchen |
 | `docs/00-project/gaps-and-exceptions.md` | `EXC` zu Unterschreitungen |
-| `docs/00-project/rulebook-profile.md`, `rule-decisions.md` | nur mit Regelwerk, `draft` bis zur Freigabe |
+| `docs/00-project/rulebook-profile.md`, `rule-decisions.md` | nur mit Regelwerk; das Profil bestätigt der Projektleiter im Gespräch |
 | `docs/00-project/open-questions.md` | Fragen, die im Dialog zurückgestellt wurden (`deferred`) |
 | übrige Dateien der Repo-Vorlage | angelegt, mit Kopf |
 
-Rückbericht an den Projektleiter im Gespräch: Zusammenfassung wie in Schritt 8. Der Befehl setzt nie `approved`.
+Rückbericht an den Projektleiter im Gespräch: Zusammenfassung wie in Schritt 8. Der Befehl setzt keinen Freigabestand.
 
 ## Regeln und Grenzen
 
@@ -121,14 +121,14 @@ Rückbericht an den Projektleiter im Gespräch: Zusammenfassung wie in Schritt 8
 6. Mit Regelwerk: `rulebook-profile.md` enthält die sechs Punkte; `rule-decisions.md` enthält je Abweichung einen Eintrag; bei einem echten Widerspruch liegen beide Regeln im Wortlaut vor und es gibt eine Entscheidung des Projektleiters, andernfalls ist die betroffene Arbeit als ruhend vermerkt.
 7. Ohne Regelwerk entsteht weder Profil noch `rule-decisions.md`-Eintrag.
 8. Keine Zugangsdaten stehen in Repo oder Chat.
-9. Kein Dokument trägt nach dem Befehl `status: approved`.
+9. Der Befehl setzt keinen Freigabestand: Kein Phasenschritt ist danach vorgelegt oder freigegeben.
 10. Eröffnung (Phase, Ziel, Stand), Frage nach dem Sitzungsziel und Liste der Folge-Befehle sind vorhanden.
 11. Ein zweiter Aufruf in einem bereits eingerichteten Projekt überschreibt `apptrellis.yaml` nicht.
 
 ## Annahmen und offene Punkte
 
 * Erledigt (B-01): Schreibzugriffe auf `apptrellis.yaml` laufen nur über `tools/project_config.py` (`init` durch `setup`).
-* Annahme: Nach der Rückfrage zur Bestätigung der Einordnung bleibt `project-profile.md` auf `draft`; ob es eine förmliche Freigabe über `approve` braucht, legen die Quellen nicht fest.
+* Annahme: Nach der Rückfrage zur Bestätigung der Einordnung bleibt `project-profile.md` ohne Freigabestand (es gehört zu keinem Phasenschritt); ob es eine förmliche Freigabe über `approve` braucht, legen die Quellen nicht fest.
 * Annahme: Der Befehl committet nicht selbst; er empfiehlt dem Projektleiter, den Stand zu committen.
 * Annahme: Technologiespezifische Zugangsprüfungen (Punkt 3 der Technologie-Skills) erfolgen in `design`, weil die Technologie erst in Phase 2 entschieden wird; `setup` prüft Zugänge allgemein.
 * Erledigt (A-01): Autonomiestufen entfallen.
@@ -150,3 +150,4 @@ Rückbericht an den Projektleiter im Gespräch: Zusammenfassung wie in Schritt 8
 | 1.0.3 | 2026-12-14 | 3g: Tesseract |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Prozesselemente über `brief.py elements`, Aufträge an den `rules-expert` nach `rules/delegation.md` und `rules/agent-contract.md` |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Schritt „Regelwerk zuschalten“ in `skills/setup/rulebook.md` ausgelagert; lokale Programme über `brief.py doctor`; allgemeine Regeln nicht wiederholt |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

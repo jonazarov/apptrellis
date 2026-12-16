@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.4.0
-date: 2026-12-14
+version: 1.5.0
+date: 2026-12-16
 ---
 
 # Rückverfolgung
@@ -93,7 +93,6 @@ Konzept-Abschnitt → Bestandteil → Datei oder Muster in `plugin/` → Test bz
 | Phase 5 (Abnahme, Go-live-Punkte, Release) | TPL-10 | `templates/release/**` | – |
 | Baustein-Katalog: Einheitlichkeit durch Bauweise; Rechtemodell | TOL-01 | `tools/check_config.py` | `../tests/tools/test_check_config.py` |
 | Status und Versionierung der Dokumente. | TOL-02 | `tools/document_status.py` | `../tests/tools/test_document_status.py` |
-| Status und Versionierung der Dokumente. | TOL-03 | `tools/set_status.py` | `../tests/tools/test_set_status.py` |
 | Projektklassen, Schutzbedarf, Projektkonfiguration. | TOL-04 | `tools/project_config.py` | `../tests/tools/test_project_config.py` |
 | technisch erzwungene Regel der Arbeitsumgebung | TOL-05 | `tools/hook_common.py` | `../tests/tools/test_hook_common.py` |
 | Screenshots, Daten und Vorführungen im Gespräch | TOL-06 | `tools/inspect_structure.py` | `../tests/tools/test_inspect_structure.py` |
@@ -101,6 +100,7 @@ Konzept-Abschnitt → Bestandteil → Datei oder Muster in `plugin/` → Test bz
 | Screenshots, Daten und Vorführungen im Gespräch | TOL-08 | `tools/redact_image.py` | `../tests/tools/test_redact_image.py` |
 | (nur KI-Umsetzung) | TOL-09 | `tools/brief.py, rules/reading.yaml` | `../tests/tools/test_brief.py` |
 | (nur KI-Umsetzung) | TOL-10 | `tools/check_docs.py` | `../tests/tools/test_check_docs.py` |
+| Freigabestand und Versionierung | TOL-11 | `tools/approval.py` | `../tests/tools/test_approval.py` |
 
 ## Änderungsprotokoll
 
@@ -116,3 +116,4 @@ Konzept-Abschnitt → Bestandteil → Datei oder Muster in `plugin/` → Test bz
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: TOL-10 ergänzt; CMD-01 mit `skills/setup/rulebook.md` |
 | 1.3.0 | 2026-12-14 | PKG-05 (Zeichenbudgets und Dopplungen) ergänzt |
 | 1.4.0 | 2026-12-14 | DEC-002: Spalte „Test bzw. Fall“; Evals nur noch als Prüffälle aus Fehlern |
+| 1.5.0 | 2026-12-16 | W-17: TOL-03 (`set_status.py`) entfällt, TOL-11 (`approval.py`) ergänzt; freigegeben durch den Projektleiter |

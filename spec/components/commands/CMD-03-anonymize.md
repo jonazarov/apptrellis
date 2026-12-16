@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # CMD-03 anonymize
@@ -46,7 +46,7 @@ Screenshots und Daten, die der Projektleiter in `raw/` abgelegt hat, werden so a
 
 ## Ablauf
 
-1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start anonymize` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich prüft er die Programme der Anonymisierung (Hinweise in `tools/anonymize_data.py --help` und `tools/redact_image.py --help`; für Bilder das Tesseract-Programm, das `brief.py` nicht prüft) und fragt vor jeder Installation eines fehlenden Zusatzpakets nach. Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen. Das Regelwerk-Profil (falls vorhanden) wertet er aus: Darf das Modell echte Personendaten sehen?
+1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start anonymize` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich prüft er die Programme der Anonymisierung (Hinweise in `tools/anonymize_data.py --help` und `tools/redact_image.py --help`; für Bilder das Tesseract-Programm, das `brief.py` nicht prüft) und fragt vor jeder Installation eines fehlenden Zusatzpakets nach. Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen. Das Regelwerk-Profil (falls vorhanden) wertet er aus: Darf das Modell echte Personendaten sehen?
 2. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze (Phase, Ziel: Anonymisierung, vorhandener Stand); Rückfrage nach dem Ziel, z.B. „Daten anonymisieren“, „Screenshots anonymisieren“, „alles aus `raw/`“. Der Befehl gehört in keine feste Phase; die Eröffnung nennt die aktuelle Phase des Projekts.
 3. **Voraussetzungen prüfen** (siehe oben) und die Dateien in `raw/` auflisten (nur Namen und Art, nicht den Inhalt); Rückfrage mit Optionen, welche verarbeitet werden. Der Koordinator öffnet keine Originaldaten.
 4. **Daten (CSV, Excel, Datenbankauszug).** `anonymizer` beauftragen:
@@ -67,7 +67,7 @@ Screenshots und Daten, die der Projektleiter in `raw/` abgelegt hat, werden so a
 | Datei | Status |
 |---|---|
 | `docs/01-functional/attachments/` | anonymisierte Daten und Bilder, je Datei mit Herkunftsangabe (ohne Inhalt des Originals) |
-| `docs/01-functional/mockups/` | nachgebaute Screenshots (Regelfall), mit Status |
+| `docs/01-functional/mockups/` | nachgebaute Screenshots (Regelfall) |
 | `raw/` | Originale und Zuordnungstabelle der Pseudonyme; nie im Repo |
 | `docs/01-functional/intake-notes.md` | Vermerke |
 
@@ -117,3 +117,4 @@ Rückbericht: Liste der verarbeiteten Dateien (Art, Ergebnisort), Hinweise.
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Aufträge nach `rules/delegation.md` und `rules/agent-contract.md` |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

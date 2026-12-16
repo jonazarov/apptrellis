@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-15
+version: 1.3.0
+date: 2026-12-16
 ---
 
 # TPL-08 Prüflisten je Art des Ergebnisses
@@ -152,7 +152,7 @@ Prüft `drift-checker` vor jedem Release und auf Wunsch.
 
 ### 4.7 Weitere Listen (Annahme: gleicher Aufbau)
 
-* **Schritt 3 der Phase 1** (`checklist-intake.md`, Kürzel IN): Übersicht nur auf Ebene Features, Rollen, Lebenszyklen (siehe TPL-05, 6): IN-1 Features vollständig und zweistufig; IN-2 jedes unterstützende Feature nennt ein Kern-Feature; IN-3 Rollen aus den Notizen ableitbar; IN-4 je Lebenszyklus Anlage bis Löschung; IN-5 Zuweisungen haben Gegenstück im Zielobjekt; IN-6 handelnde Rolle je Stufe; IN-7 Widersprüche zwischen Aussagen mit beiden Fundstellen; IN-8 naheliegende Annahmen gekennzeichnet statt einzeln vorgelegt; IN-9 keine Detailfragen und keine „denkbaren Funktionen“. Prüft `requirements-engineer` (Übersicht), nach `rules/review.md`.
+* **Schritt 3 der Phase 1** (`checklist-intake.md`, Kürzel IN): Übersicht nur auf Ebene Features, Rollen, Lebenszyklen, Rollenkonzept (siehe TPL-05, 6): IN-1 Features vollständig und zweistufig; IN-2 jedes unterstützende Feature nennt ein Kern-Feature; IN-3 Rollen aus den Notizen ableitbar; IN-4 je Lebenszyklus Anlage bis Löschung; IN-5 Zuweisungen haben Gegenstück im Zielobjekt; IN-6 handelnde Rolle je Stufe; IN-7 Widersprüche zwischen Aussagen mit beiden Fundstellen; IN-8 naheliegende Annahmen gekennzeichnet statt einzeln vorgelegt; IN-9 keine Detailfragen und keine „denkbaren Funktionen“; nur bei mehr als einer fachlichen Rolle: IN-10 jede Operation auf jedem Objekt hat mindestens eine Rolle, jede Rolle mindestens eine Tätigkeit; IN-11 Sichtbarkeit je Rolle und Objekt benannt; IN-12 die Matrix widerspricht keinem Lebenszyklus. Prüft `requirements-engineer` (Übersicht), nach `rules/review.md`.
 * **Nutzertest** (`checklist-usertest.md`, Kürzel NT): NT-1 Kernabläufe aus den Muss-Anforderungen mit ungeschicktem Verhalten (Fehlbedienung, leere Eingaben, Abbruch); NT-2 verständliche Fehlermeldungen; NT-3 Zustände leer/Fehler/fehlendes Recht; NT-4 Rollenwechsel; NT-5 Befunde, die Härtungsthemen sind, gesondert markiert. Prüft `user-tester`.
 * **Abgleich mit dem Regelwerk** (Kürzel RW; `rules-expert`): RW-1 Regel für Regel gegenübergestellt; RW-2 jede Abweichung als strenger/lockerer/Widerspruch eingeordnet; RW-3 bei Widerspruch beide Regeln im Wortlaut; RW-4 Fassung vermerkt.
 * **Technologie-Skill** (`checklist-technology-skill.md`, Kürzel TK; `independent-reviewer` bei `tech-add`, vor `tech-promote` und bei der ersten Nutzung eines Skills im Status `draft`): TK-1 die sieben Pflichtabschnitte nach TPL-09 vorhanden, Abschnitte 5 bis 7 bei Bedarf „entfällt“ mit Begründung; TK-2 keine tagesaktuellen Angaben (Preise, Lizenzbedingungen, Versionsstände, Sicherheitshinweise) und keine Zusammenfassung der verlinkten Dokumentation, Quellenverzeichnis mit Frage und Abrufdatum je Quelle und den Quellen für Preise, Versionen und Sicherheitshinweise, Unsicheres gekennzeichnet; TK-3 Erkennungsmerkmale für den `drift-checker` in Abschnitt 5 und 6 konkret prüfbar; TK-4 keine Projekt-, Organisations- oder Personendaten, keine Zugangsdaten; TK-5 `description` nennt Technologie und Anlass zum Laden; TK-6 Abgrenzung zu verwandten Skills benannt.
@@ -182,3 +182,4 @@ Prüft `drift-checker` vor jedem Release und auf Wunsch.
 | 1.0.1 | 2026-12-14 | 3g: Prüfliste Technologie-Skill |
 | 1.1.0 | 2026-12-14 | Prüfliste Technologie-Skill: TK-5 mit Grenze, TK-7 (Umfang und Dopplungen) |
 | 1.2.0 | 2026-12-15 | TK-2: keine tagesaktuellen Angaben, Quellenverzeichnis mit Pflichtquellen (KI-Umsetzung 3.5); freigegeben durch den Projektleiter |
+| 1.3.0 | 2026-12-16 | W-16: Prüfliste Schritt 3 um IN-10 bis IN-12 (fachliches Rollenkonzept) ergänzt; freigegeben durch den Projektleiter |

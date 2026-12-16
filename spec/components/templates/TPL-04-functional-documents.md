@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.0.0
-date: 2026-12-14
+version: 1.0.1
+date: 2026-12-16
 ---
 
 # TPL-04 Fachliche Dokumente (`docs/01-functional/`)
@@ -35,7 +35,7 @@ Kopf, Überblick, Inhaltsverzeichnis, Änderungsprotokoll nach TPL-02. Die Dokum
 ### 4.1 `intake-notes.md` (Gesprächsnotizen)
 
 * **Zweck:** Grundlage der Vollständigkeitsprüfung (Schritt 3) und der Revisionsprüfung; Primärquelle für das Herauskristallisieren (Schritt 2).
-* **Füllt:** Koordinator in `/apptrellis:idea` (auch bei Gesprächen mit Fachbereichen, die der Projektleiter führt und die KI mitlaufen lässt); keine Freigabe nötig, Status `draft` (Annahme).
+* **Füllt:** Koordinator in `/apptrellis:idea` (auch bei Gesprächen mit Fachbereichen, die der Projektleiter führt und die KI mitlaufen lässt); keine Freigabe nötig (Annahme).
 * **Gliederung:**
   1. Überblick: Zweck der Notizen, Zeitraum, Quellen.
   2. Notizen je Gespräch/Sitzung in Reihenfolge: Datum, Gesprächspartner (nur Rolle, keine Namen), Inhalt in Aussagen des Projektleiters bzw. Fachbereichs.
@@ -77,7 +77,7 @@ Kopf, Überblick, Inhaltsverzeichnis, Änderungsprotokoll nach TPL-02. Die Dokum
 ### 4.3 `design-notes.md` (Vormerkungen für Phase 2)
 
 * **Zweck:** nimmt Anforderungen auf, die das WIE betreffen (Position einer Schaltfläche, Anordnung, Farbe), damit sie in Phase 2 im Einzelnen erfasst werden.
-* **Füllt:** Koordinator in `idea`; beim ersten Vorkommen weist er den Projektleiter darauf hin. Keine Freigabe (Annahme: Status `draft`; Phase 2 hakt die Einträge ab).
+* **Füllt:** Koordinator in `idea`; beim ersten Vorkommen weist er den Projektleiter darauf hin. Keine Freigabe (Phase 2 hakt die Einträge ab).
 * **Eintrag:** Nr. (Annahme: `DN-n`, lokal), Gegenstand, Wortlaut des Projektleiters, betroffenes Feature/`REQ`, Status (offen | in Phase 2 entschieden mit Verweis | verworfen).
 * **Abgrenzung:** Technische Detailfragen, die an einer fachlichen Anforderung hängen (z.B. Performance-Grenze), stehen nicht hier, sondern in `requirements.md` mit „Entscheidung im Entwurf“.
 * **Umfang:** eine Tabelle; keine Gliederung nötig.
@@ -110,3 +110,4 @@ Kopf, Überblick, Inhaltsverzeichnis, Änderungsprotokoll nach TPL-02. Die Dokum
 |---|---|---|
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

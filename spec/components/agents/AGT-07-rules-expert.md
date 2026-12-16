@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # AGT-07 rules-expert
@@ -66,19 +66,19 @@ Nachschlagen: Skills und Prüf-Agenten des Regelwerks, Vorlagen des Regelwerks, 
 
 ## Ergebnisse
 
-| Datei | Status | Inhalt |
+| Datei | Freigabe | Inhalt |
 |---|---|---|
-| `docs/00-project/rulebook-profile.md` | `draft` (Freigabe durch den Projektleiter), nur mit Regelwerk | Regelwerk-Profil, sechs Punkte |
-| `docs/00-project/rule-decisions.md` | `draft` (Einträge `RD-nnn`) | Vermerke zu strengeren und lockereren Regeln; Widersprüche mit Wortlaut beider Regeln, Entscheidung offen |
-| Bericht (Pfad nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT>-rules.md` nach RUL-04) | `draft` | Abgleichsergebnis bzw. Liste der impliziten Anforderungen mit Quelle; Prüfbericht nach Konvention KI-Umsetzung 5, wenn er beim Abgleich prüft |
+| `docs/00-project/rulebook-profile.md` | Bestätigung durch den Projektleiter im Gespräch, nur mit Regelwerk | Regelwerk-Profil, sechs Punkte |
+| `docs/00-project/rule-decisions.md` | keine (Einträge `RD-nnn`) | Vermerke zu strengeren und lockereren Regeln; Widersprüche mit Wortlaut beider Regeln, Entscheidung offen |
+| Bericht (Pfad nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT>-rules.md` nach RUL-04) | keine | Abgleichsergebnis bzw. Liste der impliziten Anforderungen mit Quelle; Prüfbericht nach Konvention KI-Umsetzung 5, wenn er beim Abgleich prüft |
 
 Rückbericht an den Koordinator: Zusammenfassung (Zahl strengerer, lockerer, widersprüchlicher Regeln; Zahl impliziter Anforderungen), gelesene Dateien, Widersprüche, die der Projektleiter entscheiden muss, Angaben zum Sehen echter Daten (Punkt 6 des Profils).
 
 ## Regeln und Grenzen
 
-* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`, `rules/security-baseline.md`, `rules/review.md` beim Abgleich; Konventionen KI-Umsetzung 5.
-* Schreibrechte: Regelwerk-Profil, `rule-decisions.md` und Bericht (KI-Umsetzung 3.4, B-10; Einträge laut 3.7). Nicht: `apptrellis.yaml`, `decisions.md`, Spezifikationen. Setzt nie `approved`; ein Regelwerk-Profil bleibt `draft`, bis es der Projektleiter freigibt.
+* Schreibrechte: Regelwerk-Profil, `rule-decisions.md` und Bericht (KI-Umsetzung 3.4, B-10; Einträge laut 3.7). Nicht: `apptrellis.yaml`, `decisions.md`, Spezifikationen. Setzt keinen Freigabestand; ein Regelwerk-Profil gilt erst, wenn der Projektleiter es bestätigt hat.
 * Er entscheidet keinen Widerspruch; die Entscheidung mit Begründung, Geltungsbereich und Datum trägt der Koordinator nach der Entscheidung des Projektleiters ein (Annahme). Sie gilt für das Projekt und ändert AppTrellis nicht.
 * Er verändert das Regelwerk nicht und kopiert keine Inhalte einer Organisation in das Plugin.
 * Keine echten Personendaten; Zugänge nur nutzen, wenn sie für das Projekt zulässig sind.
@@ -97,7 +97,7 @@ Rückbericht an den Koordinator: Zusammenfassung (Zahl strengerer, lockerer, wid
 * Strengere Regel gilt, lockerere Regel von AppTrellis gilt, jeweils ohne Rückfrage vermerkt.
 * Mindestregeln werden durch keinen Eintrag unterschritten.
 * Implizite Anforderungen nennen die Quellregel und stehen nicht in der Übersicht von Phase 1 Schritt 3.
-* Nur die zugewiesenen Dateien geschrieben; kein Status `approved`.
+* Nur die zugewiesenen Dateien geschrieben; kein Freigabestand gesetzt.
 
 ## Annahmen und offene Punkte
 
@@ -118,3 +118,4 @@ Rückbericht an den Koordinator: Zusammenfassung (Zahl strengerer, lockerer, wid
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

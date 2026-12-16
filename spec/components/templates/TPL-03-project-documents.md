@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.0.0
-date: 2026-12-14
+version: 1.1.0
+date: 2026-12-16
 ---
 
 # TPL-03 Projektdokumente (`docs/00-project/`)
@@ -43,7 +43,7 @@ Kopf, Überblick, Inhaltsverzeichnis und Änderungsprotokoll nach TPL-02. Die Do
   7. Vorgänger (ja/nein; Art; Bestandsdaten zu übernehmen?).
   8. „Gibt es das schon?“ (nur T und E): Ergebnis der Prüfung.
   9. Zugänge und Werkzeuge: je Zugang Eigentümer (privat/Organisation) und Zulässigkeit für dieses Projekt (ausdrücklich bestätigt: ja/nein, wann); lokale Programme.
-  10. Umgebungen: Test-System (Art und Host; Hosts, die hier als Test-System eingetragen sind, nimmt HOK-07 von der Server-Sperre aus), Zielumgebung des Prototyps (z.B. lokales Docker oder eine Umgebung der Plattform) und weitere Hosts. Angelegt von `setup`; ergänzt von `prototype` (Zielumgebung) und `build` (Test-System). Der Produktionsserver steht hier nicht als Test-System; Agenten erhalten dazu keinen Zugang.
+  10. Umgebungen: Test-System (Art und Host; Hosts, die hier als Test-System eingetragen sind, nimmt HOK-07 von der Server-Sperre aus), Zielumgebung des Prototyps (z.B. lokales Docker oder eine Umgebung der Plattform), Ort der Datenübernahme mit echten Daten (Art „Datenübernahme“: die dafür freigegebene Umgebung der Organisation; Agenten erhalten dort keinen Zugang) und weitere Hosts. Angelegt von `setup`; ergänzt von `prototype` (Zielumgebung), `build` (Test-System) und `migrate` (Ort der Datenübernahme). Der Produktionsserver steht hier nicht als Test-System; Agenten erhalten dazu keinen Zugang.
 * **Kann:** Verweis auf Projektkonfiguration (`apptrellis.yaml`) als Spiegel; Fassungen (AppTrellis, Regelwerk).
 * **Umfang:** eine bis zwei Seiten in allen Klassen; Abschnitte 6 und 8 nur in T und E.
 * **Abnahme:** siehe 5.
@@ -66,7 +66,7 @@ Kopf, Überblick, Inhaltsverzeichnis und Änderungsprotokoll nach TPL-02. Die Do
 ### 4.4 `changes.md` (Changes)
 
 * **Füllt:** `/apptrellis:change` (Koordinator); der `change-classifier` liefert die Einstufung im Bericht. Pflichtlektüre jedes Auftrags bei Changes.
-* **Eintrag `CHG-nnn`:** Datum, Beschreibung (Feedback, Fehler, neue Anforderung, Betriebsaufgabe), Art (Bug | kleine Änderung | neue Anforderung / Umbau | Upgrade | Betrieb | Stilllegung), Einstieg (Schnellspur | Regelweg | Phase 1), betroffene Module und Dokumente, Verweis auf `REQ`/`DEC`, Stand (erfasst | in Arbeit | freigegeben | umgesetzt | verworfen).
+* **Eintrag `CHG-nnn`:** Datum, Beschreibung (Feedback, Fehler, neue Anforderung, Betriebsaufgabe), Art (Bug | kleine Änderung | neue Anforderung / Umbau | Upgrade | Betrieb | Stilllegung), Einstieg (Schnellspur | Regelweg | Phase 1), betroffene Module und Dokumente, Verweis auf `REQ`/`DEC`, Stand (erfasst | in Arbeit | freigegeben | umgesetzt | verworfen). Jeder Change entsteht auf dem Zweig `change/<CHG-ID>`; die nächste ID ergibt sich aus der Liste und den vorhandenen Zweigen (W-19). „Freigegeben“ heißt: die geänderten Phasenschritte sind mit Bezug auf die ID freigegeben (W-17).
 * **Regeln:** Einträge werden nie gelöscht. Die Art „Betrieb“ umfasst Abhängigkeits-Updates, Benutzerdokumentation und Monitoring-Befunde; „Stilllegung“ ist die Phase 7.
 * **Umfang:** ein Eintrag je Change, knapp.
 
@@ -133,3 +133,4 @@ Kopf, Überblick, Inhaltsverzeichnis und Änderungsprotokoll nach TPL-02. Die Do
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-06 (`approve` hält an), A-07/A-08 (Abschnitt „Umgebungen“), A-09 (Arten „Betrieb“, „Stilllegung“), B-03 (`changes.md`) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-16 | W-07: Umgebung der Art „Datenübernahme“ im Projektprofil; W-19: Zweig `change/<CHG-ID>` je Change; W-17: Stand „freigegeben“ eines Change bezieht sich auf die Phasenschritte; freigegeben durch den Projektleiter |

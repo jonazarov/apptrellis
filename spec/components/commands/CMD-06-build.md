@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.3.0
-date: 2026-12-15
+version: 1.3.1
+date: 2026-12-16
 ---
 
 # CMD-06 build
@@ -34,7 +34,7 @@ Phase 4: Die Anwendung wird nach dem freigegebenen Entwurf in Code umgesetzt, ei
 ## Auslöser und Voraussetzungen
 
 * Auslöser: Aufruf `/apptrellis:build`, nach Freigabe des Entwurfs (und gegebenenfalls Abschluss der Phase 3); auch beim Regelweg eines Change (Umsetzung) und nach einer Reifeentscheidung „weitere Schleife: Phase 4“.
-* Voraussetzungen: technischer Entwurf (`docs/02-technical/*`, `config/`) hat `status: approved`; die fachliche Spezifikation ebenso; ist `prototype` in der Projektkonfiguration vorgesehen, ist Phase 3 abgeschlossen oder bewusst übersprungen (`DEC`). Fehlt etwas, meldet der Befehl es und verweist auf `/apptrellis:design`, `/apptrellis:approve` bzw. `/apptrellis:prototype`; kein Code ohne freigegebenen Entwurf (Hook auf `src/`).
+* Voraussetzungen: technischer Entwurf (`docs/02-technical/*`, `config/`) ist freigegeben (Tor `design`); die fachliche Spezifikation ebenso (Tor `functional-spec`); ist `prototype` in der Projektkonfiguration vorgesehen, ist Phase 3 abgeschlossen oder bewusst übersprungen (`DEC`). Fehlt etwas, meldet der Befehl es und verweist auf `/apptrellis:design`, `/apptrellis:approve` bzw. `/apptrellis:prototype`; kein Code ohne freigegebenen Entwurf (Hook auf `src/`).
 
 ## Eingaben
 
@@ -45,7 +45,7 @@ Phase 4: Die Anwendung wird nach dem freigegebenen Entwurf in Code umgesetzt, ei
 
 ## Ablauf
 
-1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start build` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich liest er die befehlsspezifischen Projektdateien (siehe Eingaben). Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen. Voraussetzungen prüft er anhand der Ausgabe (siehe oben).
+1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start build` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich liest er die befehlsspezifischen Projektdateien (siehe Eingaben). Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen. Voraussetzungen prüft er anhand der Ausgabe (siehe oben).
 2. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze: Phase 4, Ziel, Stand. Rückfrage nach dem Sitzungsziel, z.B. „Test-System einrichten“, „Bausteine und Zugriffsschicht bauen“, „Modul <X> umsetzen“, „Stand zur Reifeentscheidung bringen“.
 3. **Zu Beginn.**
    1. *Konfigurationsprüfung:* `tools/check_config.py` ausführen; Befunde zuerst klären (Entwurf anpassen und zur Freigabe vorlegen), bevor Code entsteht.
@@ -69,7 +69,7 @@ Phase 4: Die Anwendung wird nach dem freigegebenen Entwurf in Code umgesetzt, ei
 |---|---|
 | `src/` | Code der Anwendung |
 | `tests/` | Unit-, Oberflächen- und Rechtemodell-Tests |
-| neue Versionen von Entwurfsdokumenten und `config/` | `draft`, bei Anpassungen |
+| neue Versionen von Entwurfsdokumenten und `config/` | bei Anpassungen; der Phasenschritt gilt dann als geändert und wird erneut freigegeben |
 | `docs/00-project/decisions.md` | `DEC` zu Prototyp-Umgang, Test-System, Abhängigkeiten, Rücksprung |
 | `docs/00-project/gaps-and-exceptions.md` | bekannte Lücken und befristete Ausnahmen |
 
@@ -124,3 +124,4 @@ Rückbericht im Gespräch: umgesetzte Anforderungen, Testergebnis, offene Lücke
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Aufträge nach `rules/delegation.md` und `rules/agent-contract.md` |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |
 | 1.3.0 | 2026-12-15 | Aktuelle Version und Sicherheitshinweise vor dem ersten Code einer Technologie und vor neuen Abhängigkeiten über Punkt 2 des Skills abrufen (KI-Umsetzung 3.5); freigegeben durch den Projektleiter |
+| 1.3.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

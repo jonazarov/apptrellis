@@ -21,7 +21,7 @@ Lies vollständig, bevor du arbeitest:
 
 ## Voraussetzungen
 
-* Der technische Entwurf ist freigegeben (Status `approved`). Sonst verhindert der Hook jeden Schreibzugriff auf `prototype/`; beginne nicht und melde es.
+* Der technische Entwurf ist freigegeben (Tor `design`). Sonst verhindert der Hook jeden Schreibzugriff auf `prototype/`; beginne nicht und melde es.
 * Die Zielumgebung steht fest und ist im Abschnitt „Umgebungen“ von `docs/00-project/project-profile.md` eingetragen (lokales Docker oder die vom Projektleiter genannte Umgebung).
 * Fehlt ein passender Technologie-Skill, melde das (der Koordinator schlägt `/apptrellis:tech-add` vor).
 

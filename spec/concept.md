@@ -1,6 +1,6 @@
 # AppTrellis – Konzept
 
-Stand: 14.12.2026
+Stand: 16.12.2026
 
 AppTrellis ist ein Satz aus Fachexperten, Befehlen und Regeln für die KI-gestützte Anwendungsentwicklung. Der Name verbindet „App“ mit „Trellis“ (Rankgitter): Anwendungen wachsen geordnet an einem Gerüst. Das Versprechen: von der ersten Idee über die fachliche und technische Umsetzung bis zur Produktion aus einer Hand, und danach dauerhaft einheitlich und wartbar. Es ist der Versuch, den Geschwindigkeitsvorteil aus Vibe Coding mit der Zuverlässigkeit klassischer Anwendungsentwicklung zu vereinen durch Konsistenz und Zuverlässigkeit by Design.
 
@@ -24,13 +24,16 @@ Name, Befehle, Namen der Fachexperten sowie Datei- und Ordnernamen sind englisch
 | Fachliche Rolle | Eine Gruppe von Nutzern mit denselben Aufgaben und Befugnissen, wie sie sich aus der fachlichen Beschreibung ergibt. Sie muss nicht zwangsläufig mit der technischen Benutzerrolle, wie sie später im System implementiert wird, zusammenfallen. |
 | Kern-Feature | Feature, das für sich einen fachlichen Mehrwert der Anwendung bietet; davon gibt es wenige. |
 | Unterstützendes Feature | Feature, das nötig ist, damit Kern-Features funktionieren (z.B. Stammdaten verwalten), für sich aber keinen Mehrwert bietet. Es nennt die Kern-Features, denen es dient. |
+| Fachliches Rollenkonzept | Gesamtsicht je fachlicher Rolle: welche Operation sie auf welchem fachlichen Objekt ausführt, welche Datensätze sie sieht und worin sie sich von den anderen Rollen unterscheidet. Grundlage des Rechtemodells. |
 | Fachlicher Lebenszyklus | Was mit einem fachlichen Objekt von der Anlage bis zur Löschung geschieht: angelegt, gelesen, verändert, anderen Objekten zugewiesen, gelöscht, je Stufe mit den handelnden fachlichen Rollen. Ein Hilfs-Lebenszyklus betrifft ein Objekt, das nur der Durchführung dient (z.B. Konto). |
 | Prototyp | Vorführbarer Stand der Phase 3 mit Musterdaten. Der Prototyp-Stand selbst kommt nie in Produktion; sein Code kann in der Umsetzung übernommen werden, nachdem er gegen alle Regeln geprüft und korrigiert wurde. |
 | Baustein | Wiederverwendbares Element der Oberfläche (Tabelle, Formular, Modal …), einmal gebaut und je Verwendung konfiguriert. |
 | Rechtemodell | Zentrale Festlegung, welche technische Rolle welche Operation auf welchem Objekt in welchem Sichtbarkeitsbereich ausführen darf; einmal festgelegt, an einer Stelle durchgesetzt. |
 | Sichtbarkeitsbereich | Benannte Regel, welche Datensätze eines Objekts eine Rolle sieht (z.B. „eigene“, „eigene Gruppe“, „alle“). |
 | Reifeentscheidung | Entscheidung des Projektleiters nach der Umsetzung: Ist der Entwicklungsstand reif für den Weg in die Produktion? |
-| Freigabe | Zustimmung des Projektleiters zu einem Dokument. |
+| Freigabe | Zustimmung des Projektleiters zum Ergebnis eines Phasenschritts, d.h. zu den Dokumenten und Dateien, die zu ihm gehören. |
+| Phasenschritt | Abschnitt einer Phase mit einem Ergebnis, das als Ganzes freigegeben wird (z.B. Grundlagen, Oberflächen-Mockups). Der Schritt, der eine Phase abschließt, ist ein Tor: Auf ihm setzt die folgende Phase auf. |
+| Freigabestand | Stand eines Phasenschritts: offen, zur Freigabe vorgelegt, freigegeben oder seit der Freigabe geändert. Er wird an einer Stelle je Projekt geführt, nicht in den einzelnen Dateien. |
 | Bestätigung | Ausdrückliche Zustimmung eines Menschen zu Merge oder Release. |
 | Release | Produktivstellung eines Stands, gekennzeichnet durch einen Release-Tag `vX.Y.Z`. Der erste Produktivbetrieb heißt Go-live. |
 | Change | Jede Änderung an einer produktiven Anwendung: Bug, kleine Änderung, neue Anforderung, Upgrade; ferner Betrieb (Abhängigkeits-Updates, Benutzerdokumentation, Monitoring-Befunde) und Stilllegung. |
@@ -44,7 +47,7 @@ AppTrellis funktioniert für sich, unabhängig von einer bestimmten Organisation
 Sie gelten für jede Anwendung, unabhängig von Projektklasse, Projektkonfiguration und Regelwerk:
 
 1. Dokumentation und Konfiguration vor Code.
-2. Jedes Dokument trägt einen Status; Fachexperten setzen nur auf freigegebenen Ständen auf.
+2. Jeder Phasenschritt trägt einen Freigabestand; Fachexperten setzen nur auf freigegebenen Ständen auf.
 3. Wesentliche Entscheidungen werden protokolliert.
 4. Verantwortlich ist immer der Mensch, der den Agenten beauftragt.
 5. Merge und Release erfolgen nur nach ausdrücklicher Bestätigung eines Menschen. Ein Agent ohne Mensch in der Schleife führt beides nie aus. Agenten haben keinen Zugriff auf den Produktionsserver.
@@ -188,12 +191,13 @@ Hier möchte ich einen Gesprächspartner haben, mit dem ich eine Produktidee dis
      Wenn aus dem Zuhören nicht schon implizit klar wird, welche der Anforderungen Kern-Features, und welche unterstützende Features sind, stellt der Koordinator ein paar Nachfragen an den Projektleiter ggf. unter Bezugnahme auf den Projektzweck oder -mehrwert.
    * **Fachliche Rollen:** Welche Rollen ergeben sich aus dem Beschriebenen? Muss nicht zwangsläufig mit den technischen Nutzerrollen zusammenfallen.
    * **Fachliche Lebenszyklen:** Welche fachlichen Objekte verwaltet die Anwendung, und was geschieht mit ihnen von der Anlage bis zur Löschung (angelegt, gelesen, verändert, anderen Objekten zugewiesen, gelöscht)? Je Stufe wird genannt, welche fachlichen Rollen dort tätig werden. Hilfs-Lebenszyklen (z.B. Konto) werden gekennzeichnet. Dargestellt wird je Objekt ein einfaches Blockdiagramm mit einer Tabelle Stufe × Rolle, alle untereinander in einer Übersicht.
+   * **Fachliches Rollenkonzept:** Sind die fachlichen Lebenszyklen bestätigt, wird aus ihren Tabellen Stufe × Rolle das Rollenkonzept abgeleitet; es entfällt bei nur einer fachlichen Rolle. Es enthält auf fachlicher Ebene die Matrix Rolle × Objekt × Operation, die Sichtbarkeit je Rolle und Objekt (z.B. eigene, eigene Gruppe, alle) und die Abgrenzung der Rollen: Worin unterscheidet sich jede Rolle von den anderen, kann eine Person mehrere Rollen haben, wer vergibt Rollen? Ziel ist das schlankste Rollenkonzept: wenige, klar abgegrenzte Rollen; Berechtigungen nur, wo fachlich nötig. Rollen mit gleichen Befugnissen werden mir zur Zusammenlegung vorgelegt.
 3. **Vollständigkeit und Konsistenz prüfen.**
-   * Geprüft wird auf derselben Ebene wie in Schritt 2: Features, fachliche Rollen, fachliche Lebenszyklen. Detailfragen gehören zum Ausarbeiten und zur Prüfung der fachlichen Spezifikation.
-   * Ich erhalte eine komprimierte Übersicht der Features, fachlichen Rollen und fachlichen Lebenszyklen, z.B. als je eine Tabelle. Zu jedem Bereich sind Lücken und Widersprüche kurz benannt.
+   * Geprüft wird auf derselben Ebene wie in Schritt 2: Features, fachliche Rollen, fachliche Lebenszyklen, fachliches Rollenkonzept. Detailfragen gehören zum Ausarbeiten und zur Prüfung der fachlichen Spezifikation.
+   * Ich erhalte eine komprimierte Übersicht der Features, fachlichen Rollen und fachlichen Lebenszyklen, z.B. als je eine Tabelle, und die Matrix des Rollenkonzepts. Zu jedem Bereich sind Lücken und Widersprüche kurz benannt.
    * Ich erhalte die Blockdiagramme der fachlichen Lebenszyklen, mit Hinweisen, wo ein Lebenszyklus lückenhaft ist.
    * Gegenstand ist das Fachliche, nicht die impliziten Anforderungen.
-   * Es gilt der Maßstab der Prüfung (siehe Unabhängige Prüfung), hier in dieser Form: Eine Lücke liegt vor, wenn ohne die Antwort eine Anforderung nicht formuliert werden kann oder ein fachlicher Lebenszyklus nicht von der Anlage bis zur Löschung durchläuft (z.B. fehlen eine Stufe, die handelnde Rolle oder bei einer Zuweisung das Gegenstück im anderen Lebenszyklus). Ein Widerspruch liegt vor, wenn zwei meiner Aussagen nicht zugleich gelten können; die Fundstelle nennt beide. Denkbare zusätzliche Funktionen sind keine Lücke.
+   * Es gilt der Maßstab der Prüfung (siehe Unabhängige Prüfung), hier in dieser Form: Eine Lücke liegt vor, wenn ohne die Antwort eine Anforderung nicht formuliert werden kann oder ein fachlicher Lebenszyklus nicht von der Anlage bis zur Löschung durchläuft (z.B. fehlen eine Stufe, die handelnde Rolle oder bei einer Zuweisung das Gegenstück im anderen Lebenszyklus). Beim Rollenkonzept liegt eine Lücke vor, wenn für eine Operation auf einem Objekt keine Rolle genannt ist, eine Rolle keine Tätigkeit hat oder die Sichtbarkeit für eine Rolle und ein Objekt nicht benannt ist. Ein Widerspruch liegt vor, wenn die Matrix einem Lebenszyklus widerspricht oder wenn zwei meiner Aussagen nicht zugleich gelten können; die Fundstelle nennt beide. Denkbare zusätzliche Funktionen sind keine Lücke.
    * Fundstellen, die sich mit einer naheliegenden Annahme schließen lassen, werden mir nicht einzeln vorgelegt; die Annahme wird beim Ausarbeiten getroffen und in der fachlichen Spezifikation als Annahme gekennzeichnet.
    * „Vollständig, keine Fundstellen“ ist je Bereich ein vollwertiges Ergebnis.
    * Ich entscheide über das Vorgehen: Entweder legt der Koordinator einen fertigen Vorschlag vor, der alle Lücken schließt und alle Widersprüche auflöst, oder wir gehen die Fundstellen einzeln durch: Vorschlag, dann Annahme, Änderung oder Vertagung.
@@ -215,7 +219,7 @@ Stelle ich eine Frage zurück („später“) oder vertage ich eine Fundstelle, 
 ### Fähigkeiten, die der Koordinator bei Bedarf hinzuzieht
 * **Anforderungen ordnen:** Listen (Excel, lose Texte) sortieren, kategorisieren, nach fachlicher Rolle unterscheiden; als User Stories formulieren.
 * **Anforderungen prüfen:** offene Fragen, unklare Formulierungen, Widersprüche. Hängt eine Muss-Anforderung von einer Soll-Anforderung ab, wird das benannt und geklärt.
-* **Requirements Engineering:** Features, fachliche Rollen und fachliche Lebenszyklen aus dem Gespräch ableiten, die Lebenszyklen als Blockdiagramme darstellen, Lücken benennen. Bei grober Idee oder Schmerzpunkten eines bestehenden Ablaufs den Ablauf mit seinem Kontext erfassen, klären, welche Teile welche Systeme abwickeln, und ein Zielbild entwickeln. Methoden wie Event Storming gehören zum Methodenkasten dieses Fachexperten.
+* **Requirements Engineering:** Features, fachliche Rollen, fachliche Lebenszyklen und das fachliche Rollenkonzept aus dem Gespräch ableiten, die Lebenszyklen als Blockdiagramme darstellen, Lücken benennen. Bei grober Idee oder Schmerzpunkten eines bestehenden Ablaufs den Ablauf mit seinem Kontext erfassen, klären, welche Teile welche Systeme abwickeln, und ein Zielbild entwickeln. Methoden wie Event Storming gehören zum Methodenkasten dieses Fachexperten.
 * **Implizite Anforderungen:** aus den Mindestregeln, den Sicherheits-Grundanforderungen und, sofern zugeschaltet, dem Regelwerk. Sie werden beim Ausarbeiten ergänzt, nicht in Schritt 3.
 * **Gestaltung:** Gibt kein Regelwerk ein Design vor, legt der Design-Berater Gestaltungsrichtungen als Mockups vor; ich wähle.
 
@@ -237,10 +241,10 @@ Aufbau, im Umfang der Projektkonfiguration, vom Allgemeinen zum Besonderen:
 1. **Ausgangslage und Ziel:** Zweck, Zielgruppe, Idee; kurz, aus der Einordnung.
 2. **Kern-Features und unterstützende Features** als Überblick.
 3. **Begriffe.**
-4. **Fachliche Rollen.**
+4. **Fachliche Rollen,** bei mehr als einer Rolle mit dem fachlichen Rollenkonzept.
 5. **Fachliche Lebenszyklen,** je mit Blockdiagramm.
 6. **Anforderungen,** gegliedert nach Features, mit Priorität, wo sinnvoll als User Story, mit Abnahmekriterien (woran erkenne ich, dass es erfüllt ist?).
-7. **Berechtigungen:** welche technische Rolle welche Operation auf welchem Objekt ausführen darf und welche Datensätze sie sieht (siehe Rechtemodell, Phase 2).
+7. **Berechtigungen:** welche technische Rolle welche Operation auf welchem Objekt ausführen darf und welche Datensätze sie sieht; ausgearbeitet aus dem fachlichen Rollenkonzept (siehe Rechtemodell, Phase 2).
 8. **Nicht-funktionale Anforderungen:** Performance, Datenschutz, Barrierefreiheit.
 9. **Daten:** benötigte Testdaten; Bestandsdaten, die zu übernehmen sind.
 
@@ -258,7 +262,7 @@ Wenn die Anwendung umgesetzt ist, will ich nicht bloß das Vorhandensein aller F
 2. **Vormerkungen aufgreifen:** die in Phase 1 festgehaltenen Anforderungen an das WIE und jede Anforderung mit dem Vermerk „Entscheidung im Entwurf“. Jetzt werden sie im Einzelnen erfasst und entschieden.
 3. **Grundlagen:** Datenmodell, Baustein-Katalog mit Design-Grundlage, Rechtemodell. Für grundlegende Bausteine und Komponenten (mehrere zusammenhängende Bausteine) werden vorab allgemeine Mockups gebaut und mir zur Freigabe vorgelegt, z.B.: Wie sieht ein Bearbeitungsformular aus?
 4. **Je Modul:** Dokumentation und Konfiguration.
-5. **Mockups aller Oberflächen:** Für sämtliche Oberflächen, die in den fachlichen Lebenszyklen auftreten, werden Mockups aus den freigegebenen Bausteinen gebaut und mir zur Freigabe vorgelegt, geordnet nach fachlichem Lebenszyklus.
+5. **Mockups aller Oberflächen:** Für sämtliche Oberflächen, die in den fachlichen Lebenszyklen auftreten, werden Mockups aus den freigegebenen Bausteinen gebaut, geordnet nach fachlichem Lebenszyklus, mit einer Übersichtsseite, die auf alle Mockups verweist. Sie gehen nicht gleich an einen Prüf-Experten: Zuerst erhalte ich den Link zur Übersicht, um mir stichprobenartig ein Bild zu machen. Danach werde ich gefragt, ob ich die Oberflächen selbst prüfe oder die Prüfung einem Fachexperten überlasse; erst dann werden sie mir zur Freigabe vorgelegt. Schreibt die Projektkonfiguration die unabhängige Prüfung vor, bleibt sie bestehen.
 6. **Freigabe** des technischen Entwurfs.
 
 ### Architektur und Technologie
@@ -401,7 +405,7 @@ Die Reihenfolge hat einen Grund: Der Nutzertest findet oft Fehler, die zugleich 
 **Datenübernahme und andere Migrationsprozesse**
 Sie liegen zwischen Abnahme und Release. Eine Funktion in der Anwendung braucht es dafür nicht.
 1. Ich führe den Probelauf des Migrationsskripts mit den echten Daten aus und kann den Bericht zur Nachbesserung zurückgeben.
-2. Ich führe das Skript mit den echten Daten aus. Bei Projektklassen oberhalb von H wird ausdrücklich darauf hingewiesen, dass die Ausführung mit echten Daten außerhalb der Agenten erfolgt.
+2. Ich führe das Skript mit den echten Daten aus. Bei Projektklassen oberhalb von H wird ausdrücklich darauf hingewiesen, dass die Ausführung mit echten Daten außerhalb der Agenten erfolgt. Hat die Organisation für die Verarbeitung echter Daten eine freigegebene Umgebung (aus dem Regelwerk oder von mir benannt), nennt der Koordinator sie als Ort für Probelauf und Lauf; sonst fragt er mich, wo der Lauf erfolgt. Der Ort wird in der Einordnung unter den Umgebungen festgehalten.
 3. Das Ergebnis wird anhand des Berichts geprüft (Anzahl der Datensätze, nicht zuordenbare Fälle).
 
 **Go-live-Punkte**
@@ -436,6 +440,11 @@ Betrieb (Abhängigkeits-Updates, Benutzerdokumentation, Monitoring-Befunde) und 
 
 Zu Beginn jedes Change oberhalb der Schnellspur steht der Abgleich der Grundlagen (siehe Grundsätze).
 
+### Ein Zweig je Change
+Nach dem ersten Release zeigt der Hauptzweig immer den veröffentlichten Stand. Jeder Change entsteht auf einem eigenen Zweig, den der Koordinator beim Erfassen anlegt; Dokumentation, Konfiguration, Code und Tests des Change entstehen dort gemeinsam, ebenso seine Freigaben. In den Hauptzweig gelangt der Change mit Merge und Release-Tag nach meiner ausdrücklichen Bestätigung (Phase 5, im Umfang der Änderung). So bleibt eine Korrektur in der Schnellspur möglich, während ein Change auf dem Regelweg läuft.
+* Sind mehrere Changes zugleich offen, nennt der Koordinator beim Erfassen die offenen Zweige und weist darauf hin, wenn sie dieselben Dokumente berühren.
+* Ist ein Change veröffentlicht, wird jeder andere offene Zweig vor seiner nächsten Freigabe auf den neuen Stand des Hauptzweigs gebracht. Berührt das freigegebene Dateien, gilt der betroffene Phasenschritt als geändert und wird erneut freigegeben.
+
 ### Regelweg
 * Zuerst wird die fachliche Spezifikation ergänzt / geändert. Bei Inkonsistenzen und Widersprüchen wird von mir Freigabe, Entscheidung oder Lösung eingefordert.
 * Im zweiten Schritt wird der technische Entwurf mit Dokumentation, Konfiguration und betroffenen Mockups angepasst.
@@ -463,14 +472,20 @@ Diese Regeln gelten in allen Phasen, im Umfang der Projektkonfiguration.
 * Anforderungen sind keine Entscheidungen. Nenne ich eine neue Anforderung oder ändere ich eine, auch als Antwort auf eine Rückfrage, geht sie direkt in die fachliche bzw. technische Spezifikation: neue Version, Eintrag im Änderungsprotokoll des Dokuments. Maßgeblich ist dann allein das Dokument.
 * Ins Entscheidungsprotokoll gehören Entscheidungen mit Alternativen, die nicht selbst Anforderung sind: Klasse und Projektkonfiguration, Technologie, Regel- und Widerspruchsentscheidungen, Ausnahmen, Risikoannahmen, das Verschieben einer Frage in eine spätere Phase.
 * Entscheidungen über Funktionen oder das Datenmodell liegen auf der Grenze. Sie werden mir einzeln vorgelegt: in die fachliche Spezifikation überführen oder als Entscheidung belassen.
-* Offene Fragen werden in einer Liste geführt, mit Adressat und Status: offen, zurückgestellt oder geklärt. „Zurückgestellt“ heißt: wird innerhalb der Phase wieder aufgegriffen. Kein Ergebnis geht zur Freigabe, solange eine zugehörige Frage zurückgestellt ist, es sei denn, ich verschiebe sie ausdrücklich in eine spätere Phase.
+* Offene Fragen werden in einer Liste geführt, mit Adressat und Status: offen, zurückgestellt oder geklärt. „Zurückgestellt“ heißt: wird innerhalb der Phase wieder aufgegriffen. Kein Phasenschritt geht zur Freigabe, solange eine zugehörige Frage zurückgestellt ist, es sei denn, ich verschiebe sie ausdrücklich in eine spätere Phase.
 * Regelentscheidungen, Lücken und befristete Ausnahmen stehen in eigenen Übersichten, die jeder Fachexperte vor der Arbeit liest.
 
 ## Nachverfolgbarkeit
 Jede Anforderung erhält eine eindeutige ID. Technische Spezifikation, Konfiguration, Code und Tests verweisen auf diese ID, sodass sich jede Anforderung bis zum Test und jeder Code bis zur Anforderung zurückverfolgen lässt.
 
-## Status und Versionierung der Dokumente
-Jedes Dokument trägt einen Status: Entwurf, zur Freigabe vorgelegt oder freigegeben. Fachexperten setzen nur auf freigegebenen Ständen auf; Entwürfe werden als solche behandelt. Jede Änderung an einem freigegebenen Dokument erzeugt eine neue Version, die erneut zur Freigabe vorgelegt wird. Eine Freigabe kann auch einzelne Dateien oder Gruppen von Dateien betreffen, etwa die Baustein-Mockups oder die Oberflächen-Mockups (Teilfreigabe).
+## Freigabestand und Versionierung
+Freigegeben wird je Phasenschritt, nicht je Datei. Welche Schritte eine Phase hat, legt AppTrellis fest; der Schritt, der eine Phase abschließt, ist ein Tor (fachliche Spezifikation, technischer Entwurf). Je Projekt hält eine Stelle den Freigabestand jedes Schritts fest: offen, zur Freigabe vorgelegt oder freigegeben, mit Datum und den freigegebenen Dateien samt Prüfsumme ihres Inhalts.
+* **Vor der Freigabe eines Schritts** werden Änderungen ohne eigene Freigabe eingearbeitet, auch solche aus meinen Antworten auf Rückfragen und aus Prüfbefunden. Sind alle Fragen zum Schritt geklärt, erhalte ich eine Freigabevorlage für den ganzen Schritt und stimme einmal zu.
+* **Nach der Freigabe** gilt ein Schritt als geändert, sobald eine seiner Dateien vom freigegebenen Inhalt abweicht. Das wird aus den Prüfsummen errechnet; niemand setzt dafür einen Status zurück. Ein geänderter Schritt wird erneut freigegeben; die Freigabevorlage zeigt dann nur, was sich geändert hat. Setzen die Änderungen nur meine Entscheidungen um (beantwortete Rückfragen, entschiedene Prüfbefunde), entfällt die erneute unabhängige Prüfung; der Koordinator prüft, ob jede Entscheidung umgesetzt ist. Verlangt die Projektkonfiguration die Prüfung vor jeder Freigabe, bleibt sie, beschränkt auf die geänderten Dateien.
+* **Fachexperten setzen nur auf freigegebenen Ständen auf.** Code entsteht nur, wenn die Tore freigegeben und unverändert sind; bei Code eines Moduls zählen vom Entwurf die allgemeinen Dateien und die dieses Moduls.
+* **Versionen:** Markdown-Dokumente führen Version, Datum und Änderungsprotokoll. Mockups und Konfigurationsdateien tragen weder Status noch Version; ihre Geschichte steht in Git.
+* **Änderungen der Schritte:** Führt AppTrellis später einen Schritt ein, lässt einen entfallen oder schneidet einen anders zu, bleiben frühere Freigaben gültig, weil der Umfang mit der Freigabe festgehalten ist. Ein später eingeführter Schritt blockiert in einem bestehenden Projekt nichts; der Abgleich der Grundlagen meldet ihn, und ich entscheide: nachholen oder bewusst auslassen.
+* **Bestehende Projekte:** Dokumente, die noch einen Status im Kopf tragen, gelten weiter, solange ihr Schritt keinen Freigabestand hat. Der Kopfeintrag entfällt, wenn das Dokument ohnehin bearbeitet wird.
 
 Dokumente sind vom Allgemeinen zum Besonderen aufgebaut: vorn ein Überblick in wenigen Sätzen, dann die Gliederung, an deren Gabelungen ich gezielt vertiefen oder Stichproben nehmen kann. Ich soll ein Dokument überblicken können, ohne jede Einzelheit zu lesen.
 

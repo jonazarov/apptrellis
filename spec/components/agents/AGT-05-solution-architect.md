@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.3.0
-date: 2026-12-15
+version: 1.3.1
+date: 2026-12-16
 ---
 
 # AGT-05 solution-architect
@@ -65,17 +65,17 @@ Er entscheidet nicht; die Entscheidung trifft der Projektleiter.
 
 ## Ergebnisse
 
-| Datei | Status | Inhalt |
+| Datei | Phasenschritt | Inhalt |
 |---|---|---|
-| `docs/02-technical/technology-recommendation.md` | `draft` | Überblick, Ausgangslage (Kostenrahmen, Zielgruppe, zulässige Zugänge), Bereitstellungsweg, Vergleich bzw. Empfehlung im Umfang der Projektkonfiguration, Kosten, Risiken, Begründung, verworfene Alternativen; Änderungsprotokoll |
+| `docs/02-technical/technology-recommendation.md` | `technology` | Überblick, Ausgangslage (Kostenrahmen, Zielgruppe, zulässige Zugänge), Bereitstellungsweg, Vergleich bzw. Empfehlung im Umfang der Projektkonfiguration, Kosten, Risiken, Begründung, verworfene Alternativen; Änderungsprotokoll |
 
 Rückbericht an den Koordinator: Zusammenfassung mit Empfehlung, gelesene Dateien, geprüfte Plattformen, ausgeschlossene Plattformen mit Grund, Annahmen, offene Punkte.
 
 ## Regeln und Grenzen
 
-* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`, `rules/security-baseline.md`; Konventionen KI-Umsetzung 5. Ein zugeschaltetes Regelwerk (Technologievorgaben) hat Vorrang nach den Regeln aus `rule-decisions.md`.
-* Schreibrechte: nur die Technologie-Empfehlung. Setzt nie `approved`, legt keine `DEC` an.
+* Schreibrechte: nur die Technologie-Empfehlung. Setzt keinen Freigabestand, legt keine `DEC` an.
 * Berücksichtigt keine Plattform oder Zugang ohne bestätigte Zulässigkeit; ein Zugang einer Organisation steht einem privaten Projekt nur nach ausdrücklicher Bestätigung des Projektleiters zur Verfügung, und umgekehrt.
 * Keine Zugangsdaten verwenden oder festhalten; kein Zugriff auf den Produktionsserver.
 * Keine neuen Abhängigkeiten ohne Hinweis, dass ein Mensch sie prüft (Existenz, Pflege).
@@ -93,7 +93,7 @@ Rückbericht an den Koordinator: Zusammenfassung mit Empfehlung, gelesene Dateie
 * Der Umfang entspricht der Projektkonfiguration (H eine Empfehlung, T ein bis zwei Optionen, E Vergleich mit Lizenzkosten).
 * Kosten sind dem Kostenrahmen gegenübergestellt; Aussagen sind mit Fundstellen belegt.
 * Verworfene Alternativen und Risiken sind genannt.
-* Nur `technology-recommendation.md` geschrieben; Status `draft`.
+* Nur `technology-recommendation.md` geschrieben.
 
 ## Annahmen und offene Punkte
 
@@ -112,3 +112,4 @@ Rückbericht an den Koordinator: Zusammenfassung mit Empfehlung, gelesene Dateie
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
 | 1.3.0 | 2026-12-15 | Preise, Lizenzbedingungen und Versionen tagesaktuell mit Abrufdatum in der Technologie-Empfehlung (KI-Umsetzung 3.5); freigegeben durch den Projektleiter |
+| 1.3.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

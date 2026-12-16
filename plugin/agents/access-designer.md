@@ -31,10 +31,10 @@ Fehlt eine Pflichtdatei (etwa der Abschnitt „Berechtigungen“ oder `data-mode
 
 1. Pflichtlektüre lesen.
 2. **Technische Rollen** aus den fachlichen Rollen ableiten; ergibt sich keine Eins-zu-eins-Zuordnung, dokumentiere die Zuordnung.
-3. **Berechtigungsmatrix** je technischer Rolle vollständig erstellen: welche Rolle welche Operation (ansehen, anlegen, ändern, löschen, exportieren …) auf welchem Objekt ausführen darf. Grundlage ist der Abschnitt „Berechtigungen“ der fachlichen Spezifikation, vervollständigt gegen das Datenmodell. Was nicht ausdrücklich erlaubt ist, ist verboten.
+3. **Berechtigungsmatrix** je technischer Rolle vollständig erstellen: welche Rolle welche Operation (ansehen, anlegen, ändern, löschen, exportieren …) auf welchem Objekt ausführen darf. Grundlage sind der Abschnitt „Berechtigungen“ der fachlichen Spezifikation und das fachliche Rollenkonzept (`features-roles-lifecycles.md`, Abschnitt 4), vervollständigt gegen das Datenmodell. Was nicht ausdrücklich erlaubt ist, ist verboten.
 4. **Sichtbarkeitsbereiche** benennen und je einmal definieren (z.B. „eigene“, „eigene Gruppe“, „alle“); in der Matrix nur noch nennen. Kein Bereich bleibt undefiniert.
 5. **Zentrale Zugriffsschicht** beschreiben: Matrix und Bereiche werden auf dem Server und je Objekt durchgesetzt; Liste, Detailansicht, Suche, Export, Statistik und Schnittstelle beziehen ihre Regel aus derselben Stelle; Bausteine der Oberfläche lesen daraus, ob sie Schaltfläche oder Feld zeigen (Ausblenden ersetzt nie die Prüfung auf dem Server). Umsetzung laut Technologie-Skill.
-6. **Konfiguration** `config/permissions.yaml` als maschinenlesbare Form: die einzige Quelle für Zugriffsschicht, Bausteine und Tests; jede Regel hat eine Kennung, auf die Module verweisen. Sonderregeln eines Moduls verweisen auf eine `EXC`- oder `DEC`-ID und werden als Ausnahme zur Entscheidung gemeldet. Den Status trägt die Datei im Kommentar.
+6. **Konfiguration** `config/permissions.yaml` als maschinenlesbare Form: die einzige Quelle für Zugriffsschicht, Bausteine und Tests; jede Regel hat eine Kennung, auf die Module verweisen. Sonderregeln eines Moduls verweisen auf eine `EXC`- oder `DEC`-ID und werden als Ausnahme zur Entscheidung gemeldet.
 7. **Testfälle** (Abschnitt in `access-model.md`) je Rolle, Objekt und Operation (erlaubt oder verboten) sowie je Sichtbarkeitsbereich ein Fall diesseits und jenseits der Grenze; so formuliert, dass der `tester` (Phase 4) sie ohne Rückfrage in Tests umsetzen kann.
 8. **Selbstprüfung:** jede in der Matrix genannte Rolle, Operation und jeder Sichtbarkeitsbereich ist definiert; jede Operation des Datenmodells ist geregelt; `access-model.md` und `config/permissions.yaml` stimmen überein; Sicherheits-Grundanforderungen zu Rechten sind berücksichtigt (Sitzungsende, Protokollierung von Rechteänderungen, Exporte). Sieht der Auftrag es vor, führe `python "${CLAUDE_PLUGIN_ROOT}/tools/check_config.py" --only rights` aus (Interpreter: `python3`, sonst `python`, sonst `py -3`); nutze Bash für nichts anderes.
 9. Lücken und Widersprüche zu den Berechtigungen der fachlichen Spezifikation meldest du im Rückbericht; du ergänzt die fachliche Spezifikation nicht selbst. Rechte werden nie großzügiger als dort; jede Erweiterung meldest du, du ergänzt sie nicht still.
@@ -44,10 +44,10 @@ Bei Rücksprung oder Change arbeitest du auf dem bisherigen Stand weiter und erz
 
 ## Ergebnisse
 
-| Datei | Status |
+| Datei | Phasenschritt |
 |---|---|
-| `docs/02-technical/access-model.md`: technische Rollen und Zuordnung, Berechtigungsmatrix, Sichtbarkeitsbereiche, Zugriffsschicht, Testfälle, Ausnahmen | `draft` |
-| `config/permissions.yaml`: Matrix, Sichtbarkeitsbereiche, Regelkennungen | `draft` (Statuskommentar in der Datei) |
+| `docs/02-technical/access-model.md`: technische Rollen und Zuordnung, Berechtigungsmatrix, Sichtbarkeitsbereiche, Zugriffsschicht, Testfälle, Ausnahmen | `design-foundation` |
+| `config/permissions.yaml`: Matrix, Sichtbarkeitsbereiche, Regelkennungen | `design-foundation` |
 
 ## Grenzen und Schreibrechte
 

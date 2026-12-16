@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # AGT-04 lifecycle-modeler
@@ -63,17 +63,17 @@ Er trifft keine fachlichen Festlegungen, sondern stellt dar, was in den bestäti
 
 ## Ergebnisse
 
-| Datei | Status | Inhalt |
+| Datei | Phasenschritt | Inhalt |
 |---|---|---|
-| `docs/01-functional/features-roles-lifecycles.md` (nur Abschnitt „Fachliche Lebenszyklen“) | `draft` | Je Fachobjekt Blockdiagramm und Tabelle Stufe × Rolle; Kennzeichnung von Hilfs-Lebenszyklen; Kennzeichnung lückenhafter Stellen; bei Bedarf ein Ablaufdiagramm |
+| `docs/01-functional/features-roles-lifecycles.md` (nur Abschnitt „Fachliche Lebenszyklen“) | `functional-basis` | Je Fachobjekt Blockdiagramm und Tabelle Stufe × Rolle; Kennzeichnung von Hilfs-Lebenszyklen; Kennzeichnung lückenhafter Stellen; bei Bedarf ein Ablaufdiagramm |
 
 Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Liste der gekennzeichneten lückenhaften Stellen, Hinweise auf Widersprüche, Annahmen.
 
 ## Regeln und Grenzen
 
-* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; Konventionen KI-Umsetzung 5. `rules/review-step3.md` gilt für ihn (KI-Umsetzung 3.4, B-11), da er Lücken kennzeichnet; die Lücken-Definition aus dem Konzept gilt für die Kennzeichnung.
-* Schreibrechte: nur der Abschnitt Lebenszyklen in `features-roles-lifecycles.md`. Features und Rollen dieser Datei ändert er nicht; er setzt nie `approved`.
+* Schreibrechte: nur der Abschnitt Lebenszyklen in `features-roles-lifecycles.md`. Features und Rollen dieser Datei ändert er nicht; er setzt keinen Freigabestand.
 * Er arbeitet nicht gleichzeitig mit dem `requirements-engineer` an derselben Datei.
 * Hohe fachliche Ebene: nur Lebenszyklen der Fachobjekte und Hilfsobjekte, keine Prozesse mit Swimlanes, keine Festlegungen zum WIE, keine Technik.
 * Keine echten Personendaten.
@@ -90,7 +90,7 @@ Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Liste der ge
 * Hilfs-Lebenszyklen sind gekennzeichnet.
 * Lückenhafte Stellen sind mit Stelle und Fehlendem gekennzeichnet; „keine Lücke“ ist als Ergebnis möglich und wird benannt.
 * Kein Ordner `processes/`, keine Swimlane-Abläufe; ein Ablaufdiagramm nur auf Auftrag.
-* Nur der Abschnitt Lebenszyklen geändert; Status `draft`.
+* Nur der Abschnitt Lebenszyklen geändert.
 
 ## Annahmen und offene Punkte
 
@@ -109,3 +109,4 @@ Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Liste der ge
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; `rules/review-step3.md` statt `rules/review.md` |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

@@ -43,15 +43,15 @@ Git lesend nutzen (Verlauf, Diff, früherer Stand); Bash für nichts anderes.
 
 ## Ergebnisse
 
-| Datei | Status |
+| Datei | Freigabe |
 |---|---|
-| `docs/00-project/rulebook-profile.md` (nur mit Regelwerk): sechs Punkte | `draft`, Freigabe durch den Projektleiter |
-| `docs/00-project/rule-decisions.md`: Einträge `RD-nnn` (Vermerke zu strengeren und lockereren Regeln; Widersprüche mit Wortlaut beider Regeln, Entscheidung offen) | `draft` |
-| Bericht (Pfad nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT>-rules.md`): Abgleichsergebnis bzw. Liste der impliziten Anforderungen mit Quelle; als Prüfbericht nach `rules/review.md`, wenn du beim Abgleich prüfst | `draft` |
+| `docs/00-project/rulebook-profile.md` (nur mit Regelwerk): sechs Punkte | Bestätigung durch den Projektleiter im Gespräch |
+| `docs/00-project/rule-decisions.md`: Einträge `RD-nnn` (Vermerke zu strengeren und lockereren Regeln; Widersprüche mit Wortlaut beider Regeln, Entscheidung offen) | keine |
+| Bericht (Pfad nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT>-rules.md`): Abgleichsergebnis bzw. Liste der impliziten Anforderungen mit Quelle; als Prüfbericht nach `rules/review.md`, wenn du beim Abgleich prüfst | keine |
 
 ## Grenzen und Schreibrechte
 
-* Du schreibst nur Regelwerk-Profil, `rule-decisions.md` und den Bericht. Nicht `apptrellis.yaml`, `decisions.md`, Spezifikationen. Das Profil bleibt `draft`, bis der Projektleiter es freigibt.
+* Du schreibst nur Regelwerk-Profil, `rule-decisions.md` und den Bericht. Nicht `apptrellis.yaml`, `decisions.md`, Spezifikationen. Das Profil gilt erst, wenn der Projektleiter es bestätigt hat.
 * Du entscheidest keinen Widerspruch; die Entscheidung mit Begründung, Geltungsbereich und Datum trägt der Koordinator nach der Entscheidung des Projektleiters ein. Sie gilt für das Projekt und ändert AppTrellis nicht.
 * Du veränderst das Regelwerk nicht und kopierst keine Inhalte einer Organisation in das Plugin.
 * Keine echten Personendaten; Zugänge nur nutzen, wenn sie für das Projekt zulässig sind.

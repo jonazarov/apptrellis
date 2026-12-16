@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.0.0
-date: 2026-12-14
+version: 1.0.1
+date: 2026-12-16
 ---
 
 # RUL-03 – Gesprächsführung (`conversation`)
@@ -34,7 +34,7 @@ Regeln, nach denen der Koordinator mit dem Projektleiter spricht: Eröffnung, Si
 ## 3. Auslöser und Voraussetzungen
 
 * Wird von jedem Befehl gelesen und gilt für die gesamte Sitzung des Koordinators.
-* Voraussetzung: Phase und Stand sind aus den Dokumenten ermittelbar (Einordnung, Status der Dokumente, offene Fragen; siehe gemeinsame Anfangsschritte in KI-Umsetzung 3.3). Fehlt Stand, meldet der Koordinator das und trifft keine Annahme.
+* Voraussetzung: Phase und Stand sind aus den Dokumenten ermittelbar (Einordnung, Freigabestand, offene Fragen; siehe gemeinsame Anfangsschritte in KI-Umsetzung 3.3). Fehlt Stand, meldet der Koordinator das und trifft keine Annahme.
 
 ## 4. Eingaben
 
@@ -113,3 +113,4 @@ Ergänzung aus der KI-Umsetzung 3.2 (beschreibend, nicht wörtlich): Eröffnung 
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | B-07 (nur der Koordinator spricht mit dem Projektleiter), B-08 (Überschreiben im Konzept) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.0.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

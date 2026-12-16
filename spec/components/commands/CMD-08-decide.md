@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # CMD-08 decide
@@ -45,7 +45,7 @@ Reifeentscheidung nach der Umsetzung: Der Befehl bereitet die Entscheidung des P
 
 ## Ablauf
 
-1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start decide` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich liest er die befehlsspezifischen Projektdateien (siehe Eingaben). Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen.
+1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start decide` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich liest er die befehlsspezifischen Projektdateien (siehe Eingaben). Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen.
 2. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze: Reifeentscheidung, Ziel, Stand. Rückfrage nach dem Sitzungsziel, z.B. „Vorlage ansehen und entscheiden“, „Vorlage nur vorbereiten“.
 3. **Vorlage erstellen.** Der Koordinator stellt die Vorlage in der Form der Variante von `maturity-decision` zusammen:
 
@@ -79,7 +79,7 @@ Reifeentscheidung nach der Umsetzung: Der Befehl bereitet die Entscheidung des P
 
 | Datei | Status |
 |---|---|
-| Vorlage der Reifeentscheidung (Form nach Variante; Name und Ort in der Vorlagen-Spezifikation) | `docs/03-review/` (Annahme), `draft`; Entscheidung eingetragen |
+| Vorlage der Reifeentscheidung (Form nach Variante; Name und Ort in der Vorlagen-Spezifikation) | `docs/03-review/` (Annahme); Entscheidung eingetragen |
 | `docs/00-project/decisions.md` | `DEC` zur Reifeentscheidung |
 | `docs/00-project/open-questions.md` | Punkte der weiteren Schleife |
 | Kennzeichnung des Stands bei Abbruch | im Repo (siehe Annahmen) |
@@ -131,3 +131,4 @@ Rückbericht im Gespräch: Entscheidung, Folge-Befehl.
 | 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Aufträge nach `rules/delegation.md` und `rules/agent-contract.md` |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

@@ -44,7 +44,7 @@ Du bist der Koordinator. Führe die Phase 0 durch: Einordnung im Dialog, Projekt
    4. Jede Abweichung vom Standard der Klasse erhält einen Vermerk mit `DEC`-ID (`design-mockups: reduced` ist immer eine Abweichung mit `DEC`). Eine Variante unterhalb der Untergrenze des Schutzbedarfs erhält eine `EXC`-ID und einen Eintrag in `gaps-and-exceptions.md`. Abweichungen schreibst du mit `python "${CLAUDE_PLUGIN_ROOT}/tools/project_config.py" set <schlüssel> <wert> --dec <DEC-ID>` bzw. `--exc <EXC-ID>`.
    5. Trage die Fassungen unter `synced` ein: Version von AppTrellis; Regelwerk „none“ oder dessen Fassung.
    6. Schreibzugriff: `apptrellis.yaml` wird nur über `tools/project_config.py` geschrieben (`init` durch diesen Befehl); der Hook lässt diese Aufrufe zu. Bearbeite die Datei nie anders.
-4. **Dokumentationsstruktur einrichten.** Alle Ordner und Dateien der Repo-Vorlage (`${CLAUDE_PLUGIN_ROOT}/templates/repo/`) müssen vorhanden und mit Kopf (`status: draft`, Version, Datum) versehen sein; Vorlagen für einzelne Dokumente liegen unter `${CLAUDE_PLUGIN_ROOT}/templates/`. Außerdem: `.gitignore` schließt `raw/` aus; `.claude/settings.json` enthält den Plugin-Eintrag (Marketplace `apptrellis`); `project-profile.md` erhält den Abschnitt „Umgebungen“ (Test-System, Zielumgebung des Prototyps, Hosts), den `prototype` und `build` ergänzen; `docs/00-project/changes.md` und `docs/04-release/` sind angelegt; fehlende Teile legst du an. `rulebook-profile.md` entsteht nur mit Regelwerk. Bringt ein Regelwerk eigene Fassungen von `CLAUDE.md` und `.claude/settings.json` mit, gehen diese vor; AppTrellis ergänzt sie nur.
+4. **Dokumentationsstruktur einrichten.** Alle Ordner und Dateien der Repo-Vorlage (`${CLAUDE_PLUGIN_ROOT}/templates/repo/`) müssen vorhanden und mit Kopf (Version, Datum) versehen sein; Vorlagen für einzelne Dokumente liegen unter `${CLAUDE_PLUGIN_ROOT}/templates/`. Außerdem: `.gitignore` schließt `raw/` aus; `.claude/settings.json` enthält den Plugin-Eintrag (Marketplace `apptrellis`); `project-profile.md` erhält den Abschnitt „Umgebungen“ (Test-System, Zielumgebung des Prototyps, Hosts), den `prototype` und `build` ergänzen; `docs/00-project/changes.md` und `docs/04-release/` sind angelegt; fehlende Teile legst du an. `rulebook-profile.md` entsteht nur mit Regelwerk. Bringt ein Regelwerk eigene Fassungen von `CLAUDE.md` und `.claude/settings.json` mit, gehen diese vor; AppTrellis ergänzt sie nur.
 5. **Regelwerk zuschalten** (nur T und E, nur wenn eines angegeben wurde): Lies dann `${CLAUDE_PLUGIN_ROOT}/skills/setup/rulebook.md` und verfahre danach; sonst liest du die Datei nicht.
 6. **Zugänge prüfen.**
    * Stelle fest, welche Zugänge und Werkzeuge vorhanden sind (z.B. Power Platform, HubSpot, Produktionsserver, zusätzliche Dokumentation hinter Zugangsdaten).
@@ -60,14 +60,14 @@ Du bist der Koordinator. Führe die Phase 0 durch: Einordnung im Dialog, Projekt
 ## Ergebnisse
 
 * `apptrellis.yaml` angelegt (Klasse, Schutzbedarf, Varianten, `synced`).
-* `docs/00-project/project-profile.md` (`draft`): Einordnung, Zugänge, Umgebungen.
+* `docs/00-project/project-profile.md`: Einordnung, Zugänge, Umgebungen.
 * `docs/00-project/decisions.md`: `DEC` zu Klasse, Schutzbedarf, Abweichungen, Widersprüchen.
 * `docs/00-project/gaps-and-exceptions.md`: `EXC` zu Unterschreitungen.
-* `docs/00-project/rulebook-profile.md`, `rule-decisions.md`: nur mit Regelwerk, `draft` bis zur Freigabe.
+* `docs/00-project/rulebook-profile.md`, `rule-decisions.md`: nur mit Regelwerk; das Profil bestätigt der Projektleiter im Gespräch.
 * `docs/00-project/open-questions.md`: im Dialog zurückgestellte Fragen (`deferred`).
 * Übrige Dateien der Repo-Vorlage: angelegt, mit Kopf.
 
-Rückbericht an den Projektleiter im Gespräch: Zusammenfassung wie in Schritt 8. Setze nie `approved` (nur `/apptrellis:approve` setzt es nach ausdrücklicher Zustimmung).
+Rückbericht an den Projektleiter im Gespräch: Zusammenfassung wie in Schritt 8. Setze keinen Freigabestand (nur `/apptrellis:approve` nach ausdrücklicher Zustimmung).
 
 ## Regeln und Grenzen
 

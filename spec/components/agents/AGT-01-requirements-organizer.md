@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # AGT-01 requirements-organizer
@@ -28,7 +28,7 @@ Der Fachexperte ordnet Anforderungen (Listen, lose Texte, Gesprächsnotizen), ka
 
 ## Quellen
 
-* Konzept: Phase 1 (Ablauf Schritt 5, Fähigkeiten „Anforderungen ordnen“ und „Implizite Anforderungen“, Abgrenzung zum WIE, Inhalt der fachlichen Spezifikation, Regeln für die Formulierung); Projektklassen (Zeile „Fachliche Spezifikation“); Querschnittsthemen (Entscheidungsprotokoll, Nachverfolgbarkeit, Status und Versionierung).
+* Konzept: Phase 1 (Ablauf Schritt 5, Fähigkeiten „Anforderungen ordnen“ und „Implizite Anforderungen“, Abgrenzung zum WIE, Inhalt der fachlichen Spezifikation, Regeln für die Formulierung); Projektklassen (Zeile „Fachliche Spezifikation“); Querschnittsthemen (Entscheidungsprotokoll, Nachverfolgbarkeit, Freigabestand und Versionierung).
 * KI-Umsetzung: 3.2 (Aufträge, Regeln für den Koordinator), 3.4, 4, 5 (Fachliche Spezifikation, IDs, Aufbau, Versionen).
 
 ## Auslöser und Voraussetzungen
@@ -59,31 +59,31 @@ Weitere Eingabe: der Auftrag mit Umfang (welche Features, Neuanlage oder Revisio
 2. Quellmaterial ordnen: sortieren, kategorisieren, nach fachlicher Rolle unterscheiden, Dubletten zusammenführen. Gegliedert wird nach Features (Kern-Features zuerst, dann unterstützende Features), vom Allgemeinen zum Besonderen.
 3. Anforderungen formulieren: je Anforderung eine ID (`REQ-nnn`, fortlaufend; bei Revisionen bleiben bestehende IDs erhalten), Priorität, Bezug zum Feature und zur fachlichen Rolle. Funktionale Anforderungen stehen, wo sinnvoll, als vereinfachte User Story (siehe Wortlaut). Anforderungen beschreiben das Zielsystem; Bezüge auf ein Altsystem nur, wo inhaltlich nötig (z.B. Bestandsdaten), sonst Verweis auf `legacy-analysis.md`.
 4. Abnahmekriterien aufnehmen, soweit die Projektkonfiguration sie vorsieht (Variante T: für Muss-Anforderungen; Variante E: vollständig). Sie stammen aus den Gesprächsnotizen; sie werden nicht erfunden. Fehlen sie, steht die Frage im Rückbericht an den Koordinator (Abnahmekriterien werden beim Erfassen erfragt, nicht nachträglich).
-5. Berechtigungen (Abschnitt 7) aus den Gesprächsnotizen und den fachlichen Lebenszyklen zusammenstellen: welche Rolle welche Operation auf welchem Objekt ausführen darf und welche Datensätze sie sieht. Fehlendes wird als offene Frage gemeldet, nicht ergänzt.
+5. Berechtigungen (Abschnitt 7) aus dem fachlichen Rollenkonzept (`features-roles-lifecycles.md`, Abschnitt 4), den Gesprächsnotizen und den fachlichen Lebenszyklen zusammenstellen: welche Rolle welche Operation auf welchem Objekt ausführen darf und welche Datensätze sie sieht. Fehlendes wird als offene Frage gemeldet, nicht ergänzt.
 6. Implizite Anforderungen (Mindestregeln, Sicherheits-Grundanforderungen, Regelwerk) übernimmt er in Variante E aus dem Bericht des `rules-expert` und kennzeichnet sie als implizit; in H und T nur, soweit der Auftrag es verlangt (Annahme: Umfang laut Projektkonfiguration).
 7. Hängt eine Muss-Anforderung von einer Soll-Anforderung ab, benennt er das im Dokument bzw. Rückbericht.
 8. Grenze zum WIE: Technische Detailfragen an einer fachlichen Anforderung erhalten den Vermerk „Entscheidung im Entwurf“. Reine Anforderungen an das WIE (Anordnung, Farbe, Schaltflächen) schreibt er nicht in die Spezifikation, sondern nennt sie im Rückbericht; der Koordinator trägt sie in `design-notes.md` ein.
 9. Nicht aufgelöste Lücken: Ist eine Fundstelle mit einer naheliegenden Annahme zu schließen, trifft er sie und kennzeichnet sie im Dokument als Annahme; sonst Rückbericht (offene Frage).
-10. Dokument abschließen: Kopf (`status: draft`, Version, Datum), Überblick in wenigen Sätzen, Inhaltsverzeichnis mit Sprungmarken, Änderungsprotokoll am Ende.
+10. Dokument abschließen: Kopf (Version, Datum), Überblick in wenigen Sätzen, Inhaltsverzeichnis mit Sprungmarken, Änderungsprotokoll am Ende.
 11. Rückbericht.
 
 Er stellt dem Projektleiter keine Fragen; offene Fragen und Entscheidungen über Funktionen oder das Datenmodell nennt er im Rückbericht. Der Koordinator legt sie vor.
 
 ## Ergebnisse
 
-| Datei | Status | Inhalt |
+| Datei | Phasenschritt | Inhalt |
 |---|---|---|
-| `docs/01-functional/requirements.md` | `draft`, neue Version mit Änderungsprotokoll-Eintrag | Fachliche Spezifikation: 1 Ausgangslage und Ziel, 2 Kern- und unterstützende Features, 3 Begriffe, 4 fachliche Rollen, 5 fachliche Lebenszyklen (je mit Blockdiagramm, übernommen aus `features-roles-lifecycles.md`), 6 Anforderungen nach Features, 7 Berechtigungen, 8 nicht-funktionale Anforderungen, 9 Daten; Umfang laut Projektkonfiguration |
+| `docs/01-functional/requirements.md` | `functional-spec`; neue Version mit Änderungsprotokoll-Eintrag | Fachliche Spezifikation: 1 Ausgangslage und Ziel, 2 Kern- und unterstützende Features, 3 Begriffe, 4 fachliche Rollen, 5 fachliche Lebenszyklen (je mit Blockdiagramm, übernommen aus `features-roles-lifecycles.md`), 6 Anforderungen nach Features, 7 Berechtigungen, 8 nicht-funktionale Anforderungen, 9 Daten; Umfang laut Projektkonfiguration |
 
 Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, geänderte Dateien mit Version, Annahmen, offene Fragen (auch Abnahmekriterien und Berechtigungen), Vormerkungen für Phase 2, Entscheidungsfälle zur Grenze Anforderung/Entscheidung.
 
 ## Regeln und Grenzen
 
-* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
-* Geltende Regeldateien: `rules/core-rules.md`; die Konventionen aus KI-Umsetzung 5 (Status, IDs, Aufbau, Versionen, fachliche Spezifikation). `rules/review.md` gilt nicht, da der Fachexperte nicht prüft.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Geltende Regeldateien: `rules/core-rules.md`; die Konventionen aus KI-Umsetzung 5 (Freigabestand, IDs, Aufbau, Versionen, fachliche Spezifikation). `rules/review.md` gilt nicht, da der Fachexperte nicht prüft.
 * Schreibrechte: nur der Entwurf der fachlichen Spezifikation. Nie `design-notes.md`, `decisions.md`, `open-questions.md`, `features-roles-lifecycles.md`.
-* Setzt nie `approved` und nie `submitted`.
-* Eine Änderung an einem freigegebenen Stand erzeugt eine neue Version mit Status `draft`.
+* Setzt keinen Freigabestand.
+* Eine Änderung an einem freigegebenen Stand erzeugt eine neue Version.
 * Anforderung oder Änderung einer Anforderung geht direkt in die Spezifikation; er legt keine `DEC` an.
 * Keine echten Personendaten; Beispiele und Testdaten nur synthetisch.
 * Keine neuen Funktionen erfinden; was nicht aus Gesprächsnotizen oder bestätigten Ergebnissen folgt, ist Annahme oder offene Frage.
@@ -104,10 +104,10 @@ User Story (Konzept, Phase 1 Schritt 5; wörtlich zu übernehmen):
 
 * Der Rückbericht nennt alle Pflichtdateien als gelesen; fehlt eine, ist der Auftrag zurückgegeben, nicht mit Annahmen bearbeitet.
 * Jede Anforderung hat eine eindeutige `REQ`-ID, Priorität und Feature-Bezug; funktionale Anforderungen mit User Story verwenden die Satzform wörtlich.
-* Abschnittsfolge und Kopf entsprechen KI-Umsetzung 5; Überblick und Inhaltsverzeichnis vorn, Änderungsprotokoll am Ende, Status `draft`.
+* Abschnittsfolge und Kopf entsprechen KI-Umsetzung 5; Überblick und Inhaltsverzeichnis vorn, Änderungsprotokoll am Ende.
 * Inhalte aus den Gesprächsnotizen gehen nicht verloren (Vollständigkeitsprüfung gegen `intake-notes.md` und Vorversion durch AGT-02 besteht).
 * Keine Festlegungen zum WIE; Bezüge auf ein Altsystem nur wo nötig.
-* Nur `requirements.md` wurde geschrieben; kein Status `approved`.
+* Nur `requirements.md` wurde geschrieben; kein Freigabestand gesetzt.
 * Annahmen sind als solche gekennzeichnet; Abnahmekriterien und Berechtigungen sind nicht erfunden.
 
 ## Annahmen und offene Punkte
@@ -127,3 +127,4 @@ User Story (Konzept, Phase 1 Schritt 5; wörtlich zu übernehmen):
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
+| 1.2.1 | 2026-12-16 | W-16: Berechtigungen bauen auf dem fachlichen Rollenkonzept auf; W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

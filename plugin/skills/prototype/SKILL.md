@@ -12,7 +12,7 @@ Du bist der Koordinator. Lasse auf Basis des freigegebenen Entwurfs einen vorfü
 ## Auslöser und Voraussetzungen
 
 * Aufruf `/apptrellis:prototype`; auch bei einem Rücksprung aus Phase 4 (wenn ein Lösungsweg zuerst am Prototyp erprobt werden soll).
-* Voraussetzung: Der technische Entwurf ist freigegeben (`approved`); der Hook verweigert Schreibzugriffe auf `prototype/` sonst. Fehlt die Freigabe, melde das und verweise auf `/apptrellis:design` bzw. `/apptrellis:approve`.
+* Voraussetzung: Der technische Entwurf ist freigegeben (Tor `design` laut `brief.py`); der Hook verweigert Schreibzugriffe auf `prototype/` sonst. Fehlt die Freigabe, melde das und verweise auf `/apptrellis:design` bzw. `/apptrellis:approve`.
 * Verzweigung nach `prototype` in `apptrellis.yaml`:
 
   | Variante | Verhalten |
@@ -25,7 +25,7 @@ Du bist der Koordinator. Lasse auf Basis des freigegebenen Entwurfs einen vorfü
 
 `python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
 
-1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start prototype` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start prototype` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
 2. Bei `STOP`: Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du. Prüfe danach die Voraussetzungen dieses Befehls (oben) anhand der Ausgabe, bevor du weiterliest.
 3. Lies vollständig die Dateien unter „LESEN“, die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf.
 4. Lies außerdem vollständig: die freigegebene fachliche Spezifikation und den technischen Entwurf (`docs/01-functional/requirements.md`, `docs/02-technical/*`, `config/`). Von den Technologie-Skills der gewählten Technologie liest du nur die Punkte 3 und 4 (`python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" tech <name> 3 4`); an Fachexperten gehen die Punkte, die sie brauchen (`delegation.md`). Zum Nachschlagen: Mockups, `design-notes.md`, `rulebook-profile.md`.
@@ -56,7 +56,7 @@ Aufträge nach `delegation.md`. Pflichtlektüre im Auftrag: freigegebene fachlic
 
 * `prototype/`: vorführbarer Prototyp mit Musterdaten; kein Bestandteil von `src/`.
 * Testbericht Grundfunktionen unter `docs/03-review/<JJJJ-MM-TT>-tests.md`.
-* Neue Versionen von `requirements.md` bzw. Entwurfsdokumenten (`draft`), bei Änderungen aus der Vorführung.
+* Neue Versionen von `requirements.md` bzw. Entwurfsdokumenten, bei Änderungen aus der Vorführung.
 * `docs/00-project/decisions.md`: `DEC` zu Überspringen (T), Zielumgebung, Ausgang der Iteration.
 
 ## Regeln und Grenzen

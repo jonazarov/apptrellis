@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # CMD-09 accept
@@ -46,7 +46,7 @@ Phase 5: Vor dem Go-live führt der Befehl die Prüfungen in fester Reihenfolge 
 
 ## Ablauf
 
-1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start accept` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich liest er die befehlsspezifischen Projektdateien (siehe Eingaben), insbesondere die Reifeentscheidung. Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen.
+1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start accept` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich liest er die befehlsspezifischen Projektdateien (siehe Eingaben), insbesondere die Reifeentscheidung. Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen.
 2. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze: Phase 5, Ziel, Stand. Rückfrage nach dem Sitzungsziel, z.B. „Prüfungen durchführen“, „Abnahme abschließen“, „Go-live vorbereiten“, „Release“.
 3. **Umfang festlegen.** Aus der Projektkonfiguration und dem Schutzbedarf bestimmt der Koordinator, welche Prüfungen und Punkte gelten, und nennt sie dem Projektleiter in einer kurzen Übersicht:
 
@@ -75,7 +75,7 @@ Phase 5: Vor dem Go-live führt der Befehl die Prüfungen in fester Reihenfolge 
 8. **Abgleich Dokumentation ↔ Code** (vor jedem Release). `drift-checker` beauftragen: Entspricht die Anwendung dem dokumentierten Stand? Wurden Module am Baustein-Katalog vorbei gebaut? Greifen Module an der Zugriffsschicht des Rechtemodells vorbei auf Daten zu? Zusätzlich `tools/check_config.py`. Bericht nach dem Maßstab der Prüfung; Abweichungen meldet der Koordinator dem Projektleiter, der entscheidet.
 9. **Merge und Release.**
    1. Nur wenn Prüfungen, Abnahme, Datenübernahme, Go-live-Punkte und Abgleich vorliegen und kein wesentlicher Befund offen ist.
-   2. Der Koordinator fragt ausdrücklich und je Vorgang: erst Merge (Quell- und Zielzweig nennen), dann Release-Tag `vX.Y.Z` (Version nennen). Eine Bestätigung gilt nur für den genannten Vorgang. Merge und Release gibt es nie ohne diese Rückfrage. Der Projektleiter kann beides selbst ausführen; ob er selbst handelt oder dem Agenten die Bestätigung gibt, ist gleich.
+   2. Der Koordinator fragt ausdrücklich und je Vorgang: erst Merge (Quell- und Zielzweig nennen; bei einem Change der Phase 6 der Zweig `change/<CHG-ID>` nach `main`; liegt `main` inzwischen vor dem Zweig, wird der Zweig zuerst auf den Stand von `main` gebracht und ein dadurch geänderter Phasenschritt erneut freigegeben, W-19), dann Release-Tag `vX.Y.Z` (Version nennen). Eine Bestätigung gilt nur für den genannten Vorgang. Merge und Release gibt es nie ohne diese Rückfrage. Der Projektleiter kann beides selbst ausführen; ob er selbst handelt oder dem Agenten die Bestätigung gibt, ist gleich.
    3. Die Version folgt der Versions-Nomenklatur (nach der ersten Phase-5-Erreichung erhöht ein neuer Release x; y beginnt bei 0, z bei 1). Der Koordinator schlägt die Nummer vor; der Projektleiter bestätigt.
    4. Nach Bestätigung führt der Koordinator den Vorgang aus. Ohne Mensch in der Schleife führt der Befehl weder Merge noch Release aus.
    5. Der Release-Tag löst die Auslieferung aus; sie läuft außerhalb der Agenten. Auf den Produktionsserver greift kein Agent zu. Die harte Absicherung liegt bei den organisatorischen Maßnahmen auf der Seite von GitHub (Branch- und Tag-Schutz); darauf weist der Koordinator hin.
@@ -105,7 +105,7 @@ Rückbericht im Gespräch: Gesamtergebnis der Prüfungen, Abnahme, Go-live-Stand
 * Es gelten `rules/review.md` (Befundschwelle, Schwere, Prüfumfang, Ende der Prüfung, Kein Nachfassen), `rules/core-rules.md`, `rules/conversation.md`, das Regelwerk.
 * Verletzt eine Aufgabe eine Mindestregel, hält der Koordinator an und sagt, was und warum; keine Umwege.
 * Aufträge an Fachexperten nach `rules/delegation.md`: Pflichtlektüre (nur Projektdateien; die Plugin-Pflichtlektüre steht in der Datei des Fachexperten) getrennt von Nachschlagedateien, Regeln, Projektkonfiguration; Rückbericht nennt gelesene Dateien; Prüfaufträge neutral.
-* Der Befehl setzt keinen Dokumentstatus `approved`; das bleibt `/apptrellis:approve`.
+* Der Befehl setzt keinen Freigabestand; das bleibt `/apptrellis:approve`.
 
 ## Modellklasse und Werkzeuge
 
@@ -150,3 +150,4 @@ Rückbericht im Gespräch: Gesamtergebnis der Prüfungen, Abnahme, Go-live-Stand
 | 1.0.1 | 2026-12-14 | 3g: U-3: Abgleich auch als Go-live-Punkt |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Aufträge nach `rules/delegation.md` und `rules/agent-contract.md` |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |
+| 1.2.1 | 2026-12-16 | W-19: Merge eines Change vom Zweig `change/<CHG-ID>` nach `main`; freigegeben durch den Projektleiter |

@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # CMD-05 prototype
@@ -34,7 +34,7 @@ Phase 3: Auf Basis des freigegebenen Entwurfs entsteht ein vorführbarer Prototy
 ## Auslöser und Voraussetzungen
 
 * Auslöser: Aufruf `/apptrellis:prototype`; auch bei einem Rücksprung aus Phase 4 („zu Phase 3, wenn ein Lösungsweg zuerst am Prototyp erprobt werden soll“).
-* Voraussetzung: Der technische Entwurf ist freigegeben (`approved`); der Hook verweigert Schreibzugriffe auf `prototype/` sonst. Fehlt die Freigabe, meldet der Befehl das und verweist auf `/apptrellis:design` bzw. `/apptrellis:approve`.
+* Voraussetzung: Der technische Entwurf ist freigegeben (Tor `design`); der Hook verweigert Schreibzugriffe auf `prototype/` sonst. Fehlt die Freigabe, meldet der Befehl das und verweist auf `/apptrellis:design` bzw. `/apptrellis:approve`.
 * Verzweigung nach `prototype` in `apptrellis.yaml`:
 
   | Variante | Verhalten |
@@ -52,7 +52,7 @@ Phase 3: Auf Basis des freigegebenen Entwurfs entsteht ein vorführbarer Prototy
 
 ## Ablauf
 
-1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start prototype` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich liest er die befehlsspezifischen Projektdateien (siehe Eingaben). Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen. Variante von `prototype` laut Ausgabe von `brief.py` (PROZESSELEMENTE) auswerten (siehe Voraussetzungen); Phase 3 entfällt, wo die Konfiguration sie nicht vorsieht.
+1. **Start.** Der Koordinator sucht einen Interpreter ab Python 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet; findet er keinen, bricht er ab und verweist auf `/apptrellis:setup`) und führt `tools/brief.py start prototype` aus (TOL-09). Die Ausgabe nennt Voraussetzungen (Zeilen `STOP`, `HINWEIS`), den Stand des Projekts in Kurzform (Konfiguration, Prozesselemente, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen) und die Leseliste; er liest die Dateien unter „LESEN“ vollständig, die weiteren Listen erst zu ihrem Anlass. Die Prüfung von PyYAML und der Zusatzpakete entfällt; `brief.py` meldet sie als `HINWEIS`. Die einzelnen Register und Regeldateien liest er darüber hinaus nur bei Bedarf. Zusätzlich liest er die befehlsspezifischen Projektdateien (siehe Eingaben). Fehlende Voraussetzungen meldet er, statt Annahmen zu treffen. Variante von `prototype` laut Ausgabe von `brief.py` (PROZESSELEMENTE) auswerten (siehe Voraussetzungen); Phase 3 entfällt, wo die Konfiguration sie nicht vorsieht.
 2. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze: Phase 3, Ziel, Stand. Rückfrage nach dem Sitzungsziel, z.B. „Prototyp der Kernabläufe bauen“, „Vorführung besprechen“, „Iteration abschließen“.
 3. **Zielumgebung klären.** Soll die Umsetzung später auf dem eigenen Produktionsserver erfolgen, läuft der Prototyp im lokalen Docker des Projektleiters. In allen anderen Fällen fragt der Koordinator, wo genau der Prototyp entstehen soll (z.B. in welcher Power-Platform-Umgebung), mit Antwortoptionen, die sich aus den für das Projekt zulässigen Zugängen ergeben. Die Entscheidung wird im Abschnitt „Umgebungen“ von `project-profile.md` (Zielumgebung des Prototyps) festgehalten (A-07); Technologie-Skills und die Zugangsprüfung der Technologie werden einbezogen.
 4. **Prototyp bauen.** `prototype-developer` beauftragen: Kernabläufe der freigegebenen fachlichen Spezifikation, nach Entwurf, Baustein-Katalog und Konfiguration; ausschließlich Musterdaten (synthetisch, keine echten Personendaten); Ablage in `prototype/`. Zulässig sind Vereinfachungen bei Sicherheits-Grundanforderungen und Rechtemodell; die Mindestregeln gelten unverändert. Der Fachexperte rendert die Oberfläche im Browser und prüft anhand eines Screenshots gegen den Auftrag, bevor er berichtet; der Rückbericht nennt, was geprüft wurde. Der Prototyp-Stand ist als solcher gekennzeichnet (nie in Produktion).
@@ -70,7 +70,7 @@ Phase 3: Auf Basis des freigegebenen Entwurfs entsteht ein vorführbarer Prototy
 |---|---|
 | `prototype/` | vorführbarer Prototyp mit Musterdaten; kein Bestandteil von `src/` |
 | Testbericht Grundfunktionen | `docs/03-review/<JJJJ-MM-TT>-tests.md` (RUL-04) |
-| neue Versionen von `requirements.md` bzw. Entwurfsdokumenten | `draft`, bei Änderungen aus der Vorführung |
+| neue Versionen von `requirements.md` bzw. Entwurfsdokumenten | bei Änderungen aus der Vorführung; der Phasenschritt gilt dann als geändert und wird erneut freigegeben |
 | `docs/00-project/decisions.md` | `DEC` zu Überspringen (T), Zielumgebung, Ausgang der Iteration |
 
 Rückbericht im Gespräch: Prototyp-Stand, Ergebnis der Prüfung, Änderungsvorschläge, Entscheidung.
@@ -99,7 +99,7 @@ Rückbericht im Gespräch: Prototyp-Stand, Ergebnis der Prüfung, Änderungsvors
 7. Der `tester` hat die Grundfunktionen geprüft und berichtet das Ergebnis.
 8. Änderungswünsche aus der Vorführung führen zu einem Vorschlag in Spezifikation bzw. Entwurf, nicht zu einer direkten Änderung des Prototyps; größere führen zum Vorschlag der Rückkehr zu Phase 1 oder 2.
 9. Am Ende jeder Iteration wird mit den vier Optionen (Phase 1, Phase 2, weitere Iteration, Phase 3 abschließen) gefragt.
-10. Eröffnung, Sitzungsziel und Folge-Befehle sind vorhanden; `approved` wird nicht gesetzt.
+10. Eröffnung, Sitzungsziel und Folge-Befehle sind vorhanden; kein Freigabestand wird gesetzt.
 
 ## Annahmen und offene Punkte
 
@@ -119,3 +119,4 @@ Rückbericht im Gespräch: Prototyp-Stand, Ergebnis der Prüfung, Änderungsvors
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Aufträge nach `rules/delegation.md` und `rules/agent-contract.md` |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

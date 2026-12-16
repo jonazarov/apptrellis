@@ -12,13 +12,13 @@ Du bist der Koordinator. Lasse die Anwendung nach dem freigegebenen Entwurf in C
 ## Auslöser und Voraussetzungen
 
 * Aufruf nach Freigabe des Entwurfs (und gegebenenfalls Abschluss der Phase 3); auch beim Regelweg eines Change (Umsetzung) und nach einer Reifeentscheidung „weitere Schleife: Phase 4“.
-* Voraussetzungen: Der technische Entwurf (`docs/02-technical/*`, `config/`) und die fachliche Spezifikation haben `status: approved`; ist `prototype` in der Projektkonfiguration vorgesehen, ist Phase 3 abgeschlossen oder bewusst übersprungen (`DEC`). Fehlt etwas, melde es und verweise auf `/apptrellis:design`, `/apptrellis:approve` bzw. `/apptrellis:prototype`. Schreibe keinen Code ohne freigegebenen Entwurf (Hook auf `src/`).
+* Voraussetzungen: Der technische Entwurf (`docs/02-technical/*`, `config/`) und die fachliche Spezifikation sind freigegeben (Tore `design` und `functional-spec` laut `brief.py`); ist `prototype` in der Projektkonfiguration vorgesehen, ist Phase 3 abgeschlossen oder bewusst übersprungen (`DEC`). Fehlt etwas, melde es und verweise auf `/apptrellis:design`, `/apptrellis:approve` bzw. `/apptrellis:prototype`. Schreibe keinen Code ohne freigegebenen Entwurf (Hook auf `src/`).
 
 ## Start
 
 `python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
 
-1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start build` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start build` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
 2. Bei `STOP`: Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du. Prüfe danach die Voraussetzungen dieses Befehls (oben) anhand der Ausgabe, bevor du weiterliest.
 3. Lies vollständig die Dateien unter „LESEN“, die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf.
 4. Lies außerdem vollständig: die freigegebene fachliche Spezifikation, den freigegebenen Entwurf (Datenmodell, Baustein-Katalog, Rechtemodell, Sicherheitsanforderungen, Modul-Dokumentation, `config/`) und, falls vorhanden, `docs/00-project/rulebook-profile.md`. Von den Technologie-Skills der gewählten Technologie liest du nur die Punkte 2, 3 und 4 (`python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" tech <name> 2 3 4`); an Fachexperten gehen die Punkte, die sie brauchen (`delegation.md`). Zum Nachschlagen: Mockups, `prototype/` (falls vorhanden), `design-notes.md`, Prüfliste `${CLAUDE_PLUGIN_ROOT}/templates/review/checklist-code.md`.
@@ -56,7 +56,7 @@ Aufträge nach `delegation.md`. Pflichtlektüre im Auftrag: freigegebene fachlic
 ## Ergebnisse
 
 * `src/`: Code der Anwendung; `tests/`: Unit-, Oberflächen- und Rechtemodell-Tests.
-* Neue Versionen von Entwurfsdokumenten und `config/` (`draft`), bei Anpassungen.
+* Neue Versionen von Entwurfsdokumenten und geänderte `config/`, bei Anpassungen; der Phasenschritt gilt dann als geändert und wird über `/apptrellis:approve` erneut freigegeben.
 * `docs/00-project/decisions.md`: `DEC` zu Prototyp-Umgang, Test-System, Abhängigkeiten, Rücksprung.
 * `docs/00-project/gaps-and-exceptions.md`: bekannte Lücken und befristete Ausnahmen.
 

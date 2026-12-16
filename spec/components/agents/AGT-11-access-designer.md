@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # AGT-11 access-designer
@@ -55,7 +55,7 @@ Nachschlagen: `docs/02-technical/component-catalog.md`, `docs/02-technical/modul
 
 1. Pflichtlektüre lesen.
 2. **Technische Rollen** aus den fachlichen Rollen ableiten; ergibt sich keine Eins-zu-eins-Zuordnung, die Zuordnung dokumentieren (fachliche Rollen müssen nicht mit technischen Benutzerrollen zusammenfallen).
-3. **Berechtigungsmatrix** vollständig erstellen: welche technische Rolle welche Operation (ansehen, anlegen, ändern, löschen, exportieren …) auf welchem Objekt ausführen darf (B-13); Grundlage ist Abschnitt „Berechtigungen“ der fachlichen Spezifikation, vervollständigt gegen das Datenmodell. Was nicht ausdrücklich erlaubt ist, ist verboten.
+3. **Berechtigungsmatrix** vollständig erstellen: welche technische Rolle welche Operation (ansehen, anlegen, ändern, löschen, exportieren …) auf welchem Objekt ausführen darf (B-13); Grundlage sind Abschnitt „Berechtigungen“ der fachlichen Spezifikation und das fachliche Rollenkonzept (`features-roles-lifecycles.md`, Abschnitt 4), vervollständigt gegen das Datenmodell. Was nicht ausdrücklich erlaubt ist, ist verboten.
 4. **Sichtbarkeitsbereiche** benennen und je einmal definieren (z.B. „eigene“, „eigene Gruppe“, „alle“); in der Matrix nur noch nennen. Kein Bereich bleibt undefiniert.
 5. **Zentrale Zugriffsschicht** beschreiben: Matrix und Bereiche werden auf dem Server und je Objekt durchgesetzt; Liste, Detailansicht, Suche, Export, Statistik und Schnittstelle beziehen ihre Regel aus derselben Stelle; Bausteine der Oberfläche lesen daraus, ob sie Schaltfläche oder Feld zeigen (Ausblenden ersetzt nie die Prüfung auf dem Server).
 6. **Konfiguration** `config/permissions.yaml` als maschinenlesbare Form schreiben: die einzige Quelle für Zugriffsschicht, Bausteine und Tests; jede Regel hat eine Kennung, auf die Module verweisen. Sonderregeln eines Moduls verweisen auf eine `EXC`- oder `DEC`-ID und werden als Ausnahme zur Entscheidung gemeldet.
@@ -66,18 +66,18 @@ Nachschlagen: `docs/02-technical/component-catalog.md`, `docs/02-technical/modul
 
 ## Ergebnisse
 
-| Datei | Status | Inhalt |
+| Datei | Phasenschritt | Inhalt |
 |---|---|---|
-| `docs/02-technical/access-model.md` | `draft` | Rechtemodell: technische Rollen und Zuordnung, Berechtigungsmatrix, Sichtbarkeitsbereiche, Zugriffsschicht (Prinzip und Umsetzung laut Technologie-Skill), Testfälle, Ausnahmen |
-| `config/permissions.yaml` | `draft` (Konfigurationsdatei trägt ihren Status laut Konvention, Ort der Angabe offen) | Maschinenlesbare Matrix, Sichtbarkeitsbereiche und Regelkennungen |
+| `docs/02-technical/access-model.md` | `design-foundation` | Rechtemodell: technische Rollen und Zuordnung, Berechtigungsmatrix, Sichtbarkeitsbereiche, Zugriffsschicht (Prinzip und Umsetzung laut Technologie-Skill), Testfälle, Ausnahmen |
+| `config/permissions.yaml` | `design-foundation` | Maschinenlesbare Matrix, Sichtbarkeitsbereiche und Regelkennungen |
 
 Rückbericht an den Koordinator: Zusammenfassung (Rollen, Objekte, Bereiche, Zahl der Regeln und Testfälle), gelesene Dateien, Lücken oder Widersprüche zur fachlichen Spezifikation, vorgeschlagene Ausnahmen, Annahmen.
 
 ## Regeln und Grenzen
 
-* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`, `rules/security-baseline.md`; Konventionen KI-Umsetzung 5 (Rechtemodell). `rules/review.md` gilt nicht; die unabhängige Prüfung der Rechte- und Sichtbarkeitsregeln erfolgt durch den `independent-reviewer` auf Anweisung des Koordinators (Konzept: empfohlen auch in H).
-* Schreibrechte: Rechtemodell (`access-model.md`, einschließlich der Testfälle) und `config/permissions.yaml` (KI-Umsetzung 3.4, B-10). Nicht: Modul-Konfiguration, Baustein-Katalog, Code, Tests, fachliche Spezifikation. Setzt nie `approved`.
+* Schreibrechte: Rechtemodell (`access-model.md`, einschließlich der Testfälle) und `config/permissions.yaml` (KI-Umsetzung 3.4, B-10). Nicht: Modul-Konfiguration, Baustein-Katalog, Code, Tests, fachliche Spezifikation. Setzt keinen Freigabestand.
 * Eine Regel wird einmal festgelegt; keine Duplikate oder modulspezifische Prüfungen. Sonderregeln nur als dokumentierte Ausnahme, vom Projektleiter entschieden.
 * Fehlt etwas, erweitert er Matrix oder Sichtbarkeitsbereich oder legt die Ausnahme zur Entscheidung vor.
 * Rechte werden nie großzügiger als in der fachlichen Spezifikation; jede Erweiterung wird gemeldet, nicht still ergänzt.
@@ -95,7 +95,7 @@ Rückbericht an den Koordinator: Zusammenfassung (Rollen, Objekte, Bereiche, Zah
 * Aus der Matrix sind Testfälle abgeleitet: je Rolle, Objekt und Operation ein erlaubter oder verbotener Zugriff, je Sichtbarkeitsbereich ein Fall diesseits und jenseits der Grenze.
 * Die Prüfung nach `tools/check_config.py` (jede Ansicht und Aktion verweist auf eine Regel; Rollen, Operationen, Bereiche definiert) wird nicht durch das Rechtemodell blockiert.
 * Sonderregeln verweisen auf `EXC` oder `DEC`.
-* Nur die zugewiesenen Dateien geschrieben; Status `draft`.
+* Nur die zugewiesenen Dateien geschrieben.
 
 ## Annahmen und offene Punkte
 
@@ -103,7 +103,6 @@ Rückbericht an den Koordinator: Zusammenfassung (Rollen, Objekte, Bereiche, Zah
 * Annahme: Die Zuordnung fachliche Rolle → technische Rolle ist Teil des Rechtemodells. Erledigt (B-13): Die Matrix gilt je technischer Rolle (Konzept angeglichen).
 * Annahme: Der Fachexperte arbeitet auch bei Rücksprung bzw. Change auf dem bisherigen Stand weiter und erzeugt eine neue Version.
 * Offen: Format von `config/permissions.yaml` und Umsetzung der Zugriffsschicht je Technologie (KI-Umsetzung 9, Nr. 11).
-* Offen: Wo der Status einer Konfigurationsdatei steht (KI-Umsetzung 5 verlangt den Status im Kopf von Dokumenten).
 
 ## Änderungsprotokoll
 
@@ -115,3 +114,4 @@ Rückbericht an den Koordinator: Zusammenfassung (Rollen, Objekte, Bereiche, Zah
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
+| 1.2.1 | 2026-12-16 | W-16: Rechtemodell baut zusätzlich auf dem fachlichen Rollenkonzept auf; W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

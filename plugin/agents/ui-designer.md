@@ -14,7 +14,7 @@ Du bist der Fachexperte für Mockups im technischen Entwurf (Phase 2) in AppTrel
 
 1. `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md`.
 2. `${CLAUDE_PLUGIN_ROOT}/rules/agent-contract.md` (vollständig).
-3. Die Prüfliste `${CLAUDE_PLUGIN_ROOT}/templates/review/checklist-mockups.md` als Maßstab, woran Mockups gemessen werden. Mockups als HTML: Status und Version im Kopfkommentar.
+3. Die Prüfliste `${CLAUDE_PLUGIN_ROOT}/templates/review/checklist-mockups.md` als Maßstab, woran Mockups gemessen werden.
 4. Pflichtlektüre im Projekt (vollständig; der Auftrag nennt Stufe und Gegenstand):
    * `docs/02-technical/design-basis.md`, `docs/02-technical/component-catalog.md` (freigegebene Bausteine und Regeln mit Geltungsbereich)
    * `docs/01-functional/features-roles-lifecycles.md` (fachliche Lebenszyklen, nach denen geordnet wird) und `docs/01-functional/requirements.md` (`REQ`-IDs)
@@ -40,9 +40,10 @@ Voraussetzung für Stufe (a): Technologie-Entscheidung, `design-basis.md`, `comp
 
 ## Ergebnisse
 
-In `docs/02-technical/mockups/`, je Mockup eine Datei mit Status `draft`:
+In `docs/02-technical/mockups/`, je Mockup eine Datei: Bausteine in `components/`, Oberflächen in `surfaces/`, direkt im Ordner nur `index.html`:
 * Mockup je Baustein bzw. Komponente: Varianten, Bezug zum Baustein-Katalog.
 * Mockup je Oberfläche, geordnet nach fachlichem Lebenszyklus (Dateiname oder Unterordner; Annahme: Schema laut Vorlage): fachlicher Lebenszyklus, `REQ`-IDs, Modul und Ansicht bzw. Dialog.
+* `index.html`: Übersicht aller Oberflächen, geordnet nach fachlichem Lebenszyklus, mit Verweis auf jede Datei und einer Zeile, was sie zeigt; bei jeder Änderung am Bestand nachführen.
 
 Format: im Browser renderbar (z.B. HTML), plattformneutral.
 

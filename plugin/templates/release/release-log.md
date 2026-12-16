@@ -1,5 +1,4 @@
 ---
-status: draft
 version: 0.1.0
 date: {{DATE}}
 ---
@@ -8,7 +7,7 @@ date: {{DATE}}
 
 {{OVERVIEW}}
 
-<!-- Füllt: Koordinator in /apptrellis:accept, Schritt „Merge und Release“, nach der Bestätigung. Fortlaufend, neueste Einträge oben; wird nicht förmlich freigegeben (Status bleibt draft). Einträge werden nie gelöscht oder umgeschrieben. Der Release-Tag markiert den veröffentlichten Stand. Keine Secrets, keine Personendaten. -->
+<!-- Füllt: Koordinator in /apptrellis:accept, Schritt „Merge und Release“, nach der Bestätigung. Fortlaufend, neueste Einträge oben; wird nicht förmlich freigegeben. Einträge werden nie gelöscht oder umgeschrieben. Der Release-Tag markiert den veröffentlichten Stand. Keine Secrets, keine Personendaten. -->
 
 ## Inhalt
 

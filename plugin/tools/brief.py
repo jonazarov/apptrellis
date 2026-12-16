@@ -34,6 +34,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import approval  # noqa: E402
 import document_status  # noqa: E402
 import project_config  # noqa: E402
 from hook_common import find_project_root  # noqa: E402
@@ -264,7 +265,7 @@ def start(command: str, root_arg: str | None) -> int:
                 body.append(f"UNTERGRENZEN (Schutzbedarf {cfg.get('protection')}):")
                 body += floors
     if mode != "none" and root is not None:
-        body += _state(root)
+        body += _state(root, hints)
         if read_register(root / WAYS):
             read_now.append(WAYS)
         else:
@@ -323,15 +324,27 @@ def elements(root_arg: str | None) -> int:
     return 0
 
 
-def _state(root: Path) -> list[str]:
+def _state(root: Path, hints: list[str] | None = None) -> list[str]:
     out: list[str] = []
-    docs = document_status.list_documents(root)
-    docs = [d for d in docs if not d.path.startswith(PROJECT_DIR + "/") or d.path.endswith("project-profile.md")]
-    if docs:
-        out.append("DOKUMENTE (Status, Version):")
-        out += [f"  {d.path}  {d.status}  {d.version or '-'}" for d in docs]
-    else:
-        out.append("DOKUMENTE: keine mit Kopf")
+    try:
+        states = approval.all_states(root)
+    except approval.ApprovalsError as exc:
+        states = []
+        out.append(f"FREIGABESTAND: nicht lesbar ({exc}); Tore gelten als nicht freigegeben")
+    if states:
+        out.append("FREIGABESTAND (je Phasenschritt):")
+        for st in states:
+            lines = approval.state_lines(st, limit=3)
+            out.append("  " + lines[0])
+            out += ["  " + line for line in lines[1:]]
+            if st.state == "legacy":
+                out += [f"    {p}  {s}" for p, s in list(st.legacy.items())[:3]]
+                if len(st.legacy) > 3:
+                    out.append(f"    ... und {len(st.legacy) - 3} weitere")
+        if hints is not None and any(st.state == "legacy" for st in states):
+            hints.append("Kopfstatus aus früheren Fassungen (Stand legacy); /apptrellis:sync übernimmt sie in den Freigabestand.")
+        if hints is not None and approval.unassigned_mockups(root):
+            hints.append(approval.UNASSIGNED_TEXT)
 
     base = root / PROJECT_DIR
     questions = [r for r in read_register(base / "open-questions.md") if _col(r, "Status") in ("open", "deferred")]

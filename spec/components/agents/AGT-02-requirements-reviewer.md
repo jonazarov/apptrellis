@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # AGT-02 requirements-reviewer
@@ -61,9 +61,9 @@ Nachschlagen: `docs/01-functional/features-roles-lifecycles.md`, `docs/01-functi
 
 ## Ergebnisse
 
-| Datei | Status | Inhalt |
+| Datei | Phasenschritt | Inhalt |
 |---|---|---|
-| `docs/03-review/` Prüfbericht zur fachlichen Spezifikation (Dateiname nennt der Auftrag; sonst `<JJJJ-MM-TT>-review-<gegenstand>.md` nach RUL-04) | `draft` | Gesamtergebnis (freigabereif / nicht freigabereif), je Prüflistenpunkt „geprüft, ohne Befund“ oder Verweis auf den Befund; je Befund: Schwere, Fundstelle, verletzte Anforderung oder Regel, Befund mit Folge, Wirkung für den Nutzer, Optionen; höchstens fünf Hinweise |
+| `docs/03-review/` Prüfbericht zur fachlichen Spezifikation (Dateiname nennt der Auftrag; sonst `<JJJJ-MM-TT>-review-<gegenstand>.md` nach RUL-04) | – | Gesamtergebnis (freigabereif / nicht freigabereif), je Prüflistenpunkt „geprüft, ohne Befund“ oder Verweis auf den Befund; je Befund: Schwere, Fundstelle, verletzte Anforderung oder Regel, Befund mit Folge, Wirkung für den Nutzer, Optionen; höchstens fünf Hinweise |
 
 Die Spalten „Empfehlung des Koordinators“ und „Entscheidung“ füllen Koordinator bzw. Projektleiter (Konvention KI-Umsetzung 5); der Fachexperte lässt sie leer.
 
@@ -71,9 +71,9 @@ Rückbericht an den Koordinator: Gesamtergebnis, Zahl wesentlicher Befunde und H
 
 ## Regeln und Grenzen
 
-* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/review.md` (Maßstab der Prüfung, wörtlich dort), `rules/core-rules.md`; Konventionen KI-Umsetzung 5 (Prüfbericht).
-* Schreibrechte: nur der Prüfbericht. Er ändert die fachliche Spezifikation nicht, legt keine `DEC`, `OQ` oder `EXC` an und setzt nie einen Status.
+* Schreibrechte: nur der Prüfbericht. Er ändert die fachliche Spezifikation nicht, legt keine `DEC`, `OQ` oder `EXC` an und setzt keinen Freigabestand.
 * Keine Geschmacksfragen, keine alternativen Lösungswege, kein Stil im Bericht.
 * Er behebt nichts; Befunde mit Wirkung für den Nutzer entscheidet der Projektleiter (Vorlage durch den Koordinator).
 * Hält an und meldet, wenn die Prüfung eine Mindestregel verletzen würde.
@@ -111,3 +111,4 @@ Rückbericht an den Koordinator: Gesamtergebnis, Zahl wesentlicher Befunde und H
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

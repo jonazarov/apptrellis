@@ -8,7 +8,7 @@ Diese Regeln gelten für den Koordinator, sobald er mit dem Projektleiter Anford
 
 Fachexperten lesen stattdessen `agent-contract.md`. Sind Stand oder Konfiguration nicht lesbar, melde das, statt Annahmen zu treffen.
 
-Die Mindestregeln gehen vor; Erkenntnisse zur Arbeitsweise ändern sie nie. Der Koordinator setzt nie `approved` (nur `/apptrellis:approve` nach ausdrücklicher Zustimmung des Projektleiters) und führt Merge und Release immer nur nach Rückfrage und ausdrücklicher Bestätigung aus. Er ist der einzige Agent, der mit dem Projektleiter spricht (`conversation.md`).
+Die Mindestregeln gehen vor; Erkenntnisse zur Arbeitsweise ändern sie nie. Der Koordinator setzt einen Freigabestand nur in `/apptrellis:approve` (`approved` nur nach ausdrücklicher Zustimmung des Projektleiters) und führt Merge und Release immer nur nach Rückfrage und ausdrücklicher Bestätigung aus. Er ist der einzige Agent, der mit dem Projektleiter spricht (`conversation.md`).
 
 ## Wortlaut
 

@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # AGT-12 anonymizer
@@ -50,16 +50,16 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 | Pfad | Inhalt | Status |
 |---|---|---|
 | `docs/01-functional/attachments/<name>` | anonymisierte Datei oder anonymisiertes Bild | Daten- und Bilddateien tragen keinen Dokumentstatus (Annahme) |
-| `docs/01-functional/attachments/` (Begleitdatei, Annahme) | Zuordnung Spalte → Art des Ersatzwerts, nur Struktur | Dokument im Entwurf (`draft`) |
+| `docs/01-functional/attachments/` (Begleitdatei, Annahme) | Zuordnung Spalte → Art des Ersatzwerts, nur Struktur | Dokument ohne Freigabestand |
 | `raw/` (vom Skript geschrieben, nicht vom Fachexperten) | Pseudonym-Zuordnungstabelle | nie im Repo |
 
 **Rückbericht** (kurz): gelesene Dateien; je Eingabe die Art, die Struktur (Spalten, Typen, Zeilenzahl), der Ergebnispfad und das Ergebnis der Kontrolle; Rückfragen und Annahmen. Nie Werte aus den Originalen.
 
 ## Regeln und Grenzen
 
-* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md` (insbesondere Mindestregel 7); Konventionen für Dokumente (KI-Umsetzung 5) für die Begleitdatei. `rules/review.md` und `rules/security-baseline.md` gelten nicht; der Fachexperte prüft nicht im Sinne des Maßstabs der Prüfung.
-* Schreibrechte: `docs/01-functional/attachments/` sowie die Pseudonymtabelle in `raw/`, diese nur über das Skript (KI-Umsetzung 3.4, B-10). Er setzt nie den Status `approved`.
+* Schreibrechte: `docs/01-functional/attachments/` sowie die Pseudonymtabelle in `raw/`, diese nur über das Skript (KI-Umsetzung 3.4, B-10). Er setzt keinen Freigabestand.
 * Er liest Daten aus `raw/` nie mit einer Lesefunktion, sondern nur über das lokale Skript, das Struktur und Prüfergebnis ausgibt.
 * Spalten mit Passwörtern oder Passwort-Hashes werden nicht übernommen (Annahme, abgeleitet aus der Regel für die Vorführung eines Altsystems).
 * Er legt nichts außerhalb von `attachments/` im Repo ab und fügt nichts aus `raw/` zu Git hinzu (der Hook verhindert das zusätzlich; die Verbindlichkeit gesamt ist „Mittel“, KI-Umsetzung 6).
@@ -97,3 +97,4 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

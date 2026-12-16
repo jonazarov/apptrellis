@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.1.0
-date: 2026-12-15
+version: 1.2.0
+date: 2026-12-16
 ---
 
 # TOL-09 – `brief.py`: Startwerkzeug der Befehle
@@ -14,8 +14,8 @@ Ersetzt die gemeinsamen Startschritte der Befehle durch einen Aufruf: prüft Vor
 
 ## Quellen
 
-* KI-Umsetzung: 3.3 (Start jedes Befehls), 3.1 (Python-Voraussetzung, nur Standardbibliothek), 3.5 (Technologie-Skills, Inhaltspunkte 1 bis 7), 3.6 (Projektkonfiguration, `process-elements.yaml`), 5 (Status, Register mit IDs).
-* RUL-05 (`process-elements.yaml`), RUL-06 (Aufteilung der Regeln nach Leser), TOL-02 (Status der Dokumente), TOL-04 (Projektkonfiguration), TPL-03 (Register unter `docs/00-project/`), TPL-09 (Aufbau eines Technologie-Skills).
+* KI-Umsetzung: 3.3 (Start jedes Befehls), 3.1 (Python-Voraussetzung, nur Standardbibliothek), 3.5 (Technologie-Skills, Inhaltspunkte 1 bis 7), 3.6 (Projektkonfiguration, `process-elements.yaml`), 5 (Freigabestand, Bestehende Projekte, Register mit IDs).
+* RUL-05 (`process-elements.yaml`), RUL-06 (Aufteilung der Regeln nach Leser), TOL-02 (Kopfstatus), TOL-11 (Freigabestand je Phasenschritt), TOL-04 (Projektkonfiguration), TPL-03 (Register unter `docs/00-project/`), TPL-09 (Aufbau eines Technologie-Skills).
 
 ## Auslöser und Voraussetzungen
 
@@ -25,7 +25,7 @@ Ersetzt die gemeinsamen Startschritte der Befehle durch einen Aufruf: prüft Vor
 ## Eingaben
 
 * `rules/reading.yaml` (Lesetabelle), `rules/process-elements.yaml`, `.claude-plugin/plugin.json` (Version).
-* Im Projekt: `apptrellis.yaml`, Köpfe der Dokumente unter `docs/`, Register unter `docs/00-project/` (`open-questions.md`, `gaps-and-exceptions.md`, `rule-decisions.md`, `decisions.md`, `changes.md`, `ways-of-working.md`).
+* Im Projekt: `apptrellis.yaml`, `docs/00-project/approvals.yaml` und Dateien der Phasenschritte (TOL-11), Register unter `docs/00-project/` (`open-questions.md`, `gaps-and-exceptions.md`, `rule-decisions.md`, `decisions.md`, `changes.md`, `ways-of-working.md`).
 * Technologie-Skills: `.claude/skills/tech-<name>/SKILL.md` im Projekt, sonst `skills/tech-<name>/SKILL.md` im Plugin.
 
 ## Ablauf
@@ -50,7 +50,7 @@ python brief.py update [--root <Projektordner>]
 3. Stand in Kurzform:
    * Konfiguration: Klasse, Schutzbedarf, vermerkte Fassungen (`synced`).
    * Prozesselemente des Befehls: Variante, Abweichung vom Standard der Klasse, Vermerk (`DEC`, `EXC`), Inhalt der Variante aus `process-elements.yaml`; Untergrenzen des Schutzbedarfs.
-   * Dokumente mit Kopf unter `docs/` (Pfad, Status, Version); von `docs/00-project/` nur `project-profile.md`.
+   * Freigabestand je Phasenschritt (TOL-11): je Schritt Stand, Datum, Bezug, Zahl der Dateien; bei Abweichungen höchstens drei Dateien (geändert, neu, fehlt) und „… und n weitere“. Kopfstatus nur für Schritte im Stand `legacy` (höchstens drei Dateien mit Wert); dann zusätzlich `HINWEIS`, dass `/apptrellis:sync` sie in den Freigabestand übernimmt. Liegen Mockups direkt in `docs/02-technical/mockups/` (ohne Schritt), folgt ein `HINWEIS` mit Verweis auf `/apptrellis:sync`. Ist `approvals.yaml` nicht lesbar: Zeile „FREIGABESTAND: nicht lesbar“, Tore gelten als nicht freigegeben.
    * Offene und zurückgestellte Fragen (ID, Status, Dokument, Frage gekürzt); nicht behobene Lücken und Ausnahmen; Regelentscheidungen; Zahl der Entscheidungen; nicht abgeschlossene Changes.
 4. Leseliste: `LESEN (jetzt, vollständig)` mit den Dateien aus `read` (absolute Pfade) und `docs/00-project/ways-of-working.md`, sobald sie Einträge hat (sonst die Zeile „keine“); danach die Listen `delegate`, `review` und `NACHSCHLAGEN` (`lookup` und die Register).
 
@@ -76,7 +76,7 @@ Register werden aus der ersten Tabelle gelesen, deren Kopf mit `ID` beginnt; Zei
 ## Regeln und Grenzen
 
 * Nur Standardbibliothek; die YAML-Dateien des Plugins werden mit einem eigenen Leser einer Teilmenge gelesen (Zuordnungen nach Einrückung, einfache Werte, `[a, b]`, `{}`, Listen aus Werten).
-* Das Werkzeug entscheidet nichts: Befehlsspezifische Voraussetzungen (z.B. freigegebener Entwurf, Variante „wird übersprungen“) prüft der Befehl anhand der Ausgabe.
+* Das Werkzeug entscheidet nichts: Befehlsspezifische Voraussetzungen (z.B. Tor `design` freigegeben und unverändert, Variante „wird übersprungen“) prüft der Befehl anhand der Ausgabe; ohne Eintrag eines Tors gilt dessen Kopfstatus (Stand `legacy`).
 * Die Ausgabe enthält nur Inhalte aus dem Plugin und dem Projekt, keine Secrets.
 
 ## Abnahme
@@ -93,7 +93,8 @@ Unit-Tests `tests/tools/test_brief.py`:
 | 6 | `start status` ohne `apptrellis.yaml` | `STOP` mit Verweis auf `/apptrellis:setup`, keine Leseliste, Exitcode 0 |
 | 7 | `start setup` ohne `apptrellis.yaml` | `HINWEIS`, Leseliste ohne `process-elements.yaml` |
 | 8 | `start setup` mit Konfiguration | Hinweis „Setup lief bereits“ |
-| 9 | Stand | Konfiguration, nur die Prozesselemente des Befehls mit Abweichung und Vermerk, Untergrenzen, Dokumentstatus, offene und zurückgestellte Fragen ohne erledigte, nicht behobene Ausnahmen |
+| 9 | Stand | Konfiguration, nur die Prozesselemente des Befehls mit Abweichung und Vermerk, Untergrenzen, Freigabestand mit Kopfstatus der Legacy-Schritte und `HINWEIS` auf `sync`, offene und zurückgestellte Fragen ohne erledigte, nicht behobene Ausnahmen |
+| 9a | Stand mit Eintrag in `approvals.yaml`, danach Datei geändert | „freigegeben“ mit Datum und Bezug, kein Legacy-Hinweis; danach „geändert“ mit der Datei |
 | 10 | Leseliste | `status` ohne `coordination.md` und ohne Auftragsliste, mit allen Prozesselementen; `approve` mit `delegation.md` und `findings.md` |
 | 11 | `ways-of-working.md` | nur mit Einträgen in der Leseliste |
 | 12 | Unbekannter Befehl | Exitcode 2 |
@@ -124,3 +125,4 @@ Unit-Tests `tests/tools/test_brief.py`:
 | 0.2.0 | 2026-12-14 | Stufe 2: Unterbefehl `doctor` |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-15 | Unterbefehl `update` für `sync` (Fälle 21 bis 23); freigegeben durch den Projektleiter |
+| 1.2.0 | 2026-12-16 | W-17: Stand zeigt den Freigabestand je Phasenschritt statt des Status der Dokumente (Fall 9a); `HINWEIS` bei Mockups ohne Schritt (direkt in `docs/02-technical/mockups/`); freigegeben durch den Projektleiter |

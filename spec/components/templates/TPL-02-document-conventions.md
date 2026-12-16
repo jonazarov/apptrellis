@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.0.1
-date: 2026-12-14
+version: 1.1.0
+date: 2026-12-16
 ---
 
 # TPL-02 Dokumentkonventionen
@@ -23,11 +23,11 @@ Gemeinsame Regeln für alle Projektdokumente: Kopf, Status, Version, Überblick,
 
 ## 2. Quellen
 
-Konzept: Status und Versionierung der Dokumente; Phasenüberblick (Versions-Nomenklatur); Nachverfolgbarkeit; Entscheidungsprotokoll und offene Fragen. KI-Umsetzung 5 (Konventionen).
+Konzept: Freigabestand und Versionierung; Phasenüberblick (Versions-Nomenklatur); Nachverfolgbarkeit; Entscheidungsprotokoll und offene Fragen. KI-Umsetzung 5 (Konventionen).
 
 ## 3. Geltung
 
-Alle Dokumente unter `docs/` (einschließlich `docs/04-release/`), auch Prüfberichte und Prüflisten. Ausnahmen: Mockups als HTML-Dateien (sie tragen Status und Version im Kopfkommentar, siehe TPL-06 „Mockups“); `config/`-Dateien (Status steht im Kommentar der Datei; Annahme).
+Alle Dokumente unter `docs/` (einschließlich `docs/04-release/`), auch Prüfberichte und Prüflisten. Ausnahmen: Mockups (HTML) und Dateien unter `config/` tragen weder Status noch Version (siehe TPL-06 „Mockups“).
 
 ## 4. Konventionen
 
@@ -37,15 +37,16 @@ Jedes Dokument beginnt mit einem Kopf (YAML-Frontmatter):
 
 ```
 ---
-status: draft | submitted | approved
 version: x.y.z
 date: JJJJ-MM-TT
 ---
 ```
 
-* `draft` = Entwurf, `submitted` = zur Freigabe vorgelegt, `approved` = freigegeben (Konzept: „Entwurf, zur Freigabe vorgelegt oder freigegeben“). Die Statuswerte stehen im Kopf englisch, im Text deutsch (B-17).
-* Nur `/apptrellis:approve` setzt `submitted` (beim Zeigen der Freigabevorlage, B-16) und `approved`, Letzteres nur nach ausdrücklicher Zustimmung des Projektleiters. Fachexperten setzen nie `approved` (Hook, KI-Umsetzung 6). `approve` kann auch einzelne Dateien oder Gruppen von Dateien annehmen (B-02).
-* Fachexperten setzen nur auf `approved` auf; Entwürfe behandeln sie als solche (Mindestregel 2).
+* Einen Status trägt der Kopf nicht. Freigegeben wird je Phasenschritt; der Freigabestand steht in `docs/00-project/approvals.yaml` (offen, `submitted` = vorgelegt, `approved` = freigegeben; „geändert“, wenn eine Datei des Schritts seit der Freigabe abweicht; Konzept: „Freigabestand und Versionierung“). Die Statuswerte stehen in der Datei englisch, im Text deutsch (B-17).
+* Nur `/apptrellis:approve` setzt `submitted` (beim Zeigen der Freigabevorlage, B-16) und `approved`, Letzteres nur nach ausdrücklicher Zustimmung des Projektleiters. Die Datei schreibt nur `tools/approval.py` (TOL-11), nie von Hand; Fachexperten setzen keinen Freigabestand (Hook, KI-Umsetzung 6). Bei Mockups nennt der Koordinator die Dateien oder Muster (B-02).
+* Fachexperten setzen nur auf freigegebenen Ständen auf; Entwürfe behandeln sie als solche (Mindestregel 2).
+* Dokumente außerhalb der Phasenschritte (Register unter `docs/00-project/`, Notizen, Prüfberichte, `docs/04-release/`) haben keinen Freigabestand.
+* Bestehende Projekte: Ein `status` im Kopf gilt weiter, solange der Schritt keinen Eintrag in `approvals.yaml` hat; er wird nicht mehr gesetzt und beim Bearbeiten des Dokuments entfernt.
 * Annahme: `date` ist das Datum der letzten Änderung.
 
 ### 4.2 Version x.y.z
@@ -54,7 +55,7 @@ Nach Konzept, Phasenüberblick:
 
 * Jeder neue Durchlauf innerhalb der Phasen 1 bis 4 erhöht `y`; Änderungen innerhalb einer Phase erhöhen `z`.
 * Nach dem Erreichen von Phase 5 führen neue Anforderungen und Changes zu einem höheren `x`; `y` beginnt bei 0, `z` bei 1.
-* Jede Änderung an einem freigegebenen Dokument erzeugt eine neue Version mit Eintrag im Änderungsprotokoll und Status `draft`; sie wird erneut zur Freigabe vorgelegt.
+* Jede Änderung an einem freigegebenen Dokument erzeugt eine neue Version mit Eintrag im Änderungsprotokoll; der Phasenschritt gilt damit als geändert und wird erneut zur Freigabe vorgelegt.
 * Annahme: Ein neu angelegtes Dokument beginnt mit `0.1.0`; die Quellen nennen keine Startversion. Annahme: `z` wird ohne Durchlaufwechsel bei jeder inhaltlichen Änderung erhöht; reine Schreibweisen- und Verweiskorrekturen erhöhen `z` ebenfalls (Änderungsprotokoll erforderlich).
 * Die Versionen verschiedener Dokumente sind unabhängig; der Release-Tag `vX.Y.Z` kennzeichnet den veröffentlichten Stand der Anwendung (Konzept, Phase 5).
 
@@ -94,16 +95,16 @@ Pflicht: Kopf, Titel, Überblick, Inhaltsverzeichnis, mindestens ein Inhaltsabsc
 
 ## 6. Abnahme
 
-* Jedes Dokument hat einen gültigen Kopf (Status aus der Menge, Version `x.y.z`, Datum).
+* Jedes Dokument hat einen gültigen Kopf (Version `x.y.z`, Datum), ohne `status` (Ausnahme: bestehende Projekte bis zur Übernahme in `approvals.yaml`).
 * Änderungsprotokoll steht am Ende und enthält die Kopf-Version.
 * Inhaltsverzeichnis stimmt mit den Überschriften überein, Sprungmarken funktionieren.
-* Kein Dokument trägt `approved` ohne Freigabevermerk im Gespräch/Commit (Git: jede Freigabe ein eigener Commit, KI-Umsetzung 5).
+* Kein Phasenschritt hat den Stand `approved` ohne Freigabevermerk im Gespräch/Commit (Git: jede Freigabe ein eigener Commit, KI-Umsetzung 5).
 * IDs sind eindeutig und fortlaufend.
 
 ## 7. Annahmen und offene Punkte
 
 * Annahmen siehe 4.1 bis 4.4. Erledigt (B-03): Changes (`CHG`) werden in `docs/00-project/changes.md` geführt (TPL-03).
-* Widerspruch: keiner. Das Konzept nennt Status in Worten, die KI-Umsetzung die Kennungen; hier abgebildet in 4.1 (Erledigt, B-17: englisch im Kopf, deutsch im Text).
+* Widerspruch: keiner. Das Konzept nennt Status in Worten, die KI-Umsetzung die Kennungen; hier abgebildet in 4.1 (Erledigt, B-17: englisch in `approvals.yaml`, deutsch im Text).
 * Beim Bau festgelegt (3f): Das Gerippe eines Dokuments steht als Abschnitt in `templates/document-conventions.md`, nicht als eigene Datei `document-skeleton.md` (Zuordnung in `traceability.md`).
 
 ## 8. Änderungsprotokoll
@@ -114,3 +115,4 @@ Pflicht: Kopf, Titel, Überblick, Inhaltsverzeichnis, mindestens ein Inhaltsabsc
 | 0.1.1 | 2026-12-14 | A-07 (`docs/04-release/`, TPL-10), B-02 (Teilfreigabe), B-03 (`changes.md`), B-16 (`approve` setzt `submitted`), B-17 (Statuswerte) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |
+| 1.1.0 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

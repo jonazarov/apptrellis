@@ -143,27 +143,27 @@ class PluginCallTests(TempCase):
     def test_13_plugin_tool_call(self):
         plugin = self.tmp / "plugin dir"
         (plugin / "tools").mkdir(parents=True)
-        good = f'python "{plugin}/tools/set_status.py" docs/x.md approved'
+        good = f'python "{plugin}/tools/approval.py" approve design'
         s = segs(good)[0]
-        self.assertTrue(hc.is_plugin_tool_call(s, plugin, "set_status.py", cwd=self.tmp))
+        self.assertTrue(hc.is_plugin_tool_call(s, plugin, "approval.py", cwd=self.tmp))
         for interp in ("python3", "py -3", "python.exe"):
-            s = segs(f'{interp} "{plugin}/tools/set_status.py" x')[0]
-            self.assertTrue(hc.is_plugin_tool_call(s, plugin, "set_status.py", cwd=self.tmp), interp)
-        s = segs("python ./set_status.py docs/x.md approved")[0]
-        self.assertFalse(hc.is_plugin_tool_call(s, plugin, "set_status.py", cwd=self.tmp))
+            s = segs(f'{interp} "{plugin}/tools/approval.py" x')[0]
+            self.assertTrue(hc.is_plugin_tool_call(s, plugin, "approval.py", cwd=self.tmp), interp)
+        s = segs("python ./approval.py approve design")[0]
+        self.assertFalse(hc.is_plugin_tool_call(s, plugin, "approval.py", cwd=self.tmp))
         s = segs(f'python "{plugin}/tools/other.py" x')[0]
-        self.assertFalse(hc.is_plugin_tool_call(s, plugin, "set_status.py", cwd=self.tmp))
-        s = segs(f'python -c "x" "{plugin}/tools/set_status.py"')[0]
-        self.assertFalse(hc.is_plugin_tool_call(s, plugin, "set_status.py", cwd=self.tmp))
-        s = segs(f'cat "{plugin}/tools/set_status.py"')[0]
-        self.assertFalse(hc.is_plugin_tool_call(s, plugin, "set_status.py", cwd=self.tmp))
+        self.assertFalse(hc.is_plugin_tool_call(s, plugin, "approval.py", cwd=self.tmp))
+        s = segs(f'python -c "x" "{plugin}/tools/approval.py"')[0]
+        self.assertFalse(hc.is_plugin_tool_call(s, plugin, "approval.py", cwd=self.tmp))
+        s = segs(f'cat "{plugin}/tools/approval.py"')[0]
+        self.assertFalse(hc.is_plugin_tool_call(s, plugin, "approval.py", cwd=self.tmp))
 
     def test_relative_script_resolved_against_cwd(self):
         plugin = self.tmp / "pl"
         (plugin / "tools").mkdir(parents=True)
-        s = segs("python tools/set_status.py x")[0]
-        self.assertTrue(hc.is_plugin_tool_call(s, plugin, "set_status.py", cwd=plugin))
-        self.assertFalse(hc.is_plugin_tool_call(s, plugin, "set_status.py", cwd=self.tmp))
+        s = segs("python tools/approval.py x")[0]
+        self.assertTrue(hc.is_plugin_tool_call(s, plugin, "approval.py", cwd=plugin))
+        self.assertFalse(hc.is_plugin_tool_call(s, plugin, "approval.py", cwd=self.tmp))
 
 
 class SecretPatternTests(unittest.TestCase):

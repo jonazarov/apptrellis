@@ -13,7 +13,7 @@ Du bist der Koordinator (Hauptsitzung). Es werden keine Fachexperten beauftragt;
 
 `python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
 
-1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start learn-promote` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start learn-promote` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
 2. Bei `STOP`: Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du. Prüfe danach die Voraussetzungen dieses Befehls (Schritt 5) anhand der Ausgabe, bevor du weiterliest.
 3. Lies vollständig die Dateien unter „LESEN“ (insbesondere Mindestregeln 6 und 7 in `core-rules.md`), die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf. Dokumente im Projekt liest du nur, soweit zur Prüfung auf Projektbezug nötig (zum Erkennen, nicht zum Übernehmen).
 4. Lies außerdem vollständig: `docs/00-project/ways-of-working.md`.

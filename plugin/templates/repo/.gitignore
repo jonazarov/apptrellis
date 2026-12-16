@@ -35,7 +35,7 @@ __pycache__/
 
 # Lokale Einstellungen und Hilfsdateien der Werkzeuge
 .claude/settings.local.json
-.set_status_*
+.approvals_*
 .project_config_*
 
 # Technologiespezifische Einträge ergänzt Phase 4 (/apptrellis:build)

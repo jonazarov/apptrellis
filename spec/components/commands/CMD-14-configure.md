@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # CMD-14 `/apptrellis:configure`
@@ -38,7 +38,7 @@ Projektkonfiguration (`apptrellis.yaml`) anzeigen und ändern: einzelne Prozesse
 
 ## Eingaben
 
-* Start (KI-Umsetzung 3.3, letzter Absatz): `tools/brief.py start configure` (TOL-09) prüft Voraussetzungen (Zeilen `STOP`, `HINWEIS`) und gibt den Stand in Kurzform aus: Konfiguration mit vermerkten Fassungen, alle Prozesselemente mit Variante und Inhalt, Untergrenzen des Schutzbedarfs, Status der Dokumente, offene Fragen, Lücken und Ausnahmen; fehlende Voraussetzungen werden gemeldet, statt Annahmen zu treffen.
+* Start (KI-Umsetzung 3.3, letzter Absatz): `tools/brief.py start configure` (TOL-09) prüft Voraussetzungen (Zeilen `STOP`, `HINWEIS`) und gibt den Stand in Kurzform aus: Konfiguration mit vermerkten Fassungen, alle Prozesselemente mit Variante und Inhalt, Untergrenzen des Schutzbedarfs, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen; fehlende Voraussetzungen werden gemeldet, statt Annahmen zu treffen.
 * Pflichtlektüre: die Leseliste aus der Ausgabe (Lesetabelle `rules/reading.yaml`: `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`; `docs/00-project/ways-of-working.md`, soweit Einträge vorhanden). Klassen, Schutzbedarfsstufen, Varianten H, T, E und Untergrenzen nennt `tools/brief.py elements`; `rules/process-elements.yaml` und `project_config.py show` liest der Befehl nicht zur Anzeige. `decisions.md` und `gaps-and-exceptions.md` nur bei Bedarf (Kurzfassung in der Ausgabe).
 * Nachschlagen: Köpfe und Inhalte der Projektergebnisse, die von einem geänderten Prozesselement abhängen.
 * Angaben des Projektleiters: welches Prozesselement, welcher Schutzbedarf, welche Klasse; Begründung der Abweichung.
@@ -106,3 +106,4 @@ Verzweigung nach Projektkonfiguration: Maßgeblich ist stets die Projektkonfigur
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Anzeige der Konfiguration über `brief.py elements` statt `project_config.py show` und `process-elements.yaml` |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

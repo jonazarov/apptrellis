@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.0.1
-date: 2026-12-14
+version: 1.0.2
+date: 2026-12-16
 ---
 
 # TPL-06 Technische Dokumente (`docs/02-technical/`, `config/`)
@@ -51,7 +51,7 @@ Kopf, Überblick, Inhaltsverzeichnis, Änderungsprotokoll nach TPL-02. Reihenfol
 
 ### 4.4 `component-catalog.md` (Baustein-Katalog)
 
-* **Füllt:** `spec-author`; Freigabe zusammen mit den allgemeinen Mockups der Bausteine (Teilfreigabe einzelner Dateien oder Gruppen über `approve`, B-02).
+* **Füllt:** `spec-author`; Freigabe zusammen mit den allgemeinen Mockups der Bausteine (Phasenschritte `design-foundation` und `component-mockups` über `approve`, B-02).
 * **Gliederung:** Überblick; Geltungsebenen (die vier Ebenen aus dem Konzept); Bausteine (je Baustein: Zweck, Parameter mit Typ und Pflicht, Varianten, Zustände, Regeln mit Ebene, Verweis auf Mockup); Regeln mit Geltungsbereich (jede nennt Ebene: alle Bausteine, Bausteintyp, Variante, Modul; Regeln der Ebene „Modul“ verweisen auf `EXC`/`DEC`); Umsetzung auf der Plattform (Verweis Technologie-Skill Punkt 5); Drift-Erkennung (woran Einzelstücke erkannt werden).
 * **Maschinenlesbare Form:** je Baustein eine Definition unter `config/components/` (Schema für `check_config.py`). Format offen (KI-Umsetzung 9 Nr. 10); Annahme: YAML; die Parameter der Dokumenttabelle und der Definition müssen dieselben Schlüssel haben (ein Befund aus dem Durchlauf: abweichende Schlüsselnamen machen die Prüfung unbrauchbar).
 * **Regel:** Fehlt etwas, wird der Baustein erweitert oder eine Ausnahme vorgelegt; kein Einzelstück nebenbei.
@@ -90,8 +90,9 @@ Die endgültige Festlegung (Schlüsselnamen, Typen, Schema-Datei) erfolgt in der
 
 ### 4.9 Mockups (`docs/02-technical/mockups/`)
 
-* **Füllt:** `ui-designer` (Phase 2): zuerst Mockups der grundlegenden Bausteine und Komponenten (zur Freigabe, auch als Teilfreigabe einzelner Dateien oder Gruppen, B-02), danach aller Oberflächen je fachlichem Lebenszyklus, ausschließlich aus freigegebenen Bausteinen und gemäß Konfiguration. Rendert und prüft im Browser (Screenshot) vor dem Rückbericht; der Rückbericht nennt, was geprüft wurde.
-* **Je Mockup eine Datei** mit Kopf (bei HTML als Kommentar: `status`, `version`, `date`); Oberflächen nennen den fachlichen Lebenszyklus und die `REQ`-IDs. Ordnung nach fachlichem Lebenszyklus.
+* **Füllt:** `ui-designer` (Phase 2): zuerst Mockups der grundlegenden Bausteine und Komponenten (zur Freigabe als Phasenschritt `component-mockups`, B-02), danach aller Oberflächen je fachlichem Lebenszyklus (Phasenschritt `surface-mockups`), ausschließlich aus freigegebenen Bausteinen und gemäß Konfiguration. Rendert und prüft im Browser (Screenshot) vor dem Rückbericht; der Rückbericht nennt, was geprüft wurde.
+* **Ablage:** Bausteine und Komponenten in `components/`, Oberflächen in `surfaces/`, die Übersicht der Oberflächen als `index.html` direkt im Ordner; sonst liegt dort nichts.
+* **Je Mockup eine Datei** ohne Status und Version im Kopf; Oberflächen nennen den fachlichen Lebenszyklus und die `REQ`-IDs. Ordnung nach fachlichem Lebenszyklus.
 * **Umfang:** H und T: alle Oberflächen; E: alle Oberflächen einschließlich Zustände (leer, Fehler, fehlendes Recht). Wert `reduced` (nur Kernansichten und Baustein-Mockups) ist stets eine Abweichung mit `DEC`.
 * Mockups der Phase 1 (`docs/01-functional/mockups/`) legen nur die Richtung fest.
 
@@ -107,7 +108,7 @@ Zusammenfassung nach Konzept, Projektklassen, Element „technischer Entwurf“:
 * `access-model.md` und `permissions.yaml` (nur bei mehr als einer fachlichen Rolle): Matrix vollständig (keine leere Zelle); jeder Bereich definiert; Testfälle ableitbar.
 * `check_config.py` läuft ohne Befund über `config/modules/` rekursiv (Baustein-Katalog und Rechtemodell).
 * Moduldokument je Modul in der Tiefe der Variante; jede Aussage hat `REQ`-Bezug; jede `REQ` mit Muss ist mindestens einem Modul zugeordnet.
-* Mockups: je Baustein und je Oberfläche eine Datei mit Status und Lebenszyklus/`REQ`; nur Bausteine des Katalogs.
+* Mockups: je Baustein und je Oberfläche eine Datei mit Lebenszyklus/`REQ`; nur Bausteine des Katalogs.
 * Technologie-Empfehlung: nur Plattformen und Zugänge aus der Zugangsprüfung; Entscheidung als `DEC`.
 
 ## 7. Annahmen und offene Punkte
@@ -117,7 +118,7 @@ Zusammenfassung nach Konzept, Projektklassen, Element „technischer Entwurf“:
 * Offen: Ob `data-model.md` maschinenlesbar zu führen ist.
 * Hinweis: Das Konzept führt Sicherheit als Teil der technischen Spezifikation; das Konzept staffelt sie nicht nach Variante.
 * Beim Bau festgelegt (3f): Schema von `config/permissions.yaml` wie `check_config.py` es liest: `roles` und `operations` als Namenslisten, `scopes` als benannte Bereiche (`deny` ist ein Bereich), `rules` als Zuordnung Regel-ID → `{role, operation, scope, object}`; Beschreibungen in `access-model.md`. Beschrieben in `templates/technical/permissions.schema.md`.
-* Beim Bau festgelegt (3f): Für Mockups (HTML) gibt es keine Vorlagendatei; der Kopfkommentar wird im Auftrag der Fachexperten beschrieben.
+* Beim Bau festgelegt (3f): Für Mockups (HTML) gibt es keine Vorlagendatei; sie tragen weder Status noch Version (W-17).
 
 ## 8. Änderungsprotokoll
 
@@ -127,3 +128,4 @@ Zusammenfassung nach Konzept, Projektklassen, Element „technischer Entwurf“:
 | 0.1.1 | 2026-12-14 | A-04 (Härtungsprüfung ab `normal`), B-02 (Teilfreigabe), B-13 (technische Rolle), B-14 (Rechtemodell bedingt) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |
+| 1.0.2 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; Mockups des Entwurfs getrennt nach `mockups/components/` und `mockups/surfaces/`; freigegeben durch den Projektleiter |

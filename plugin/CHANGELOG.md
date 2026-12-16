@@ -5,6 +5,30 @@ Je Version: was sich ändert, was bestehende Projekte nachholen müssen.
 
 ## Unveröffentlicht
 
+## 0.4.0 – 2026-12-16
+
+### Änderungen
+
+* Freigabestand je Phasenschritt statt Status je Datei: Freigegeben wird ein Schritt (fachliche Grundlagen, Mockups der allgemeinen Richtung, fachliche Spezifikation, Technologie-Empfehlung, Grundlagen, Baustein-Mockups, Module, Oberflächen-Mockups, Entwurf gesamt). Der Stand steht in `docs/00-project/approvals.yaml` mit den freigegebenen Dateien und ihrer Prüfsumme; die Datei schreibt nur das neue Werkzeug `tools/approval.py` (TOL-11). Weicht eine Datei seit der Freigabe ab, gilt der Schritt als geändert. `tools/set_status.py` entfällt.
+* Dokumente tragen keinen `status` mehr im Kopf, nur Version und Datum; Mockups und Dateien unter `config/` tragen weder Status noch Version.
+* `approve` gibt einen Phasenschritt frei. Bei einem geänderten Schritt zeigt die Vorlage nur die geänderten Dateien; setzen sie nur Entscheidungen des Projektleiters um, entfällt die erneute unabhängige Prüfung (außer in Variante E).
+* Die Sperre vor dem Code prüft die Tore `functional-spec` und `design` am Inhalt der Dateien: Eine Änderung nach der Freigabe sperrt, bis der Schritt erneut freigegeben ist. Mockups zählen nicht zum Tor.
+* Mindestregel 2 lautet: „Jeder Phasenschritt trägt einen Freigabestand; Fachexperten setzen nur auf freigegebenen Ständen auf.“
+* `idea`: fachliches Rollenkonzept als letzter Teil von Schritt 2 (Matrix Rolle × Objekt × Operation mit Sichtbarkeit, Abgrenzung der Rollen, Vorschlag zur Vereinfachung); Schritt 3 prüft es mit (Prüfliste IN-10 bis IN-12). Entfällt bei nur einer fachlichen Rolle.
+* Mockups des Entwurfs liegen getrennt: Bausteine in `docs/02-technical/mockups/components/`, Oberflächen in `docs/02-technical/mockups/surfaces/`. Damit steht der Umfang der beiden Mockup-Schritte fest; ein neues Mockup fällt als Änderung des Schritts auf.
+* `design`: Übersicht `docs/02-technical/mockups/index.html` über alle Oberflächen. Der Projektleiter sieht sie zuerst und entscheidet, ob er selbst prüft oder ein Fachexperte; eine von der Projektkonfiguration vorgeschriebene Prüfung bleibt.
+* `change`: Jeder Change entsteht auf einem eigenen Zweig `change/<CHG-ID>`; `main` zeigt den veröffentlichten Stand. `accept` führt den Zweig nach Bestätigung zusammen.
+* `migrate` nennt in Phase 5 den Ort für Probelauf und Lauf mit echten Daten (freigegebene Umgebung der Organisation) oder erfragt ihn und trägt ihn in `project-profile.md` unter „Umgebungen“ ein.
+* `status` zeigt den Freigabestand je Phasenschritt; `sync` meldet fehlende Schritte und übernimmt auf Wunsch den alten Status aus den Dokumentköpfen.
+
+### Nachholen in bestehenden Projekten
+
+* Freigabestand: vor der nächsten Änderung an freigegebenen Dokumenten `/apptrellis:sync` aufrufen und die Übernahme bestätigen (`tools/approval.py import-legacy`). Für Schritte, deren Dokumente alle `approved` tragen, entsteht ein Eintrag in `docs/00-project/approvals.yaml`; die Dokumente bleiben unverändert. Ohne Übernahme gilt der Status im Kopf weiter. Der `status` im Kopf entfällt jeweils, wenn ein Dokument ohnehin bearbeitet wird. In `docs/00-project/ways-of-working.md` einen Satz dazu festhalten.
+* Mockups des Entwurfs: `/apptrellis:sync` schlägt die Zuordnung der Dateien aus `docs/02-technical/mockups/` vor und verschiebt sie nach Zustimmung nach `components/` und `surfaces/`, samt Verweisen. Das geschieht vor der Übernahme des Freigabestands. Für die Sperre vor dem Code ist es ohne Belang.
+* Rollenkonzept: `docs/01-functional/features-roles-lifecycles.md` hat einen neuen Abschnitt 4 „Rollenkonzept“; die Übersicht der Lücken wird Abschnitt 5. Bei mehr als einer fachlichen Rolle über `/apptrellis:idea` nachholen oder bewusst auslassen (`DEC`).
+* Projekte in Phase 6: Offene Changes auf einen Zweig `change/<CHG-ID>` legen; neue Changes legt `/apptrellis:change` selbst dort an.
+* Übersicht der Oberflächen-Mockups (`index.html`): entsteht beim nächsten Auftrag an den `ui-designer`; kein eigenes Nachholen nötig.
+
 ## 0.3.0 – 2026-12-15
 
 ### Änderungen

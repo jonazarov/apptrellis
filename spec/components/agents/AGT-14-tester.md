@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # AGT-14 tester
@@ -61,9 +61,9 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 
 ## Regeln und Grenzen
 
-* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; `rules/security-baseline.md` als Grundlage für sicherheitsrelevante Tests; Konventionen für Dokumente (KI-Umsetzung 5). `rules/review.md` gilt nicht (er prüft nicht auf Freigabereife, sondern führt Tests aus).
-* Schreibrechte: nur `tests/`. Kein Schreibzugriff auf `src/`, `prototype/`, Spezifikation oder Konfiguration. Nie Status `approved`.
+* Schreibrechte: nur `tests/`. Kein Schreibzugriff auf `src/`, `prototype/`, Spezifikation oder Konfiguration. Setzt keinen Freigabestand.
 * Testdaten sind synthetisch; nie echte Personendaten in Tests (Mindestregel 7). Testkonten nur auf Test-System, nie in Produktion.
 * Keine Secrets in Tests; neue Abhängigkeiten (Testwerkzeuge) meldet er statt sie still einzuführen (Mindestregel 8).
 * Kein Merge, kein Release-Tag, kein Zugriff auf Produktionsserver; Commits führt er nicht aus (Annahme).
@@ -98,3 +98,4 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

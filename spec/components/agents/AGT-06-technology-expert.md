@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.3.0
-date: 2026-12-15
+version: 1.3.1
+date: 2026-12-16
 ---
 
 # AGT-06 technology-expert
@@ -64,14 +64,14 @@ Nachschlagen: offizielle Dokumentation und Entwicklerdokumentation der Technolog
 
 | Datei | Status | Inhalt |
 |---|---|---|
-| Bewertungsbericht je Technologie (Pfad nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT>-assessment-<technologie>.md` nach RUL-04) | `draft` | Bewertung nach den Punkten des Technologie-Skills, Kosten, Eignung für Baustein-Katalog und Rechtemodell, Risiken, Fundstellen, Lücken im Skill |
+| Bewertungsbericht je Technologie (Pfad nennt der Auftrag; sonst `docs/03-review/<JJJJ-MM-TT>-assessment-<technologie>.md` nach RUL-04) | – | Bewertung nach den Punkten des Technologie-Skills, Kosten, Eignung für Baustein-Katalog und Rechtemodell, Risiken, Fundstellen, Lücken im Skill |
 | Entwurf eines Technologie-Skills (nur auf Auftrag, z.B. aus `/apptrellis:tech-add`; Ablage laut CMD-15) | `draft` | Skill nach Vorlage TPL-09 |
 
 Rückbericht an den Koordinator: Zusammenfassung der Bewertung (Eignung ja/bedingt/nein mit Begründung), gelesene Dateien und Skills, Lücken, Annahmen.
 
 ## Regeln und Grenzen
 
-* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`, `rules/security-baseline.md`; Konventionen KI-Umsetzung 5. `rules/review.md` gilt nicht (er prüft kein Ergebnis).
 * Schreibrechte: Bericht und Entwurf eines Technologie-Skills (KI-Umsetzung 3.4, B-10). Er schreibt nicht die Technologie-Empfehlung; Angaben einer Organisation stehen im Regelwerk-Profil, nicht im Skill.
 * Er bewertet nur die eine ihm zugewiesene Technologie und vergleicht nicht (Vergleich: AGT-05).
@@ -89,7 +89,7 @@ Rückbericht an den Koordinator: Zusammenfassung der Bewertung (Eignung ja/bedin
 * Der Bericht deckt alle Punkte des Technologie-Skills ab (Einsatzgebiet bis Schemaänderungen und Rollback) oder nennt, wozu Angaben fehlen.
 * Aussagen sind mit Fundstellen der offiziellen Dokumentation belegt.
 * Keine Empfehlung als Entscheidung, kein Vergleich mit anderen Technologien.
-* Nur der Bericht (bzw. auf Auftrag der Skill-Entwurf) geschrieben; Status `draft`.
+* Nur der Bericht (bzw. auf Auftrag der Skill-Entwurf) geschrieben.
 
 ## Annahmen und offene Punkte
 
@@ -110,3 +110,4 @@ Rückbericht an den Koordinator: Zusammenfassung der Bewertung (Eignung ja/bedin
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
 | 1.3.0 | 2026-12-15 | Tagesaktuelle Angaben (Preise, Lizenzbedingungen, Versionen) über die Quellen aus Punkt 2 des Skills abrufen; freie Websuche nur ohne passende Quelle (KI-Umsetzung 3.5); freigegeben durch den Projektleiter |
+| 1.3.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

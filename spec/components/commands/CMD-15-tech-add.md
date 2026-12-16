@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.3.0
-date: 2026-12-15
+version: 1.3.1
+date: 2026-12-16
 ---
 
 # CMD-15 `/apptrellis:tech-add`
@@ -39,7 +39,7 @@ Stufe 1 des Lebenszyklus eines Technologie-Skills: im Projekt einen neuen Skill 
 
 ## Eingaben
 
-* Start (KI-Umsetzung 3.3, letzter Absatz): `tools/brief.py start tech-add` (TOL-09) prüft Voraussetzungen (Zeilen `STOP`, `HINWEIS`) und gibt den Stand in Kurzform aus (Konfiguration, Status der Dokumente, offene Fragen, Lücken und Ausnahmen, Regelentscheidungen); fehlende Voraussetzungen werden gemeldet, statt Annahmen zu treffen.
+* Start (KI-Umsetzung 3.3, letzter Absatz): `tools/brief.py start tech-add` (TOL-09) prüft Voraussetzungen (Zeilen `STOP`, `HINWEIS`) und gibt den Stand in Kurzform aus (Konfiguration, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen, Regelentscheidungen); fehlende Voraussetzungen werden gemeldet, statt Annahmen zu treffen.
 * Pflichtlektüre: die Leseliste aus der Ausgabe (Lesetabelle `rules/reading.yaml`: `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`), `project-profile.md` (Zugänge, Eigentümer, Zulässigkeit), `rulebook-profile.md` (soweit vorhanden; Vorgaben zu Technologie), Vorlage „Technologie-Skill“ aus `templates/`. Vor dem ersten Auftrag an den `technology-expert`: `rules/delegation.md`; vor dem Prüfauftrag und beim Umgang mit dem Prüfbericht: `rules/findings.md`. Nachschlagen: vorhandene Technologie-Skills als Beispiel (Liste mit Status über `tools/brief.py tech --list`, einzelne Punkte über `tools/brief.py tech <name> <Nr> …`), `rules/security-baseline.md`.
 * Angaben des Projektleiters: Technologie, Einsatzzweck im Projekt, vorhandene Zugänge zu Dokumentation, Lizenz- und Kostenrahmen, Wünsche an Tiefe.
 * Projektkonfiguration: keine Verzweigung; sie wird gelesen und im Auftrag mitgegeben.
@@ -106,3 +106,4 @@ Beauftragte Fachexperten: `technology-expert` (mittel, nur Bericht; bei Bedarf m
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`, Vorhandensein eines Skills über `brief.py tech --list`, Auftrag nach `rules/delegation.md` und `rules/agent-contract.md`, Prüfauftrag nach `rules/findings.md` |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |
 | 1.3.0 | 2026-12-15 | Recherche mit Schwerpunkt Punkte 3 bis 7; Punkt 2 als Quellenverzeichnis; keine Zusammenfassung der Dokumentation, keine tagesaktuellen Angaben (KI-Umsetzung 3.5); freigegeben durch den Projektleiter |
+| 1.3.1 | 2026-12-16 | W-17: Ausgabe von `brief.py` nennt den Freigabestand je Phasenschritt; freigegeben durch den Projektleiter |

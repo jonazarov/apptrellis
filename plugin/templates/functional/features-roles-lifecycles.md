@@ -1,5 +1,4 @@
 ---
-status: draft
 version: 0.1.0
 date: {{DATE}}
 ---
@@ -8,7 +7,7 @@ date: {{DATE}}
 
 {{OVERVIEW}}
 
-<!-- Ergebnis der Schritte 2 und 3 der Phase 1 (/apptrellis:idea). Füllt: requirements-engineer (Features, Rollen, Übersicht der Lücken), lifecycle-modeler (Lebenszyklen); der Koordinator legt vor. Abgeleitet aus intake-notes.md (Pflichtlektüre; fehlt sie, wird der Auftrag zurückgegeben). Nur das WAS auf hoher fachlicher Ebene; keine Felder, Ablaufschritte oder Bildschirme; keine Swimlanes. Umfangsgrenzen (Richtwerte): höchstens ca. 12 Features; Kern-Features ca. 1 bis 4; fachliche Rollen ca. 3 bis 5; Lebenszyklen nur der Fachobjekte (Hilfs-Lebenszyklen nur, wenn für die Rollenrechte nötig, mit Zusatz „(Hilfs-Lebenszyklus)“); Gesamtlänge unter ca. 120 Zeilen ohne Kopf und Änderungsprotokoll. Überschreitungen im Rückbericht begründen oder kürzen. Gilt in allen Varianten gleich. Der Projektleiter bestätigt Features, Rollen und Lebenszyklen getrennt (Vermerk im Änderungsprotokoll). -->
+<!-- Ergebnis der Schritte 2 und 3 der Phase 1 (/apptrellis:idea). Füllt: requirements-engineer (Features, Rollen, Rollenkonzept, Übersicht der Lücken), lifecycle-modeler (Lebenszyklen); der Koordinator legt vor. Abgeleitet aus intake-notes.md (Pflichtlektüre; fehlt sie, wird der Auftrag zurückgegeben). Nur das WAS auf hoher fachlicher Ebene; keine Felder, Ablaufschritte oder Bildschirme; keine Swimlanes. Umfangsgrenzen (Richtwerte): höchstens ca. 12 Features; Kern-Features ca. 1 bis 4; fachliche Rollen ca. 3 bis 5; Lebenszyklen nur der Fachobjekte (Hilfs-Lebenszyklen nur, wenn für die Rollenrechte nötig, mit Zusatz „(Hilfs-Lebenszyklus)“); Gesamtlänge unter ca. 120 Zeilen ohne Kopf und Änderungsprotokoll. Überschreitungen im Rückbericht begründen oder kürzen. Gilt in allen Varianten gleich. Der Projektleiter bestätigt Features, Rollen, Lebenszyklen und Rollenkonzept getrennt (Vermerk im Änderungsprotokoll). -->
 
 ## Inhalt
 
@@ -16,8 +15,9 @@ date: {{DATE}}
 1. [Feature-Liste](#1-feature-liste)
 2. [Fachliche Rollen](#2-fachliche-rollen)
 3. [Fachliche Lebenszyklen](#3-fachliche-lebenszyklen)
-4. [Übersicht der Lücken und Widersprüche](#4-übersicht-der-lücken-und-widersprüche)
-5. [Änderungsprotokoll](#5-änderungsprotokoll)
+4. [Fachliches Rollenkonzept](#4-fachliches-rollenkonzept)
+5. [Übersicht der Lücken und Widersprüche](#5-übersicht-der-lücken-und-widersprüche)
+6. [Änderungsprotokoll](#6-änderungsprotokoll)
 
 ## 0. Grundlage
 
@@ -78,18 +78,41 @@ flowchart LR
 | Zuweisen: {{ASSIGNMENT_TARGET}} | {{ROLES}} |
 | Löschen | {{ROLES}} |
 
-## 4. Übersicht der Lücken und Widersprüche
+## 4. Fachliches Rollenkonzept
 
-<!-- Pflicht ab Schritt 3. Je Bereich „vollständig, keine Fundstellen“ oder die Fundstellen. Lücke: ohne die Antwort ist eine Anforderung nicht formulierbar oder ein Lebenszyklus läuft nicht von der Anlage bis zur Löschung. Widerspruch: zwei Aussagen des Projektleiters, die nicht zugleich gelten (Fundstelle nennt beide). Fundstellen, die sich mit einer naheliegenden Annahme schließen lassen, werden als Annahme vermerkt. -->
+<!-- Entsteht nach Bestätigung der Lebenszyklen aus deren Tabellen Stufe × Rolle; entfällt bei nur einer fachlichen Rolle (dann genügt ein Satz). Schlankste Fassung: wenige, klar abgegrenzte Rollen; Berechtigungen nur, wo fachlich nötig. Fachliche Ebene; die technische Fassung ist das Rechtemodell der Phase 2. -->
+
+### 4.1 Matrix Rolle × Objekt × Operation
+
+<!-- Je Zelle die Operationen (A anlegen, L lesen, V verändern, Z zuweisen, D löschen) und in Klammern die Sichtbarkeit (z.B. eigene, eigene Gruppe, alle); „–“ heißt kein Zugriff. -->
+
+| Rolle | {{OBJECT}} | {{OBJECT}} |
+|---|---|---|
+| {{ROLE}} | {{OPERATIONS}} ({{VISIBILITY}}) | – |
+
+### 4.2 Abgrenzung
+
+| Rolle | Unterschied zu den anderen Rollen | Vergeben von |
+|---|---|---|
+| {{ROLE}} | {{DIFFERENCE}} | {{ASSIGNED_BY}} |
+
+Mehrere Rollen je Person: {{MULTIPLE_ROLES}}
+
+Vereinfachung: {{SIMPLIFICATION}} <!-- Rollen mit gleichen Befugnissen zur Zusammenlegung vorschlagen; sonst „keine“. Der Projektleiter entscheidet. -->
+
+## 5. Übersicht der Lücken und Widersprüche
+
+<!-- Pflicht ab Schritt 3. Je Bereich „vollständig, keine Fundstellen“ oder die Fundstellen. Lücke: ohne die Antwort ist eine Anforderung nicht formulierbar oder ein Lebenszyklus läuft nicht von der Anlage bis zur Löschung; beim Rollenkonzept: Operation ohne Rolle, Rolle ohne Tätigkeit, Sichtbarkeit nicht benannt. Widerspruch: die Matrix widerspricht einem Lebenszyklus, oder zwei Aussagen des Projektleiters, die nicht zugleich gelten (Fundstelle nennt beide). Fundstellen, die sich mit einer naheliegenden Annahme schließen lassen, werden als Annahme vermerkt. -->
 
 | Bereich | Ergebnis |
 |---|---|
 | Features | {{RESULT}} |
 | Fachliche Rollen | {{RESULT}} |
 | Fachliche Lebenszyklen | {{RESULT}} |
+| Fachliches Rollenkonzept | {{RESULT}} |
 | Annahmen für das Ausarbeiten | {{ASSUMPTIONS}} |
 
-## 5. Änderungsprotokoll
+## 6. Änderungsprotokoll
 
 | Version | Datum | Änderung |
 |---|---|---|
@@ -166,12 +189,23 @@ flowchart LR
 | Zuweisen: Mitglied, Medium | Verwalter; Helfer |
 | Löschen | Verwalter |
 
-**4. Übersicht der Lücken und Widersprüche**
+**4. Fachliches Rollenkonzept**
+
+| Rolle | Medium | Ausleihe |
+|---|---|---|
+| Verwalter | A L V Z D (alle) | A L V Z D (alle) |
+| Helfer | L Z (alle) | A L V Z (alle) |
+| Mitglied | L (alle) | L (eigene) |
+
+Abgrenzung: Nur der Verwalter pflegt den Bestand und löscht; der Helfer wickelt Ausleihen ab; das Mitglied liest. Rollen vergibt der Verwalter; eine Person hat genau eine Rolle. Vereinfachung: keine, jede Rolle hat eigene Befugnisse.
+
+**5. Übersicht der Lücken und Widersprüche**
 
 | Bereich | Ergebnis |
 |---|---|
 | Features | vollständig, keine Fundstellen |
 | Fachliche Rollen | vollständig, keine Fundstellen |
 | Fachliche Lebenszyklen | Lücke: Der Lebenszyklus Mitglied fehlt, obwohl „Mitglieder verwalten“ (U-2) und die Zuweisung in 3.2 ihn voraussetzen. |
+| Fachliches Rollenkonzept | vollständig, keine Fundstellen |
 | Annahmen für das Ausarbeiten | Gelöschte Medien bleiben in der Ausleihhistorie als „ausgemustert“ erhalten. |
 ````

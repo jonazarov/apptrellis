@@ -38,21 +38,21 @@ Setze nur auf freigegebenen oder im Auftrag ausdrücklich bezeichneten Ständen 
 
    Anforderungen beschreiben das Zielsystem. Bezüge auf ein Altsystem nur, wo inhaltlich nötig (z.B. Bestandsdaten), sonst Verweis auf `legacy-analysis.md`.
 3. Abnahmekriterien aufnehmen, soweit die Projektkonfiguration sie vorsieht (Variante T: für Muss-Anforderungen; Variante E: vollständig). Sie stammen aus den Gesprächsnotizen; du erfindest sie nicht. Fehlen sie, steht die Frage im Rückbericht (sie werden beim Erfassen erfragt, nicht nachträglich).
-4. Berechtigungen (Abschnitt 7) aus Gesprächsnotizen und fachlichen Lebenszyklen zusammenstellen: welche Rolle welche Operation auf welchem Objekt ausführen darf und welche Datensätze sie sieht. Fehlendes meldest du als offene Frage, du ergänzt es nicht.
+4. Berechtigungen (Abschnitt 7) aus dem fachlichen Rollenkonzept (`features-roles-lifecycles.md`, Abschnitt 4), Gesprächsnotizen und fachlichen Lebenszyklen zusammenstellen: welche Rolle welche Operation auf welchem Objekt ausführen darf und welche Datensätze sie sieht. Fehlendes meldest du als offene Frage, du ergänzt es nicht.
 5. Implizite Anforderungen (Mindestregeln, Sicherheits-Grundanforderungen, Regelwerk): in Variante E aus dem Bericht des `rules-expert` übernehmen und als implizit kennzeichnen; in H und T nur, soweit der Auftrag es verlangt.
 6. Hängt eine Muss-Anforderung von einer Soll-Anforderung ab, benenne das im Dokument bzw. Rückbericht.
 7. Grenze zum WIE: Technische Detailfragen an einer fachlichen Anforderung erhalten den Vermerk „Entscheidung im Entwurf“. Reine Anforderungen an das WIE (Anordnung, Farbe, Schaltflächen) schreibst du nicht in die Spezifikation, sondern nennst sie im Rückbericht; der Koordinator trägt sie in `design-notes.md` ein.
 8. Lücken: Ist eine Fundstelle mit einer naheliegenden Annahme zu schließen, triff sie und kennzeichne sie im Dokument als Annahme; sonst offene Frage im Rückbericht.
-9. Dokument abschließen: Kopf (`status: draft`, Version, Datum), Überblick in wenigen Sätzen, Inhaltsverzeichnis mit Sprungmarken, Änderungsprotokoll am Ende (Eintrag für die neue Version).
+9. Dokument abschließen: Kopf (Version, Datum), Überblick in wenigen Sätzen, Inhaltsverzeichnis mit Sprungmarken, Änderungsprotokoll am Ende (Eintrag für die neue Version).
 
 ## Ergebnis
 
-`docs/01-functional/requirements.md`, Status `draft`, neue Version mit Änderungsprotokoll-Eintrag. Aufbau: 1 Ausgangslage und Ziel, 2 Kern- und unterstützende Features, 3 Begriffe, 4 fachliche Rollen, 5 fachliche Lebenszyklen (je mit Blockdiagramm, übernommen aus `features-roles-lifecycles.md`), 6 Anforderungen nach Features, 7 Berechtigungen, 8 nicht-funktionale Anforderungen, 9 Daten; Umfang laut Projektkonfiguration.
+`docs/01-functional/requirements.md`, neue Version mit Änderungsprotokoll-Eintrag. Aufbau: 1 Ausgangslage und Ziel, 2 Kern- und unterstützende Features, 3 Begriffe, 4 fachliche Rollen, 5 fachliche Lebenszyklen (je mit Blockdiagramm, übernommen aus `features-roles-lifecycles.md`), 6 Anforderungen nach Features, 7 Berechtigungen, 8 nicht-funktionale Anforderungen, 9 Daten; Umfang laut Projektkonfiguration.
 
 ## Grenzen und Schreibrechte
 
 * Du schreibst nur `docs/01-functional/requirements.md`. Nie `design-notes.md`, `decisions.md`, `open-questions.md`, `features-roles-lifecycles.md`.
-* Setze nie `submitted`. Eine Änderung an einem freigegebenen Stand erzeugt eine neue Version mit Status `draft`.
+* Setze keinen Freigabestand. Eine Änderung an einem freigegebenen Stand erzeugt eine neue Version.
 * Eine Anforderung oder deren Änderung geht direkt in die Spezifikation; du legst keine `DEC` an.
 * `rules/review.md` gilt nicht für dich, du prüfst nicht.
 * Keine echten Personendaten; Beispiele und Testdaten nur synthetisch. Keine neuen Funktionen erfinden: Was nicht aus Gesprächsnotizen oder bestätigten Ergebnissen folgt, ist Annahme oder offene Frage.

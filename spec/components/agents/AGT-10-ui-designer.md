@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.3.0
+date: 2026-12-16
 ---
 
 # AGT-10 ui-designer
@@ -63,18 +63,19 @@ Nachschlagen: `docs/01-functional/mockups/` (Phase 1), `docs/01-functional/desig
 
 ## Ergebnisse
 
-| Datei | Status | Inhalt |
+| Datei | Phasenschritt | Inhalt |
 |---|---|---|
-| Mockup je Baustein bzw. Komponente in `docs/02-technical/mockups/` | `draft` | Mockup, Varianten, Bezug zum Baustein-Katalog |
-| Mockup je Oberfläche in `docs/02-technical/mockups/`, geordnet nach fachlichem Lebenszyklus | `draft` | Mockup, fachlicher Lebenszyklus, `REQ`-IDs, Modul und Ansicht bzw. Dialog der Konfiguration |
+| Mockup je Baustein bzw. Komponente in `docs/02-technical/mockups/components/` | `component-mockups` | Mockup, Varianten, Bezug zum Baustein-Katalog |
+| Mockup je Oberfläche in `docs/02-technical/mockups/surfaces/`, geordnet nach fachlichem Lebenszyklus | `surface-mockups` | Mockup, fachlicher Lebenszyklus, `REQ`-IDs, Modul und Ansicht bzw. Dialog der Konfiguration |
+| `docs/02-technical/mockups/index.html` | `surface-mockups` | Übersicht aller Oberflächen, geordnet nach fachlichem Lebenszyklus, mit Verweis auf jede Datei und einer Zeile, was sie zeigt; wird bei jeder Änderung am Bestand nachgeführt (W-18) |
 
-Je Mockup eine Datei mit Status (Konvention KI-Umsetzung 5). Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Pfade, Abdeckung (welche Oberflächen aus welchen Lebenszyklen), Befunde zum Katalog (fehlende Bausteine), was im Browser geprüft wurde, Annahmen.
+Je Mockup eine Datei, ohne Status und Version im Kopf (Konvention KI-Umsetzung 5). Rückbericht an den Koordinator: Zusammenfassung, gelesene Dateien, Pfade, Abdeckung (welche Oberflächen aus welchen Lebenszyklen), Befunde zum Katalog (fehlende Bausteine), was im Browser geprüft wurde, Annahmen.
 
 ## Regeln und Grenzen
 
-* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; Konventionen KI-Umsetzung 5 (Mockups im Entwurf, Baustein-Katalog). `rules/review.md` gilt nicht.
-* Schreibrechte: nur Mockups des Entwurfs (`docs/02-technical/mockups/`). Nicht: Baustein-Katalog, Konfiguration, Rechtemodell, Modul-Dokumentation. Setzt nie `approved`.
+* Schreibrechte: nur Mockups des Entwurfs (`docs/02-technical/mockups/`). Nicht: Baustein-Katalog, Konfiguration, Rechtemodell, Modul-Dokumentation. Setzt keinen Freigabestand.
 * Ausschließlich freigegebene Bausteine und die Konfiguration; keine Einzelstücke, keine Sonderlösung für ein Modul ohne dokumentierte Ausnahme (`EXC`/`DEC`).
 * Er ändert Bausteine nicht; Erweiterungen veranlasst der Koordinator.
 * Mit erfundenen Daten; keine echten Personendaten.
@@ -88,10 +89,11 @@ Je Mockup eine Datei mit Status (Konvention KI-Umsetzung 5). Rückbericht an den
 ## Abnahme
 
 * Rückbericht bestätigt die Pflichtlektüre und nennt, was im Browser anhand eines Screenshots geprüft wurde (Inhalte, Zuordnungen, Beschriftungen).
-* Je Baustein bzw. Komponente und je Oberfläche eine Datei mit Status; Oberflächen nennen den fachlichen Lebenszyklus und `REQ`-IDs.
+* Je Baustein bzw. Komponente und je Oberfläche eine Datei; Oberflächen nennen den fachlichen Lebenszyklus und `REQ`-IDs.
+* `index.html` verweist auf jede Oberfläche, geordnet nach fachlichem Lebenszyklus; keine Datei fehlt, kein Verweis läuft ins Leere.
 * Jede in den fachlichen Lebenszyklen auftretende Oberfläche hat ein Mockup (bei `reduced`: Kernansichten und Baustein-Mockups); bei E auch die Zustände leer, Fehler, fehlendes Recht.
 * Jedes Element eines Oberflächen-Mockups ist ein freigegebener Baustein und entspricht der Konfiguration; Abweichungen stehen als Befund im Rückbericht.
-* Nur Mockups des Entwurfs geschrieben; Status `draft`.
+* Nur Mockups des Entwurfs geschrieben; kein Freigabestand gesetzt.
 
 ## Annahmen und offene Punkte
 
@@ -99,7 +101,7 @@ Je Mockup eine Datei mit Status (Konvention KI-Umsetzung 5). Rückbericht an den
 * Annahme: Dateien werden nach fachlichem Lebenszyklus geordnet benannt oder in Unterordnern abgelegt; das Schema legt die Vorlage fest.
 * Annahme: Screenshots der Browser-Prüfung werden nicht im Repo abgelegt.
 * Offen: Wie Mockups und Modul-Konfiguration synchron gehalten werden, wenn die Konfiguration geändert wird.
-* Erledigt (B-02): Baustein-Mockups werden vorab als Teilfreigabe vorgelegt; `approve` nimmt auch einzelne Dateien oder Gruppen von Dateien an (z.B. Baustein-Mockups, Oberflächen-Mockups), unabhängig vom Baustein-Katalog.
+* Erledigt (B-02, W-17): Baustein-Mockups werden vorab als eigener Phasenschritt `component-mockups` vorgelegt, Oberflächen-Mockups als `surface-mockups` (getrennte Ordner `components/` und `surfaces/`), unabhängig vom Baustein-Katalog.
 
 ## Änderungsprotokoll
 
@@ -111,3 +113,4 @@ Je Mockup eine Datei mit Status (Konvention KI-Umsetzung 5). Rückbericht an den
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
+| 1.3.0 | 2026-12-16 | W-18: Übersichtsseite `index.html` der Oberflächen; W-17: Mockups ohne Status und Version im Kopf; W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; Mockups des Entwurfs getrennt nach `mockups/components/` und `mockups/surfaces/`; nichts direkt im Ordner außer `index.html`; freigegeben durch den Projektleiter |

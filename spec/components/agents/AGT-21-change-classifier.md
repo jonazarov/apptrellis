@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # AGT-21 change-classifier
@@ -54,15 +54,15 @@ Zusätzlich die Arten „Betrieb“ (Abhängigkeits-Updates, Benutzerdokumentati
 
 | Pfad | Inhalt | Status |
 |---|---|---|
-| `docs/03-review/` (`<JJJJ-MM-TT>-classification-<CHG-ID>.md` nach RUL-04; der Change selbst steht in `docs/00-project/changes.md`) | Einstufung, Merkmale, die sie tragen, Einstieg, betroffene Module und Bereiche, offene Zweifel | Kopf mit `status: draft`, Version, Datum |
+| `docs/03-review/` (`<JJJJ-MM-TT>-classification-<CHG-ID>.md` nach RUL-04; der Change selbst steht in `docs/00-project/changes.md`) | Einstufung, Merkmale, die sie tragen, Einstieg, betroffene Module und Bereiche, offene Zweifel | Kopf mit Version, Datum; kein Freigabestand |
 
 **Rückbericht** (kurz): gelesene Dateien; `CHG`-ID; Einstufung und Einstieg; Begründung in zwei, drei Sätzen; Hinweis auf nötigen Abgleich der Grundlagen und mögliche Prüfung; Zweifel; Pfad des Berichts.
 
 ## Regeln und Grenzen
 
-* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; Konventionen für Dokumente (KI-Umsetzung 5) für den Bericht. `rules/review.md` und `rules/security-baseline.md` gelten nicht (er prüft kein Ergebnis auf Freigabereife).
-* Schreibrechte: nur der Bericht. Er ändert weder Dokumentation noch Konfiguration noch Code und setzt nie `approved`.
+* Schreibrechte: nur der Bericht. Er ändert weder Dokumentation noch Konfiguration noch Code und setzt keinen Freigabestand.
 * Er trifft keine Entscheidung: Einstufung und Einstieg sind ein Vorschlag, den der Koordinator dem Projektleiter vorlegt (Mindestregel 4); er legt keine `DEC` an.
 * Er schlägt keine Lösung vor und verändert die Anforderung nicht; die Erfassung des Changes selbst gehört zum Befehl.
 * Kein Merge, kein Release-Tag, kein Zugriff auf einen Produktionsserver; keine echten Personendaten.
@@ -100,3 +100,4 @@ Zusätzlich die Arten „Betrieb“ (Abhängigkeits-Updates, Benutzerdokumentati
 | 1.0.2 | 2026-12-14 | 3g: U-1: genau eine Einstufung, Zweifel als Begründung |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

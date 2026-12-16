@@ -1,5 +1,4 @@
 ---
-status: draft
 version: 0.1.0
 date: {{DATE}}
 ---
@@ -8,7 +7,7 @@ date: {{DATE}}
 
 {{OVERVIEW}}
 
-<!-- Füllt: Koordinator in /apptrellis:idea (auch bei Gesprächen mit Fachbereichen, die der Projektleiter führt). Keine Freigabe nötig, Status draft. Aussagen möglichst nah am Gesagten, ohne Interpretation. Neue oder geänderte Anforderungen werden zusätzlich direkt in die Spezifikation übernommen. Gesprächspartner nur als Rolle, keine Namen; keine echten Personendaten, keine Passwörter oder Hashes. Chronologisch, je Sitzung eine Überschrift. -->
+<!-- Füllt: Koordinator in /apptrellis:idea (auch bei Gesprächen mit Fachbereichen, die der Projektleiter führt). Keine Freigabe nötig. Aussagen möglichst nah am Gesagten, ohne Interpretation. Neue oder geänderte Anforderungen werden zusätzlich direkt in die Spezifikation übernommen. Gesprächspartner nur als Rolle, keine Namen; keine echten Personendaten, keine Passwörter oder Hashes. Chronologisch, je Sitzung eine Überschrift. -->
 
 ## Inhalt
 

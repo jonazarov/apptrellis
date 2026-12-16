@@ -8,7 +8,7 @@ Lies diese Regeln vollständig, bevor du arbeitest. Sie gelten für jeden Auftra
 Sie gelten für jede Anwendung, unabhängig von Projektklasse, Projektkonfiguration und Regelwerk:
 
 1. Dokumentation und Konfiguration vor Code.
-2. Jedes Dokument trägt einen Status; Fachexperten setzen nur auf freigegebenen Ständen auf.
+2. Jeder Phasenschritt trägt einen Freigabestand; Fachexperten setzen nur auf freigegebenen Ständen auf.
 3. Wesentliche Entscheidungen werden protokolliert.
 4. Verantwortlich ist immer der Mensch, der den Agenten beauftragt.
 5. Merge und Release erfolgen nur nach ausdrücklicher Bestätigung eines Menschen. Ein Agent ohne Mensch in der Schleife führt beides nie aus. Agenten haben keinen Zugriff auf den Produktionsserver.

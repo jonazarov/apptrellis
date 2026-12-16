@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.0.0
-date: 2026-12-14
+version: 1.1.0
+date: 2026-12-16
 ---
 
 # RUL-01 – Mindestregeln (`core-rules`)
@@ -68,7 +68,7 @@ Einleitung und zehn Regeln wörtlich (Konzept, „Mindestregeln“):
 > Sie gelten für jede Anwendung, unabhängig von Projektklasse, Projektkonfiguration und Regelwerk:
 >
 > 1. Dokumentation und Konfiguration vor Code.
-> 2. Jedes Dokument trägt einen Status; Fachexperten setzen nur auf freigegebenen Ständen auf.
+> 2. Jeder Phasenschritt trägt einen Freigabestand; Fachexperten setzen nur auf freigegebenen Ständen auf.
 > 3. Wesentliche Entscheidungen werden protokolliert.
 > 4. Verantwortlich ist immer der Mensch, der den Agenten beauftragt.
 > 5. Merge und Release erfolgen nur nach ausdrücklicher Bestätigung eines Menschen. Ein Agent ohne Mensch in der Schleife führt beides nie aus. Agenten haben keinen Zugriff auf den Produktionsserver.
@@ -102,3 +102,4 @@ Einleitung und zehn Regeln wörtlich (Konzept, „Mindestregeln“):
 | 0.1.0 | 2026-12-11 | Angelegt |
 | 0.1.1 | 2026-12-14 | A-01 (Autonomiestufe erledigt), B-04 (`plugin/CHANGELOG.md`) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
+| 1.1.0 | 2026-12-16 | W-17: Mindestregel 2 im neuen Wortlaut des Konzepts (Freigabestand je Phasenschritt); freigegeben durch den Projektleiter |

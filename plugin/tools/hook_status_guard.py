@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # spec: HOK-02
-"""Status ``approved`` nur durch ``approve`` (HOK-02).
+"""Freigabestand nur durch ``approve`` (HOK-02).
 
-Blockiert Schreibzugriffe und Shell-Befehle, die ein Dokument auf einem anderen Weg als über
-``tools/set_status.py`` auf ``approved`` setzen.
+Blockiert Schreibzugriffe der Plattform auf ``docs/00-project/approvals.yaml``, Shell-Befehle, die diese Datei
+auf einem anderen Weg als über ``tools/approval.py`` des Plugins schreiben, löschen oder verschieben, und das
+Setzen von ``status: approved`` im Kopf eines Dokuments.
 """
 from __future__ import annotations
 
@@ -29,9 +30,14 @@ from hook_common import (  # noqa: E402
 )
 
 REASON = (
-    "Der Status `approved` wird nur durch `/apptrellis:approve` gesetzt, nach ausdrücklicher Zustimmung "
-    "des Projektleiters. Setze höchstens `submitted`."
+    "Der Freigabestand wird nur durch `/apptrellis:approve` gesetzt (tools/approval.py), nach ausdrücklicher "
+    "Zustimmung des Projektleiters. `status: approved` im Kopf eines Dokuments wird nicht mehr gesetzt."
 )
+APPROVALS = "docs/00-project/approvals.yaml"
+TOOL = "approval.py"
+_APPROVALS_WORD = re.compile(r"approvals\.ya?ml", re.IGNORECASE)
+_DELETE_PROGS = {"rm", "del", "erase", "rmdir", "unlink", "truncate", "remove-item", "ri", "rename-item", "ren",
+                 "rename", "rni", "cp", "mv", "copy", "move", "copy-item", "move-item", "cpi", "mi", "clear-content", "clc", "new-item", "ni", "install", "rsync", "dd", "ln"}
 _HEADER_FILES = (".md", ".markdown", ".yaml", ".yml")
 _APPROVED_LINE = re.compile(r"(?m)^\s*status\s*:\s*[\"']?approved[\"']?\s*$")
 _WORD_APPROVED = re.compile(r"\bapproved\b")
@@ -48,6 +54,8 @@ def _status(text: str | None) -> str | None:
 def _check_write(event: Event, root: Path) -> Reaction | None:
     for raw in event.paths:
         norm = normalize_path(raw, root, cwd=event.cwd)
+        if (norm.relative or "").lower() == APPROVALS:
+            return block(f"{REASON}\nDatei: {APPROVALS} (Schreibzugriff nur über tools/approval.py).")
         if not norm.absolute.name.lower().endswith(_HEADER_FILES):
             continue
         before_text: str | None = None
@@ -101,8 +109,10 @@ def _is_write_pattern(seg: Segment) -> bool:
     return False
 
 
-def _names_status_tool(seg: Segment) -> bool:
-    return any(w.replace("\\", "/").rsplit("/", 1)[-1].lower() == "set_status.py" for w in seg.words)
+def _is_delete_or_move(seg: Segment) -> bool:
+    if seg.program in _DELETE_PROGS:
+        return True
+    return seg.program == "git" and seg.git_sub in ("rm", "mv", "checkout", "restore", "reset", "stash", "clean")
 
 
 def _check_shell(event: Event) -> Reaction | None:
@@ -110,16 +120,13 @@ def _check_shell(event: Event) -> Reaction | None:
     for seg in split_command(event.command or "", event.shell):
         if seg.nested:
             continue
-        if is_plugin_tool_call(seg, event.plugin_root, "set_status.py", event.cwd):
-            continue
-        if _names_status_tool(seg):
-            # Skript gleichen Namens, aber nicht aus dem Plugin (Annahme, siehe Bericht)
-            if _WORD_APPROVED.search(seg.text):
-                return block(f"{REASON}\nErkannt: set_status.py aus einem anderen Ordner als dem Plugin: {seg.text[:120]}")
+        if is_plugin_tool_call(seg, event.plugin_root, TOOL, event.cwd):
             continue
         groups.setdefault(seg.group, []).append(seg)
     for segs in groups.values():
         text = " | ".join(s.text for s in segs)  # Pipeline gilt als Einheit
+        if _APPROVALS_WORD.search(text) and any(_is_write_pattern(s) or _is_delete_or_move(s) for s in segs):
+            return block(f"{REASON}\nErkannt: Schreib-, Lösch- oder Verschiebezugriff auf {APPROVALS}: {text[:120]}")
         if _WORD_APPROVED.search(text) and _WORD_STATUS.search(text) and any(_is_write_pattern(s) for s in segs):
             return block(f"{REASON}\nErkannt: Schreibzugriff im Befehl: {text[:120]}")
     return None

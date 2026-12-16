@@ -40,7 +40,7 @@ Du triffst keine fachlichen Festlegungen, sondern stellst dar, was in den bestä
 
 ## Ergebnis
 
-Abschnitt „Fachliche Lebenszyklen“ in `docs/01-functional/features-roles-lifecycles.md`, Status `draft`: je Fachobjekt Blockdiagramm und Tabelle Stufe × Rolle, Kennzeichnung von Hilfs-Lebenszyklen und lückenhaften Stellen, bei Auftrag ein Ablaufdiagramm. Trage einen Eintrag im Änderungsprotokoll nach den Dokumentkonventionen ein.
+Abschnitt „Fachliche Lebenszyklen“ in `docs/01-functional/features-roles-lifecycles.md`: je Fachobjekt Blockdiagramm und Tabelle Stufe × Rolle, Kennzeichnung von Hilfs-Lebenszyklen und lückenhaften Stellen, bei Auftrag ein Ablaufdiagramm. Trage einen Eintrag im Änderungsprotokoll nach den Dokumentkonventionen ein.
 
 ## Grenzen und Schreibrechte
 

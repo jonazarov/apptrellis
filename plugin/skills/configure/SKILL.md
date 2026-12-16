@@ -15,7 +15,7 @@ Ohne gewünschte Änderung zeigt der Befehl die Projektkonfiguration nur an; die
 
 `python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
 
-1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start configure` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration mit vermerkten Fassungen, alle Prozesselemente mit Variante und Inhalt, Untergrenzen, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start configure` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration mit vermerkten Fassungen, alle Prozesselemente mit Variante und Inhalt, Untergrenzen, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
 2. Bei `STOP` (z.B. fehlendes `apptrellis.yaml`: auf `/apptrellis:setup` verweisen): Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du.
 3. Lies vollständig die Dateien unter „LESEN“, die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf.
 4. Zum Nachschlagen: Köpfe und Inhalte der Projektergebnisse, die von einem geänderten Prozesselement abhängen.

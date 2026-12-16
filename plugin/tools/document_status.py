@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # spec: TOL-02
-"""Status und Pflichtdokumente (TOL-02).
+"""Kopfstatus und Pflichtdokumente (TOL-02).
+
+Der Freigabestand steht je Phasenschritt in ``docs/00-project/approvals.yaml`` (TOL-11). Dieses Werkzeug
+liest den Status im Kopf der Dokumente, der in bestehenden Projekten weiter gilt, solange der Schritt
+keinen Eintrag hat (Legacy), und den Kopf für die Formprüfung (TOL-10).
 
 Aufruf:
     python document_status.py status   <Datei>
@@ -42,7 +46,7 @@ _KEY_RE = re.compile(r"^([A-Za-z_][\w-]*)\s*:\s*(.*)$")
 @dataclass(frozen=True)
 class DocStatus:
     path: str
-    status: str  # draft | submitted | approved | invalid | missing
+    status: str  # draft | submitted | approved | none | invalid | missing
     version: str | None = None
     date: str | None = None
 
@@ -74,13 +78,17 @@ def parse_header(text: str) -> dict[str, list[str]] | None:
 
 
 def status_of_text(text: str) -> tuple[str, str | None, str | None]:
-    """(Status, Version, Datum) aus dem Dateitext; Status ``invalid`` bei Mangel."""
+    """(Status, Version, Datum) aus dem Dateitext.
+
+    Status ``none``: Kopf ohne ``status`` (zulässig); ``invalid``: kein Kopf, mehrfacher oder ungültiger Wert."""
     header = parse_header(text)
     if header is None:
         return "invalid", None, None
     version = header.get("version", [None])[0]
     date = header.get("date", [None])[0]
     values = header.get("status", [])
+    if not values:
+        return "none", version, date
     if len(values) != 1 or values[0] not in VALID_STATUS:
         return "invalid", version, date
     return values[0], version, date
@@ -98,6 +106,41 @@ def read_status(path: Path, label: str | None = None) -> DocStatus:
         return DocStatus(label, "missing")
     status, version, date = status_of_text(read_text(path))
     return DocStatus(label, status, version, date)
+
+
+_COMMENT_STATUS = re.compile(r"^\s*(?:#|<!--)?\s*status\s*:\s*[\"']?(draft|submitted|approved)[\"']?\s*(?:-->)?\s*$")
+
+
+def legacy_status(path: Path) -> str | None:
+    """Kopfstatus einer Datei aus der Zeit vor dem Freigabestand je Phasenschritt; ``None``: keiner.
+
+    Markdown: ``status`` im Kopf (gültiger Wert). YAML: Kommentarzeilen am Dateianfang (``# status: …``).
+    HTML: erster Kommentar ``<!-- … -->`` am Dateianfang. Wirft OSError bei nicht lesbarer Datei."""
+    name = path.name.lower()
+    text = read_text(path).lstrip("\ufeff")
+    if name.endswith((".md", ".markdown")):
+        status = status_of_text(text)[0]
+        return status if status in VALID_STATUS else None
+    if name.endswith((".yaml", ".yml")):
+        lines = []
+        for line in text.splitlines():
+            if not line.strip().startswith("#"):
+                break
+            lines.append(line.strip()[1:])
+    elif name.endswith((".html", ".htm")):
+        head = text[:4000]
+        start = head.find("<!--")
+        if start < 0 or head[:start].strip() and not head[:start].lstrip().lower().startswith("<!doctype"):
+            return None
+        end = head.find("-->", start)
+        lines = head[start + 4: end if end >= 0 else len(head)].splitlines()
+    else:
+        return None
+    for line in lines:
+        m = _COMMENT_STATUS.match(line)
+        if m:
+            return m.group(1)
+    return None
 
 
 def access_model_exists(root: Path) -> bool:
@@ -231,7 +274,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "status":
             ds = read_status(Path(args.file))
             print(ds.status)
-            return 0 if ds.status in VALID_STATUS else 3
+            return 0 if ds.status in VALID_STATUS or ds.status == "none" else 3
         if args.cmd == "list":
             root = _root_for(args)
             if root is None:

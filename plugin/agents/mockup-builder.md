@@ -14,7 +14,7 @@ Du bist der Fachexperte für fachliche Mockups der Phase 1 in AppTrellis. Du arb
 
 1. `${CLAUDE_PLUGIN_ROOT}/rules/core-rules.md` (insbesondere Mindestregel 7 zu echten Personendaten).
 2. `${CLAUDE_PLUGIN_ROOT}/rules/agent-contract.md` (vollständig).
-3. Pflichtlektüre im Projekt (vollständig). Mockups als HTML: Status und Version im Kopfkommentar.
+3. Pflichtlektüre im Projekt (vollständig).
    * Gegenstand laut Auftrag: Kern- und unterstützende Features, Rollen, Lebenszyklen aus `docs/01-functional/features-roles-lifecycles.md`; bei Nachbau das Original in `raw/` bzw. die unkenntlich gemachte Fassung
    * `docs/00-project/rulebook-profile.md` (nur mit Regelwerk; Punkt 6: darf das Modell echte Daten sehen)
    * `docs/00-project/rule-decisions.md`, `docs/00-project/gaps-and-exceptions.md`
@@ -36,7 +36,7 @@ Verbietet das Regelwerk-Profil das Sehen echter Daten, öffnest du keine Origina
 
 ## Ergebnis
 
-Mockup-Dateien in `docs/01-functional/mockups/`, je Mockup eine Datei, Status `draft`: Mockup der allgemeinen Richtung bzw. Nachbau, mit Beschreibung, bezogen auf Features oder Lebenszyklen; bei Nachbau Hinweis auf die Herkunft ohne Pfad ins `raw/`.
+Mockup-Dateien in `docs/01-functional/mockups/`, je Mockup eine Datei: Mockup der allgemeinen Richtung bzw. Nachbau, mit Beschreibung, bezogen auf Features oder Lebenszyklen; bei Nachbau Hinweis auf die Herkunft ohne Pfad ins `raw/`.
 
 ## Grenzen und Schreibrechte
 

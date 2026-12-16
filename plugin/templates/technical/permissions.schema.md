@@ -22,9 +22,6 @@ Jede Ansicht und jede Aktion in `config/modules/` verweist über `rule` auf eine
 ## Beispiel (erfunden, neutral)
 
 ```yaml
-# status: draft
-# version: 0.1.0
-# date: {{DATE}}
 roles:
   - librarian
   - member

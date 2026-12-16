@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.3.0
-date: 2026-12-15
+version: 1.4.0
+date: 2026-12-16
 ---
 
 # CMD-13 `/apptrellis:sync`
@@ -38,7 +38,7 @@ Abgleich der Grundlagen: prüfen, ob eine neuere Fassung von AppTrellis oder des
 
 ## Eingaben
 
-* Start (KI-Umsetzung 3.3, letzter Absatz): `tools/brief.py start sync` (TOL-09) prüft Voraussetzungen (Zeilen `STOP`, `HINWEIS`) und gibt den Stand in Kurzform aus: Konfiguration mit vermerkten Fassungen `synced`, Plugin-Version in der Kopfzeile, Prozesselement `rulebook`, Status der Dokumente, offene Fragen, Lücken und Ausnahmen, Regelentscheidungen; fehlende Voraussetzungen werden gemeldet, statt Annahmen zu treffen.
+* Start (KI-Umsetzung 3.3, letzter Absatz): `tools/brief.py start sync` (TOL-09) prüft Voraussetzungen (Zeilen `STOP`, `HINWEIS`) und gibt den Stand in Kurzform aus: Konfiguration mit vermerkten Fassungen `synced`, Plugin-Version in der Kopfzeile, Prozesselement `rulebook`, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen, Regelentscheidungen; fehlende Voraussetzungen werden gemeldet, statt Annahmen zu treffen.
 * Pflichtlektüre: die Leseliste aus der Ausgabe (Lesetabelle `rules/reading.yaml`: `rules/core-rules.md`, `rules/conversation.md`, `rules/coordination.md`); bei Regelwerk `docs/00-project/rulebook-profile.md`; `plugin/CHANGELOG.md` von AppTrellis ab der vermerkten Fassung (B-04), aber erst nach dem Versionsvergleich und nur, wenn die Fassung neuer ist. Vor dem Auftrag an den `rules-expert`: `rules/delegation.md`; vor dem Umgang mit dessen Bericht: `rules/findings.md`.
 * Nachschlagen: `docs/00-project/rule-decisions.md` (Kurzfassung in der Ausgabe), Quelle des Regelwerks laut Profil (Repo, Ordner, Dokumente) und dessen Änderungen seit dem vermerkten Stand; `rules/security-baseline.md`.
 * Angaben des Projektleiters: Entscheidung je Gegenstand (jetzt, später, bewusst nicht).
@@ -56,15 +56,17 @@ Abgleich der Grundlagen: prüfen, ob eine neuere Fassung von AppTrellis oder des
    * Jetzt: Nachholbedarf wird abgearbeitet oder als Folgearbeit festgehalten; neue Widerspruchsentscheidungen in `rule-decisions.md` (beide Regeln im Wortlaut, Entscheidung, Begründung, Geltungsbereich, Datum); Vermerke strenger/lockerer ebenfalls dort. Danach wird `synced` über `tools/project_config.py mark-synced` aktualisiert (B-01; Annahme A3).
    * Später: Eintrag in `gaps-and-exceptions.md` (was, warum, wer, bis wann); `synced` bleibt.
    * Bewusst nicht: Begründung in `decisions.md`; `synced` bleibt (Annahme A4).
-9. **Protokoll.** Jede Entscheidung wird in `decisions.md` (mit `DEC`-ID) protokolliert.
-10. **Abschluss.** Folge-Befehle je mit Zweck nennen (z.B. `configure`, `approve`, `change`, `status`).
+9. **Mockups des Entwurfs trennen.** Meldet `brief.py` „Mockups ohne Schritt“ (Dateien direkt in `docs/02-technical/mockups/`, frühere Ablage), legt der Koordinator dem Projektleiter die Zuordnung je Datei vor (Baustein oder Oberfläche; aus Inhalt und Baustein-Katalog abgeleitet) und verschiebt nach Zustimmung mit `git mv` nach `components/` bzw. `surfaces/`; `index.html` bleibt. Verweise in `index.html`, den übrigen Mockups und der Dokumentation werden angepasst und mit einer Suche nach den alten Pfaden geprüft.
+10. **Freigabestand.** Nennt die Ausgabe von `brief.py` Phasenschritte im Stand `legacy` (Status noch im Kopf der Dokumente), wird die Übernahme angeboten: `tools/approval.py import-legacy` (TOL-11) zeigt den Vorschlag; nach Zustimmung des Projektleiters legt der Aufruf mit `--write` für Schritte, deren Dokumente alle `approved` tragen, einen Eintrag in `docs/00-project/approvals.yaml` an und ändert die Dokumente nicht; die Mockups werden vorher getrennt (Schritt 9); die alten Kopfeinträge entfallen erst, wenn ein Dokument bearbeitet wird. Das wird mit einem Satz in `docs/00-project/ways-of-working.md` festgehalten. Fehlt dem Projekt ein Schritt, den die aktuelle Fassung kennt (z.B. das Rollenkonzept in `features-roles-lifecycles.md`), wird er genannt; der Projektleiter entscheidet: nachholen oder bewusst auslassen (`DEC`). Ein fehlender Zwischenschritt sperrt nichts.
+11. **Protokoll.** Jede Entscheidung wird in `decisions.md` (mit `DEC`-ID) protokolliert.
+12. **Abschluss.** Folge-Befehle je mit Zweck nennen (z.B. `configure`, `approve`, `change`, `status`).
 
 Verzweigung nach Projektkonfiguration: Element `rulebook` bestimmt, ob ein Regelwerk zu betrachten ist (H: nur Regeln von AppTrellis; T, E: wird erfragt, daher meist vorhanden).
 
 ## Ergebnisse
 
 * Abgleichsbericht mit Entscheidungsvorlage (Annahme A2: `docs/03-review/`).
-* Aktualisiert: `apptrellis.yaml` (nur `synced`), `rulebook-profile.md` (Fassung), `rule-decisions.md`, `decisions.md`, `gaps-and-exceptions.md`; abhängig von der Entscheidung.
+* Aktualisiert: `apptrellis.yaml` (nur `synced`), `rulebook-profile.md` (Fassung), `rule-decisions.md`, `decisions.md`, `gaps-and-exceptions.md`, `approvals.yaml` (nur über `approval.py import-legacy`), `ways-of-working.md`; abhängig von der Entscheidung.
 * Rückbericht an den Koordinator: Fassungen, Entscheidung je Gegenstand, neue Widersprüche, Nachholbedarf.
 
 ## Regeln und Grenzen
@@ -87,6 +89,8 @@ Beauftragter Fachexperte: `rules-expert` (mittel; Schreibrechte: Regelwerk-Profi
 * Strengere und lockerere Regelwerk-Regeln werden ohne Rückfrage vermerkt; echte Widersprüche werden dem Projektleiter vorgelegt, die betroffene Arbeit ruht.
 * Jede Entscheidung (jetzt, später, bewusst nicht) steht in `decisions.md`; „später“ zusätzlich in `gaps-and-exceptions.md`.
 * Widerspruchsentscheidungen enthalten beide Regeln im Wortlaut, Entscheidung, Begründung, Geltungsbereich, Datum.
+* Bei Phasenschritten im Stand `legacy` zeigt der Befehl den Vorschlag von `approval.py import-legacy`, schreibt erst nach Zustimmung (`--write`) und hält die Übernahme in `ways-of-working.md` fest; fehlende Schritte der aktuellen Fassung werden genannt, die Entscheidung (nachholen oder bewusst auslassen, mit `DEC`) trifft der Projektleiter; ein fehlender Zwischenschritt sperrt nichts.
+* Liegen Mockups direkt in `docs/02-technical/mockups/`, schlägt der Befehl die Zuordnung vor und verschiebt erst nach Zustimmung; danach liegt dort außer `index.html` keine Datei mehr, und kein Verweis nennt einen alten Pfad.
 * Aus `change` aufgerufen läuft der Befehl nur oberhalb der Schnellspur.
 * Der Befehl ändert in `apptrellis.yaml` ausschließlich `synced`, und zwar nur über `tools/project_config.py mark-synced`.
 
@@ -111,3 +115,4 @@ Beauftragter Fachexperte: `rules-expert` (mittel; Schreibrechte: Regelwerk-Profi
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Start über `tools/brief.py` (TOL-09), Leseliste nach `rules/reading.yaml`; Versionsvergleich aus der Ausgabe, `CHANGELOG.md` erst bei neuerer Fassung; Auftrag nach `rules/delegation.md` und `rules/agent-contract.md`, Umgang mit Befunden nach `rules/findings.md` |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Auftrag nennt nur Projektdateien als Pflichtlektüre (Plugin-Pflichtlektüre steht in der Datei des Fachexperten); allgemeine Regeln nicht wiederholt |
 | 1.3.0 | 2026-12-15 | Neuer Schritt 1: installierte gegen verfügbare Fassung des Plugins prüfen (`brief.py update`), Befehle zur Aktualisierung ausführen oder anbieten (A5); freigegeben durch den Projektleiter |
+| 1.4.0 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; Umzug der Mockups des Entwurfs nach `mockups/components/` und `mockups/surfaces/`; freigegeben durch den Projektleiter |

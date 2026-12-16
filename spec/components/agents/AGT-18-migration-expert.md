@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # AGT-18 migration-expert
@@ -48,7 +48,7 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 
 | Pfad | Inhalt | Status |
 |---|---|---|
-| `migration/mapping.md` (Annahme) | Zuordnung Quelle → Ziel zur Freigabe | Kopf mit `status: draft`; Freigabe über `/apptrellis:approve` |
+| `migration/mapping.md` (Annahme) | Zuordnung Quelle → Ziel zur Freigabe | Kopf mit Version und Datum; kein Phasenschritt, der Projektleiter gibt die Zuordnung im Gespräch frei |
 | `migration/migrate.py` | eigenständiges Migrationsskript mit `--dry-run` | Code ohne Dokumentstatus |
 | `migration/` (Annahme: Testdateien, Berichte aus Läufen mit anonymisierten Daten) | Tests und Probelauf-Berichte ohne Personendaten | wie oben |
 
@@ -56,9 +56,9 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 
 ## Regeln und Grenzen
 
-* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md` (Mindestregeln 6, 7, 8); Konventionen für Dokumente (KI-Umsetzung 5) für die Zuordnung. `rules/review.md` gilt nicht; `rules/security-baseline.md` nur, soweit das Skript Zugriffe oder Schutzbedarf betrifft.
-* Schreibrechte: nur `migration/`. Nie Status `approved`.
+* Schreibrechte: nur `migration/`. Setzt keinen Freigabestand.
 * Er sieht und verarbeitet nie echte Daten: kein Lesen von `raw/` und von Originaldaten, kein Ausführen des Skripts mit echten Daten. Berichte enthalten keine Personendaten, auch keine personenbezogenen Schlüssel.
 * Das Skript enthält keine Secrets; Zugangsdaten kommen als Parameter oder aus der Umgebung des Ausführenden (Mindestregel 6). Neue Abhängigkeiten meldet er (Mindestregel 8).
 * Das Skript gehört nicht nach `src/` und wird nicht ausgeliefert.
@@ -82,7 +82,7 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 
 * Annahme: Dateiname `migration/mapping.md` und Ablage der Tests in `migration/`; die Quellen legen nur `migration/` und `migrate.py` fest.
 * Annahme: Der Probelauf-Bericht, den der Projektleiter zurückgibt, wird dem Fachexperten vom Koordinator als Datei oder Text übergeben; wohin er abgelegt wird (vermutlich `migration/`), ist offen.
-* Offen: Zuständigkeit für die Freigabe der Zuordnung: KI-Umsetzung 7.3 spricht von „zur Freigabe“, `approve` kennt Dokumente; angenommen: Die Zuordnung ist ein Dokument mit Status.
+* Offen: Zuständigkeit für die Freigabe der Zuordnung: KI-Umsetzung 7.3 spricht von „zur Freigabe“, `approve` gibt nur Phasenschritte frei (W-17); angenommen: Der Projektleiter gibt die Zuordnung im Gespräch frei, der Koordinator hält das im Entscheidungsprotokoll fest.
 * Offen: Was „andere Migrationsprozesse“ (Konzept, Phase 5) außer Datenübernahme umfassen; hier nicht ausgeführt.
 * Offen: Umgang mit Bestandsdaten, die in `data-model.md` keine Entsprechung haben (Rückfrage über den Koordinator angenommen).
 * Offen: Commits sind in den Quellen keinem Fachexperten zugewiesen.
@@ -95,3 +95,4 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

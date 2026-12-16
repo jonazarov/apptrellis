@@ -5,9 +5,10 @@
 # Befehl: skills/<befehl>/SKILL.md
 command_skill:
   default: 10200
-  idea: 18200
-  design: 14500
+  idea: 18700
+  design: 15000
   accept: 12000
+  approve: 10800
 
 # Lektüre beim Start eines Befehls: SKILL.md und die Regeldateien unter "read" in rules/reading.yaml
 start_reading:
@@ -19,7 +20,7 @@ start_reading:
 # Fachexperte: agents/<name>.md
 agent:
   default: 6100
-  requirements-engineer: 6800
+  requirements-engineer: 7100
 
 # Regeldatei: rules/<datei>
 rule:

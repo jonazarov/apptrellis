@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.0.1
-date: 2026-12-14
+version: 1.1.0
+date: 2026-12-16
 ---
 
 # TPL-05 Features, fachliche Rollen, fachliche Lebenszyklen
@@ -23,16 +23,16 @@ Vorlage für `docs/01-functional/features-roles-lifecycles.md` (Ergebnis der Sch
 
 ## 1. Zweck
 
-Das Dokument legt dem Projektleiter in Schritt 2 auf hoher fachlicher Ebene vor: zweistufige Feature-Liste (Kern und unterstützend), fachliche Rollen, fachliche Lebenszyklen als Blockdiagramme mit Tabelle Stufe × Rolle, alle untereinander in einer Übersicht. Es ist Gegenstand der Bestätigung (Schritt 2) und der Prüfung auf Lücken und Widersprüche (Schritt 3) und bleibt Grundlage der Abschnitte 2, 4 und 5 der fachlichen Spezifikation. Ziel in `plugin/`: `templates/functional/features-roles-lifecycles.md`.
+Das Dokument legt dem Projektleiter in Schritt 2 auf hoher fachlicher Ebene vor: zweistufige Feature-Liste (Kern und unterstützend), fachliche Rollen, fachliche Lebenszyklen als Blockdiagramme mit Tabelle Stufe × Rolle, alle untereinander in einer Übersicht, und danach das fachliche Rollenkonzept. Es ist Gegenstand der Bestätigung (Schritt 2) und der Prüfung auf Lücken und Widersprüche (Schritt 3) und bleibt Grundlage der Abschnitte 2, 4 und 5 der fachlichen Spezifikation. Ziel in `plugin/`: `templates/functional/features-roles-lifecycles.md`.
 
 ## 2. Quellen
 
-Konzept: Phase 1 Ablauf Schritte 2 bis 4, Begriffe (Kern-Feature, Unterstützendes Feature, Fachliche Rolle, Fachlicher Lebenszyklus), Unabhängige Prüfung (Maßstab). KI-Umsetzung 3.3 (`idea`), 3.4 (`requirements-engineer`, `lifecycle-modeler`), 9 Nr. 13.
+Konzept: Phase 1 Ablauf Schritte 2 bis 4, Begriffe (Kern-Feature, Unterstützendes Feature, Fachliche Rolle, Fachliches Rollenkonzept, Fachlicher Lebenszyklus), Unabhängige Prüfung (Maßstab). KI-Umsetzung 3.3 (`idea`), 3.4 (`requirements-engineer`, `lifecycle-modeler`), 9 Nr. 13.
 
 ## 3. Auslöser und Voraussetzungen
 
 * Schritt 2 von `/apptrellis:idea`, nach dem Zuhören (Schritt 1). Auch bei Revisionen, wenn sich fachlich etwas ändert (Rücksprung zu Phase 1).
-* **Füllt:** `requirements-engineer` (Features, Rollen, Lebenszyklen, Übersicht der Lücken), `lifecycle-modeler` (Abschnitt Lebenszyklen); Koordinator legt vor.
+* **Füllt:** `requirements-engineer` (Features, Rollen, Lebenszyklen, Rollenkonzept, Übersicht der Lücken), `lifecycle-modeler` (Abschnitt Lebenszyklen); Koordinator legt vor.
 * **Pflichtlektüre des Auftrags:** `intake-notes.md`, `project-profile.md`, diese Vorlage. **Nachschlagen:** vorhandene fachliche Spezifikation nur zum Abgleich, nicht als Vorlage für die Detailtiefe (Ableitung vorrangig aus den Gesprächsnotizen). Fehlen die Gesprächsnotizen, wird der Auftrag zurückgegeben.
 * Die Vorlage gilt in allen Varianten gleich (Annahme: Das Konzept unterscheidet erst das Ausarbeiten nach Variante, nicht Schritt 2).
 
@@ -46,7 +46,8 @@ Kopf, Überblick, Inhaltsverzeichnis, Änderungsprotokoll nach TPL-02. Dazwische
 | 1 | Feature-Liste | Pflicht | 1.1 Überblick (zwei Sätze), 1.2 Kern-Features, 1.3 Unterstützende Features |
 | 2 | Fachliche Rollen | Pflicht | Tabelle Rolle, Beschreibung; Hinweis, dass sie nicht mit technischen Benutzerrollen zusammenfallen muss; ggf. Hierarchie („höhere Rolle darf alles, was die niedrigere darf“) |
 | 3 | Fachliche Lebenszyklen | Pflicht | Übersicht (Satz: welche Objekte, welche Hilfs-Lebenszyklen), dann je Objekt: Blockdiagramm + Tabelle Stufe × Rolle |
-| 4 | Übersicht der Lücken und Widersprüche | Pflicht ab Schritt 3 | je Bereich (Features, Rollen, Lebenszyklen) „vollständig, keine Fundstellen“ oder die Fundstellen; Annahmen für das Ausarbeiten |
+| 4 | Fachliches Rollenkonzept | Pflicht bei mehr als einer fachlichen Rolle; nach Bestätigung der Lebenszyklen | 4.1 Matrix Rolle × Objekt × Operation, je Zelle die Operationen (A anlegen, L lesen, V verändern, Z zuweisen, D löschen) mit Sichtbarkeit in Klammern (z.B. eigene, eigene Gruppe, alle); 4.2 Abgrenzung: je Rolle der Unterschied zu den anderen und wer sie vergibt; ob eine Person mehrere Rollen haben kann; Vorschlag zur Vereinfachung (Rollen mit gleichen Befugnissen zusammenlegen) oder „keine“ |
+| 5 | Übersicht der Lücken und Widersprüche | Pflicht ab Schritt 3 | je Bereich (Features, Rollen, Lebenszyklen, Rollenkonzept) „vollständig, keine Fundstellen“ oder die Fundstellen; Annahmen für das Ausarbeiten |
 
 **Feature-Tabellen:**
 
@@ -78,10 +79,11 @@ Richtwerte aus dem erprobten Durchlauf (Annahme: an einem Projekt erprobt, im Du
 
 ## 6. Regeln
 
-* Die Vorlage wird dem Projektleiter zur Bestätigung oder Änderung vorgelegt, jeweils getrennt für Features, Rollen, Lebenszyklen (Konzept, Schritt 2).
+* Die Vorlage wird dem Projektleiter zur Bestätigung oder Änderung vorgelegt, jeweils getrennt für Features, Rollen, Lebenszyklen und danach das Rollenkonzept (Konzept, Schritt 2).
+* Das Rollenkonzept wird aus den Tabellen Stufe × Rolle der bestätigten Lebenszyklen abgeleitet, in der schlanksten Fassung: wenige, klar abgegrenzte Rollen; Berechtigungen nur, wo fachlich nötig. Es bleibt auf fachlicher Ebene; die technische, maschinenlesbare Fassung ist das Rechtemodell der Phase 2. Bei nur einer fachlichen Rolle entfällt es (ein Satz im Abschnitt).
 * Kern-Features sind erkennbar am fachlichen Mehrwert; sind sie aus dem Zuhören nicht erkennbar, stellt der Koordinator Nachfragen unter Bezug auf Projektzweck und -mehrwert.
 * Der Bezug auf Anforderungen ist optional, weil es in frühen Ständen noch keine gibt.
-* Schritt 3 prüft auf derselben Ebene (Features, Rollen, Lebenszyklen). Maßstab: Lücke, wenn ohne die Antwort eine Anforderung nicht formuliert werden kann oder ein Lebenszyklus nicht von der Anlage bis zur Löschung durchläuft (fehlende Stufe, fehlende handelnde Rolle, bei Zuweisung das Gegenstück im anderen Lebenszyklus). Widerspruch: zwei Aussagen des Projektleiters, die nicht zugleich gelten; Fundstelle nennt beide. Denkbare zusätzliche Funktionen sind keine Lücke. Fundstellen, die sich mit einer naheliegenden Annahme schließen lassen, werden nicht einzeln vorgelegt, sondern als Annahme vermerkt. Prüfliste: TPL-08.
+* Schritt 3 prüft auf derselben Ebene (Features, Rollen, Lebenszyklen, Rollenkonzept). Beim Rollenkonzept: Lücke, wenn für eine Operation auf einem Objekt keine Rolle genannt ist, eine Rolle keine Tätigkeit hat oder die Sichtbarkeit nicht benannt ist; Widerspruch, wenn die Matrix einem Lebenszyklus widerspricht; ein Vorschlag zur Vereinfachung ist keine Fundstelle. Sonst gilt als Maßstab: Lücke, wenn ohne die Antwort eine Anforderung nicht formuliert werden kann oder ein Lebenszyklus nicht von der Anlage bis zur Löschung durchläuft (fehlende Stufe, fehlende handelnde Rolle, bei Zuweisung das Gegenstück im anderen Lebenszyklus). Widerspruch: zwei Aussagen des Projektleiters, die nicht zugleich gelten; Fundstelle nennt beide. Denkbare zusätzliche Funktionen sind keine Lücke. Fundstellen, die sich mit einer naheliegenden Annahme schließen lassen, werden nicht einzeln vorgelegt, sondern als Annahme vermerkt. Prüfliste: TPL-08.
 * Detailfragen gehören ins Ausarbeiten (Schritt 5) und in die Prüfung der fachlichen Spezifikation.
 * Nach der Bearbeitung der Fundstellen werden nur geänderte Stellen erneut betrachtet.
 
@@ -159,33 +161,46 @@ flowchart LR
 | Zuweisen: Mitglied, Medium | Verwalter; Helfer |
 | Löschen | Verwalter |
 
-**4. Übersicht der Lücken und Widersprüche**
+**4. Fachliches Rollenkonzept**
+
+| Rolle | Medium | Ausleihe |
+|---|---|---|
+| Verwalter | A L V Z D (alle) | A L V Z D (alle) |
+| Helfer | L Z (alle) | A L V Z (alle) |
+| Mitglied | L (alle) | L (eigene) |
+
+Abgrenzung: Nur der Verwalter pflegt den Bestand und löscht; der Helfer wickelt Ausleihen ab; das Mitglied liest. Rollen vergibt der Verwalter; eine Person hat genau eine Rolle. Vereinfachung: keine, jede Rolle hat eigene Befugnisse.
+
+**5. Übersicht der Lücken und Widersprüche**
 
 | Bereich | Ergebnis |
 |---|---|
 | Features | vollständig, keine Fundstellen |
 | Fachliche Rollen | vollständig, keine Fundstellen |
 | Fachliche Lebenszyklen | Lücke: Der Lebenszyklus Mitglied fehlt, obwohl „Mitglieder verwalten“ (U-2) und die Zuweisung in 3.2 ihn voraussetzen. |
+| Fachliches Rollenkonzept | vollständig, keine Fundstellen |
 | Annahmen für das Ausarbeiten | Gelöschte Medien bleiben in der Ausleihhistorie als „ausgemustert“ erhalten. |
 
 ---
 
 ## 8. Abnahme
 
-* Struktur: Abschnitte 0 bis 3 vorhanden; Abschnitt 4 nach Schritt 3.
+* Struktur: Abschnitte 0 bis 3 vorhanden; Abschnitt 4 nach Bestätigung der Lebenszyklen (bei mehr als einer fachlichen Rolle); Abschnitt 5 nach Schritt 3.
+* Rollenkonzept: Jede Rolle aus Abschnitt 2 und jedes Objekt aus Abschnitt 3 steht in der Matrix; jede Zelle nennt Operationen mit Sichtbarkeit oder „–“; die Abgrenzung nennt je Rolle den Unterschied und wer sie vergibt; ein Vorschlag zur Vereinfachung oder „keine“ ist vorhanden.
 * Zweistufige Feature-Liste; jedes unterstützende Feature nennt mindestens ein Kern-Feature, dem es dient.
 * Jedes Fachobjekt der Features hat einen Lebenszyklus mit Blockdiagramm und Tabelle; Hilfs-Lebenszyklen sind gekennzeichnet.
 * Umfangsgrenzen eingehalten oder begründet; keine Felder, Ablaufschritte oder Oberflächendetails.
 * Jede in einer Lebenszyklus-Tabelle genannte Rolle steht in Abschnitt 2; jede Zuweisung hat ein Gegenstück im Lebenszyklus des Ziels oder eine Lückenmarkierung.
 * Abgeleitet aus Gesprächsnotizen: Der Rückbericht nennt sie als gelesen.
 * Schritt-3-Ergebnis je Bereich vorhanden („vollständig, keine Fundstellen“ ist vollwertig).
-* Der Projektleiter hat Features, Rollen und Lebenszyklen bestätigt (Vermerk im Änderungsprotokoll).
+* Der Projektleiter hat Features, Rollen, Lebenszyklen und Rollenkonzept bestätigt (Vermerk im Änderungsprotokoll).
 
 ## 9. Annahmen und offene Punkte
 
 * Annahme: Richtwerte aus Abschnitt 5 (Rollen 3 bis 5, Kern-Features 1 bis 4, Zeilenziel); nur die Werte „ca. 12 Features“ und „unter 120 Zeilen“ stammen aus der Erprobung (Quelle: KI-Umsetzung 9 Nr. 13 nennt die 12 als Beispiel).
 * Annahme: Kurz-IDs `K-n`/`U-n`; Mermaid als Diagrammformat.
-* Offen: Ob das Dokument zusätzlich freigegeben wird oder nur bestätigt (Status `submitted`/`approved` über `approve`; `approve` setzt `submitted` beim Zeigen der Freigabevorlage und nimmt auch einzelne Dateien an, B-16, B-02); Annahme: bestätigt = Status `approved` nach `approve`, damit die fachliche Spezifikation auf einem freigegebenen Stand aufsetzt.
+* Erledigt (W-17): Das Dokument hat den eigenen Phasenschritt `functional-basis`; `approve` gibt ihn frei, damit die fachliche Spezifikation auf einem freigegebenen Stand aufsetzt. Der Kopf der Vorlage trägt keinen Status mehr.
+* Annahme: Kürzel A, L, V, Z, D für die Operationen der Matrix.
 * Offen: Umfang bei Projekten mit mehr als ca. 12 Features (Aufteilung nach Bereichen?); im Durchlauf prüfen.
 * Beim Bau festgelegt (3f): Der Beispielauszug (Abschnitt 7) ist noch nicht im Plugin; sein Ort wird beim Bau der Befehle festgelegt.
 
@@ -197,3 +212,4 @@ flowchart LR
 | 0.1.1 | 2026-12-14 | B-02, B-16 (Statuswechsel über `approve` im offenen Punkt vermerkt) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |
+| 1.1.0 | 2026-12-16 | W-16: Abschnitt 4 „Fachliches Rollenkonzept“ (Matrix Rolle × Objekt × Operation mit Sichtbarkeit, Abgrenzung, Vereinfachung), Übersicht der Lücken wird Abschnitt 5; W-17: Kopf ohne Status, Phasenschritt `functional-basis`; freigegeben durch den Projektleiter |

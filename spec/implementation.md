@@ -1,6 +1,6 @@
 # AppTrellis – KI-Umsetzung
 
-Stand: 15.12.2026 (Technologie-Skills ohne tagesaktuelle Angaben, 3.5; davor Token-Sparsamkeit Stufe 1 und 2: Startwerkzeug, Lesen nur nach Bedarf, eine Stelle je Angabe, 3.1 bis 3.6)
+Stand: 16.12.2026 (Freigabestand je Phasenschritt, fachliches Rollenkonzept, Mockup-Übersicht, Zweig je Change, Ort der Datenübernahme: 3.3, 3.4, 4 bis 7; davor Technologie-Skills ohne tagesaktuelle Angaben, 3.5; davor Token-Sparsamkeit Stufe 1 und 2: Startwerkzeug, Lesen nur nach Bedarf, eine Stelle je Angabe, 3.1 bis 3.6)
 
 Dieses Dokument legt fest, wie das Konzept (`spec/concept.md`) technisch umgesetzt wird. Begriffe wie im Konzept, Abschnitt „Begriffe und Sprache“. Namen von Befehlen, Fachexperten, Dateien und Ordnern sind englisch, Inhalte deutsch.
 
@@ -43,7 +43,7 @@ apptrellis/                      Repo, zugleich Marketplace
    ├─ agents/                    Fachexperten, je eine Datei (Format der Plattform)
    ├─ skills/                    Befehle (`<befehl>/`) und Technologie-Skills (`tech-<name>/`), je ein Ordner mit SKILL.md
    ├─ hooks/hooks.json           Verdrahtung der Hooks (Ereignisse der Plattform)
-   ├─ tools/                     Skripte der Hooks und Hilfen (Python), darunter check_config.py
+   ├─ tools/                     Skripte der Hooks und Hilfen (Python), darunter check_config.py und approval.py (Freigabestand)
    ├─ rules/
    │  ├─ core-rules.md           Mindestregeln
    │  ├─ security-baseline.md    Sicherheits-Grundanforderungen
@@ -110,25 +110,25 @@ Der Koordinator ist der einzige Agent, der mit dem Projektleiter spricht; für i
 | Befehl | Phase | Wirkung |
 |---|---|---|
 | `/apptrellis:setup` | 0 | Einordnung im Dialog (Zweck, Zielgruppe, Kostenrahmen, Projektklasse, Schutzbedarf, Vorgänger und Bestandsdaten; bei T und E Regelwerk und „Gibt es das schon?“); Projektkonfiguration festschreiben, anzeigen und auf Wunsch je Prozesselement abweichend festlegen; Dokumentationsstruktur anlegen; Regelwerk-Profil erzeugen und Erstabgleich; Zugänge (mit Eigentümer und Zulässigkeit für dieses Projekt) und lokale Programme prüfen; legt `apptrellis.yaml` über `tools/project_config.py init` an und den Abschnitt „Umgebungen“ in `project-profile.md` an |
-| `/apptrellis:idea` | 1 | Fachliche Idee: zuhören; Kern- und unterstützende Features, fachliche Rollen und fachliche Lebenszyklen herauskristallisieren und bestätigen lassen (Vorlage mit Umfangsgrenzen); Vollständigkeit und Konsistenz auf derselben Ebene prüfen, Übersicht mit Lücken und Widersprüchen sowie Blockdiagramme der Lebenszyklen vorlegen; Fundstellen per Gesamtvorschlag oder einzeln bearbeiten; fachliche Spezifikation ausarbeiten (User Stories). Nimmt auf Wunsch die Vorführung eines Altsystems auf (siehe 7.2). Pflegt Gesprächsnotizen, fachliche Spezifikation, Mockups der allgemeinen Richtung, Vormerkungen für Phase 2 und, bei einem Vorgänger, die Ist-Analyse |
+| `/apptrellis:idea` | 1 | Fachliche Idee: zuhören; Kern- und unterstützende Features, fachliche Rollen und fachliche Lebenszyklen herauskristallisieren und bestätigen lassen (Vorlage mit Umfangsgrenzen), danach bei mehr als einer Rolle das fachliche Rollenkonzept (Matrix Rolle × Objekt × Operation, Sichtbarkeit, Abgrenzung; schlankste Fassung); Vollständigkeit und Konsistenz auf derselben Ebene prüfen, Übersicht mit Lücken und Widersprüchen sowie Blockdiagramme der Lebenszyklen vorlegen; Fundstellen per Gesamtvorschlag oder einzeln bearbeiten; fachliche Spezifikation ausarbeiten (User Stories). Nimmt auf Wunsch die Vorführung eines Altsystems auf (siehe 7.2). Pflegt Gesprächsnotizen, fachliche Spezifikation, Mockups der allgemeinen Richtung, Vormerkungen für Phase 2 und, bei einem Vorgänger, die Ist-Analyse |
 | `/apptrellis:anonymize` | 1, alle | Screenshots und Daten aus `raw/` anonymisieren und unter `docs/01-functional/attachments/` ablegen |
-| `/apptrellis:design` | 2 | Technischer Entwurf: Technologie-Empfehlung; Vormerkungen und Vermerke „Entscheidung im Entwurf“ aufgreifen; Datenmodell, Baustein-Katalog, Rechtemodell; Mockups der grundlegenden Bausteine zur Freigabe; Modul-Dokumentation und Konfiguration; Mockups aller Oberflächen je fachlichem Lebenszyklus zur Freigabe; prüft die Konfiguration mit `check_config.py` |
+| `/apptrellis:design` | 2 | Technischer Entwurf: Technologie-Empfehlung; Vormerkungen und Vermerke „Entscheidung im Entwurf“ aufgreifen; Datenmodell, Baustein-Katalog, Rechtemodell; Mockups der grundlegenden Bausteine zur Freigabe; Modul-Dokumentation und Konfiguration; Mockups aller Oberflächen je fachlichem Lebenszyklus mit Übersichtsseite: zuerst erhält der Projektleiter den Link zur Übersicht und entscheidet nach Stichproben, ob er selbst prüft oder die Prüfung einem Fachexperten überlässt, dann Freigabe; prüft die Konfiguration mit `check_config.py` |
 | `/apptrellis:prototype` | 3 | Nur wenn die Projektkonfiguration es vorsieht (H: übersprungen; T: fragt nach). Zielumgebung klären (Eintrag im Abschnitt „Umgebungen“ von `project-profile.md`), Prototyp der Kernabläufe mit Musterdaten in `prototype/` bauen, Grundfunktionen prüfen; Ergänzungen zuerst in der fachlichen Spezifikation bzw. im Entwurf vorschlagen |
 | `/apptrellis:build` | 4 | Test-System erfragen und im Abschnitt „Umgebungen“ von `project-profile.md` eintragen; Umgang mit dem Prototyp klären (neu aufbauen oder Code nach Prüfung übernehmen); Code und Tests nach freigegebenem Entwurf, einschließlich der Tests aus dem Rechtemodell; bei Bedarf Migrationsskript (siehe `migrate`) |
-| `/apptrellis:migrate` | 4, 5 | Phase 4: Migrationsskript für Daten aus Altsystem oder anderen Systemen bauen und mit anonymisierten Daten testen. Phase 5: zur Ausführung zwischen Abnahme und Release bereitstellen, Probelauf-Bericht auswerten |
+| `/apptrellis:migrate` | 4, 5 | Phase 4: Migrationsskript für Daten aus Altsystem oder anderen Systemen bauen und mit anonymisierten Daten testen. Phase 5: zur Ausführung zwischen Abnahme und Release bereitstellen, den Ort für Probelauf und Lauf mit echten Daten nennen oder erfragen (freigegebene Umgebung der Organisation), Probelauf-Bericht auswerten |
 | `/apptrellis:decide` | Reifeentscheidung | Vorlage zu Nutzen, Sicherheit und Tauglichkeit in der Form der Projektkonfiguration; Ergebnis: reif, weitere Schleife (Phase 1, 2 oder 4; Phase 3, wenn die Projektkonfiguration einen Prototyp vorsieht) oder Abbruch |
 | `/apptrellis:accept` | 5 | Prüfungen in fester Reihenfolge (Tests, Nutzertest, Härtungsprüfung; Härtung Pflicht bei T und E sowie ab Schutzbedarf `normal`, bei H auf Wunsch), Abnahme, Datenübernahme, Go-live-Punkte (bei E mit Rollback-Plan), Abgleich Dokumentation ↔ Code; Ergebnisse in `docs/04-release/` (Abnahme-Ergebnis, Go-live-Liste, Release-Log, Anwenderhilfe); Merge und Release-Tag immer nur nach Rückfrage und ausdrücklicher Bestätigung |
-| `/apptrellis:change` | 6, 7 | Change (`CHG`, geführt in `docs/00-project/changes.md`) erfassen und einstufen: Bug, kleine Änderung, neue Anforderung, Upgrade sowie die Arten „Betrieb“ (Abhängigkeits-Updates, Benutzerdokumentation, Monitoring-Befunde) und „Stilllegung“ (Phase 7); die Einstufungstabelle gilt in allen Varianten einschließlich H. Beauftragt den `change-classifier`; Abgleich der Grundlagen oberhalb der Schnellspur; Einstieg in Schnellspur (Bug, kleine Änderung), Regelweg (neue Anforderung, Umbau) oder Phase 1 (Upgrade). In der Schnellspur prüft allein der Koordinator, ob die geänderte Anforderung gegen bestehende verstößt; keine unabhängige Prüfung. Im Regelweg beauftragt er `spec-author` (Entwurf), `developer` (Code) und `tester` (Tests) und lässt über `approve` freigeben |
-| `/apptrellis:approve` | alle | Zurückgestellte Fragen zum Dokument aufgreifen: der Befehl hält an, bis sie geklärt sind; Freigabe trotz offener Frage nur, wenn der Projektleiter sie ausdrücklich in eine spätere Phase verschiebt (`DEC`); Prüfbericht einholen (soweit die Projektkonfiguration es vorsieht; sonst empfehlen, wenn Rechte- oder Sichtbarkeitsregeln betroffen sind; in Phase 3 ohne Prüfbericht); bei einer Revision der fachlichen Spezifikation Vollständigkeit durch den `requirements-reviewer` prüfen lassen; nach Behebung wesentlicher Befunde höchstens eine Nachprüfung der geänderten Stellen; setzt `submitted` beim Zeigen der Freigabevorlage und `approved` nach ausdrücklicher Zustimmung; nimmt auch einzelne Dateien oder Gruppen von Dateien an (z.B. Baustein-Mockups, Oberflächen-Mockups) |
-| `/apptrellis:status` | alle | Phase, Projektkonfiguration mit Abweichungen, offene Fragen, Dokumente je Status, Fassungen von AppTrellis und Regelwerk |
-| `/apptrellis:sync` | alle | Abgleich der Grundlagen: neue Fassung von AppTrellis oder Regelwerk? Was hat sich geändert, was ist nachzuholen, gibt es neue Widersprüche? Vermerkt den Abgleich über `tools/project_config.py mark-synced` |
+| `/apptrellis:change` | 6, 7 | Change (`CHG`, geführt in `docs/00-project/changes.md`) erfassen und einstufen: Bug, kleine Änderung, neue Anforderung, Upgrade sowie die Arten „Betrieb“ (Abhängigkeits-Updates, Benutzerdokumentation, Monitoring-Befunde) und „Stilllegung“ (Phase 7); die Einstufungstabelle gilt in allen Varianten einschließlich H. Legt beim Erfassen den Zweig `change/<CHG-ID>` an, auf dem Dokumentation, Konfiguration, Code und Freigaben des Change entstehen, und nennt andere offene Zweige; beauftragt den `change-classifier`; Abgleich der Grundlagen oberhalb der Schnellspur; Einstieg in Schnellspur (Bug, kleine Änderung), Regelweg (neue Anforderung, Umbau) oder Phase 1 (Upgrade). In der Schnellspur prüft allein der Koordinator, ob die geänderte Anforderung gegen bestehende verstößt; keine unabhängige Prüfung. Im Regelweg beauftragt er `spec-author` (Entwurf), `developer` (Code) und `tester` (Tests) und lässt über `approve` freigeben |
+| `/apptrellis:approve` | alle | Gibt einen Phasenschritt frei (`tools/approval.py`): zurückgestellte Fragen zum Schritt aufgreifen: der Befehl hält an, bis sie geklärt sind; Freigabe trotz offener Frage nur, wenn der Projektleiter sie ausdrücklich in eine spätere Phase verschiebt (`DEC`); Prüfbericht einholen (soweit die Projektkonfiguration es vorsieht; sonst empfehlen, wenn Rechte- oder Sichtbarkeitsregeln betroffen sind; in Phase 3 ohne Prüfbericht); bei einer Revision der fachlichen Spezifikation Vollständigkeit durch den `requirements-reviewer` prüfen lassen; nach Behebung wesentlicher Befunde höchstens eine Nachprüfung der geänderten Stellen; setzt den Freigabestand `submitted` beim Zeigen der Freigabevorlage und `approved` nach ausdrücklicher Zustimmung; bei einem geänderten Schritt zeigt die Vorlage nur die geänderten Dateien |
+| `/apptrellis:status` | alle | Phase, Projektkonfiguration mit Abweichungen, offene Fragen, Freigabestand je Phasenschritt (mit den seit der Freigabe geänderten Dateien), Fassungen von AppTrellis und Regelwerk |
+| `/apptrellis:sync` | alle | Abgleich der Grundlagen: neue Fassung von AppTrellis oder Regelwerk? Was hat sich geändert, was ist nachzuholen, gibt es neue Widersprüche? Meldet Phasenschritte, die dem Projekt fehlen, und übernimmt auf Wunsch den Status aus den Dokumentköpfen in den Freigabestand (`tools/approval.py import-legacy`). Vermerkt den Abgleich über `tools/project_config.py mark-synced` |
 | `/apptrellis:configure` | alle | Projektkonfiguration anzeigen und über `tools/project_config.py set` ändern (Prozesselement, Schutzbedarf, Klasse); nennt betroffene Projektergebnisse und legt das Nachziehen zur Entscheidung vor |
 | `/apptrellis:tech-add` | alle | Neuen Technologie-Skill im Projekt anlegen (siehe 3.5) |
 | `/apptrellis:tech-promote` | alle | Erprobten Technologie-Skill per Pull Request ins Plugin-Repo übernehmen |
 | `/apptrellis:learn-promote` | alle | Erkenntnisse zur Arbeitsweise mit Geltung „allgemein“ verallgemeinern (ohne Projektinhalte und Personendaten), dem Projektleiter zeigen und per Pull Request nach `learnings/inbox/` im Plugin-Repo übernehmen; im Projekt als übernommen kennzeichnen |
 | `/apptrellis:learn-consolidate` | nur im Plugin-Repo | Gesammelte Erkenntnisse zusammenführen, Gleiches vereinen, Widersprüche benennen; je Erkenntnis Vorschlag: Regel oder Vorlage ändern, als Möglichkeit erhalten, verwerfen. Ein Mensch entscheidet; übernommene Änderungen mit erhöhter Version und Eintrag in `plugin/CHANGELOG.md` |
 
-Jeder Befehl beginnt mit demselben Schritt: Er ruft das Startwerkzeug `tools/brief.py start <befehl>` auf. Es prüft die Voraussetzungen (Projektkonfiguration, Zusatzpakete; 3.1, Absicherung), gibt den Stand in Kurzform aus (Konfiguration, die Prozesselemente des Befehls mit Variante und Inhalt, Status der Dokumente, offene und zurückgestellte Fragen, Lücken und Ausnahmen, Regelentscheidungen) und nennt die Leseliste. Fehlende Voraussetzungen meldet der Befehl, statt Annahmen zu treffen. Phasen-Befehle folgen danach der Gesprächsführung aus 3.2 (Eröffnung, Sitzungsziel); jeder Befehl endet mit Folge-Befehlen.
+Jeder Befehl beginnt mit demselben Schritt: Er ruft das Startwerkzeug `tools/brief.py start <befehl>` auf. Es prüft die Voraussetzungen (Projektkonfiguration, Zusatzpakete; 3.1, Absicherung), gibt den Stand in Kurzform aus (Konfiguration, die Prozesselemente des Befehls mit Variante und Inhalt, Freigabestand je Phasenschritt, offene und zurückgestellte Fragen, Lücken und Ausnahmen, Regelentscheidungen) und nennt die Leseliste. Fehlende Voraussetzungen meldet der Befehl, statt Annahmen zu treffen. Phasen-Befehle folgen danach der Gesprächsführung aus 3.2 (Eröffnung, Sitzungsziel); jeder Befehl endet mit Folge-Befehlen.
 
 **Lesen nur nach Bedarf.** Eine Regel, ein Register oder ein Skill gelangt nur dort in den Kontext, wo er gebraucht wird:
 * Die Lesetabelle `rules/reading.yaml` legt je Befehl fest, welche Regeldateien der Koordinator zu Beginn liest, welche erst vor dem ersten Auftrag an einen Fachexperten (`delegation.md`), welche erst vor einem Prüfauftrag oder bei einem Prüfbericht (`findings.md`) und welche nur zum Nachschlagen dienen. Befehle nennen Regeldateien nicht selbst als Pflichtlektüre.
@@ -142,15 +142,15 @@ Jeder Befehl beginnt mit demselben Schritt: Er ruft das Startwerkzeug `tools/bri
 |---|---|---|---|
 | `requirements-organizer` | Sortieren, kategorisieren, nach fachlicher Rolle ordnen, als User Stories formulieren, IDs vergeben | mittel | Entwurf der fachlichen Spezifikation |
 | `requirements-reviewer` | Lücken, Unklarheiten, Widersprüche; Abhängigkeit Muss von Soll; bei Revisionen Vollständigkeit gegen Gesprächsnotizen und Vorversion | mittel | nur Bericht |
-| `requirements-engineer` | Kern- und unterstützende Features, fachliche Rollen und fachliche Lebenszyklen vorrangig aus den Gesprächsnotizen ableiten, auf hoher fachlicher Ebene und im Umfang der Vorlage (eine vorhandene fachliche Spezifikation nur zum Abgleich); Übersicht mit Lücken und Widersprüchen; Gesamtvorschlag zu deren Auflösung; Ablauf mit Kontext, Systeme, Zielbild; Ist-Analyse eines Vorgängers; Methodenkasten einschließlich Event Storming | hoch | Entwürfe |
+| `requirements-engineer` | Kern- und unterstützende Features, fachliche Rollen und fachliche Lebenszyklen vorrangig aus den Gesprächsnotizen ableiten; aus den bestätigten Lebenszyklen das fachliche Rollenkonzept in der schlanksten Fassung, auf hoher fachlicher Ebene und im Umfang der Vorlage (eine vorhandene fachliche Spezifikation nur zum Abgleich); Übersicht mit Lücken und Widersprüchen; Gesamtvorschlag zu deren Auflösung; Ablauf mit Kontext, Systeme, Zielbild; Ist-Analyse eines Vorgängers; Methodenkasten einschließlich Event Storming | hoch | Entwürfe |
 | `lifecycle-modeler` | Blockdiagramme der fachlichen Lebenszyklen (Diagramm als Text im Repo, alle in einer Übersicht, je mit Tabelle Stufe × Rolle), Kennzeichnung lückenhafter Stellen; bei Bedarf Ablaufdiagramm für einen Ablauf über mehrere Objekte | mittel | Abschnitt Lebenszyklen in `features-roles-lifecycles.md` |
 | `solution-architect` | Phase 2: Bereitstellungsweg, Vergleich der Plattformen, Kosten gegen den Kostenrahmen | hoch | Technologie-Empfehlung |
 | `technology-expert` | Bewertung je Plattform; Fachwissen je Technologie als Skill (siehe 3.5) | mittel | Bericht, Entwurf eines Technologie-Skills |
 | `rules-expert` | Implizite Anforderungen; Erstabgleich und Abgleich mit dem Regelwerk; Abweichungen und Widersprüche benennen | mittel | Regelwerk-Profil, `rule-decisions.md`, Bericht |
 | `design-advisor` | Gestaltungsrichtungen als Mockups, wenn kein Regelwerk ein Design vorgibt; daraus die Design-Grundlage | mittel | Mockups, Design-Grundlage (Entwurf) |
 | `mockup-builder` | Phase 1: Mockups der allgemeinen Richtung; Nachbau von Screenshots mit erfundenen Daten | mittel | Mockups (fachlich) |
-| `ui-designer` | Phase 2: Mockups der grundlegenden Bausteine und Komponenten, danach Mockups aller Oberflächen je fachlichem Lebenszyklus, ausschließlich aus freigegebenen Bausteinen und gemäß Konfiguration | mittel | Mockups (Entwurf) |
-| `access-designer` | Phase 2: Rechtemodell aus den Berechtigungen der fachlichen Spezifikation: Berechtigungsmatrix je technischer Rolle, Sichtbarkeitsbereiche, zentrale Rechte-Konfiguration, Testfälle je Rolle, Objekt und Operation | hoch | Rechtemodell, `config/permissions.yaml`, Testfälle in `access-model.md` |
+| `ui-designer` | Phase 2: Mockups der grundlegenden Bausteine und Komponenten, danach Mockups aller Oberflächen je fachlichem Lebenszyklus, ausschließlich aus freigegebenen Bausteinen und gemäß Konfiguration, mit Übersichtsseite `index.html` | mittel | Mockups (Entwurf) |
+| `access-designer` | Phase 2: Rechtemodell aus dem fachlichen Rollenkonzept und den Berechtigungen der fachlichen Spezifikation: Berechtigungsmatrix je technischer Rolle, Sichtbarkeitsbereiche, zentrale Rechte-Konfiguration, Testfälle je Rolle, Objekt und Operation | hoch | Rechtemodell, `config/permissions.yaml`, Testfälle in `access-model.md` |
 | `anonymizer` | Baut und startet die Anonymisierungsskripte; sieht bei Daten nur die Struktur | mittel | `attachments/`; Pseudonymtabelle in `raw/` nur über das Skript |
 | `prototype-developer` | Phase 3: Prototyp der Kernabläufe mit Musterdaten | mittel | `prototype/` |
 | `tester` | Unit- und Oberflächentests; Tests aus dem Rechtemodell | mittel | Tests |
@@ -343,6 +343,7 @@ Die Spezifikation verwendet nur Plattformbegriffe (z.B. „Fachexperte mit Model
 ├─ docs/
 │  ├─ 00-project/
 │  │  ├─ project-profile.md        Einordnung: Zweck, Zielgruppe, Kostenrahmen, Vorgänger, Zugänge; Abschnitt „Umgebungen“ (Test-System, Zielumgebung des Prototyps, Hosts)
+│  │  ├─ approvals.yaml            Freigabestand je Phasenschritt; schreibt nur tools/approval.py, entsteht mit der ersten Freigabe
 │  │  ├─ decisions.md              Entscheidungsprotokoll
 │  │  ├─ open-questions.md
 │  │  ├─ changes.md                Changes (`CHG`): Erfassung, Einstufung, Art, Stand
@@ -353,7 +354,7 @@ Die Spezifikation verwendet nur Plattformbegriffe (z.B. „Fachexperte mit Model
 │  ├─ 01-functional/
 │  │  ├─ intake-notes.md           Gesprächsnotizen: Grundlage der Vollständigkeitsprüfung
 │  │  ├─ requirements.md           Fachliche Spezifikation: Features, Rollen, fachliche Lebenszyklen, Anforderungen, Berechtigungen
-│  │  ├─ features-roles-lifecycles.md  Ergebnis Schritt 2 und 3: Features, fachliche Rollen, Lebenszyklen mit Blockdiagrammen
+│  │  ├─ features-roles-lifecycles.md  Ergebnis Schritt 2 und 3: Features, fachliche Rollen, Lebenszyklen mit Blockdiagrammen, Rollenkonzept
 │  │  ├─ design-notes.md           Vormerkungen für Phase 2: Anforderungen an das WIE
 │  │  ├─ legacy-analysis.md        optional: Ist-Analyse eines Vorgängers
 │  │  ├─ mockups/                  Mockups der allgemeinen Richtung
@@ -366,7 +367,7 @@ Die Spezifikation verwendet nur Plattformbegriffe (z.B. „Fachexperte mit Model
 │  │  ├─ access-model.md           Rechtemodell: Berechtigungsmatrix, Sichtbarkeitsbereiche; nur bei mehr als einer fachlichen Rolle
 │  │  ├─ security.md               Sicherheitsanforderungen
 │  │  ├─ modules/                  Dokumentation je Modul
-│  │  └─ mockups/                  Mockups je Baustein und je Oberfläche, geordnet nach fachlichem Lebenszyklus
+│  │  └─ mockups/                  Mockups je Baustein und je Oberfläche, geordnet nach fachlichem Lebenszyklus; index.html als Übersicht der Oberflächen
 │  ├─ 03-review/                   Prüfberichte mit Entscheidungsvorlagen, Abgleich
 │  └─ 04-release/                  Phase 5
 │     ├─ acceptance.md             Abnahme-Ergebnis
@@ -385,26 +386,42 @@ Bringt ein Regelwerk eigene Fassungen von `CLAUDE.md` und `.claude/settings.json
 
 # 5. Konventionen für Dokumente
 
-* **Status:** Jedes Dokument trägt im Kopf `status: draft | submitted | approved` sowie Version und Datum; die Statuswerte stehen im Kopf englisch, im Text deutsch (Entwurf, zur Freigabe vorgelegt, freigegeben). Nur `/apptrellis:approve` setzt `submitted` (beim Zeigen der Freigabevorlage) und `approved` (nur nach ausdrücklicher Zustimmung des Projektleiters); `approve` kann auch einzelne Dateien oder Gruppen von Dateien annehmen.
+* **Freigabestand:** Freigegeben wird je Phasenschritt. Der Stand steht in `docs/00-project/approvals.yaml`, je Schritt: `status: submitted | approved`, Datum, optional Bezug (z.B. `CHG`-ID) und die freigegebenen Dateien mit Prüfsumme ihres Inhalts (SHA-256, Zeilenenden vereinheitlicht). Ein Schritt ohne Eintrag ist offen; weicht eine Datei eines freigegebenen Schritts von ihrer Prüfsumme ab, kommt eine Datei im Umfang hinzu oder fehlt eine, gilt der Schritt als geändert. Die Datei schreibt nur `tools/approval.py`; nur `/apptrellis:approve` ruft es mit `submit` (beim Zeigen der Freigabevorlage) und `approve` (nur nach ausdrücklicher Zustimmung des Projektleiters) auf. Im Text heißen die Stände deutsch: offen, zur Freigabe vorgelegt, freigegeben, geändert.
+* **Phasenschritte:** Kennungen, Umfang und Tore stehen als Tabelle in `tools/approval.py` (`approval.py steps` gibt sie aus):
+
+  | Kennung | Phase | Schritt | Umfang | Tor |
+  |---|---|---|---|---|
+  | `functional-basis` | 1 | Features, Rollen, Lebenszyklen, Rollenkonzept (Schritte 2 bis 4) | `docs/01-functional/features-roles-lifecycles.md` | – |
+  | `functional-mockups` | 1 | Mockups der allgemeinen Richtung | `docs/01-functional/mockups/**` | – |
+  | `functional-spec` | 1 | Fachliche Spezifikation | `docs/01-functional/requirements.md`, `features-roles-lifecycles.md` | ja |
+  | `technology` | 2 | Technologie-Empfehlung | `docs/02-technical/technology-recommendation.md` | – |
+  | `design-foundation` | 2 | Grundlagen | `data-model.md`, `component-catalog.md`, `design-basis.md`, `security.md`, `access-model.md` unter `docs/02-technical/`; `config/app.yaml`, `config/permissions.yaml`, `config/components/**` | – |
+  | `component-mockups` | 2 | Baustein-Mockups | `docs/02-technical/mockups/components/**` | – |
+  | `modules` | 2 | Module | `docs/02-technical/modules/**`, `config/modules/**` | – |
+  | `surface-mockups` | 2 | Oberflächen-Mockups | `docs/02-technical/mockups/surfaces/**`, `docs/02-technical/mockups/index.html` | – |
+  | `design` | 2 | Technischer Entwurf gesamt | Umfang von `design-foundation` und `modules` | ja |
+
+  Der Umfang jedes Schritts steht fest. Mockups, die noch direkt in `docs/02-technical/mockups/` liegen (frühere Ablage), gehören zu keinem Schritt; das Werkzeug meldet sie, `/apptrellis:sync` verschiebt sie. Ein Tor verlangt seine Pflichtdateien (`functional-spec`: `requirements.md`; `design`: `data-model.md`, `component-catalog.md`, `design-basis.md`, `security.md`; `access-model.md`, sobald es oder `config/permissions.yaml` existiert). Changes der Phase 6 geben die betroffenen Schritte mit Bezug auf die `CHG`-ID erneut frei; der Stand des Change steht in `changes.md`. Ein Eintrag wird bei erneuter Freigabe überschrieben; die Geschichte steht in Git.
+* **Bestehende Projekte:** Hat ein Schritt keinen Eintrag, gilt für seine Dokumente der Status im Kopf (`status: draft | submitted | approved`) weiter. Neu gesetzt wird ein Kopfstatus nicht mehr; er entfällt, wenn das Dokument bearbeitet wird.
 * **IDs:** Anforderungen `REQ-001`, Entscheidungen `DEC-001`, offene Fragen `OQ-001`, Regelentscheidungen `RD-001`, Ausnahmen `EXC-001`, Changes `CHG-001` (geführt in `docs/00-project/changes.md`), Erkenntnisse zur Arbeitsweise `LRN-001`. Spezifikation, Konfiguration, Code und Tests nennen die zugehörige `REQ`-ID.
 * **Aufbau:** Jedes Dokument beginnt nach dem Kopf mit einem Überblick in wenigen Sätzen und einem Inhaltsverzeichnis mit Sprungmarken; der Inhalt folgt vom Allgemeinen zum Besonderen. Das Änderungsprotokoll steht am Ende.
-* **Versionen:** Jede Änderung an einem freigegebenen Dokument erzeugt eine neue Version mit Eintrag im Änderungsprotokoll und Status `draft`; sie wird erneut zur Freigabe vorgelegt.
+* **Kopf und Versionen:** Markdown-Dokumente tragen im Kopf Version und Datum; jede Änderung an einem Dokument eines freigegebenen Schritts erhält eine neue Version mit Eintrag im Änderungsprotokoll. Mockups (HTML) und Dateien unter `config/` tragen weder Status noch Version.
 * **Fachliche Spezifikation:** Abschnitt 1 „Ausgangslage und Ziel“ (kurz, aus `project-profile.md`), dann Überblick der Kern- und unterstützenden Features, Begriffe, fachliche Rollen, fachliche Lebenszyklen, dann Anforderungen gegliedert nach Features (Konzept, Inhalt der fachlichen Spezifikation). Anforderungen beschreiben das Zielsystem; Bezüge auf ein Altsystem nur, wo inhaltlich nötig, sonst in `legacy-analysis.md`. Funktionale Anforderungen stehen, wo sinnvoll, als User Story: „Als [fachliche Rolle] muss / möchte / brauche ich [Funktion oder Operation], um [Zweck].“ Technische Detailfragen an einer fachlichen Anforderung tragen den Vermerk „Entscheidung im Entwurf“; reine Anforderungen an das WIE stehen in `design-notes.md`.
 * **Rechtemodell:** `access-model.md` beschreibt Matrix und Sichtbarkeitsbereiche; `config/permissions.yaml` ist deren maschinenlesbare Form und die einzige Quelle für Zugriffsschicht, Bausteine und Tests. Jede Ansicht und jede Aktion in `config/modules/` verweist auf eine Regel. Sonderregeln eines Moduls verweisen auf eine `EXC`- oder `DEC`-ID.
-* **Mockups im Entwurf:** je Baustein bzw. Komponente und je Oberfläche eine Datei, mit Status; Oberflächen nennen den fachlichen Lebenszyklus und die `REQ`-IDs, denen sie dienen.
+* **Mockups im Entwurf:** je Baustein bzw. Komponente eine Datei in `docs/02-technical/mockups/components/`, je Oberfläche eine in `docs/02-technical/mockups/surfaces/`; Oberflächen nennen den fachlichen Lebenszyklus und die `REQ`-IDs, denen sie dienen. `docs/02-technical/mockups/index.html` ist die Übersicht der Oberflächen, geordnet nach fachlichem Lebenszyklus, mit Verweis auf jede Datei.
 * **Entscheidungsprotokoll:** Datum, Entscheidung, Begründung, verworfene Alternativen. Eine `DEC` entsteht nur für Entscheidungen mit Alternativen, die nicht selbst Anforderung sind: Klasse, Projektkonfiguration, Technologie, Regel- und Widerspruchsentscheidungen, Ausnahmen, Risikoannahmen, Verschieben einer Frage in eine spätere Phase. Anforderungen und ihre Änderungen stehen in der fachlichen bzw. technischen Spezifikation.
-* **Offene Fragen:** Status `open | deferred | resolved`. `deferred` (zurückgestellt) wird innerhalb der Phase wieder aufgegriffen; `/apptrellis:approve` hält an und greift zurückgestellte Fragen zum Dokument vor der Freigabe auf. Eine Freigabe trotz offener Frage ist nur möglich, wenn der Projektleiter die Frage ausdrücklich in eine spätere Phase verschiebt (`DEC`).
+* **Offene Fragen:** Status `open | deferred | resolved`. `deferred` (zurückgestellt) wird innerhalb der Phase wieder aufgegriffen; `/apptrellis:approve` hält an und greift zurückgestellte Fragen zum Phasenschritt vor der Freigabe auf. Eine Freigabe trotz offener Frage ist nur möglich, wenn der Projektleiter die Frage ausdrücklich in eine spätere Phase verschiebt (`DEC`).
 * **Prüfbericht:** Zuerst das Gesamtergebnis (freigabereif / nicht freigabereif), dann je Punkt der Prüfliste „geprüft, ohne Befund“ oder der Verweis auf den Befund. Je Befund: Schwere (wesentlich / Hinweis), Fundstelle, verletzte Anforderung oder Regel, Befund mit konkreter Folge, Wirkung für den Nutzer (ja/nein), Optionen, Empfehlung des Koordinators, Entscheidung. Höchstens fünf Hinweise, außer bei der Härtungsprüfung. Befunde mit Wirkung für den Nutzer entscheidet der Projektleiter.
 * **Baustein-Katalog:** Jede Regel nennt ihre Ebene (alle Bausteine, Bausteintyp, Variante, Modul). Regeln der Ebene „Modul“ verweisen auf eine `EXC`- oder `DEC`-ID.
-* **Git:** Jede Freigabe ist ein eigener Commit. Der veröffentlichte Stand ist der Release-Tag `vX.Y.Z`.
+* **Git:** Jede Freigabe ist ein eigener Commit. Der veröffentlichte Stand ist der Release-Tag `vX.Y.Z`; nach dem ersten Release zeigt `main` diesen Stand. Jeder Change der Phase 6 entsteht auf dem Zweig `change/<CHG-ID>` (z.B. `change/CHG-012`), den `/apptrellis:change` beim Erfassen anlegt (die nächste `CHG`-ID ergibt sich aus `changes.md` und den vorhandenen Zweigen); Merge und Release-Tag folgen in `/apptrellis:accept` nach Bestätigung. Offene Changes erkennt der Koordinator an den vorhandenen Zweigen `change/*`. Ist ein Change veröffentlicht, wird jeder andere offene Zweig vor seiner nächsten Freigabe auf den Stand von `main` gebracht.
 
 # 6. Absicherung der Regeln
 
 | Regel | Mittel | Verbindlichkeit |
 |---|---|---|
-| Kein Code ohne freigegebenen Entwurf | Hook vor jedem Schreibzugriff auf `src/` und `prototype/`: prüft den Status der zugehörigen Dokumente | Hoch innerhalb von Claude Code |
+| Kein Code ohne freigegebenen Entwurf | Hook vor jedem Schreibzugriff auf `src/` und `prototype/`: prüft, ob die Tore `functional-spec` und `design` freigegeben und unverändert sind (bei Code eines Moduls zählen vom Entwurf die allgemeinen Dateien und die dieses Moduls); ohne Eintrag den Status im Kopf der Dokumente | Hoch innerhalb von Claude Code |
 | Prototyp-Stand nie in Produktion | Prototyp liegt in `prototype/`; ausgeliefert wird nur aus `src/`. `/apptrellis:build` übernimmt Prototyp-Code nur nach Entscheidung des Projektleiters und nach Prüfung gegen Entwurf und Regeln | Prozess |
-| Kein Setzen von `approved` durch Fachexperten | Schreibrechte der Fachexperten, Hook auf Statusänderung | Hoch innerhalb von Claude Code |
+| Kein Setzen von `approved` durch Fachexperten | Schreibrechte der Fachexperten; Hook sperrt jeden Schreibzugriff auf `docs/00-project/approvals.yaml` außer durch `tools/approval.py` sowie das Setzen von `status: approved` in einem Dokumentkopf | Hoch innerhalb von Claude Code |
 | Merge und Release nur nach Bestätigung | `/apptrellis:accept` fragt ausdrücklich und je Vorgang; Sperrregeln für Tags und Merge auf `main` außerhalb dieses Befehls; immer nur mit Rückfrage der Plattform | Mittel: Sperrregeln sind ein Geländer, keine Sicherheitsgrenze |
 | Merge und Release nur nach Bestätigung | Organisatorische Maßnahmen auf der Seite von GitHub (z.B. Branch- und Tag-Schutz) | Hoch: maßgebliche Absicherung |
 | Kein Zugriff auf den Produktionsserver | Agenten erhalten keinen Zugang; Sperrregeln für Server-Befehle (`ssh`, `scp` usw.); sie gelten nicht für Hosts, die in `project-profile.md` (Abschnitt „Umgebungen“) als Test-System eingetragen sind | Hoch, sofern kein Zugang vergeben wird |
@@ -426,7 +443,7 @@ Bringt ein Regelwerk eigene Fassungen von `CLAUDE.md` und `.claude/settings.json
 1. Neues Repo aus der Vorlage anlegen und in Claude Code öffnen. Einmalig je Klon: Plugin installieren.
 2. `/apptrellis:setup` ausführen.
 3. Je Phase den zugehörigen Befehl aufrufen. Der Koordinator führt das Gespräch und beauftragt Fachexperten.
-4. Ergebnisse als Dokumente im Repo erhalten; mit `/apptrellis:approve` Prüfbericht und Freigabevorlage ansehen, Einwände äußern oder freigeben.
+4. Ergebnisse als Dokumente im Repo erhalten; je Phasenschritt mit `/apptrellis:approve` Prüfbericht und Freigabevorlage ansehen, Einwände äußern oder freigeben.
 5. Mit `/apptrellis:status` jederzeit den Stand abrufen, auch in einer neuen Sitzung oder durch eine andere Person.
 6. Merge und Release bestätigen oder selbst ausführen.
 
@@ -451,7 +468,7 @@ Schritte 1 bis 4 gehören zu Phase 4, Schritte 5 und 6 liegen in Phase 5 zwische
 2. Er baut `migration/migrate.py` als eigenständige Datei: Quelle und Ziel als Parameter, keine Abhängigkeit zum Projektordner.
 3. Test mit den anonymisierten Daten.
 4. Probelauf (`--dry-run`): schreibt nichts, gibt einen Bericht ohne Personendaten aus (Anzahl je Tabelle, nicht zuordenbare Fälle nach Art).
-5. Der Projektleiter führt Probelauf und Lauf mit den echten Daten selbst aus, außerhalb des Projektordners. Den Bericht des Probelaufs kann er zur Nachbesserung zurückgeben.
+5. Der Projektleiter führt Probelauf und Lauf mit den echten Daten selbst aus, außerhalb des Projektordners. Nennt das Regelwerk-Profil oder der Abschnitt „Umgebungen“ in `project-profile.md` eine für echte Daten freigegebene Umgebung, nennt der Befehl sie als Ort; sonst fragt er den Projektleiter und trägt die Antwort unter „Umgebungen“ ein (Art „Datenübernahme“). Den Bericht des Probelaufs kann er zur Nachbesserung zurückgeben.
 6. Bei Projektklassen oberhalb von H weist der Befehl ausdrücklich darauf hin, dass der Lauf mit echten Daten außerhalb der Agenten erfolgt.
 
 ## 7.4 Release
@@ -473,7 +490,8 @@ Schritte 1 bis 4 gehören zu Phase 4, Schritte 5 und 6 liegen in Phase 5 zwische
 | Nr. | Punkt | Klärung |
 |---|---|---|
 | 1 | Subagents aus Plugins ignorieren eigene Hooks, Berechtigungsmodus und Werkzeug-Anbindungen. Regeln stehen deshalb in `hooks/hooks.json` und den Projekteinstellungen. | Berücksichtigt |
-| 2 | Der Hook „Status approved“ ist ein eigenes Skript; die Zuordnung von Code zu Dokument muss festgelegt werden. | Erstellung der Dateien |
+| 2 | Die Zuordnung von Code zu Dokument ist über die Tore `functional-spec` und `design` festgelegt (5); bei Code eines Moduls zählen die allgemeinen Dateien und die des Moduls. | Erledigt |
+| 17 | Zweig für die Phasen 0 bis 5 des ersten Durchlaufs ist nicht festgelegt; `/apptrellis:accept` fragt vor dem Merge nach Quell- und Zielzweig. | Durchlauf |
 | 3 | Sperrregeln greifen auf den Befehlstext; ob sie unter Windows auch PowerShell-Befehle erfassen, ist nicht bestätigt. | Test |
 | 4 | Zwei Plugins nebeneinander (AppTrellis und das Plugin eines Regelwerks) sind nicht erprobt. | Test |
 | 5 | Werkzeuge zu Power Platform, HubSpot und Produktionsserver sind nicht geprüft. | Erstellung der Dateien |

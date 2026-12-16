@@ -131,12 +131,31 @@ class StartTests(TempCase):
         self.assertIn("prototype = H (Abweichung vom Standard T; abweichend, DEC-005): wird übersprungen", out)
         self.assertNotIn("technical-design =", out)
         self.assertIn("acceptance mindestens T", out)
-        self.assertIn("docs/01-functional/requirements.md  approved  1.0.0", out)
+        self.assertIn("FREIGABESTAND (je Phasenschritt):", out)
+        self.assertIn("functional-spec: Kopfstatus (Legacy) (1 approved)", out)
+        self.assertIn("    docs/01-functional/requirements.md  approved", out)
+        self.assertIn("design: offen", out)
+        self.assertIn("HINWEIS: Kopfstatus aus früheren Fassungen", out)
         self.assertIn("OFFENE FRAGEN: 1 open, 1 deferred", out)
         self.assertIn("OQ-001 deferred [requirements.md] Wer darf stornieren?", out)
         self.assertNotIn("OQ-002", out)
         self.assertIn("LÜCKEN UND AUSNAHMEN (nicht behoben): 1", out)
         self.assertNotIn("EXC-002", out)
+
+    def test_09b_state_from_approvals(self):
+        import approval
+
+        self.project()
+        write(self.tmp / "docs/01-functional/requirements.md", "---\nversion: 1.0.0\ndate: 2026-12-14\n---\n# R\n")
+        approval.approve(self.tmp, "functional-spec", "CHG-001")
+        out = self.start("design").out
+        self.assertIn("functional-spec: freigegeben (", out)
+        self.assertIn("CHG-001; 1 Dateien)", out)
+        self.assertNotIn("Kopfstatus aus früheren Fassungen", out)
+        write(self.tmp / "docs/01-functional/requirements.md", "---\nversion: 1.0.1\ndate: 2026-12-15\n---\n# R2\n")
+        out = self.start("design").out
+        self.assertIn("functional-spec: geändert (", out)
+        self.assertIn("  geändert: docs/01-functional/requirements.md", out)
 
     def test_10_reading_lists(self):
         self.project()
@@ -173,7 +192,7 @@ class StartTests(TempCase):
     def test_14_no_project_state_for_plugin_repo_command(self):
         r = self.start("learn-consolidate")
         self.assertNotIn("STOP", r.out)
-        self.assertNotIn("DOKUMENTE", r.out)
+        self.assertNotIn("FREIGABESTAND", r.out)
         self.assertIn("rules/findings.md", r.out)
 
 

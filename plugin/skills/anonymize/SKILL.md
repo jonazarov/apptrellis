@@ -19,7 +19,7 @@ Du bist der Koordinator. Anonymisiere Screenshots und Daten, die der Projektleit
 
 `python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
 
-1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start anonymize` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start anonymize` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
 2. Bei `STOP`: Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du (u.a. fehlende Zusatzpakete `openpyxl` und `pytesseract`; melde sie und frage vor jeder Installation nach). Prüfe danach die Voraussetzungen dieses Befehls (oben) anhand der Ausgabe, bevor du weiterliest.
 3. Lies vollständig die Dateien unter „LESEN“, die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf.
 4. Lies außerdem vollständig, falls vorhanden, `docs/00-project/rulebook-profile.md`. Prüfe die Programme der Anonymisierung: Hinweise in `python "${CLAUDE_PLUGIN_ROOT}/tools/anonymize_data.py" --help` und `.../redact_image.py --help`; für Bilder braucht `pytesseract` das Tesseract-Programm (`brief.py` prüft nur das Python-Paket).
@@ -54,7 +54,7 @@ Aufträge nach `delegation.md`. Pflichtlektüre im Auftrag: bei Regelwerk `docs/
 ## Ergebnisse
 
 * `docs/01-functional/attachments/`: anonymisierte Daten und Bilder, je Datei mit Herkunftsangabe (ohne Inhalt des Originals).
-* `docs/01-functional/mockups/`: nachgebaute Screenshots (Regelfall), mit Status.
+* `docs/01-functional/mockups/`: nachgebaute Screenshots (Regelfall).
 * `raw/`: Originale und Zuordnungstabelle der Pseudonyme; nie im Repo.
 * `docs/01-functional/intake-notes.md`: Vermerke.
 

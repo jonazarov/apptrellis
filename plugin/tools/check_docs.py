@@ -3,7 +3,7 @@
 """Formprüfung der Projektdokumente (TOL-10).
 
 Prüft Markdown-Dokumente unter ``docs/`` gegen die Dokumentkonventionen
-(``templates/document-conventions.md``): Kopf, Titel, Inhaltsverzeichnis, Änderungsprotokoll,
+(``templates/document-conventions.md``): Kopf (Version, Datum; ``status`` optional), Titel, Inhaltsverzeichnis, Änderungsprotokoll,
 offene Platzhalter, IDs, Dateinamen der Prüfberichte. Prüft nur die Form, nie den Inhalt.
 Nur Standardbibliothek; schreibt nie.
 
@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import approval  # noqa: E402
 import document_status  # noqa: E402
 from hook_common import find_project_root  # noqa: E402
 
@@ -69,16 +70,19 @@ def _table_ids(lines: list[str]) -> list[str]:
     return ids
 
 
-def check_text(rel: str, text: str) -> list[tuple[str, str]]:
-    """Befunde eines Dokuments als Liste ``(Code, Meldung)``."""
+def check_text(rel: str, text: str, presented: bool = False) -> list[tuple[str, str]]:
+    """Befunde eines Dokuments als Liste ``(Code, Meldung)``.
+
+    ``presented``: Das Dokument gehört zu einem vorgelegten oder freigegebenen Phasenschritt (TOL-11)."""
     found: list[tuple[str, str]] = []
     status, version, date = document_status.status_of_text(text)
     header = document_status.parse_header(text)
+    presented = presented or status in ("submitted", "approved")
     if header is None:
-        found.append(("HEAD", "Kopf fehlt (---, status, version, date, ---)."))
+        found.append(("HEAD", "Kopf fehlt (---, version, date, ---)."))
     else:
-        if status not in document_status.VALID_STATUS:
-            found.append(("STATUS", "status fehlt oder ist nicht draft, submitted oder approved."))
+        if status == "invalid":
+            found.append(("STATUS", "status ist nicht draft, submitted oder approved (status ist optional)."))
         if not version or not VERSION_RE.match(version):
             found.append(("VERSION", "version fehlt oder hat nicht die Form x.y.z."))
         if not date or not DATE_RE.match(date):
@@ -100,12 +104,12 @@ def check_text(rel: str, text: str) -> list[tuple[str, str]]:
 
     body = "\n".join(lines)
     placeholders = sorted(set(PLACEHOLDER_RE.findall(body)))
-    if placeholders and status in ("submitted", "approved"):
+    if placeholders and presented:
         shown = ", ".join(placeholders[:5]) + (" …" if len(placeholders) > 5 else "")
         found.append(("PLACEHOLDER", f"Offene Platzhalter in einem vorgelegten oder freigegebenen Dokument: {shown}"))
     elif placeholders:
         found.append(("HINWEIS", f"{len(placeholders)} offene Platzhalter (vor der Freigabe zu ersetzen)."))
-    if "<!--" in body and status in ("submitted", "approved"):
+    if "<!--" in body and presented:
         found.append(("COMMENT", "Kommentar der Vorlage (<!-- … -->) nicht entfernt."))
 
     seen: set[str] = set()
@@ -153,6 +157,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Nicht gefunden: {arg}", file=sys.stderr)
     if missing:
         return 2
+    try:
+        presented = {f for e in approval.load(root).values() for f in (e.get("files") or {})}
+    except approval.ApprovalsError as exc:
+        print(f"Freigabestand nicht lesbar: {exc}", file=sys.stderr)
+        return 2
     findings = hints = 0
     for path in files:
         try:
@@ -165,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{rel}: READ nicht lesbar ({exc})")
             findings += 1
             continue
-        for code, message in check_text(rel, text):
+        for code, message in check_text(rel, text, rel in presented):
             print(f"{rel}: {code} {message}")
             if code == "HINWEIS":
                 hints += 1

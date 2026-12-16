@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.0.1
-date: 2026-12-14
+version: 1.0.2
+date: 2026-12-16
 ---
 
 # TPL-10 Release-Dokumente (`docs/04-release/`)
@@ -63,7 +63,7 @@ Kopf, Überblick, Inhaltsverzeichnis und Änderungsprotokoll nach TPL-02. Füllt
 
 ### 4.4 `user-help/` (Hilfe für Anwender)
 
-* **Füllt:** Koordinator, bei Bedarf mit einem Fachexperten; Freigabe durch den Projektleiter. Bei späteren Changes der Art „Betrieb“ (Benutzerdokumentation, A-09) wird sie fortgeschrieben.
+* **Füllt:** Koordinator, bei Bedarf mit einem Fachexperten; Bestätigung durch den Projektleiter (kein Freigabestand). Bei späteren Changes der Art „Betrieb“ (Benutzerdokumentation, A-09) wird sie fortgeschrieben.
 * **Inhalt:** je fachlicher Rolle ein Dokument (oder ein Dokument mit Abschnitt je Rolle): Zweck, Anmeldung, die wichtigsten Abläufe (aus den Kernabläufen der fachlichen Spezifikation), Hinweise zu Fehlern und Ansprechpartner. Keine Personendaten, keine echten Zugangsdaten.
 * **Umfang:** knapp; in H eine Seite genügt.
 
@@ -90,3 +90,4 @@ Kopf, Überblick, Inhaltsverzeichnis und Änderungsprotokoll nach TPL-02. Füllt
 | 0.1.0 | 2026-12-14 | Angelegt (A-07) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: U-3: Abgleich auch als Go-live-Punkt |
+| 1.0.2 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

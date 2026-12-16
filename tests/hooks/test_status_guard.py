@@ -1,12 +1,14 @@
 """Abnahmefaelle HOK-02 (hook_status_guard.py)."""
 from __future__ import annotations
 
+import os
 import unittest
 
 from apptrellis_testlib import PLUGIN, ProjectCase, doc_text, write
 
 S = "hook_status_guard.py"
-SET_STATUS = f'python "{PLUGIN / "tools" / "set_status.py"}"'
+TOOL = f'python "{PLUGIN / "tools" / "approval.py"}"'
+APPROVALS = "docs/00-project/approvals.yaml"
 
 
 class StatusGuardWrite(ProjectCase):
@@ -81,6 +83,17 @@ class StatusGuardWrite(ProjectCase):
         r = self.hook(S, "Edit", {"file_path": str(t), "old_string": "status: draft", "new_string": "status: approved"})
         self.assertEqual(r.code, 0)
 
+    def test_write_to_approvals_yaml_blocked(self):
+        target = self.root / "docs/00-project/approvals.yaml"
+        r = self.hook(S, "Write", {"file_path": str(target), "content": "schema: 1\nsteps: {}\n"})
+        self.assertEqual(r.code, 2)
+        self.assertIn("/apptrellis:approve", r.err)
+        write(target, "schema: 1\nsteps: {}\n")
+        r = self.hook(S, "Edit", {"file_path": str(target), "old_string": "{}", "new_string": "x"})
+        self.assertEqual(r.code, 2)
+        r = self.hook(S, "Write", {"file_path": "DOCS\\00-project\\Approvals.yaml", "content": "x"})
+        self.assertEqual(r.code, 2 if os.name == "nt" else 0)
+
     def test_17_no_project(self):
         (self.root / "apptrellis.yaml").unlink()
         write(self.path, doc_text("draft"))
@@ -105,16 +118,33 @@ class StatusGuardShell(ProjectCase):
     def test_12_nested_bash_c(self):
         self.assertTrue(self.blocked("""bash -c "sed -i 's/draft/approved/' docs/x.md" """))
 
-    def test_13_set_status_from_plugin_allowed(self):
-        self.assertFalse(self.blocked(f"{SET_STATUS} docs/x.md approved"))
-        self.assertFalse(self.blocked(f"{SET_STATUS} docs/x.md submitted"))
+    def test_13_approval_tool_from_plugin_allowed(self):
+        self.assertFalse(self.blocked(f"{TOOL} approve design --ref CHG-012"))
+        self.assertFalse(self.blocked(f"{TOOL} submit surface-mockups --ref CHG-012"))
+        self.assertFalse(self.blocked(f"{TOOL} status > status.txt"))
 
-    def test_14_set_status_not_from_plugin(self):
-        self.assertTrue(self.blocked("python ./set_status.py docs/x.md approved"))
+    def test_14_approvals_yaml_other_ways_blocked(self):
+        for cmd, tool in ((f"echo 'x' >> {APPROVALS}", "Bash"),
+                          (f"sed -i 's/submitted/approved/' {APPROVALS}", "Bash"),
+                          (f"rm {APPROVALS}", "Bash"),
+                          (f"mv {APPROVALS} /tmp/a.yaml", "Bash"),
+                          (f"cp other.yaml {APPROVALS}", "Bash"),
+                          (f"git checkout HEAD~1 -- {APPROVALS}", "Bash"),
+                          ("python ./approval.py approve design > docs/00-project/approvals.yaml", "Bash"),
+                          (f"python -c \"open('{APPROVALS}','w').write('x')\"", "Bash"),
+                          (f"Set-Content -Path {APPROVALS} -Value x", "PowerShell"),
+                          (f"Remove-Item {APPROVALS}", "PowerShell"),
+                          (f"bash -c \"rm {APPROVALS}\"", "Bash")):
+            self.assertTrue(self.blocked(cmd, tool), cmd)
+
+    def test_14b_approvals_yaml_reading_allowed(self):
+        for cmd in (f"cat {APPROVALS}", f"git add {APPROVALS}", f"git diff {APPROVALS}", f"grep design {APPROVALS}"):
+            self.assertFalse(self.blocked(cmd), cmd)
 
     def test_15_chained(self):
-        self.assertTrue(self.blocked(f"{SET_STATUS} docs/x.md approved; sed -i 's/draft/approved/' docs/y.md"))
-        self.assertTrue(self.blocked(f"{SET_STATUS} docs/x.md approved && echo 'status: approved' > docs/y.md"))
+        self.assertTrue(self.blocked(f"{TOOL} approve design; sed -i 's/draft/approved/' docs/y.md"))
+        self.assertTrue(self.blocked(f"{TOOL} approve design && echo 'status: approved' > docs/y.md"))
+        self.assertTrue(self.blocked(f"{TOOL} approve design && rm {APPROVALS}"))
 
     def test_16_harmless(self):
         for cmd in ("git status", "grep approved docs/x.md", "cat docs/x.md", "git commit -m 'status approved'",

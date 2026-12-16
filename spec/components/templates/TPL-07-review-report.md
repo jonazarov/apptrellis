@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.0.1
-date: 2026-12-14
+version: 1.0.2
+date: 2026-12-16
 ---
 
 # TPL-07 Prüfbericht (`docs/03-review/`)
@@ -61,7 +61,7 @@ Maßstab der Prüfung (Konzept; als Regeldatei `rules/review.md`, siehe 6):
 * Nachprüfung höchstens einmal; bleibt ein wesentlicher Befund offen, entscheidet der Projektleiter. Der Koordinator beauftragt kein Nachfassen, weil die erste Prüfung nichts ergab.
 * Befunde, deren Behebung das Verhalten für den Nutzer ändert, legt der Koordinator dem Projektleiter vor, auch wenn die Behebung als Fortführung einer Entscheidung aussieht; ohne Rückfrage behebt er nur Inkonsistenzen ohne fachliche Wirkung (Schreibweisen, Verweise, Nummerierung).
 * Der Bericht ist eine Datei; im Gespräch wird auf ihn verwiesen.
-* Der Prüfer schreibt nur den Bericht, ändert nichts am Artefakt und setzt nie `approved`.
+* Der Prüfer schreibt nur den Bericht, ändert nichts am Artefakt und setzt keinen Freigabestand.
 * Der Bericht enthält keine Personendaten und keine Secrets (auch nicht in Zitaten von Fundstellen).
 * Bei Phase 1 Schritt 3 gilt der Maßstab in der dort beschriebenen Form (Lücke/Widerspruch, Annahme statt Einzelvorlage); als Bericht dient die Übersicht in TPL-05, Abschnitt 4 (Annahme: kein eigener Bericht in `docs/03-review/`).
 
@@ -87,7 +87,7 @@ Die Definitionen von Befundschwelle, Schwere, Prüfumfang und Ende der Prüfung 
 
 * Erledigt (3g): Dateiname nach RUL-04 (`<JJJJ-MM-TT>-<art>[-<gegenstand>].md`). Annahme: Befund-IDs `W-n`/`H-n` lokal.
 * Annahme: Im Durchlauf gab es zusätzlich die Schwere „kritisch“; Konzept und KI-Umsetzung kennen nur wesentlich und Hinweis. Hier nicht übernommen.
-* Offen: Ob `submitted`/`approved` für Prüfberichte gelten (hier: Status `draft` bis zur Entscheidung des Projektleiters; danach `submitted`/`approved` über `approve`, das `submitted` beim Zeigen der Freigabevorlage setzt, B-16). In Phase 3 gibt es keinen Prüfbericht (B-06).
+* Erledigt (W-17): Prüfberichte haben keinen Freigabestand; sie gehören zu keinem Phasenschritt. In Phase 3 gibt es keinen Prüfbericht (B-06).
 * Offen: Die Grenzen „fünf Hinweise“ und „eine Nachprüfung“ sind nicht erprobt (KI-Umsetzung 9 Nr. 12).
 
 ## 9. Änderungsprotokoll
@@ -98,3 +98,4 @@ Die Definitionen von Befundschwelle, Schwere, Prüfumfang und Ende der Prüfung 
 | 0.1.1 | 2026-12-14 | B-06 (Phase 3 ohne Prüfbericht), B-16 (`approve` setzt `submitted`) |
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
+| 1.0.2 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

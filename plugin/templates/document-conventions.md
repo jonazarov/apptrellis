@@ -2,7 +2,7 @@
 
 Gemeinsame Regeln für alle Projektdokumente unter `docs/` (einschließlich `docs/04-release/`), auch Prüfberichte und Prüflisten. Jede Dokumentvorlage verweist hierher und wiederholt sie nicht. Pflichtlektüre jedes Auftrags, der ein Dokument schreibt. Das Gerippe jedes Dokuments steht in Abschnitt 6.
 
-Ausnahmen: Mockups als HTML-Dateien tragen Status und Version im Kopfkommentar; `config/`-Dateien tragen den Status im Kommentar der Datei.
+Ausnahmen: Mockups (HTML) und Dateien unter `config/` tragen weder Status noch Version.
 
 ## Inhalt
 
@@ -20,22 +20,23 @@ Jedes Dokument beginnt mit einem Kopf (YAML-Frontmatter):
 
 ```
 ---
-status: draft | submitted | approved
 version: x.y.z
 date: JJJJ-MM-TT
 ---
 ```
 
-* `draft` = Entwurf, `submitted` = zur Freigabe vorgelegt, `approved` = freigegeben. Die Statuswerte stehen im Kopf englisch, im Text deutsch.
-* Nur `/apptrellis:approve` setzt `submitted` (beim Zeigen der Freigabevorlage) und `approved`, Letzteres nur nach ausdrücklicher Zustimmung des Projektleiters. Fachexperten setzen nie `approved`. `approve` kann auch einzelne Dateien oder Gruppen von Dateien annehmen. Der Status wird mit `tools/set_status.py` gesetzt, nicht von Hand.
-* Fachexperten setzen nur auf `approved` auf; Entwürfe behandeln sie als solche.
+* Einen Status trägt der Kopf nicht. Freigegeben wird je Phasenschritt; der Freigabestand steht in `docs/00-project/approvals.yaml` (offen, `submitted` = vorgelegt, `approved` = freigegeben; „geändert“, wenn eine Datei des Schritts seit der Freigabe abweicht).
+* Nur `/apptrellis:approve` setzt `submitted` (beim Zeigen der Freigabevorlage) und `approved`, Letzteres nur nach ausdrücklicher Zustimmung des Projektleiters. Die Datei schreibt nur `tools/approval.py`, nie von Hand; Fachexperten setzen keinen Freigabestand.
+* Fachexperten setzen nur auf freigegebenen Ständen auf; Entwürfe behandeln sie als solche.
+* Dokumente außerhalb der Phasenschritte (Register unter `docs/00-project/`, Notizen, Prüfberichte, `docs/04-release/`) haben keinen Freigabestand.
+* Bestehende Projekte: Ein `status` im Kopf gilt weiter, solange der Schritt keinen Eintrag in `approvals.yaml` hat; er wird nicht mehr gesetzt und beim Bearbeiten des Dokuments entfernt.
 * `date` ist das Datum der letzten Änderung.
 
 ## 2. Version x.y.z
 
 * Jeder neue Durchlauf innerhalb der Phasen 1 bis 4 erhöht `y`; Änderungen innerhalb einer Phase erhöhen `z`.
 * Nach dem Erreichen von Phase 5 führen neue Anforderungen und Changes zu einem höheren `x`; `y` beginnt bei 0, `z` bei 1.
-* Jede Änderung an einem freigegebenen Dokument erzeugt eine neue Version mit Eintrag im Änderungsprotokoll und Status `draft`; sie wird erneut zur Freigabe vorgelegt.
+* Jede Änderung an einem freigegebenen Dokument erzeugt eine neue Version mit Eintrag im Änderungsprotokoll; der Phasenschritt gilt damit als geändert und wird erneut zur Freigabe vorgelegt.
 * Ein neu angelegtes Dokument beginnt mit `0.1.0`. `z` wird ohne Durchlaufwechsel bei jeder inhaltlichen Änderung erhöht; reine Schreibweisen- und Verweiskorrekturen erhöhen `z` ebenfalls (Änderungsprotokoll erforderlich).
 * Die Versionen verschiedener Dokumente sind unabhängig; der Release-Tag `vX.Y.Z` kennzeichnet den veröffentlichten Stand der Anwendung.
 
@@ -77,7 +78,6 @@ Gerippe (Vorlage für ein neues Dokument ohne eigene Vorlage):
 
 ```
 ---
-status: draft
 version: 0.1.0
 date: {{DATE}}
 ---

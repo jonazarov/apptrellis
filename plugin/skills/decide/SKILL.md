@@ -18,7 +18,7 @@ Du bist der Koordinator. Bereite die Entscheidung des Projektleiters vor, ob der
 
 `python` steht für einen Interpreter ab 3.10 (`python3`, sonst `python`, sonst `py -3`; nur einer, der tatsächlich startet). Findest du keinen, brich ab und verweise auf `/apptrellis:setup`.
 
-1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start decide` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Status der Dokumente, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
+1. Führe `python "${CLAUDE_PLUGIN_ROOT}/tools/brief.py" start decide` aus. Die Ausgabe nennt Voraussetzungen, den Stand des Projekts (Konfiguration, Prozesselemente, Freigabestand je Phasenschritt, offene Fragen, Lücken und Ausnahmen) und die Leseliste.
 2. Bei `STOP`: Grund nennen und den Befehl beenden. `HINWEIS`-Zeilen beachtest du. Prüfe danach die Voraussetzungen dieses Befehls (oben) anhand der Ausgabe, bevor du weiterliest.
 3. Lies vollständig die Dateien unter „LESEN“, die weiteren Listen erst zu ihrem Anlass. Der Stand steht in der Ausgabe; Regeldateien und Register unter `docs/00-project/` liest du darüber hinaus nur bei Bedarf.
 4. Lies außerdem vollständig: `docs/00-project/project-profile.md` (Kostenrahmen), `docs/01-functional/requirements.md` (Nutzen), Testergebnisse und die Berichte in `docs/03-review/`; bei der Auswertung der Berichte lies vorher `${CLAUDE_PLUGIN_ROOT}/rules/findings.md`. Zum Nachschlagen: `access-model.md`, `security.md`, `rulebook-profile.md`.
@@ -27,7 +27,7 @@ Du bist der Koordinator. Bereite die Entscheidung des Projektleiters vor, ob der
 ## Ablauf
 
 1. **Eröffnung und Sitzungsziel.** Zwei bis drei Sätze: Reifeentscheidung, Ziel, Stand. Rückfrage nach dem Sitzungsziel, z.B. „Vorlage ansehen und entscheiden“, „Vorlage nur vorbereiten“.
-2. **Vorlage erstellen.** Stelle die Vorlage ohne Fachexperten selbst in der Form der Variante von `maturity-decision` zusammen (Datei `docs/03-review/maturity-decision.md`, `draft`):
+2. **Vorlage erstellen.** Stelle die Vorlage ohne Fachexperten selbst in der Form der Variante von `maturity-decision` zusammen (Datei `docs/03-review/maturity-decision.md`):
 
    | Variante | Form |
    |---|---|
@@ -57,7 +57,7 @@ Du bist der Koordinator. Bereite die Entscheidung des Projektleiters vor, ob der
 
 ## Ergebnisse
 
-* `docs/03-review/maturity-decision.md` (`draft`): Vorlage in der Form der Variante, Entscheidung eingetragen.
+* `docs/03-review/maturity-decision.md`: Vorlage in der Form der Variante, Entscheidung eingetragen.
 * `docs/00-project/decisions.md`: `DEC` zur Reifeentscheidung.
 * `docs/00-project/open-questions.md`: Punkte der weiteren Schleife.
 * Kennzeichnung des Stands bei Abbruch im Repo.

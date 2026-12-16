@@ -29,6 +29,11 @@ class CheckText(unittest.TestCase):
         for code in ("STATUS", "VERSION", "DATE"):
             self.assertIn(code, found)
 
+    def test_status_optional(self) -> None:
+        text = "---\nversion: 0.1.0\ndate: 2026-12-14\n---\n\n" + BODY + LOG
+        self.assertEqual(codes(text), [])
+        self.assertEqual(codes(text.replace("version: 0.1.0\n", "")), ["VERSION"])
+
     def test_structure(self) -> None:
         found = codes(doc(body="Nur Text\n", log=""))
         for code in ("TITLE", "TOC", "CHANGELOG"):
@@ -42,6 +47,12 @@ class CheckText(unittest.TestCase):
         self.assertEqual(codes(doc(body=body)), ["HINWEIS"])
         self.assertEqual(codes(doc(status="approved", body=body)), ["PLACEHOLDER"])
         self.assertEqual(codes(doc(status="submitted", body=BODY + "\n<!-- Hinweis -->\n")), ["COMMENT"])
+
+    def test_placeholder_in_presented_step(self) -> None:
+        text = "---\nversion: 0.1.0\ndate: 2026-12-14\n---\n\n" + BODY + "\n{{PURPOSE}}\n" + LOG
+        self.assertEqual(codes(text), ["HINWEIS"])
+        found = [c for c, _ in check_docs.check_text("docs/01-functional/requirements.md", text, True)]
+        self.assertEqual(found, ["PLACEHOLDER"])
 
     def test_code_block_ignored(self) -> None:
         body = BODY + "\n```\n# Kein Titel\n## Kein Abschnitt\n{{DATE}}\n```\n"

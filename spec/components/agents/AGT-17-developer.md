@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # AGT-17 developer
@@ -54,9 +54,9 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 
 ## Regeln und Grenzen
 
-* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; `rules/security-baseline.md`; Konventionen für Dokumente (KI-Umsetzung 5, soweit er Dokumente berührt). `rules/review.md` gilt nicht.
-* Schreibrechte: nur `src/`. Keine Änderung an Spezifikation, Entwurf, Konfiguration, `config/permissions.yaml` oder Tests. Nie Status `approved`.
+* Schreibrechte: nur `src/`. Keine Änderung an Spezifikation, Entwurf, Konfiguration, `config/permissions.yaml` oder Tests. Setzt keinen Freigabestand.
 * Gearbeitet wird nur mit Musterdaten; keine echten Personendaten (Mindestregel 7), keine Secrets in Repo, Image, Chat oder Log (Mindestregel 6).
 * Neue Abhängigkeiten führt er nur nach Meldung ein; Versionen werden festgeschrieben; ein Mensch prüft sie (Mindestregel 8).
 * Er baut nichts am Baustein-Katalog oder an der Zugriffsschicht vorbei; Sonderfälle nur mit `EXC`/`DEC` im Entwurf.
@@ -96,3 +96,4 @@ Der Auftrag enthält (KI-Umsetzung 3.2):
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

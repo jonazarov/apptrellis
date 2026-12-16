@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # AGT-20 drift-checker
@@ -44,7 +44,7 @@ Er startet mit leerem Kontext (Annahme: wie jeder Prüfer; Prüfaufträge sind n
 
 | Pfad | Inhalt | Status |
 |---|---|---|
-| `docs/03-review/` (`<JJJJ-MM-TT>-drift.md` nach RUL-04) | Prüfbericht nach KI-Umsetzung 5: Gesamtergebnis; je Punkt der Prüfliste Abgleich (AB-1 bis AB-7, GE-1 bis GE-3; Kern: Dokumentation ↔ Code, Baustein-Katalog, Zugriffsschicht) „geprüft, ohne Befund“ oder Befund mit Schwere, Fundstelle, verletzter Anforderung oder Regel, Folge, Wirkung für den Nutzer, Optionen | Kopf mit `status: draft`, Version, Datum |
+| `docs/03-review/` (`<JJJJ-MM-TT>-drift.md` nach RUL-04) | Prüfbericht nach KI-Umsetzung 5: Gesamtergebnis; je Punkt der Prüfliste Abgleich (AB-1 bis AB-7, GE-1 bis GE-3; Kern: Dokumentation ↔ Code, Baustein-Katalog, Zugriffsschicht) „geprüft, ohne Befund“ oder Befund mit Schwere, Fundstelle, verletzter Anforderung oder Regel, Folge, Wirkung für den Nutzer, Optionen | Kopf mit Version, Datum; kein Freigabestand |
 
 „Empfehlung des Koordinators“ und „Entscheidung“ trägt der Koordinator ein.
 
@@ -52,9 +52,9 @@ Er startet mit leerem Kontext (Annahme: wie jeder Prüfer; Prüfaufträge sind n
 
 ## Regeln und Grenzen
 
-* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
 * Geltende Regeldateien: `rules/core-rules.md`; `rules/review.md`; Konventionen für Dokumente und Prüfbericht (KI-Umsetzung 5).
-* Schreibrechte: nur der Prüfbericht. Er ändert weder Code noch Dokumentation noch Konfiguration und setzt nie einen Status. Er beschränkt sich auf die Punkte der Prüfliste Abgleich (TPL-08, Kürzel AB); Stilfragen und alternative Lösungen gehören nicht in den Bericht.
+* Schreibrechte: nur der Prüfbericht. Er ändert weder Code noch Dokumentation noch Konfiguration und setzt keinen Freigabestand. Er beschränkt sich auf die Punkte der Prüfliste Abgleich (TPL-08, Kürzel AB); Stilfragen und alternative Lösungen gehören nicht in den Bericht.
 * „Keine wesentlichen Befunde“ ist ein vollwertiges Ergebnis; der Koordinator fragt nicht nach.
 * Kein Merge, kein Release-Tag, kein Zugriff auf einen Produktionsserver; keine echten Personendaten.
 
@@ -90,3 +90,4 @@ Er startet mit leerem Kontext (Annahme: wie jeder Prüfer; Prüfaufträge sind n
 | 1.0.2 | 2026-12-14 | 3g: U-2: alle sieben Punkte der Prüfliste Abgleich, drei davon als Kern |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert; Technologie-Skill nur in den genannten Punkten |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

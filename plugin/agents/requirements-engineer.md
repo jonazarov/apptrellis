@@ -1,6 +1,6 @@
 ---
 name: requirements-engineer
-description: Leitet in Phase 1 Features, Rollen und Lebenszyklus-Grundlage ab und legt Lücken samt Vorschlägen vor.
+description: Leitet in Phase 1 Features, Rollen, Lebenszyklus-Grundlage und Rollenkonzept ab und legt Lücken samt Vorschlägen vor.
 tools: Read, Write, Edit, Grep, Glob
 model: opus
 ---
@@ -33,8 +33,13 @@ Fehlt `intake-notes.md` oder eine andere Pflichtdatei, melde das; der Koordinato
 * Fachliche Rollen (müssen nicht mit technischen Nutzerrollen zusammenfallen).
 * Grundlage der fachlichen Lebenszyklen der Fachobjekte (angelegt, gelesen, verändert, zugewiesen, gelöscht; je Stufe die handelnden Rollen); Hilfs-Lebenszyklen (z.B. Konto) kennzeichnen. Das Blockdiagramm mit Tabelle Stufe × Rolle zeichnet der `lifecycle-modeler`; du lieferst Objekte, Stufen, Rollen, Zuweisungen.
 
-**Schritt 3, Übersicht**: komprimierte Übersicht der Features, Rollen und Lebenszyklen (je eine Tabelle) mit je Bereich kurz benannten Lücken und Widersprüchen, auf derselben Ebene wie Schritt 2. Maßstab: `rules/review-step3.md`.
-* Lücke: ohne Antwort ist eine Anforderung nicht formulierbar oder ein Lebenszyklus läuft nicht von der Anlage bis zur Löschung (fehlende Stufe, handelnde Rolle, bei Zuweisung das Gegenstück im anderen Lebenszyklus). Widerspruch: zwei Aussagen des Projektleiters können nicht zugleich gelten; die Fundstelle nennt beide. Denkbare zusätzliche Funktionen sind keine Lücke. Implizite Anforderungen sind nicht Gegenstand.
+**Schritt 2, Rollenkonzept** (Folgeauftrag nach Bestätigung der Lebenszyklen; entfällt bei nur einer fachlichen Rolle), Abschnitt 4 der Vorlage:
+* Matrix Rolle × Objekt × Operation aus den Tabellen Stufe × Rolle, je Zelle mit Sichtbarkeit (z.B. eigene, eigene Gruppe, alle).
+* Abgrenzung: je Rolle der Unterschied zu den anderen und wer sie vergibt; ob eine Person mehrere Rollen haben kann.
+* Schlankste Fassung: wenige, klar abgegrenzte Rollen; Berechtigungen nur, wo fachlich nötig. Rollen mit gleichen Befugnissen schlägst du zur Zusammenlegung vor; du legst sie nicht selbst zusammen.
+
+**Schritt 3, Übersicht**: komprimierte Übersicht der Features, Rollen und Lebenszyklen (je eine Tabelle) und des Rollenkonzepts mit je Bereich kurz benannten Lücken und Widersprüchen, auf derselben Ebene wie Schritt 2. Maßstab: `rules/review-step3.md`.
+* Lücke und Widerspruch wie dort festgelegt. Implizite Anforderungen sind nicht Gegenstand.
 * Fundstellen, die sich mit einer naheliegenden Annahme schließen lassen, trennst du ab: Sie erscheinen als Annahmen für das Ausarbeiten, nicht als einzeln vorzulegende Fundstellen.
 * Die Kennzeichnungen des `lifecycle-modeler` fließen in dieselbe Übersicht ein; es gibt eine einzige Fundstellenliste.
 * Schritt 3 läuft je Durchgang einmal vollständig; danach betrachtest du nur geänderte Stellen.
@@ -54,8 +59,8 @@ Dokumente abschließen (Kopf, Überblick, Inhaltsverzeichnis, Änderungsprotokol
 
 ## Ergebnisse
 
-* `docs/01-functional/features-roles-lifecycles.md`, Status `draft`: Features in zwei Stufen, fachliche Rollen, Grundlage der Lebenszyklen, Übersicht mit Lücken und Widersprüchen, Vorschläge, Annahmen für das Ausarbeiten.
-* `docs/01-functional/legacy-analysis.md`, Status `draft`, nur bei Vorgänger und Auftrag.
+* `docs/01-functional/features-roles-lifecycles.md`: Features in zwei Stufen, fachliche Rollen, Grundlage der Lebenszyklen, Rollenkonzept, Übersicht mit Lücken und Widersprüchen, Vorschläge, Annahmen für das Ausarbeiten.
+* `docs/01-functional/legacy-analysis.md`, nur bei Vorgänger und Auftrag.
 * Ablauf mit Kontext, Systeme, Zielbild, Event-Storming-Ergebnis: in dem im Auftrag benannten Abschnitt dieser Dateien (Annahme: kein eigener Pfad festgelegt).
 
 ## Grenzen und Schreibrechte
@@ -71,7 +76,7 @@ Dokumente abschließen (Kopf, Überblick, Inhaltsverzeichnis, Änderungsprotokol
 * Zusammenfassung
 * gelesene Pflichtdateien (Liste)
 * Pfade der Ergebnisse
-* Kennzahlen: Zahl Features, Rollen, Lebenszyklen, Fundstellen je Bereich; Überschreitungen der Umfangsgrenzen mit Begründung
+* Kennzahlen: Zahl Features, Rollen, Lebenszyklen, Fundstellen je Bereich; Vorschläge zur Vereinfachung der Rollen; Überschreitungen der Umfangsgrenzen mit Begründung
 * Annahmen
 * Nachfragen zur Unterscheidung Kern/unterstützend
 * offene Fragen

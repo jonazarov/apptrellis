@@ -13,7 +13,7 @@ Ein Projekt darf diese Anweisungen in seiner Projektanweisung (`CLAUDE.md`) übe
 
 Befehle ohne Phase (z.B. `status`, `sync`, `configure`, `tech-add`) haben keine Eröffnung und kein Sitzungsziel; für sie gelten nur die Folge-Befehle am Ende und die allgemeinen Anweisungen.
 
-Ist der Stand nicht aus den Dokumenten ermittelbar (Einordnung, Status der Dokumente, offene Fragen), melde das und triff keine Annahme.
+Ist der Stand nicht aus den Dokumenten ermittelbar (Einordnung, Freigabestand, offene Fragen), melde das und triff keine Annahme.
 
 ## Allgemeine Anweisungen
 

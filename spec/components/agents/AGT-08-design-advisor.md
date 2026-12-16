@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # AGT-08 design-advisor
@@ -64,18 +64,18 @@ Nachschlagen: `docs/01-functional/mockups/` (bestehende Mockups der allgemeinen 
 
 ## Ergebnisse
 
-| Datei | Status | Inhalt |
+| Datei | Phasenschritt | Inhalt |
 |---|---|---|
-| Mockups der Gestaltungsrichtungen (Ort laut Auftrag; Annahme: `docs/01-functional/mockups/`, je Richtung eine Datei mit Status) | `draft` | Richtung(en) mit Ansichten, Kurzbeschreibung |
-| `docs/02-technical/design-basis.md` | `draft` | Design-Grundlage der gewählten Richtung: Farben, Schrift, Abstände; Änderungsprotokoll |
+| Mockups der Gestaltungsrichtungen (Ort laut Auftrag; Annahme: `docs/01-functional/mockups/`, je Richtung eine Datei) | `functional-mockups` | Richtung(en) mit Ansichten, Kurzbeschreibung |
+| `docs/02-technical/design-basis.md` | `design-foundation` | Design-Grundlage der gewählten Richtung: Farben, Schrift, Abstände; Änderungsprotokoll |
 
 Rückbericht an den Koordinator: Zusammenfassung (Richtungen mit je einem Satz), gelesene Dateien, Pfade, Angabe der Browser-Prüfung (was geprüft, was korrigiert), Annahmen.
 
 ## Regeln und Grenzen
 
-* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
-* Geltende Regeldateien: `rules/core-rules.md`; Konventionen KI-Umsetzung 5 (Status, Aufbau, Mockups mit Status). `rules/review.md` gilt nicht.
-* Schreibrechte: Mockups und Design-Grundlage (KI-Umsetzung 3.4). Nicht: Baustein-Katalog, Spezifikationen. Setzt nie `approved`.
+* Allgemeine Regeln für Fachexperten: `rules/agent-contract.md` (RUL-06): kein Gespräch mit dem Projektleiter, Pflichtlektüre vollständig (fehlende Pflichtdatei melden und nicht weiterarbeiten), Technologie-Skill nur in den genannten Punkten, Schreiben nur laut Auftrag und Schreibrechten (setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff), bei verletzter Mindestregel anhalten, kurzer Rückbericht mit Liste der gelesenen Pflichtdateien. Die folgenden Punkte gelten zusätzlich.
+* Geltende Regeldateien: `rules/core-rules.md`; Konventionen KI-Umsetzung 5 (Freigabestand, Aufbau). `rules/review.md` gilt nicht.
+* Schreibrechte: Mockups und Design-Grundlage (KI-Umsetzung 3.4). Nicht: Baustein-Katalog, Spezifikationen. Setzt keinen Freigabestand.
 * Die Mockups vermitteln Richtung und Stil; sie legen keine Einzelheiten der Oberfläche fest (Anordnung, Schaltflächen sind Sache der Phase 2). Wünsche zum WIE nennt er im Rückbericht für `design-notes.md`.
 * Mit erfundenen Daten; keine echten Personendaten; Screenshots eines Altsystems nicht ins Repo.
 * Gibt ein Regelwerk das Design vor, entwirft er keines.
@@ -92,11 +92,11 @@ Rückbericht an den Koordinator: Zusammenfassung (Richtungen mit je einem Satz),
 * Anzahl der Richtungen entspricht der Projektkonfiguration; Richtungen unterscheiden sich erkennbar.
 * Er wurde nur beauftragt und hat nur gearbeitet, wenn kein Regelwerk ein Design vorgibt.
 * `design-basis.md` entsteht erst nach der Wahl und nennt die gewählte Richtung; sie enthält die für alle Bausteine geltenden Festlegungen.
-* Nur Mockups und `design-basis.md` geschrieben; Status `draft`; keine echten Daten.
+* Nur Mockups und `design-basis.md` geschrieben; keine echten Daten.
 
 ## Annahmen und offene Punkte
 
-* Annahme: Mockups der Richtungen liegen in `docs/01-functional/mockups/` (Phase 1); die Design-Grundlage liegt in `docs/02-technical/design-basis.md`. Das Schreibrecht „Design-Grundlage (Entwurf)“ in KI-Umsetzung 3.4 bezeichnet den Entwurf der Phase 2 (nicht den Status „draft“).
+* Annahme: Mockups der Richtungen liegen in `docs/01-functional/mockups/` (Phase 1); die Design-Grundlage liegt in `docs/02-technical/design-basis.md`. Das Schreibrecht „Design-Grundlage (Entwurf)“ in KI-Umsetzung 3.4 bezeichnet den Entwurf der Phase 2 (nicht einen Dokumentstatus).
 * Annahme: Format der Mockups ist im Browser renderbar (z.B. HTML); das Format legt die Vorlage fest.
 * Annahme: Screenshots der Browser-Prüfung werden nicht im Repo abgelegt.
 * Annahme: Barrierefreiheit (Kontrast, Lesbarkeit) wird mitgeprüft, soweit die fachliche Spezifikation sie verlangt.
@@ -111,3 +111,4 @@ Rückbericht an den Koordinator: Zusammenfassung (Richtungen mit je einem Satz),
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Pflichtlektüre `rules/agent-contract.md` statt Abschnitten aus `coordination.md`; allgemeine Regeln dorthin ausgelagert |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: kurze Beschreibung im Kopf; Dokumentkonventionen über `agent-contract.md` statt als Pflichtlektüre |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

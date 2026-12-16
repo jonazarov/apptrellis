@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.0.2
-date: 2026-12-14
+version: 1.0.3
+date: 2026-12-16
 ---
 
 # TPL-01 Repo-Vorlage
@@ -47,13 +47,13 @@ Ordner und Dateien wie in KI-Umsetzung 4. Pflicht ist alles, was dort ohne Zusat
 | `.gitignore` | Pflicht | schließt `raw/` aus; Muster für Secret-Dateien (siehe 4.4) |
 | `docs/00-project/` | Pflicht | Dokumente aus TPL-03, darunter `changes.md` (Changes, `CHG`) und der Abschnitt „Umgebungen“ in `project-profile.md`; `rulebook-profile.md` nur mit Regelwerk |
 | `docs/01-functional/` | Pflicht | Dokumente aus TPL-04 und TPL-05; Unterordner `mockups/` und `attachments/`; `legacy-analysis.md` nur bei Vorgänger |
-| `docs/02-technical/` | Pflicht | Dokumente aus TPL-06; Unterordner `modules/` und `mockups/`; `access-model.md` nur bei mehr als einer fachlichen Rolle |
+| `docs/02-technical/` | Pflicht | Dokumente aus TPL-06; Unterordner `modules/` und `mockups/` (mit `components/` und `surfaces/`); `access-model.md` nur bei mehr als einer fachlichen Rolle |
 | `docs/03-review/` | Pflicht | Prüfberichte (TPL-07); zunächst leer |
 | `docs/04-release/` | Pflicht | Phase 5: Dokumente aus TPL-10 (`acceptance.md`, `go-live.md`, `release-log.md`); Unterordner `user-help/`; zunächst leer |
 | `config/` | Pflicht | Unterordner `components/`, `modules/`; Dateien `app.yaml`, `permissions.yaml` (Schema siehe TPL-06) |
 | `raw/`, `migration/`, `prototype/`, `src/`, `tests/` | Pflicht | leere Ordner mit Platzhalterdatei; `raw/` ist von Git ausgeschlossen |
 
-Die Dokumente in `docs/` liegen anfangs als Gerippe nach den Vorlagen TPL-03 bis TPL-06 mit Status `draft` und Version `0.1.0` vor, ohne Inhalt außer dem Kopf, dem Überblick-Platzhalter und dem Änderungsprotokoll. Annahme: Dokumente, die erst in einer späteren Phase gebraucht werden (z.B. `component-catalog.md`), werden erst von dem Befehl der Phase angelegt; `setup` legt nur `docs/00-project/` und die Ordner an.
+Die Dokumente in `docs/` liegen anfangs als Gerippe nach den Vorlagen TPL-03 bis TPL-06 mit Version `0.1.0` vor, ohne Inhalt außer dem Kopf, dem Überblick-Platzhalter und dem Änderungsprotokoll. Annahme: Dokumente, die erst in einer späteren Phase gebraucht werden (z.B. `component-catalog.md`), werden erst von dem Befehl der Phase angelegt; `setup` legt nur `docs/00-project/` und die Ordner an.
 
 ### 4.1 `CLAUDE.md`
 
@@ -77,11 +77,11 @@ Pflichtinhalt:
   * Lesen und Schreiben von Secret-Dateien (z.B. `.env*`, `*.pem`, `*.key`, `secrets/`);
   * Hinzufügen von Dateien aus `raw/` zu Git.
 * Die genauen Muster legt der Bau fest; sie sind als Annahme zu dokumentieren. Offen: Ob Sperrregeln unter Windows auch PowerShell-Befehle erfassen, ist nicht bestätigt (KI-Umsetzung 9 Nr. 3); die Vorlage nennt Muster daher für Git Bash und PowerShell.
-* Der Hook-Teil (kein Code ohne freigegebenen Entwurf, `approved` nur durch `approve`, `apptrellis.yaml` nur über `tools/project_config.py`) steht nicht hier, sondern in `hooks/hooks.json` des Plugins (KI-Umsetzung 9 Nr. 1).
+* Der Hook-Teil (kein Code ohne freigegebenen Entwurf, Freigabestand (`approvals.yaml`) nur durch `approve`, `apptrellis.yaml` nur über `tools/project_config.py`) steht nicht hier, sondern in `hooks/hooks.json` des Plugins (KI-Umsetzung 9 Nr. 1).
 
 ### 4.3 `apptrellis.yaml`
 
-Schema laut KI-Umsetzung 3.6: `class` (H|T|E), `protection` (`low|normal|high`), `elements` (zwölf Prozesselemente mit Variante H|T|E, `design-mockups` zusätzlich `reduced`), `synced` (`apptrellis`, `rulebook`). Die Vorlage liefert eine Datei mit Platzhaltern und Kommentar je Abweichungsvermerk (`# abweichend, DEC-nnn`). Erzeugt und angepasst wird sie nur über `tools/project_config.py`: `init` (durch `setup`), `set` (durch `configure`), `mark-synced` (durch `sync`). Standardwerte je Klasse und Untergrenzen je Schutzbedarf stammen aus `rules/process-elements.yaml`, nicht aus der Vorlage.
+Schema laut KI-Umsetzung 3.6: `class` (H|T|E), `protection` (`low|normal|high`), `elements` (zwölf Prozesselemente mit Variante H|T|E, `design-mockups` zusätzlich `reduced`), `synced` (`apptrellis`, `rulebook`). Die Vorlage liefert eine Datei mit Platzhaltern und Kommentar je Abweichungsvermerk (`# abweichend, DEC-nnn`), ohne Kommentarkopf (kein Status, keine Version). Erzeugt und angepasst wird sie nur über `tools/project_config.py`: `init` (durch `setup`), `set` (durch `configure`), `mark-synced` (durch `sync`). Standardwerte je Klasse und Untergrenzen je Schutzbedarf stammen aus `rules/process-elements.yaml`, nicht aus der Vorlage.
 
 ### 4.4 `.gitignore`
 
@@ -128,3 +128,4 @@ Ein Repo mit der Struktur aus KI-Umsetzung 4, in dem `apptrellis.yaml` ausgefül
 | 1.0.0 | 2026-12-14 | Freigegeben durch den Projektleiter |
 | 1.0.1 | 2026-12-14 | Festlegungen beim Bau (3f) |
 | 1.0.2 | 2026-12-14 | 3g: extraKnownMarketplaces bestätigt |
+| 1.0.3 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; Mockups des Entwurfs getrennt nach `mockups/components/` und `mockups/surfaces/`; freigegeben durch den Projektleiter |

@@ -36,7 +36,7 @@ Voraussetzung: Die fachliche Spezifikation ist freigegeben und die Technologie e
 
 ## Ergebnisse und Grenzen
 
-* Dokumente (`data-model.md`, `component-catalog.md`, `security.md`, `modules/<modul>.md`) mit Status `draft`; Konfiguration (`config/app.yaml`, `config/components/`, `config/modules/`) mit `REQ`-Bezug ohne Dokumentstatus. Neue Versionen eines freigegebenen Dokuments tragen `draft` und einen Eintrag im Änderungsprotokoll. Aufbau nach den Konventionen: Kopf, Überblick, Inhaltsverzeichnis mit Sprungmarken, vom Allgemeinen zum Besonderen, Änderungsprotokoll am Ende; `REQ`-IDs für die Nachverfolgbarkeit.
+* Dokumente (`data-model.md`, `component-catalog.md`, `security.md`, `modules/<modul>.md`); Konfiguration (`config/app.yaml`, `config/components/`, `config/modules/`) mit `REQ`-Bezug. Jede Änderung an einem Dokument erhält eine neue Version und einen Eintrag im Änderungsprotokoll. Aufbau nach den Konventionen: Kopf, Überblick, Inhaltsverzeichnis mit Sprungmarken, vom Allgemeinen zum Besonderen, Änderungsprotokoll am Ende; `REQ`-IDs für die Nachverfolgbarkeit.
 * Schreiben darfst du nur die technische Spezifikation (die genannten Pfade). Nicht: `technology-recommendation.md`, `design-basis.md`, `access-model.md`, `config/permissions.yaml`, Mockups, `decisions.md`, fachliche Spezifikation, `src/`. Erledigungsvermerke in `design-notes.md` meldest du, schreibst sie nicht. Du setzt nie `submitted`; die Freigabe liegt bei `/apptrellis:approve` und dem Projektleiter.
 * Einen Widerspruch zwischen einer Anforderung und vorhandener Dokumentation oder Konfiguration löst du nicht selbst, sondern meldest ihn zur Entscheidung (generell lösen oder befristete Ausnahme).
 * Keine Secrets, keine echten Personendaten, keine neue Abhängigkeit ohne Meldung.
@@ -44,7 +44,7 @@ Voraussetzung: Die fachliche Spezifikation ist freigegeben und die Technologie e
 ## Rückbericht (kurz)
 
 * Gelesene Pflichtdateien (Liste).
-* Angelegte und geänderte Dateien mit Status.
+* Angelegte und geänderte Dateien.
 * Ergebnis von `check_config.py`.
 * Eingearbeitete Entscheidungen; Entscheidungen über Funktionen oder Datenmodell zur Vorlage.
 * Annahmen und Ausnahmen (`EXC`/`DEC` vorzuschlagen); offene Punkte.

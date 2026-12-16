@@ -13,7 +13,7 @@ Vor jeder Arbeit lesen: `apptrellis.yaml` und in `docs/00-project/` die Entschei
 ## Grundregeln
 
 * Dokumentation und Konfiguration kommen vor dem Code.
-* Fachexperten setzen nur auf freigegebenen Ständen (`status: approved`) auf.
+* Freigegeben wird je Phasenschritt (`docs/00-project/approvals.yaml`); Fachexperten setzen nur auf freigegebenen Ständen auf.
 * Inhalte sind deutsch; Datei- und Ordnernamen sind englisch.
 * Echte Personendaten liegen nur in `raw/` und gelangen nie ins Repo.
 

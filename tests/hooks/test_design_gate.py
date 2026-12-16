@@ -1,4 +1,4 @@
-"""Abnahmefaelle HOK-01 (hook_design_gate.py)."""
+"""Abnahmefaelle HOK-01 (hook_design_gate.py). Faelle 1 bis 16: ohne Freigabestand (Kopfstatus, Legacy)."""
 from __future__ import annotations
 
 import os
@@ -44,11 +44,12 @@ class DesignGateTests(ProjectCase):
 
     def test_05_invalid_status_blocks(self):
         path = self.root / "docs/02-technical/design-basis.md"
-        for text in (b"---\nversion: 1\n---\n", b"---\nstatus: Approved\n---\n", b"---\nstatus: approved-ish\n---\n"):
+        for text, shown in ((b"---\nversion: 1\n---\n", "ohne Status"), (b"---\nstatus: Approved\n---\n", "invalid"),
+                            (b"---\nstatus: approved-ish\n---\n", "invalid")):
             write(path, text)
             r = self.write_event(S, "src/app/main.py")
             self.assertEqual(r.code, 2, text)
-            self.assertIn("invalid", r.err)
+            self.assertIn(shown, r.err)
 
     def test_06_module_draft_blocks(self):
         self.doc(MODULE, "draft")
@@ -136,6 +137,84 @@ class DesignGateTests(ProjectCase):
         r = self.write_event(S, "src/persons/a.py")
         self.assertEqual(r.code, 2)
         self.assertLessEqual(len(r.err.strip().splitlines()), 10)
+
+
+
+class DesignGateApprovalsTests(ProjectCase):
+    """Faelle 17 bis 24: Tore mit Eintrag in docs/00-project/approvals.yaml (TOL-11)."""
+
+    def setUp(self):
+        super().setUp()
+        import approval
+
+        self.approval = approval
+        for rel in ALL_DOCS:
+            write(self.root / rel, f"---\nversion: 1.0.0\ndate: 2026-12-16\n---\n# {rel}\n")
+        write(self.root / MODULE, "---\nversion: 1.0.0\ndate: 2026-12-16\n---\n# Personen\n")
+        write(self.root / "docs/02-technical/modules/orders.md", "---\nversion: 1.0.0\ndate: 2026-12-16\n---\n# Aufträge\n")
+        write(self.root / "config/modules/orders.yaml", "views: []\n")
+        approval.approve(self.root, "functional-spec", None)
+        approval.approve(self.root, "design", None)
+
+    def test_17_approved_unchanged_allows(self):
+        for rel in ("src/persons/a.py", "src/orders/b.py", "src/shared/c.py", "prototype/index.html"):
+            self.assertEqual(self.write_event(S, rel).code, 0, rel)
+
+    def test_18_changed_general_file_blocks(self):
+        write(self.root / "docs/02-technical/data-model.md", "geändert\n")
+        r = self.write_event(S, "src/persons/a.py")
+        self.assertEqual(r.code, 2)
+        self.assertIn("Tor design", r.err)
+        self.assertIn("geändert: docs/02-technical/data-model.md", r.err)
+        self.assertIn("/apptrellis:approve", r.err)
+        self.assertLessEqual(len(r.err.strip().splitlines()), 10)
+
+    def test_19_change_in_other_module_allows(self):
+        write(self.root / "config/modules/orders.yaml", "views: [x]\n")
+        write(self.root / "docs/02-technical/modules/orders.md", "neu\n")
+        self.assertEqual(self.write_event(S, "src/persons/a.py").code, 0)
+        self.assertEqual(self.write_event(S, "prototype/index.html").code, 0)
+        self.assertEqual(self.write_event(S, "src/orders/b.py").code, 2)
+
+    def test_20_new_module_file_counts_only_for_its_module(self):
+        write(self.root / "config/modules/persons.yaml", "views: []\n")
+        self.assertEqual(self.write_event(S, "src/persons/a.py").code, 2)
+        self.assertEqual(self.write_event(S, "src/orders/b.py").code, 0)
+        write(self.root / "config/components/table.yaml", "x: 1\n")
+        r = self.write_event(S, "src/orders/b.py")
+        self.assertEqual(r.code, 2)
+        self.assertIn("neu: config/components/table.yaml", r.err)
+
+    def test_21_submitted_blocks(self):
+        self.approval.submit(self.root, "design", None)
+        r = self.write_event(S, "src/persons/a.py")
+        self.assertEqual(r.code, 2)
+        self.assertIn("zur Freigabe vorgelegt", r.err)
+
+    def test_22_functional_spec_changed_blocks(self):
+        write(self.root / "docs/01-functional/requirements.md", "geändert\n")
+        r = self.write_event(S, "prototype/index.html")
+        self.assertEqual(r.code, 2)
+        self.assertIn("Tor functional-spec", r.err)
+
+    def test_23_unreadable_approvals_blocks(self):
+        write(self.root / "docs/00-project/approvals.yaml", "schema: 1\nsteps:\n  design:\n    status: kaputt\n")
+        r = self.write_event(S, "src/persons/a.py")
+        self.assertEqual(r.code, 2)
+        self.assertIn("Freigabestand nicht lesbar", r.err)
+        self.assertEqual(self.write_event(S, "docs/x.md").code, 0)
+
+    def test_24_gate_without_entry_falls_back_to_header(self):
+        data = self.approval.load(self.root)
+        del data["design"]
+        self.approval.save(self.root, data)
+        r = self.write_event(S, "src/persons/a.py")
+        self.assertEqual(r.code, 2)
+        self.assertIn("kein Freigabestand", r.err)
+        self.assertIn("ohne Status", r.err)
+        for rel in ALL_DOCS[1:] + (MODULE,):
+            self.doc(rel, "approved")
+        self.assertEqual(self.write_event(S, "src/persons/a.py").code, 0)
 
 
 if __name__ == "__main__":

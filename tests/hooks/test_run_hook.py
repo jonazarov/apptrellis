@@ -206,9 +206,9 @@ class HooksJsonTests(unittest.TestCase):
             self.assertRegex(head, r"# spec: HOK-0[1-8]")
 
     def test_all_python_files_have_backreference(self):
-        for n in ("hook_common.py", "document_status.py", "set_status.py", "project_config.py"):
+        for n in ("hook_common.py", "document_status.py", "project_config.py", "approval.py"):
             head = "\n".join((PLUGIN / "tools" / n).read_text(encoding="utf-8").splitlines()[:10])
-            self.assertRegex(head, r"# spec: TOL-0[2-5]")
+            self.assertRegex(head, r"# spec: TOL-(0[2-5]|11)")
         head = "\n".join((HOOKS_DIR / "run-hook.sh").read_text(encoding="utf-8").splitlines()[:10])
         self.assertIn("# spec: HOK-08", head)
 

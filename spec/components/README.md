@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.4.1
-date: 2026-12-14
+version: 1.5.0
+date: 2026-12-16
 ---
 
 # Spezifikation der Bestandteile
@@ -146,7 +146,6 @@ Ziel in `plugin/` je Bestandteil: `../traceability.md`.
 | TPL-10 | release-documents | [templates/TPL-10-release-documents.md](templates/TPL-10-release-documents.md) | approved |
 | TOL-01 | check-config | [tools/TOL-01-check-config.md](tools/TOL-01-check-config.md) | approved |
 | TOL-02 | document-status | [tools/TOL-02-document-status.md](tools/TOL-02-document-status.md) | approved |
-| TOL-03 | set-status | [tools/TOL-03-set-status.md](tools/TOL-03-set-status.md) | approved |
 | TOL-04 | project-config | [tools/TOL-04-project-config.md](tools/TOL-04-project-config.md) | approved |
 | TOL-05 | hook-common | [tools/TOL-05-hook-common.md](tools/TOL-05-hook-common.md) | approved |
 | TOL-06 | inspect-structure | [tools/TOL-06-inspect-structure.md](tools/TOL-06-inspect-structure.md) | approved |
@@ -154,6 +153,7 @@ Ziel in `plugin/` je Bestandteil: `../traceability.md`.
 | TOL-08 | redact-image | [tools/TOL-08-redact-image.md](tools/TOL-08-redact-image.md) | approved |
 | TOL-09 | brief | [tools/TOL-09-brief.md](tools/TOL-09-brief.md) | approved |
 | TOL-10 | check-docs | [tools/TOL-10-check-docs.md](tools/TOL-10-check-docs.md) | approved |
+| TOL-11 | approval | [tools/TOL-11-approval.md](tools/TOL-11-approval.md) | approved |
 
 ## Änderungsprotokoll
 
@@ -170,3 +170,4 @@ Ziel in `plugin/` je Bestandteil: `../traceability.md`.
 | 1.3.0 | 2026-12-14 | PKG-05 (Zeichenbudgets und Dopplungen) im Verzeichnis (91 Bestandteile) |
 | 1.4.0 | 2026-12-14 | DEC-002: Abnahme ohne vollständige Evals |
 | 1.4.1 | 2026-12-14 | TOL-09, TOL-10 und PKG-05 freigegeben |
+| 1.5.0 | 2026-12-16 | W-17: TOL-03 (set-status) entfällt, TOL-11 (approval) im Verzeichnis (91 Bestandteile); Status der geänderten Bestandteile auf `draft` (W-07, W-16 bis W-19); freigegeben durch den Projektleiter |

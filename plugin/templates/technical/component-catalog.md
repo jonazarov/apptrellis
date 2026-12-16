@@ -1,5 +1,4 @@
 ---
-status: draft
 version: 0.1.0
 date: {{DATE}}
 ---
@@ -8,7 +7,7 @@ date: {{DATE}}
 
 {{OVERVIEW}}
 
-<!-- Füllt: spec-author. Freigabe zusammen mit den allgemeinen Mockups der Bausteine (Teilfreigabe einzelner Dateien oder Gruppen über approve). Fehlt etwas, wird der Baustein erweitert oder eine Ausnahme vorgelegt; kein Einzelstück nebenbei. Maschinenlesbare Form: je Baustein eine Definition unter config/components/ (Annahme: YAML); die Parameter der Dokumenttabelle und der Definition müssen dieselben Schlüssel haben. -->
+<!-- Füllt: spec-author. Freigabe zusammen mit den allgemeinen Mockups der Bausteine (Phasenschritte design-foundation und component-mockups über approve). Fehlt etwas, wird der Baustein erweitert oder eine Ausnahme vorgelegt; kein Einzelstück nebenbei. Maschinenlesbare Form: je Baustein eine Definition unter config/components/ (Annahme: YAML); die Parameter der Dokumenttabelle und der Definition müssen dieselben Schlüssel haben. -->
 
 ## Inhalt
 

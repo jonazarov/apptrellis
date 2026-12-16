@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.3.0
+date: 2026-12-16
 ---
 
 # RUL-04 – Maßstab der Prüfung (`review`)
@@ -88,7 +88,7 @@ Verhalten des Koordinators gegenüber dem Bericht (RUL-06 enthält die vollstän
 
 **Maßstab in Schritt 3 der Phase 1** (Konzept, Phase 1), wörtlich:
 
-> Es gilt der Maßstab der Prüfung (siehe Unabhängige Prüfung), hier in dieser Form: Eine Lücke liegt vor, wenn ohne die Antwort eine Anforderung nicht formuliert werden kann oder ein fachlicher Lebenszyklus nicht von der Anlage bis zur Löschung durchläuft (z.B. fehlen eine Stufe, die handelnde Rolle oder bei einer Zuweisung das Gegenstück im anderen Lebenszyklus). Ein Widerspruch liegt vor, wenn zwei meiner Aussagen nicht zugleich gelten können; die Fundstelle nennt beide. Denkbare zusätzliche Funktionen sind keine Lücke.
+> Es gilt der Maßstab der Prüfung (siehe Unabhängige Prüfung), hier in dieser Form: Eine Lücke liegt vor, wenn ohne die Antwort eine Anforderung nicht formuliert werden kann oder ein fachlicher Lebenszyklus nicht von der Anlage bis zur Löschung durchläuft (z.B. fehlen eine Stufe, die handelnde Rolle oder bei einer Zuweisung das Gegenstück im anderen Lebenszyklus). Beim Rollenkonzept liegt eine Lücke vor, wenn für eine Operation auf einem Objekt keine Rolle genannt ist, eine Rolle keine Tätigkeit hat oder die Sichtbarkeit für eine Rolle und ein Objekt nicht benannt ist. Ein Widerspruch liegt vor, wenn die Matrix einem Lebenszyklus widerspricht oder wenn zwei meiner Aussagen nicht zugleich gelten können; die Fundstelle nennt beide. Denkbare zusätzliche Funktionen sind keine Lücke.
 >
 > Fundstellen, die sich mit einer naheliegenden Annahme schließen lassen, werden mir nicht einzeln vorgelegt; die Annahme wird beim Ausarbeiten getroffen und in der fachlichen Spezifikation als Annahme gekennzeichnet.
 >
@@ -141,3 +141,4 @@ Verhalten des Koordinators gegenüber dem Bericht (RUL-06 enthält die vollstän
 | 1.0.1 | 2026-12-14 | 3g: Benennung der Prüfberichte |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Aufteilung nach Leser auf `review.md` (Prüfer), `review-step3.md` (Phase 1, Schritt 3) und `findings.md` (Koordinator) |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Form des Prüfberichts nur noch in der Vorlage, `review.md` verweist darauf |
+| 1.3.0 | 2026-12-16 | W-16: Maßstab in Schritt 3 um das fachliche Rollenkonzept ergänzt (Wortlaut aus dem Konzept); Vereinfachungsvorschläge sind keine Fundstelle; freigegeben durch den Projektleiter |

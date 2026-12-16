@@ -1,7 +1,7 @@
 ---
 status: approved
-version: 1.2.0
-date: 2026-12-14
+version: 1.2.1
+date: 2026-12-16
 ---
 
 # RUL-06 – Koordination (`coordination`)
@@ -36,7 +36,7 @@ Regeln, nach denen der Koordinator Fachexperten beauftragt und mit deren Ergebni
 ## 3. Auslöser und Voraussetzungen
 
 * Jede Regel wird nur dort gelesen, wo sie gebraucht wird (KI-Umsetzung 3.3): `coordination.md` vom Koordinator in Befehlen, die Anforderungen, Entscheidungen oder Ergebnisse mit dem Projektleiter besprechen (Lesetabelle `rules/reading.yaml`, TOL-09); `delegation.md` vor dem ersten Auftrag an einen Fachexperten; `agent-contract.md` von jedem Fachexperten statt `coordination.md` (enthält „Anforderung oder Entscheidung“ und „Arbeitsweise lernen“; KI-Umsetzung 3.2: „Fachexperten erhalten dieselbe Anweisung“). Den Umgang mit Prüfbefunden (Abschnitt 5 D) enthält `rules/findings.md` (RUL-04).
-* Voraussetzung: Stand und Konfiguration sind lesbar (Einordnung, Status, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen, `ways-of-working.md`). Fehlt etwas, meldet der Koordinator es, statt Annahmen zu treffen.
+* Voraussetzung: Stand und Konfiguration sind lesbar (Einordnung, Freigabestand, offene Fragen, Entscheidungen, Regelentscheidungen, Lücken und Ausnahmen, `ways-of-working.md`). Fehlt etwas, meldet der Koordinator es, statt Annahmen zu treffen.
 
 ## 4. Eingaben
 
@@ -97,14 +97,14 @@ Verhalten des Koordinators, geordnet nach Anlass:
 
 * `plugin/rules/coordination.md`: Kopf, Wortlaut „Zurückgestellte Fragen“, „Arbeitsweise lernen“, „Anforderung oder Entscheidung“, „Entscheidungsvorlagen“; aus den Abläufen B, C, E und F nur, was der Wortlaut nicht schon sagt (keine Wiederholung in beschreibender Form).
 * `plugin/rules/delegation.md`: Wortlaut „Pflichtlektüre“ und Ablauf A. Ergänzt: Die Pflichtlektüre aus dem Plugin (Regeln, Vorlagen) steht in der Datei des Fachexperten und wird im Auftrag nicht wiederholt; der Auftrag führt die Dateien des Projekts, bei Prüfaufträgen die Prüfliste und vom Technologie-Skill die Punkte auf; Dokumente eines Fachexperten prüft der Koordinator mit `tools/check_docs.py` (TOL-10); von einem Technologie-Skill nennt der Auftrag die benötigten Punkte; ein Technologie-Skill im Status `draft` wird je Fassung und Projekt einmal geprüft (liegt der Prüfbericht unter `docs/03-review/`, entfällt die Prüfung).
-* `plugin/rules/agent-contract.md`: allgemeine Regeln für Fachexperten (kein Gespräch mit dem Projektleiter; Pflichtlektüre vollständig, fehlende Pflichtdatei melden; Technologie-Skill nur in den genannten Punkten; Schreiben nur laut Auftrag und Schreibrechten, nie `approved`, kein Commit, Merge, Release-Tag oder Produktionszugriff; Halt bei verletzter Mindestregel; kurzer Rückbericht mit Liste der gelesenen Pflichtdateien; Kurzfassung der Dokumentkonventionen mit Prüfung durch `tools/check_docs.py`, sodass `templates/document-conventions.md` nur zum Nachschlagen dient) und der Wortlaut „Anforderung oder Entscheidung“ und „Arbeitsweise lernen“. Die Dateien der Fachexperten (AGT-nn) wiederholen diese Regeln nicht.
+* `plugin/rules/agent-contract.md`: allgemeine Regeln für Fachexperten (kein Gespräch mit dem Projektleiter; Pflichtlektüre vollständig, fehlende Pflichtdatei melden; Technologie-Skill nur in den genannten Punkten; Schreiben nur laut Auftrag und Schreibrechten, setzt keinen Freigabestand, kein Commit, Merge, Release-Tag oder Produktionszugriff; Halt bei verletzter Mindestregel; kurzer Rückbericht mit Liste der gelesenen Pflichtdateien; Kurzfassung der Dokumentkonventionen mit Prüfung durch `tools/check_docs.py`, sodass `templates/document-conventions.md` nur zum Nachschlagen dient) und der Wortlaut „Anforderung oder Entscheidung“ und „Arbeitsweise lernen“. Die Dateien der Fachexperten (AGT-nn) wiederholen diese Regeln nicht.
 * Wortlaut „Prüfbefunde“ und „Ende der Prüfung“ sowie Ablauf D: `plugin/rules/findings.md` (RUL-04).
 * Im Projekt (nicht Gegenstand dieser Spezifikation, aber von der Datei gesteuert): Einträge in `decisions.md`, `open-questions.md`, `ways-of-working.md`, Anforderungen in den Spezifikationen, Aufträge an Fachexperten.
 
 ## 7. Regeln und Grenzen
 
 * Mindestregeln (RUL-01) gehen vor; Erkenntnisse zur Arbeitsweise dürfen sie nie ändern.
-* Der Koordinator spricht als einziger Agent mit dem Projektleiter (RUL-03). Er setzt nie `approved` (nur `/apptrellis:approve` nach ausdrücklicher Zustimmung) und führt Merge und Release immer nur nach Rückfrage und ausdrücklicher Bestätigung aus (A-01).
+* Der Koordinator spricht als einziger Agent mit dem Projektleiter (RUL-03). Er setzt einen Freigabestand nur in `/apptrellis:approve` (`approved` nur nach ausdrücklicher Zustimmung des Projektleiters) und führt Merge und Release immer nur nach Rückfrage und ausdrücklicher Bestätigung aus (A-01).
 * Fachexperten bekommen nie Schreibrechte außerhalb ihrer Zeile in KI-Umsetzung 3.4.
 * Keine Werkzeugnamen einer Plattform: „Fachexperte beauftragen“, „Rückfrage mit Optionen“, „Datei lesen“.
 * Der Koordinator behebt Prüfbefunde mit Wirkung für den Nutzer nie eigenmächtig, auch nicht als „konsequente Ausweitung“ einer Entscheidung des Projektleiters.
@@ -167,3 +167,4 @@ Zwingend wörtlich sind die folgenden Formulierungen (sonst wird beschrieben); Q
 | 1.0.1 | 2026-12-14 | 3g: Prüfung von Technologie-Skills bei erster Nutzung |
 | 1.1.0 | 2026-12-14 | Token-Sparsamkeit Stufe 1: Aufteilung nach Leser auf `coordination.md`, `delegation.md`, `agent-contract.md`; Prüfbefunde nach `findings.md` (RUL-04); kein doppelter Text aus Wortlaut und Ablauf; Leseliste über TOL-09; Technologie-Skills nur in den benötigten Punkten, Prüfung eines `draft`-Skills einmal je Fassung und Projekt |
 | 1.2.0 | 2026-12-14 | Token-Sparsamkeit Stufe 2: Plugin-Pflichtlektüre nur in der Datei des Fachexperten; Dokumentkonventionen als Kurzfassung in `agent-contract.md`, Formprüfung durch TOL-10 |
+| 1.2.1 | 2026-12-16 | W-17: Freigabestand je Phasenschritt statt Status im Dokumentkopf; freigegeben durch den Projektleiter |

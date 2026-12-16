@@ -1,5 +1,4 @@
 ---
-status: draft
 version: 0.1.0
 date: {{DATE}}
 ---
@@ -72,12 +71,13 @@ Lokale Programme: {{LOCAL_PROGRAMS}}
 
 ## 10. Umgebungen
 
-<!-- Angelegt von setup; ergänzt von prototype (Zielumgebung) und build (Test-System). Hosts, die hier als Test-System eingetragen sind, nimmt die Server-Sperre (HOK-07) aus. Der Produktionsserver steht hier nicht als Test-System; Agenten erhalten dazu keinen Zugang. -->
+<!-- Angelegt von setup; ergänzt von prototype (Zielumgebung), build (Test-System) und migrate (Ort der Datenübernahme mit echten Daten: Agenten erhalten dort keinen Zugang). Hosts, die hier als Test-System eingetragen sind, nimmt die Server-Sperre (HOK-07) aus. Der Produktionsserver steht hier nicht als Test-System; Agenten erhalten dazu keinen Zugang. -->
 
 | Umgebung | Art | Host | Eingetragen von | Hinweis |
 |---|---|---|---|---|
 | Test-System | {{TEST_SYSTEM_KIND}} | {{TEST_HOST}} | build | |
 | Zielumgebung des Prototyps | {{PROTOTYPE_TARGET}} | {{PROTOTYPE_HOST}} | prototype | |
+| Datenübernahme mit echten Daten | Datenübernahme | {{MIGRATION_PLACE}} | migrate | für echte Daten freigegeben; kein Zugang für Agenten |
 | Weitere Hosts | {{OTHER_KIND}} | {{OTHER_HOST}} | | |
 
 ## 11. Änderungsprotokoll

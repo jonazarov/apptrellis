@@ -49,7 +49,7 @@ class StatusTests(TempCase):
         self.assertEqual(self.status(b"---\nstatus: draft\nstatus: approved\n---\n"), ("invalid", 3))
 
     def test_missing_field_and_unclosed(self):
-        self.assertEqual(self.status(b"---\nversion: 1\n---\n"), ("invalid", 3))
+        self.assertEqual(self.status(b"---\nversion: 1\n---\n"), ("none", 0))  # Kopf ohne status ist zulässig
         self.assertEqual(self.status(b"---\nstatus: approved\n"), ("invalid", 3))
 
     def test_16_umlaut_and_space_path(self):

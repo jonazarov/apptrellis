@@ -40,7 +40,7 @@ Fehlt ein Technologie-Skill oder -Bericht, arbeite nicht ohne dieses Fachwissen 
 
 ## Ergebnis
 
-`docs/02-technical/technology-recommendation.md`, Status `draft`: Überblick, Ausgangslage (Kostenrahmen, Zielgruppe, zulässige Zugänge), Bereitstellungsweg, Vergleich bzw. Empfehlung im Umfang der Projektkonfiguration, Kosten, Risiken, Begründung, verworfene Alternativen; Änderungsprotokoll.
+`docs/02-technical/technology-recommendation.md`: Überblick, Ausgangslage (Kostenrahmen, Zielgruppe, zulässige Zugänge), Bereitstellungsweg, Vergleich bzw. Empfehlung im Umfang der Projektkonfiguration, Kosten, Risiken, Begründung, verworfene Alternativen; Änderungsprotokoll.
 
 ## Grenzen und Schreibrechte
 
